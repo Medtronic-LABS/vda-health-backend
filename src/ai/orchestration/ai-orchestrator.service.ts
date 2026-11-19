@@ -94,6 +94,8 @@ import {
   APPROVED_ANSWERS,
   bmiAnswer,
   FARIDABAD_DIALYSIS,
+  FREE_DIALYSIS,
+  DIALYSIS_QUESTION,
 } from './approved-answers';
 
 type VerifiedIphsLevel = Exclude<IphsLevel, 'UNKNOWN'>;
@@ -236,6 +238,26 @@ export type MedicationDecision =
   | 'SIDE_EFFECT'
   | 'STILL_HIGH'
   | 'GENERAL';
+
+/** Government facilities listed in one reply; the app's facilities tab has the rest. */
+const GOVERNMENT_LIST_LIMIT = 10;
+
+/** Hindi names for the services the classifier usually extracts in English. */
+const SERVICE_NAMES_HI: Record<string, string> = {
+  medicine: 'दवाइयों',
+  medicines: 'दवाइयों',
+  test: 'जाँच',
+  tests: 'जाँच',
+  'lab test': 'जाँच',
+  'lab tests': 'जाँच',
+  dialysis: 'डायलिसिस',
+  'x-ray': 'एक्स-रे',
+  xray: 'एक्स-रे',
+  ultrasound: 'अल्ट्रासाउंड',
+  delivery: 'डिलीवरी',
+  vaccination: 'टीकाकरण',
+  surgery: 'ऑपरेशन',
+};
 
 /** A clinical question that is not about the patient's medicines. */
 export const CLINICAL_ADVICE_MESSAGE = {
@@ -1276,6 +1298,7 @@ export class AiOrchestratorService implements IAiOrchestrator {
     scheme?: string,
     emergency = false,
     serviceContext?: FacilityServiceContext,
+    governmentList = false,
   ): Record<string, any> {
     const scope =
       location.locality || location.district || location.city || location.state;
@@ -1347,7 +1370,13 @@ export class AiOrchestratorService implements IAiOrchestrator {
       (serviceContext?.appropriateIphsLevels.length || 0) > 0;
     const hi = language.startsWith('hi');
     const place = scope || (hi ? 'आपके इलाके' : 'your area');
-    const service = serviceContext?.requestedService;
+    const requested = serviceContext?.requestedService;
+    // Field test: "medicines की सुविधा" mixed English into Hindi replies.
+    const service =
+      hi && requested
+        ? SERVICE_NAMES_HI[requested.trim().toLocaleLowerCase('en-IN')] ||
+          requested
+        : requested;
     const callFirst = hi
       ? 'जाने से पहले अस्पताल को फ़ोन करके पूछ लें।'
       : 'Please call the hospital before you go.';
@@ -1422,9 +1451,13 @@ export class AiOrchestratorService implements IAiOrchestrator {
               ? `${place} में ${service} की जानकारी नहीं मिली। जाने से पहले पास के अस्पताल से पूछ लें।`
               : `I could not find ${service} information for ${place}. Please ask a nearby hospital before you go.`
       : results.length
-        ? hi
-          ? `${place} में ये अस्पताल हैं। योजना से इलाज मिलेगा या नहीं, यह अस्पताल में पूछना होगा।`
-          : `These hospitals are in ${place}. Ask the hospital whether your scheme covers your treatment.`
+        ? governmentList
+          ? hi
+            ? `${place} के ये सरकारी अस्पताल और स्वास्थ्य केंद्र पास में हैं। पूरी सूची 'अस्पताल व योजनाएं' में देखें।`
+            : `These government hospitals and health centres are near you in ${place}. See the full list under 'Hospitals & Schemes'.`
+          : hi
+            ? `${place} में ये अस्पताल हैं। योजना से इलाज मिलेगा या नहीं, यह अस्पताल में पूछना होगा।`
+            : `These hospitals are in ${place}. Ask the hospital whether your scheme covers your treatment.`
         : hi
           ? `मुझे ${place}${scheme ? ` में ${scheme}` : ''} के लिए कोई अस्पताल नहीं मिला। आप दूसरा ज़िला बता सकते हैं।`
           : `I could not find a hospital for ${place}${scheme ? ` and ${scheme}` : ''}. You can tell me another district.`;
@@ -1446,8 +1479,9 @@ export class AiOrchestratorService implements IAiOrchestrator {
           }`
         : summary;
     // Three nearby places keep the spoken answer short; facility_results keeps all.
+    // Field test: a government-hospital list shows up to ten.
     const cards = results
-      .slice(0, 3)
+      .slice(0, governmentList ? GOVERNMENT_LIST_LIMIT : 3)
       .map(({ facility, schemes, travelTimeMinutes, distanceKm }) => {
         const government = /government|public|goi/i.test(
           facility.hospitalType || '',
@@ -2212,12 +2246,18 @@ export class AiOrchestratorService implements IAiOrchestrator {
         sessionId,
       );
     }
-    const prescriptionContextResolution =
-      this.resolvePrescriptionContextQuestion(
-        prescriptionContext,
-        inputText,
-        prescriptionResponseLanguage,
-      );
+    // Field test: "Kam kharch mein dawai ke liye hospital batao" is about free
+    // or cheap care, not the patient's own prescription.
+    const freeCareQuestion = ['FREE_MEDICINES', 'FREE_TESTS'].includes(
+      approvedAnswerTopic(inputText) ?? '',
+    );
+    const prescriptionContextResolution = freeCareQuestion
+      ? null
+      : this.resolvePrescriptionContextQuestion(
+          prescriptionContext,
+          inputText,
+          prescriptionResponseLanguage,
+        );
     const labReportQuestion =
       /(?:\b(?:sugar|glucose|hba1c)\b|शुगर|ग्लूकोज|एच\s*बी\s*ए\s*वन\s*सी)/i.test(
         inputText,
@@ -2580,29 +2620,76 @@ export class AiOrchestratorService implements IAiOrchestrator {
       const answer = {
         ...(bmi ? bmi[lang] : APPROVED_ANSWERS[approvedTopic!][lang]),
       };
-      // Round 3: free dialysis in Faridabad is at B K Civil Hospital.
+      const freeCare =
+        approvedTopic === 'FREE_MEDICINES' || approvedTopic === 'FREE_TESTS';
+      const location = freeCare
+        ? await this.facilityLocation(sessionId, inputText, requestLanguage)
+        : {};
+      // Dialysis only when asked (field test, 19 Nov 2026); in Faridabad it
+      // is at B K Civil Hospital (round 3).
+      if (approvedTopic === 'FREE_TESTS' && DIALYSIS_QUESTION.test(inputText)) {
+        const faridabad = /faridabad|फरीदाबाद|फ़रीदाबाद/iu.test(
+          `${inputText} ${location.district ?? ''}`,
+        );
+        answer.bullets = [
+          ...answer.bullets,
+          FREE_DIALYSIS[lang],
+          ...(faridabad ? [FARIDABAD_DIALYSIS[lang]] : []),
+        ];
+      }
+      // Free medicines and tests: list the nearby government facilities.
+      let governmentCards: unknown[] = [];
       if (
-        approvedTopic === 'FREE_TESTS' &&
-        /faridabad|फरीदाबाद|फ़रीदाबाद/iu.test(
-          [
-            inputText,
-            (await this.facilityLocation(sessionId, inputText, requestLanguage))
-              .district ?? '',
-          ].join(' '),
-        )
-      )
-        answer.bullets = [...answer.bullets, FARIDABAD_DIALYSIS[lang]];
+        freeCare &&
+        this.facilitySearch &&
+        (location.district || location.state)
+      ) {
+        try {
+          const results = await this.facilitySearch.searchWithSchemes(
+            identity.tenantId,
+            {
+              state: location.state,
+              district: location.district,
+              hospitalType: 'PUBLIC',
+              limit: GOVERNMENT_LIST_LIMIT,
+            },
+          );
+          governmentCards = this.facilityContent(
+            results,
+            location,
+            lang,
+            undefined,
+            false,
+            undefined,
+            true,
+          ).cards;
+        } catch {
+          // The approved answer stands on its own if the list is unavailable.
+        }
+      }
+      const place = location.district || location.state || '';
       return {
         responseType: 'text',
         content: {
           summary: answer.summary,
           [requestLanguage]: answer.summary,
           sections: [
-            { bullets: answer.bullets },
+            ...(answer.bullets.length ? [{ bullets: answer.bullets }] : []),
             ...(answer.link
               ? [{ body: `${answer.link.text}\n${answer.link.url}` }]
               : []),
+            ...(governmentCards.length
+              ? [
+                  {
+                    body:
+                      lang === 'hi'
+                        ? `${place} के पास के सरकारी अस्पताल और स्वास्थ्य केंद्र:`
+                        : `Government hospitals and health centres near you in ${place}:`,
+                  },
+                ]
+              : []),
           ],
+          ...(governmentCards.length ? { cards: governmentCards } : {}),
         },
         intent:
           approvedTopic === 'FREE_MEDICINES' || approvedTopic === 'FREE_TESTS'
@@ -3421,8 +3508,17 @@ export class AiOrchestratorService implements IAiOrchestrator {
       // Facility constraints are extracted semantically by Gemini. We only use
       // source-backed filters; a requested service is never assumed available.
       const scheme = intentMeta.requirements?.scheme;
-      const hospitalType = intentMeta.requirements?.facilityType;
+      // Field test: "नजदीकी सरकारी अस्पताल" should list the government
+      // options even when the classifier leaves facilityType empty.
+      const asksGovernment =
+        /\b(?:sarkari|sarkaari|government|govt)\b|सरकारी/iu.test(
+          resolvedInputText,
+        );
+      const hospitalType =
+        intentMeta.requirements?.facilityType ??
+        (asksGovernment ? 'PUBLIC' : undefined);
       const requestedService = intentMeta.requirements?.service;
+      const governmentList = hospitalType === 'PUBLIC';
       const lowCostPreference =
         intentMeta.requirements?.costPreference === 'LOW_COST';
       if (location?.state || location?.district) {
@@ -3517,7 +3613,7 @@ export class AiOrchestratorService implements IAiOrchestrator {
             {
               ...commonFilters,
               iphsLevel: intentMeta.requirements?.iphsLevel,
-              limit: 5,
+              limit: governmentList ? GOVERNMENT_LIST_LIMIT : 5,
             },
           );
         }
@@ -3529,6 +3625,7 @@ export class AiOrchestratorService implements IAiOrchestrator {
           scheme,
           false,
           serviceContext,
+          governmentList && !serviceContext,
         );
       } else {
         const summary =

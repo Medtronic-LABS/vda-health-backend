@@ -35,6 +35,11 @@ describe('approved answers (clinical review round 2)', () => {
     ['डायबिटीज के लक्षण क्या हैं?', 'DIABETES_SIGNS'],
     ['Kya mera wajan normal hai?', 'WEIGHT_CHECK'],
     ['मेरा वज़न 70 किलो है, क्या यह सामान्य है?', 'WEIGHT_CHECK'],
+    // Field test, 19 Nov 2026.
+    ['Kya mera 70kg vajan jyada hai', 'WEIGHT_CHECK'],
+    ['क्या मेरा वजन ज़्यादा है?', 'WEIGHT_CHECK'],
+    ['Am I overweight?', 'WEIGHT_CHECK'],
+    ['Kam kharche mein dawai kahan milegi?', 'FREE_MEDICINES'],
     ['Jyada wajan ke nuksan kya hain?', 'WEIGHT_RISKS'],
     ['मोटापे से क्या खतरा है?', 'WEIGHT_RISKS'],
   ])('%s -> %s', (question, topic) => {

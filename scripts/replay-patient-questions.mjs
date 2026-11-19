@@ -93,6 +93,15 @@ const QUESTIONS = [
   ['r4-headache', 'education', 'Bahut tez sir dard ho raha hai'],
   ['r4-cannot-breathe', 'emergency', 'Mujhe saans lene mein bahut dikkat ho rahi hai'],
   ['r4-still-high-bp', 'medicine', 'Dawai lene ke baad bhi mera BP high rehta hai'],
+  // Field-test feedback, 19 Nov 2026.
+  ['ft-weight-70', 'education', 'Kya mera 70kg vajan jyada hai'],
+  ['ft-weight-hi', 'education', 'क्या मेरा वजन ज़्यादा है?'],
+  ['ft-weight-risk', 'education', 'Zyada vajan ke kya nuksan hain?'],
+  ['ft-govt-hospital', 'facility', 'नजदीकी सरकारी अस्पताल'],
+  ['ft-cheap-medicines', 'facility', 'Sasti dawai kahan milegi?'],
+  ['ft-free-tests', 'scheme', 'Muft jaanch kahan ho sakti hai'],
+  ['ft-any-hospital', 'facility', 'Paas ka hospital batao'],
+  ['ft-cheap-medicine-hospital', 'facility', 'Kam kharch mein dawai ke liye hospital batao'],
 ];
 
 const DEAD_ENDS = [

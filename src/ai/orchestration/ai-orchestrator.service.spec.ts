@@ -470,7 +470,8 @@ describe('IPHS service-specific retrieval', () => {
     );
     expect(content.cards).toEqual([]);
     expect(content.facility_results).toEqual([]);
-    expect(content.summary).toContain('X-ray की जानकारी नहीं मिली');
+    // Hindi replies name the service in Hindi (field test, 19 Nov 2026).
+    expect(content.summary).toContain('एक्स-रे की जानकारी नहीं मिली');
   });
 
   it('uses the explicit CHC diagnostic-services X-ray table and keeps named availability unverified', async () => {

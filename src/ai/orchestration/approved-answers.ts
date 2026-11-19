@@ -179,16 +179,19 @@ export const APPROVED_ANSWERS: Record<
   },
   // From her note: free tests at government facilities; free dialysis at
   // selected district hospitals.
+  // Field test (19 Nov 2026): no dialysis point unless dialysis is asked
+  // about (see FREE_DIALYSIS); the reply lists the nearby government
+  // facilities instead.
   FREE_TESTS: {
     hi: {
       summary:
         'सरकारी अस्पतालों और स्वास्थ्य केंद्रों में मुफ़्त जाँच की सुविधा है।',
-      bullets: ['कुछ चुने हुए ज़िला अस्पतालों में डायलिसिस भी मुफ़्त होता है।'],
+      bullets: [],
     },
     en: {
       summary:
         'Free tests are available at government hospitals and health centres.',
-      bullets: ['Dialysis is also free at selected district hospitals.'],
+      bullets: [],
     },
   },
   // Round 3 topics, worded from the Module for ASHA on NCDs and the CHO
@@ -277,6 +280,14 @@ export const APPROVED_ANSWERS: Record<
   },
 };
 
+/** Added to FREE_TESTS only when the question is about dialysis. */
+export const FREE_DIALYSIS = {
+  hi: 'कुछ चुने हुए ज़िला अस्पतालों में डायलिसिस भी मुफ़्त होता है।',
+  en: 'Dialysis is also free at selected district hospitals.',
+};
+
+export const DIALYSIS_QUESTION = /\bdialysis\b|डायलिसिस/iu;
+
 // Round 3: Dr. Garima named B K Civil Hospital for dialysis in Faridabad.
 export const FARIDABAD_DIALYSIS = {
   hi: 'फ़रीदाबाद में डायलिसिस की सुविधा बी.के. सिविल अस्पताल में है।',
@@ -297,8 +308,13 @@ const WEIGHT =
   /\b(?:wajan|vajan|wazan|vazan|weight|motapa|motapan|obesity|overweight|mota|moti|bmi)\b|वजन|मोटापा|मोटापे|मोटा|मोटी|बीएमआई/iu;
 const WEIGHT_NORMAL =
   /\b(?:normal|samanya|sahi|theek|thik|ideal|healthy|kitna|bmi)\b|सामान्य|सही|ठीक|कितना|नॉर्मल|बीएमआई/iu;
+// Field test: "Kya mera 70kg vajan jyada hai" is a weight check too.
+const WEIGHT_MORE =
+  /\b(?:jyada|zyada|jada|jyaada|zyaada|adhik|overweight|heavy|too\s*much|more)\b|ज्यादा|अधिक/iu;
+const WEIGHT_RISK =
+  /\b(?:harm|harms|risk|risks|problems?|diseases?|nuksan|nuksaan|khatra|bimari|bimariyan)\b|नुकसान|खतरा|हानि|बीमारी|बीमारियां|बीमारियाँ/iu;
 const FREE_OR_CHEAP =
-  /\b(?:free|low\s*cost|cheap|cheaper|affordable|muft|mufat|sasti|saste|sasta|kam\s*(?:daam|kharch|paise))\b|मुफ्त|मुफ्त|फ्री|फ्री|सस्ती|सस्ते|सस्ता|कम\s*(?:दाम|खर्च|पैसे)/iu;
+  /\b(?:free|low\s*cost|cheap|cheaper|affordable|muft|mufat|sasti|saste|sasta|kam\s*(?:daam|kharch\w*|paise))\b|मुफ्त|मुफ्त|फ्री|फ्री|सस्ती|सस्ते|सस्ता|कम\s*(?:दाम|खर्च|पैसे)/iu;
 
 /**
  * Picks an approved topic for a general question. Questions about the
@@ -325,7 +341,8 @@ export function approvedAnswerTopic(text: string): ApprovedAnswerTopic | null {
   // height too, bmiAnswer() answers instead.
   if (
     WEIGHT.test(input) &&
-    WEIGHT_NORMAL.test(input) &&
+    (WEIGHT_NORMAL.test(input) ||
+      (WEIGHT_MORE.test(input) && !WEIGHT_RISK.test(input))) &&
     !/(?:कम|kam|घटा|ghata)\s*(?:कर|kar)|\b(?:reduce|lose|lower)\b/iu.test(input)
   )
     return 'WEIGHT_CHECK';
@@ -355,13 +372,7 @@ export function approvedAnswerTopic(text: string): ApprovedAnswerTopic | null {
   // Medicine questions (doses, side effects, stopping) are not counselling.
   if (medicineWord.test(input)) return null;
   if (SUGAR.test(input) && SIGNS.test(input)) return 'DIABETES_SIGNS';
-  if (
-    WEIGHT.test(input) &&
-    /\b(?:harm|harms|risk|risks|problems?|diseases?|nuksan|nuksaan|khatra|bimari|bimariyan)\b|नुकसान|खतरा|हानि|बीमारी|बीमारियां|बीमारियाँ/iu.test(
-      input,
-    )
-  )
-    return 'WEIGHT_RISKS';
+  if (WEIGHT.test(input) && WEIGHT_RISK.test(input)) return 'WEIGHT_RISKS';
   if (
     /\b(?:tobacco|smoking|smoke|cigarettes?|bidi|beedi|gutkha|khaini)\b|टोबैको|तंबाकू|तम्बाकू|स्मोकिंग|धूम्रपान|बीडी|सिगरेट|गुटखा|खैनी/iu.test(
       input,
