@@ -1,0 +1,15 @@
+# Keyword tags (suggestions, shown in the quality report). English keywords match whole words
+# ("pregnan*" = prefix); Hindi keywords match anywhere. Hindi keywords are drafts.
+condition:
+  hypertension: ["hypertension", "hypertensive", "blood pressure", "bp", "उच्च रक्तचाप", "रक्तचाप", "बीपी"]
+  diabetes: ["diabetes", "diabetic", "glucose", "blood sugar", "hba1c", "मधुमेह", "डायबिटीज", "शुगर"]
+  oral_cancer: ["oral cancer", "mouth cancer", "oral visual examination", "मुंह का कैंसर", "मुंह के कैंसर", "मुख कैंसर"]
+  breast_cancer: ["breast cancer", "breast examination", "cbe", "स्तन कैंसर", "स्तन के कैंसर", "स्तन की जांच"]
+  cervical_cancer: ["cervical cancer", "cervix", "via", "गर्भाशय ग्रीवा", "सर्वाइकल"]
+  lifestyle: ["tobacco", "alcohol", "diet", "salt", "physical activity", "exercise", "yoga", "stress", "overweight", "obesity", "तम्बाकू", "तंबाकू", "शराब", "आहार", "नमक", "शारीरिक गतिविधि", "व्यायाम", "योग", "तनाव", "मोटापा"]
+
+content_type:
+  referral: ["refer*", "referral", "रेफर"]
+  screening: ["screen*", "cbac", "स्क्रीनिंग"]
+  role_of_asha: ["role of asha", "asha should", "asha will", "आशा की भूमिका", "आशा के रूप में"]
+  counselling: ["counsel*", "advis*", "motivate", "educat*", "परामर्श", "सलाह"]

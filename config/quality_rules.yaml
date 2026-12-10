@@ -1,0 +1,47 @@
+# A passage that names a medicine AND states a dose/strength is flagged "medicine_dose" and kept out of
+# search: patients must never receive medicine doses. Blood values ("140 mg/dl") are not doses.
+medicines:
+  - metformin
+  - glimepiride
+  - glibenclamide
+  - gliclazide
+  - glipizide
+  - pioglitazone
+  - sitagliptin
+  - vildagliptin
+  - insulin
+  - amlodipine
+  - telmisartan
+  - losartan
+  - enalapril
+  - ramipril
+  - lisinopril
+  - atenolol
+  - metoprolol
+  - propranolol
+  - hydrochlorothiazide
+  - chlorthalidone
+  - furosemide
+  - spironolactone
+  - aspirin
+  - acetylsalicylic acid
+  - clopidogrel
+  - atorvastatin
+  - rosuvastatin
+  - simvastatin
+  - heparin
+  - digoxin
+  - dopamine
+  - noradrenaline
+  - adrenaline
+  - salbutamol
+  - ipratropium
+  - tiotropium
+  - budesonide
+  - prednisolone
+  - hydrocortisone
+  - paracetamol
+  - glucose injection
+  - nitroglycerin
+  - isosorbide
+dose_pattern: '\b\d+(?:\.\d+)?\s*(?:mg|mcg|µg|iu|units?|ml)\b(?!\s*/\s*d)'

@@ -1,0 +1,46 @@
+"""All settings come from environment variables (see .env.example and docker-compose.yml)."""
+import os
+from pathlib import Path
+
+DATA_DIR = Path(os.getenv("DATA_DIR", "/app/data"))
+CONFIG_DIR = Path(os.getenv("CONFIG_DIR", "/app/config"))
+# Storage layers, one folder per stage (the same layers as the design's S3 prefixes). Every file is
+# named <doc_code>-v<version>, so a new version never overwrites the old one.
+RAW_DIR = DATA_DIR / "raw"            # original PDFs, kept unchanged
+PARSED_DIR = DATA_DIR / "parsed"      # Docling blocks (+ page header/footer lines)
+CLEANED_DIR = DATA_DIR / "cleaned"    # cleaned blocks with chapter names, garbled flags
+CHUNKS_DIR = DATA_DIR / "chunks"      # passages (one per line)
+TAGGED_DIR = DATA_DIR / "tagged"      # passages with tags and quality flags (what is loaded into the DB)
+QUALITY_DIR = DATA_DIR / "quality"    # quality report shown to the approver
+STAGE_DIRS = (RAW_DIR, PARSED_DIR, CLEANED_DIR, CHUNKS_DIR, TAGGED_DIR, QUALITY_DIR)
+
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:devpassword@localhost:5434/sehat")
+
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
+EMBEDDING_DIM = int(os.getenv("EMBEDDING_DIM", "1024"))
+EMBED_BATCH_SIZE = int(os.getenv("EMBED_BATCH_SIZE", "16"))
+MAX_SEQ_LENGTH = int(os.getenv("MAX_SEQ_LENGTH", "1024"))
+
+MAX_CHUNK_WORDS = int(os.getenv("MAX_CHUNK_WORDS", "300"))
+PARSE_BATCH_PAGES = int(os.getenv("PARSE_BATCH_PAGES", "20"))
+OCR_GARBLED_PAGES = os.getenv("OCR_GARBLED_PAGES", "true").lower() == "true"
+# Add back text-layer lines that Docling leaves out (boxes, figure labels); see parse.recover_dropped_text
+RECOVER_DROPPED_TEXT = os.getenv("RECOVER_DROPPED_TEXT", "true").lower() == "true"
+OCR_LANGS = [x.strip() for x in os.getenv("OCR_LANGS", "en").split(",") if x.strip()]
+
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").lower()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
+LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "600"))
+LLM_RETRIES = int(os.getenv("LLM_RETRIES", "2"))
+
+TOP_K = int(os.getenv("TOP_K", "8"))
+MIN_SCORE = float(os.getenv("MIN_SCORE", "0.35"))
+ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")
+
+HISTORY_DAYS = int(os.getenv("HISTORY_DAYS", "7"))              # chat history shown to the patient
+FOLLOWUP_WINDOW_MIN = int(os.getenv("FOLLOWUP_WINDOW_MIN", "30"))  # earlier turns count as context only this long
+FOLLOWUP_TURNS = 3
+
+STATIC_DIR = Path(__file__).parent / "static"

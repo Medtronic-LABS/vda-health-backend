@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sehat Saathi</title>
+<style>
+  :root { --bg:#eef2f6; --card:#fff; --ink:#1f2933; --muted:#5f6b7a; --brand:#1f6f5c; --brand-ink:#fff;
+          --me:#dff3ec; --line:#d9e0e7; --warn:#b3261e; --warn-bg:#fdecea; --chip:#eef4ff; --chip-ink:#2f5d9f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif; }
+  .phone { max-width:480px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); }
+  header { position:sticky; top:0; z-index:2; background:var(--brand); color:var(--brand-ink);
+           padding:12px 16px; padding-top:calc(12px + env(safe-area-inset-top,0px));
+           display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:18px; margin:0; flex:1; }
+  header small { display:block; font-weight:400; opacity:.85; font-size:12px; }
+  .lang { display:flex; border:1px solid rgba(255,255,255,.6); border-radius:999px; overflow:hidden; }
+  .lang button { background:none; border:0; color:var(--brand-ink); padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:var(--brand-ink); color:var(--brand); font-weight:600; }
+  main { flex:1; padding:12px 12px 8px; display:flex; flex-direction:column; gap:10px; }
+  .day { align-self:center; font-size:12px; color:var(--muted); background:#e2e8ef; border-radius:999px; padding:2px 10px; margin:6px 0; }
+  .msg { max-width:88%; padding:10px 12px; border-radius:14px; background:var(--card); box-shadow:0 1px 1px rgba(0,0,0,.05);
+         white-space:pre-wrap; word-wrap:break-word; }
+  .me { align-self:flex-end; background:var(--me); border-bottom-right-radius:4px; }
+  .bot { align-self:flex-start; border-bottom-left-radius:4px; }
+  .bot.emergency { background:var(--warn-bg); border:1px solid var(--warn); color:var(--warn); font-weight:600; }
+  .meta { font-size:12px; color:var(--muted); margin-top:6px; }
+  .understood { font-size:12px; color:var(--muted); font-style:italic; margin-bottom:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { background:var(--chip); color:var(--chip-ink); border:0; border-radius:999px; padding:4px 10px;
+          font:inherit; font-size:12px; cursor:pointer; text-align:left; }
+  .refer { display:inline-block; margin-top:6px; font-size:12px; font-weight:600; color:#8a5300; background:#fff3dd; border-radius:6px; padding:2px 8px; }
+  .empty { color:var(--muted); text-align:center; margin-top:24px; }
+  .suggest { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:12px; }
+  .suggest button { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  form { position:sticky; bottom:0; display:flex; gap:8px; padding:10px 12px;
+         padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)); background:var(--bg); border-top:1px solid var(--line); }
+  textarea { flex:1; resize:none; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit; min-height:44px; max-height:120px; }
+  form button { background:var(--brand); color:var(--brand-ink); border:0; border-radius:12px; padding:0 16px; font:inherit; font-weight:600; cursor:pointer; min-width:72px; }
+  form button:disabled { opacity:.5; cursor:default; }
+  .typing { align-self:flex-start; color:var(--muted); font-size:14px; }
+  dialog { border:0; border-radius:14px; padding:0; max-width:min(560px,92vw); width:100%; }
+  dialog::backdrop { background:rgba(0,0,0,.35); }
+  .dlg { padding:16px; }
+  .dlg h2 { font-size:16px; margin:0 0 4px; }
+  .dlg .src-meta { font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .dlg pre { white-space:pre-wrap; font:inherit; font-size:14px; background:#f6f8fa; padding:10px; border-radius:8px; max-height:55vh; overflow:auto; margin:0; }
+  .dlg footer { text-align:right; margin-top:12px; }
+  .dlg footer button, .login button { background:var(--brand); color:#fff; border:0; border-radius:10px; padding:8px 16px; font:inherit; cursor:pointer; }
+  .login { padding:20px; display:flex; flex-direction:column; gap:10px; }
+  .login input { border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit; }
+  .note { font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <h1>Sehat Saathi <small id="who"></small></h1>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+    </div>
+  </header>
+  <main id="chat" aria-live="polite"></main>
+  <form id="ask">
+    <textarea id="q" rows="1" maxlength="500" required></textarea>
+    <button id="send" type="submit"></button>
+  </form>
+</div>
+
+<dialog id="src"><div class="dlg">
+  <h2 id="src-title"></h2><div class="src-meta" id="src-meta"></div><pre id="src-text"></pre>
+  <footer><button type="button" id="src-close"></button></footer>
+</div></dialog>
+
+<dialog id="login"><form class="login" method="dialog" id="login-form">
+  <h2 id="login-title" style="margin:0;font-size:18px"></h2>
+  <label for="pid" id="login-label"></label>
+  <input id="pid" inputmode="numeric" autocomplete="off" required pattern="[A-Za-z0-9_-]{3,40}">
+  <div class="note" id="login-note"></div>
+  <button type="submit" id="login-go"></button>
+</form></dialog>
+
+<script>
+const T = {
+  en: { sub: "Health assistant (POC)", ph: "Type your question…", send: "Send", close: "Close",
+        understood: "Understood as:", refer: "Please visit the health centre", typing: "Finding an answer…",
+        empty: "Ask about blood pressure, diabetes, diet, exercise or when to visit the health centre.",
+        today: "Today", page: "page", login: "Welcome to Sehat Saathi", loginLabel: "Your mobile number (test only)",
+        loginNote: "POC: any 10-digit number. Your chat is shown for at least the last 7 days.", go: "Start",
+        error: "Something went wrong. Please try again.",
+        suggest: ["How much salt should I eat in a day?", "Why should I check my BP regularly?", "My BP is 150/95, is that high?", "What should I eat if I have diabetes?"] },
+  hi: { sub: "स्वास्थ्य सहायक (POC)", ph: "अपना सवाल लिखें…", send: "भेजें", close: "बंद करें",
+        understood: "इस तरह समझा गया:", refer: "कृपया स्वास्थ्य केंद्र जाएँ", typing: "जवाब ढूँढ रहे हैं…",
+        empty: "बीपी, डायबिटीज़, खान-पान, व्यायाम या स्वास्थ्य केंद्र कब जाना है, इसके बारे में पूछें।",
+        today: "आज", page: "पृष्ठ", login: "सेहत साथी में आपका स्वागत है", loginLabel: "आपका मोबाइल नंबर (केवल परीक्षण)",
+        loginNote: "POC: कोई भी 10 अंकों का नंबर। आपकी बातचीत कम से कम पिछले 7 दिनों तक दिखेगी।", go: "शुरू करें",
+        error: "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
+        suggest: ["एक दिन में कितना नमक खाना चाहिए?", "बीपी नियमित रूप से क्यों जाँचना चाहिए?", "mera BP 150/95 hai, kya ye zyada hai?", "डायबिटीज़ में क्या खाना चाहिए?"] },
+};
+const $ = (id) => document.getElementById(id);
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+                set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+let lang = store.get("lang") || "en";
+let patient = store.get("patient");
+let lastDay = null;
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function dayLabel(iso) {
+  const d = new Date(iso), now = new Date();
+  if (d.toDateString() === now.toDateString()) return T[lang].today;
+  return d.toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day:"numeric", month:"short" });
+}
+function addDay(iso) { const l = dayLabel(iso); if (l !== lastDay) { $("chat").append(el("div", "day", l)); lastDay = l; } }
+
+function addMessage(m) {
+  const chat = $("chat");
+  chat.querySelector(".empty")?.remove(); chat.querySelector(".suggest")?.remove();
+  addDay(m.created_at || new Date().toISOString());
+  chat.append(el("div", "msg me", m.question));
+  const b = el("div", "msg bot" + (m.status === "emergency" ? " emergency" : ""));
+  if (m.understood_as) b.append(el("div", "understood", `${T[lang].understood} ${m.understood_as}`));
+  b.append(document.createTextNode(m.answer));
+  if (m.referral) b.append(document.createElement("br"), el("span", "refer", T[lang].refer));
+  if (m.citations && m.citations.length) {
+    const chips = el("div", "chips");
+    for (const c of m.citations) {
+      const chip = el("button", "chip", `${c.title} · ${T[lang].page} ${c.page ?? "?"}`);
+      chip.type = "button"; chip.onclick = () => openSource(c.id);
+      chips.append(chip);
+    }
+    b.append(chips);
+  }
+  chat.append(b);
+  b.scrollIntoView({ block: "end" });
+}
+
+function showEmpty() {
+  const chat = $("chat");
+  if (chat.querySelector(".msg")) return;
+  chat.append(el("p", "empty", T[lang].empty));
+  const s = el("div", "suggest");
+  for (const q of T[lang].suggest) { const b = el("button", null, q); b.type = "button"; b.onclick = () => send(q); s.append(b); }
+  chat.append(s);
+}
+
+async function loadHistory() {
+  $("chat").replaceChildren(); lastDay = null;
+  try {
+    const r = await fetch(`/api/history?patient_id=${encodeURIComponent(patient)}&days=7`);
+    if (r.ok) for (const m of await r.json()) addMessage(m);
+  } catch {}
+  showEmpty();
+}
+
+async function send(q) {
+  q = (q || "").trim(); if (!q) return;
+  $("q").value = ""; $("send").disabled = true;
+  const typing = el("div", "typing", T[lang].typing); $("chat").append(typing); typing.scrollIntoView({ block: "end" });
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ patient_id: patient, question: q, language: lang }) });
+    typing.remove();
+    if (!r.ok) throw new Error(r.status);
+    addMessage(await r.json());
+  } catch { typing.remove(); $("chat").append(el("div", "msg bot", T[lang].error)); }
+  finally { $("send").disabled = false; $("q").focus(); }
+}
+
+async function openSource(id) {
+  try {
+    const r = await fetch(`/api/sources/${encodeURIComponent(id)}`); if (!r.ok) return;
+    const s = await r.json();
+    $("src-title").textContent = s.title;
+    $("src-meta").textContent = `${s.heading} · ${T[lang].page} ${s.page_start ?? "?"}${s.page_end && s.page_end !== s.page_start ? "–" + s.page_end : ""}`;
+    $("src-text").textContent = s.text.split("\n").slice(1).join("\n");
+    $("src").showModal();
+  } catch {}
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  $("who").textContent = T[lang].sub + (patient ? ` · ${patient}` : "");
+  $("q").placeholder = T[lang].ph; $("send").textContent = T[lang].send; $("src-close").textContent = T[lang].close;
+  $("login-title").textContent = T[lang].login; $("login-label").textContent = T[lang].loginLabel;
+  $("login-note").textContent = T[lang].loginNote; $("login-go").textContent = T[lang].go;
+}
+
+for (const b of document.querySelectorAll(".lang button"))
+  b.onclick = () => { lang = b.dataset.lang; store.set("lang", lang); applyLang(); if (patient) loadHistory(); };
+$("ask").onsubmit = (e) => { e.preventDefault(); send($("q").value); };
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("q").value); } });
+$("src-close").onclick = () => $("src").close();
+$("login").addEventListener("cancel", (e) => e.preventDefault());  // a number is needed to chat
+$("login-form").onsubmit = () => { patient = $("pid").value.trim(); store.set("patient", patient); applyLang(); loadHistory(); };
+
+applyLang();
+if (patient) loadHistory(); else $("login").showModal();
+</script>
+</body>
+</html>
