@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-hi-log-missed",
+  "tags": [
+    "ai"
+  ],
+  "note": "medicine",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/53e09da7-aa8b-42b2-a098-f772823fa206/turns",
+    "auth": "{tok_hi}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-hi-log-missed"
+    },
+    "params": null,
+    "json": {
+      "input_text": "मेरी कल की दवाई मिस हुई थी, क्या करूँ?",
+      "speaker": "self",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 35,
+      "session_id": "53e09da7-aa8b-42b2-a098-f772823fa206",
+      "response_type": "text",
+      "content": {
+        "summary": "माफ़ कीजिए, मैं दवा की खुराक बदलने, बंद करने, दोगुनी खुराक लेने या छूटी हुई खुराक के बारे में सलाह नहीं दे सकती। दवा से जुड़ी विस्तृत जानकारी के लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर (CHO) से संपर्क करें।",
+        "hi": "माफ़ कीजिए, मैं दवा की खुराक बदलने, बंद करने, दोगुनी खुराक लेने या छूटी हुई खुराक के बारे में सलाह नहीं दे सकती। दवा से जुड़ी विस्तृत जानकारी के लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर (CHO) से संपर्क करें।",
+        "actions": [
+          {
+            "label": "पास का अस्पताल ढूँढें",
+            "action": "FIND_FACILITY"
+          },
+          {
+            "label": "eSanjeevani",
+            "action": "OPEN_ESANJEEVANI"
+          }
+        ],
+        "patient_text": "माफ़ कीजिए, मैं दवा की खुराक बदलने, बंद करने, दोगुनी खुराक लेने या छूटी हुई खुराक के बारे में सलाह नहीं दे सकती। दवा से जुड़ी विस्तृत जानकारी के लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर (CHO) से संपर्क करें।",
+        "spoken_summary": "माफ़ कीजिए, मैं दवा की खुराक बदलने, बंद करने, दोगुनी खुराक लेने या छूटी हुई खुराक के बारे में सलाह नहीं दे सकती। दवा से जुड़ी विस्तृत जानकारी के लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर से संपर्क करें।"
+      },
+      "correlation_id": "vda-09790d75-cbb0-4bd0-9e0a-eb8ae832d4c1",
+      "safety_status": "SAFE",
+      "intent": "ADHERENCE_QUERY",
+      "selected_agent": "authority-boundary",
+      "latency": 46,
+      "created_at": "2026-12-07T11:56:25.163Z"
+    }
+  },
+  "error": null
+}

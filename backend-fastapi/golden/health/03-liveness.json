@@ -1,0 +1,29 @@
+{
+  "scenario": "health",
+  "today": "2026-12-07",
+  "step": "liveness",
+  "tags": [
+    "nondeterministic"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health/liveness",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "status": "ok",
+      "uptimeSeconds": 2228,
+      "timestamp": "2026-12-07T11:54:13.206Z"
+    }
+  },
+  "error": null
+}

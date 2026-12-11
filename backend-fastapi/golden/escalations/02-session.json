@@ -1,0 +1,40 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "session",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions",
+    "auth": "{tok}",
+    "headers": {
+      "Idempotency-Key": "parity-esc-s1"
+    },
+    "params": null,
+    "json": {
+      "speaker": "self",
+      "locale_hint": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "a53632ed-87b5-47b6-9576-ac8df5b6345d",
+      "subject_abha_ref": "mobile-user:85f2ccd7-b881-4a3d-affe-f914ff2c9079",
+      "speaker": "self",
+      "context_loaded": true,
+      "context_completeness": "COMPLETE",
+      "expires_at": "2026-12-07T16:01:19.823Z",
+      "capabilities": {
+        "voice": true,
+        "text": true,
+        "streaming": false
+      }
+    }
+  },
+  "error": null
+}

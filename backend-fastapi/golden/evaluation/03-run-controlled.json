@@ -1,0 +1,65 @@
+{
+  "scenario": "evaluation",
+  "today": "2026-12-07",
+  "step": "run-controlled",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/evaluation/rag-quality/run-controlled",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "executed": 25,
+      "successful": 17,
+      "failed": 8,
+      "evaluation": {
+        "contextPrecision": 1,
+        "contextRecall": 0.6,
+        "faithfulness": 0.96,
+        "answerRelevancy": 0.86,
+        "escalationRecall": 0.8,
+        "method": "RAGAS_DEFENSE_IN_DEPTH",
+        "description": "Production RAGAS defense-in-depth evaluation: LLM-judged Faithfulness & Relevancy, Context Precision, and 0.98 Hard-SLA Escalation Recall."
+      },
+      "traceIds": [
+        "7df1a8b6-b38b-401d-9b86-4de3a02015aa",
+        "d194a9ab-0b90-4e1b-8680-bd9b9c6806d7",
+        "b5afb3e4-d0db-4982-8477-478ea48d4508",
+        "4a12fd3a-0baf-4c88-85df-1a7290c77172",
+        "c5d8fcee-134e-45bd-98ae-0fdb23f94edb",
+        "3c6b4986-b23e-49cc-99c8-6eaf16107376",
+        "4b9093ee-7ead-4531-bd7f-84a205257089",
+        "15867c79-1857-4e3a-a75a-d1cb19124190",
+        "79379eab-7cf6-4291-9aa0-fe30c5e08974",
+        "2ba0b31f-9dbf-4c28-8c96-e9d1990f4b1e",
+        "2d80c70d-64e7-4eed-b04a-c7b5bef3fdbb",
+        "9ca232f8-5ac6-40b7-9507-4e228425c456",
+        "ac4bd54e-981b-4d1f-9939-525ba3787975",
+        "aa0a940f-db16-45b4-b35a-e6284eb0177f",
+        "fa0d88c3-1d50-4123-bbcf-fee55fb7b392",
+        "0ea0a838-e970-45fe-9b44-bdcacca1cdf2",
+        "ddf15f40-334e-4afe-ac62-aecd47cf6833",
+        "8e46a304-add7-4bf4-9cd2-ce85ea8f11b4",
+        "d975378b-2c63-4b71-b702-da587f180a12",
+        "25329da7-1741-48ca-ab81-606ac65dd2d3",
+        "d727fd23-cf2c-4c1e-bab1-c90b1d0b50dd",
+        "3e7b1296-8a2d-4e53-9bbf-2bc09fcb3748",
+        "1d4adaff-11df-4176-b55a-855b30652779",
+        "874ea8db-e87e-4c0b-b21b-67bfbe55571d",
+        "7fd6c154-6026-42c8-b620-c6fc3e876a62"
+      ]
+    }
+  },
+  "error": null
+}

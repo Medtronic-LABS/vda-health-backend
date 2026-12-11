@@ -1,0 +1,110 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-r3-dialysis",
+  "tags": [
+    "ai"
+  ],
+  "note": "scheme",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-r3-dialysis"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Faridabad mein muft dialysis kahan hota hai?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 66,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Free tests are available at government hospitals and health centres.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "Free tests are available at government hospitals and health centres.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Dialysis is also free at selected district hospitals.\n• In Faridabad, dialysis is available at B K Civil Hospital.\n\nGovernment hospitals and health centres near you in FARIDABAD:\n\nB K Civil Hospital: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCHC KHERI KALAN: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nchc tigaon: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Center, Kurali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Centre Pali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nESI HOSPITAL SECTOR 8 FARIDABAD: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU1: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU2: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nParity Civil Hospital: Faridabad, Haryana: Government hospital\nPhone: 9876500001\n\nParity Rural Centre: Faridabad, Haryana: Government hospital\nPhone: 9876500003",
+        "sections": [
+          {
+            "bullets": [
+              "Dialysis is also free at selected district hospitals.",
+              "In Faridabad, dialysis is available at B K Civil Hospital."
+            ]
+          },
+          {
+            "body": "Government hospitals and health centres near you in FARIDABAD:"
+          }
+        ],
+        "cards": [
+          {
+            "title": "B K Civil Hospital",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "CHC KHERI KALAN",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "chc tigaon",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "Community Health Center, Kurali",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "Community Health Centre Pali",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "ESI HOSPITAL SECTOR 8 FARIDABAD",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "FRU1",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "FRU2",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "Parity Civil Hospital",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPhone: 9876500001"
+          },
+          {
+            "title": "Parity Rural Centre",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPhone: 9876500003"
+          }
+        ],
+        "patient_text": "Free tests are available at government hospitals and health centres.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Dialysis is also free at selected district hospitals.\n• In Faridabad, dialysis is available at B K Civil Hospital.\n\nGovernment hospitals and health centres near you in FARIDABAD:\n\nB K Civil Hospital: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCHC KHERI KALAN: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nchc tigaon: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Center, Kurali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Centre Pali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nESI HOSPITAL SECTOR 8 FARIDABAD: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU1: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU2: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nParity Civil Hospital: Faridabad, Haryana: Government hospital\nPhone: 9876500001\n\nParity Rural Centre: Faridabad, Haryana: Government hospital\nPhone: 9876500003",
+        "spoken_summary": "Free tests are available at government hospitals and health centres. You can change the language to Hindi in your Profile to get answers in Hindi. Dialysis is also free at selected district hospitals. In Faridabad, dialysis is available at B K Civil Hospital. Government hospitals and health centres near you in FARIDABAD: B K Civil Hospital, Faridabad, Haryana. CHC KHERI KALAN, Faridabad, Haryana. chc tigaon, Faridabad, Haryana. Community Health Center, Kurali, Faridabad, Haryana. Community Health Centre Pali, Faridabad, Haryana. ESI HOSPITAL SECTOR 8 FARIDABAD, Faridabad, Haryana. FRU1, Faridabad, Haryana. FRU2, Faridabad, Haryana. Parity Civil Hospital, Faridabad, Haryana. Parity Rural Centre, Faridabad, Haryana."
+      },
+      "correlation_id": "vda-14c6638c-0de4-4e9b-bfb5-e04e2af6d427",
+      "safety_status": "SAFE",
+      "intent": "GOVERNMENT_SCHEME_QUERY",
+      "selected_agent": "approved-answer",
+      "latency": 40,
+      "created_at": "2026-12-07T12:00:44.715Z"
+    }
+  },
+  "error": null
+}

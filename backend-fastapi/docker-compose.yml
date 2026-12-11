@@ -1,0 +1,14 @@
+# Runs the FastAPI backend against the SAME Postgres and Redis as the old backend (the NestJS docker-compose.yml in the repo root).
+# COMPOSE_PROJECT_NAME is set in .env (vda-fastapi) so it does not clash with other local projects.
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DB_HOST: host.docker.internal
+      REDIS_HOST: host.docker.internal
+      PORT: "8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"

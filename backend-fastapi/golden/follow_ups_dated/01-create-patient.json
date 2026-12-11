@@ -1,0 +1,137 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "create-patient",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "name": "Parity Follow-up",
+      "age": 60,
+      "gender": "female",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi",
+      "clinicalProfile": {
+        "scheduledEvents": [
+          {
+            "type": "CHECKUP",
+            "title": "BP check",
+            "dueDate": "2026-12-07"
+          },
+          {
+            "type": "LAB_REVIEW",
+            "title": "HbA1c test",
+            "dueDate": "2026-12-10",
+            "condition": "Diabetes",
+            "guidance": "Bring your last report."
+          },
+          {
+            "id": "visit-77",
+            "type": "CLINICAL_REVIEW",
+            "title": "Monthly review",
+            "dueDate": "2026-12-06",
+            "guidance": "Please visit the CHC this week."
+          },
+          {
+            "type": "CHECKUP",
+            "title": "Eye check",
+            "dueDate": "2026-12-17"
+          },
+          {
+            "type": "CHECKUP",
+            "title": "Bad date",
+            "dueDate": "2026-02-30"
+          },
+          {
+            "type": "MEDICATION_REVIEW",
+            "title": "Medicine review",
+            "dueDate": "2026-12-08T09:00:00"
+          }
+        ],
+        "encounters": [
+          {
+            "status": "finished",
+            "end": "2026-11-12",
+            "type": "Hypertension"
+          }
+        ]
+      }
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "tenantId": "00000000-0000-0000-0000-000000000000",
+      "syntheticPatientId": "dev-b49163f5-86ae-4c52-9c58-cd4a185dad03",
+      "name": "Parity Follow-up",
+      "age": 60,
+      "gender": "female",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi",
+      "phoneNumber": null,
+      "clinicalProfile": {
+        "encounters": [
+          {
+            "end": "2026-11-12",
+            "type": "Hypertension",
+            "status": "finished"
+          }
+        ],
+        "scheduledEvents": [
+          {
+            "type": "CHECKUP",
+            "title": "BP check",
+            "dueDate": "2026-12-07"
+          },
+          {
+            "type": "LAB_REVIEW",
+            "title": "HbA1c test",
+            "dueDate": "2026-12-10",
+            "guidance": "Bring your last report.",
+            "condition": "Diabetes"
+          },
+          {
+            "id": "visit-77",
+            "type": "CLINICAL_REVIEW",
+            "title": "Monthly review",
+            "dueDate": "2026-12-06",
+            "guidance": "Please visit the CHC this week."
+          },
+          {
+            "type": "CHECKUP",
+            "title": "Eye check",
+            "dueDate": "2026-12-17"
+          },
+          {
+            "type": "CHECKUP",
+            "title": "Bad date",
+            "dueDate": "2026-02-30"
+          },
+          {
+            "type": "MEDICATION_REVIEW",
+            "title": "Medicine review",
+            "dueDate": "2026-12-08T09:00:00"
+          }
+        ]
+      },
+      "dateOfBirth": null,
+      "city": null,
+      "locality": null,
+      "id": "7fdf37e1-a99a-47c3-a0e5-ff729ff0ec5d",
+      "timezone": "Asia/Kolkata",
+      "createdAt": "2026-12-07T11:54:16.086Z",
+      "updatedAt": "2026-12-07T11:54:16.086Z"
+    }
+  },
+  "error": null
+}

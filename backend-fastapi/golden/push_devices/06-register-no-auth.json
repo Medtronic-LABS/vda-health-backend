@@ -1,0 +1,41 @@
+{
+  "scenario": "push_devices",
+  "today": "2026-12-07",
+  "step": "register-no-auth",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/mobile/push/devices",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "token": "x"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 401,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-acaf1914-9960-4851-987d-172df7cc0d4a",
+        "detail": {
+          "message": "Missing Authorization header",
+          "error": "Unauthorized",
+          "statusCode": 401
+        }
+      }
+    }
+  },
+  "error": null
+}

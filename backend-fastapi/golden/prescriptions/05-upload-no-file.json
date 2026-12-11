@@ -1,0 +1,41 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "upload-no-file",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/00cb9b3b-048c-4fd6-b802-5badc80431e4/prescriptions",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": {
+      "x": "1"
+    },
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_FILE",
+        "message": "The selected file is empty or invalid. Please choose another file.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The selected file is empty or invalid. Please choose another file.",
+          "hi": "चुनी गई फ़ाइल खाली या अमान्य है। कृपया दूसरी फ़ाइल चुनें।"
+        },
+        "correlation_id": "vda-905ffb4a-ee73-4422-8dc4-0039b8fb9145",
+        "detail": {
+          "message": "INVALID_FILE",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

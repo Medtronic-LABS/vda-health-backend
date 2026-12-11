@@ -1,0 +1,41 @@
+{
+  "scenario": "abdm",
+  "today": "2026-12-07",
+  "step": "unprefixed-path",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v3/hiu/consent/request/on-init",
+    "auth": null,
+    "headers": {
+      "request-id": "parity-req-6"
+    },
+    "params": null,
+    "json": {},
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "unknown",
+        "detail": {
+          "message": "Cannot POST /api/v3/hiu/consent/request/on-init",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}

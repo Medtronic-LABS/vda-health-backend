@@ -1,0 +1,39 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "list-patients-no-auth",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/patients",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 401,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-e2da229b-5764-4527-9487-f9657e6cfca5",
+        "detail": {
+          "message": "Missing Authorization header",
+          "error": "Unauthorized",
+          "statusCode": 401
+        }
+      }
+    }
+  },
+  "error": null
+}

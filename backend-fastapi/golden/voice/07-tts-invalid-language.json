@@ -1,0 +1,44 @@
+{
+  "scenario": "voice",
+  "today": "2026-12-07",
+  "step": "tts-invalid-language",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/voice/tts",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": {
+      "text": "hi",
+      "language_code": "fr-FR"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-a13986fa-756e-41af-af03-94388b6a9a89",
+        "detail": {
+          "message": [
+            "language_code must be one of the following values: hi-IN, en-IN, ta-IN, kn-IN"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

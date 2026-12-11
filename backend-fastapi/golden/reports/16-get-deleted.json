@@ -1,0 +1,39 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "get-deleted",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports/ddb8470e-c5e9-4f96-a45e-8d138c88ccd7",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "vda-590a3c21-7057-4e4e-9edc-140e166beaa3",
+        "detail": {
+          "message": "REPORT_NOT_FOUND",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}

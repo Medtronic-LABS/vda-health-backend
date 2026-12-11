@@ -1,0 +1,29 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "attendance-same-again",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/6d05199d-4ebe-40a3-b5e1-621eeada1fee/follow-ups/cfu_43cc0f664d2a8653f57b5ec0/attendance",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "attended": false
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "followUpId": "cfu_43cc0f664d2a8653f57b5ec0",
+      "attendanceStatus": "MISSED",
+      "message": "Your follow-up was missed. Please contact your care team or usual facility to arrange the next appropriate review."
+    }
+  },
+  "error": null
+}

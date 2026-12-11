@@ -1,0 +1,25 @@
+{
+  "scenario": "observability",
+  "today": "2026-12-07",
+  "step": "metrics",
+  "tags": [
+    "nondeterministic"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/metrics",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "text/plain",
+    "body": "# HELP vda_turns_total Total number of conversation turns processed.\n# TYPE vda_turns_total counter\nvda_turns_total{intent=\"UNKNOWN\",response_type=\"text\",safety_status=\"SAFE\"} 0\n\n# HELP vda_knowledge_requests_total Total knowledge retrieval requests.\n# TYPE vda_knowledge_requests_total counter\nvda_knowledge_requests_total{intent=\"UNKNOWN\",provider=\"postgres_pgvector\",status=\"SUCCESS\"} 10\nvda_knowledge_requests_total{intent=\"FACILITY_SERVICE_LEVEL\",provider=\"postgres_pgvector\",status=\"SUCCESS\"} 24\n\n# HELP vda_knowledge_retrieval_duration_seconds Knowledge retrieval duration.\n# TYPE vda_knowledge_retrieval_duration_seconds summary\nvda_knowledge_retrieval_duration_seconds_sum{provider=\"postgres_pgvector\",status=\"SUCCESS\"} 0.8110\nvda_knowledge_retrieval_duration_seconds_count{provider=\"postgres_pgvector\",status=\"SUCCESS\"} 34\n\n# HELP vda_document_ingestion_total Total document ingestion attempts.\n# TYPE vda_document_ingestion_total counter\nvda_document_ingestion_total{status=\"processed\"} 0\n\n# HELP vda_turn_duration_seconds Total duration of turn processing in seconds.\n# TYPE vda_turn_duration_seconds summary\nvda_turn_duration_seconds_sum{status=\"success\"} 0.0000\nvda_turn_duration_seconds_count{status=\"success\"} 0\n\n# HELP vda_safety_withheld_total Total turns withheld by safety gate.\n# TYPE vda_safety_withheld_total counter\nvda_safety_withheld_total{category=\"GENERAL\"} 0\n\n# HELP vda_ai_requests_total Total AI provider requests.\n# TYPE vda_ai_requests_total counter\nvda_ai_requests_total{provider=\"DEV\",status=\"success\"} 0\n\n# HELP vda_abdm_requests_total Total health record retrieval requests.\n# TYPE vda_abdm_requests_total counter\nvda_abdm_requests_total{provider=\"DEV\",status=\"success\"} 0\n"
+  },
+  "error": null
+}

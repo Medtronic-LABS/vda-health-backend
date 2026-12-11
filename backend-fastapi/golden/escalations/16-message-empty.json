@@ -1,0 +1,45 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "message-empty",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/escalations/33333333-0000-0000-0000-000000000001/messages",
+    "auth": "doctor",
+    "headers": {
+      "Idempotency-Key": "parity-esc-m2"
+    },
+    "params": null,
+    "json": {
+      "message": ""
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-5470b2d6-7b3f-4ab5-9075-186957b57fd6",
+        "detail": {
+          "message": [
+            "message should not be empty"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

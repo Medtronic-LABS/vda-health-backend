@@ -1,0 +1,43 @@
+{
+  "scenario": "sessions",
+  "today": "2026-12-07",
+  "step": "create-session-no-auth",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions",
+    "auth": null,
+    "headers": {
+      "Idempotency-Key": "parity-session-3"
+    },
+    "params": null,
+    "json": {
+      "speaker": "self"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 401,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-e13e87b1-eb58-49be-991d-fd2861f3e6d6",
+        "detail": {
+          "message": "Missing Authorization header",
+          "error": "Unauthorized",
+          "statusCode": 401
+        }
+      }
+    }
+  },
+  "error": null
+}

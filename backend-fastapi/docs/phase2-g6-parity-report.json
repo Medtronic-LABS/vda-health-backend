@@ -1,0 +1,448 @@
+{
+  "total": 476,
+  "passed": 418,
+  "approved": 19,
+  "failed": 39,
+  "failures": [
+    {
+      "step": "escalations/clinical-review",
+      "problems": [
+        "status 200 != 404",
+        "$.clinicalChatState: missing in new (golden has \"ENDED\")",
+        "$.clinicianResponseDeadline: missing in new (golden has null)",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.fallbackShownAt: missing in new (golden has null)",
+        "$.firstClinicianResponseAt: missing in new (golden has null)",
+        "$.messages: missing in new (golden has [])",
+        "$.nearbyFacilities: missing in new (golden has [])",
+        "$.reviewRequested: missing in new (golden has false)",
+        "$.teleconsultationConfigured: missing in new (golden has false)",
+        "$.teleconsultationOffered: missing in new (golden has false)"
+      ]
+    },
+    {
+      "step": "escalations/teleconsultation",
+      "problems": [
+        "status 400 != 404",
+        "$.error.code: \"INVALID_REQUEST\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: \"Bad Request\" != \"Not Found\"",
+        "$.error.detail.message: \"TELECONSULTATION_FALLBACK_NOT_AVAILABLE\" != \"Cannot POST /api/v1/sessions/<uuid>/clinical-review/teleconsultation\"",
+        "$.error.detail.statusCode: 400 != 404",
+        "$.error.message: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"अनुरोध मापदंड अमान्य या गायब हैं।\" != \"अनुरोधित सत्र नहीं मिला।\""
+      ]
+    },
+    {
+      "step": "escalations/clinical-review-after",
+      "problems": [
+        "status 200 != 404",
+        "$.clinicalChatState: missing in new (golden has \"ENDED\")",
+        "$.clinicianResponseDeadline: missing in new (golden has null)",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.fallbackShownAt: missing in new (golden has null)",
+        "$.firstClinicianResponseAt: missing in new (golden has null)",
+        "$.messages: missing in new (golden has [])",
+        "$.nearbyFacilities: missing in new (golden has [])",
+        "$.reviewRequested: missing in new (golden has false)",
+        "$.teleconsultationConfigured: missing in new (golden has false)",
+        "$.teleconsultationOffered: missing in new (golden has false)"
+      ]
+    },
+    {
+      "step": "escalations/clinical-review-unknown",
+      "problems": [
+        "$.error.detail.message: \"SESSION_NOT_FOUND\" != \"Cannot GET /api/v1/sessions/<uuid>/clinical-review\""
+      ]
+    },
+    {
+      "step": "escalations/list",
+      "problems": [
+        "status 200 != 404",
+        "$: type list != dict ([{\"id\": \"<uuid>\", \"tenantId\": \"<uuid>\", \"turnId\": \"<uuid>\", \"sessionId\": null, \" vs {\"error\": {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was no)"
+      ]
+    },
+    {
+      "step": "escalations/list-filters",
+      "problems": [
+        "status 200 != 404",
+        "$: type list != dict ([] vs {\"error\": {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was no)"
+      ]
+    },
+    {
+      "step": "escalations/list-admin-token",
+      "problems": [
+        "status 200 != 404",
+        "$: type list != dict ([{\"id\": \"<uuid>\", \"tenantId\": \"<uuid>\", \"turnId\": \"<uuid>\", \"sessionId\": null, \" vs {\"error\": {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was no)"
+      ]
+    },
+    {
+      "step": "escalations/list-patient-token",
+      "problems": [
+        "status 200 != 404",
+        "$: type list != dict ([{\"id\": \"<uuid>\", \"tenantId\": \"<uuid>\", \"turnId\": \"<uuid>\", \"sessionId\": null, \" vs {\"error\": {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was no)"
+      ]
+    },
+    {
+      "step": "escalations/open-count",
+      "problems": [
+        "status 200 != 404",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.open: missing in new (golden has 1)"
+      ]
+    },
+    {
+      "step": "escalations/get",
+      "problems": [
+        "status 200 != 404",
+        "$.clinicalCategory: missing in new (golden has \"CARDIAC\")",
+        "$.clinicalConversation: missing in new (golden has [])",
+        "$.clinicalConversationClosedAt: missing in new (golden has null)",
+        "$.clinicalConversationClosedBy: missing in new (golden has null)",
+        "$.correctedPatientResponse: missing in new (golden has null)",
+        "$.correlationId: missing in new (golden has \"parity-correlation-1\")",
+        "$.createdAt: missing in new (golden has \"<iso>\")",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.id: missing in new (golden has \"<uuid>\")",
+        "$.language: missing in new (golden has \"hi\")",
+        "$.originalPatientResponse: missing in new (golden has \"Call 108 immediately.\")"
+      ]
+    },
+    {
+      "step": "escalations/get-unknown",
+      "problems": [
+        "$.error.detail.message: \"CLINICAL_ESCALATION_NOT_FOUND\" != \"Cannot GET /api/v1/admin/escalations/<uuid>\""
+      ]
+    },
+    {
+      "step": "escalations/message",
+      "problems": [
+        "status 500 != 404",
+        "$.error.code: \"INTERNAL_SERVER_ERROR\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: missing in golden (new has \"Not Found\")",
+        "$.error.detail.message: missing in golden (new has \"Cannot POST /api/v1/admin/escalations/<uuid>/messages\")",
+        "$.error.detail.statusCode: missing in golden (new has 404)",
+        "$.error.message: \"A temporary system issue occurred. Please try again later.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"A temporary system issue occurred. Please try again later.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"एक अस्थायी सिस्टम समस्या उत्पन्न हुई। कृपया बाद में पुनः प्रयास करें।\" != \"अनुरोधित सत्र नहीं मिला।\"",
+        "$.error.retryable: true != false"
+      ]
+    },
+    {
+      "step": "escalations/message-empty",
+      "problems": [
+        "status 400 != 404",
+        "$.error.code: \"INVALID_REQUEST\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: \"Bad Request\" != \"Not Found\"",
+        "$.error.detail.message: type list != str ([\"message should not be empty\"] vs \"Cannot POST /api/v1/admin/escalations/<uuid>/messages\")",
+        "$.error.detail.statusCode: 400 != 404",
+        "$.error.message: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"अनुरोध मापदंड अमान्य या गायब हैं।\" != \"अनुरोधित सत्र नहीं मिला।\""
+      ]
+    },
+    {
+      "step": "escalations/review-invalid",
+      "problems": [
+        "status 400 != 404",
+        "$.error.code: \"INVALID_REQUEST\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: \"Bad Request\" != \"Not Found\"",
+        "$.error.detail.message: type list != str ([\"outcome must be one of the following values: TRUE_POSITIVE, FALSE_POSITIVE, AN vs \"Cannot PATCH /api/v1/admin/escalations/<uuid>/review\")",
+        "$.error.detail.statusCode: 400 != 404",
+        "$.error.message: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"अनुरोध मापदंड अमान्य या गायब हैं।\" != \"अनुरोधित सत्र नहीं मिला।\""
+      ]
+    },
+    {
+      "step": "escalations/review",
+      "problems": [
+        "status 200 != 404",
+        "$.clinicalCategory: missing in new (golden has \"CARDIAC\")",
+        "$.clinicalConversationClosedAt: missing in new (golden has null)",
+        "$.clinicalConversationClosedBy: missing in new (golden has null)",
+        "$.correctedPatientResponse: missing in new (golden has null)",
+        "$.correlationId: missing in new (golden has \"parity-correlation-1\")",
+        "$.createdAt: missing in new (golden has \"<iso>\")",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.id: missing in new (golden has \"<uuid>\")",
+        "$.language: missing in new (golden has \"hi\")",
+        "$.originalPatientResponse: missing in new (golden has \"Call 108 immediately.\")",
+        "$.originalResponseContext: missing in new (golden has null)"
+      ]
+    },
+    {
+      "step": "escalations/response-review",
+      "problems": [
+        "status 500 != 404",
+        "$.error.code: \"INTERNAL_SERVER_ERROR\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: missing in golden (new has \"Not Found\")",
+        "$.error.detail.message: missing in golden (new has \"Cannot PATCH /api/v1/admin/escalations/<uuid>/response-review\")",
+        "$.error.detail.statusCode: missing in golden (new has 404)",
+        "$.error.message: \"A temporary system issue occurred. Please try again later.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"A temporary system issue occurred. Please try again later.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"एक अस्थायी सिस्टम समस्या उत्पन्न हुई। कृपया बाद में पुनः प्रयास करें।\" != \"अनुरोधित सत्र नहीं मिला।\"",
+        "$.error.retryable: true != false"
+      ]
+    },
+    {
+      "step": "escalations/end-chat",
+      "problems": [
+        "status 201 != 404",
+        "$.clinicalCategory: missing in new (golden has \"CARDIAC\")",
+        "$.clinicalConversation: missing in new (golden has [])",
+        "$.clinicalConversationClosedAt: missing in new (golden has \"<iso>\")",
+        "$.clinicalConversationClosedBy: missing in new (golden has \"doctor@vdahealth.org\")",
+        "$.correctedPatientResponse: missing in new (golden has null)",
+        "$.correlationId: missing in new (golden has \"parity-correlation-1\")",
+        "$.createdAt: missing in new (golden has \"<iso>\")",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.id: missing in new (golden has \"<uuid>\")",
+        "$.language: missing in new (golden has \"hi\")",
+        "$.originalPatientResponse: missing in new (golden has \"Call 108 immediately.\")"
+      ]
+    },
+    {
+      "step": "escalations/get-after",
+      "problems": [
+        "status 200 != 404",
+        "$.clinicalCategory: missing in new (golden has \"CARDIAC\")",
+        "$.clinicalConversation: missing in new (golden has [])",
+        "$.clinicalConversationClosedAt: missing in new (golden has \"<iso>\")",
+        "$.clinicalConversationClosedBy: missing in new (golden has \"doctor@vdahealth.org\")",
+        "$.correctedPatientResponse: missing in new (golden has null)",
+        "$.correlationId: missing in new (golden has \"parity-correlation-1\")",
+        "$.createdAt: missing in new (golden has \"<iso>\")",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.id: missing in new (golden has \"<uuid>\")",
+        "$.language: missing in new (golden has \"hi\")",
+        "$.originalPatientResponse: missing in new (golden has \"Call 108 immediately.\")"
+      ]
+    },
+    {
+      "step": "evaluation/rag-quality",
+      "problems": [
+        "status 200 != 404",
+        "$.breakdowns: missing in new (golden has {\"agent\": [{\"key\": \"scheme-agent\", \"count\": 40}], \"intent\": [{\"key\": \"GOVERNMENT)",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.evaluation: missing in new (golden has {\"totalCases\": 25, \"executedCases\": 0, \"successfulCases\": 0, \"failedCases\": 0, \")",
+        "$.evaluationCount: missing in new (golden has 40)",
+        "$.operational: missing in new (golden has {\"totalEvaluationCases\": 40, \"averageRetrievalLatencyMs\": 219.6, \"averageRetriev)",
+        "$.traces: missing in new (golden has [{\"id\": \"<uuid>\", \"query\": \"अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है)"
+      ]
+    },
+    {
+      "step": "evaluation/dashboard-summary",
+      "problems": [
+        "status 200 != 404",
+        "$.activeKnowledgeDocuments: missing in new (golden has 5)",
+        "$.activeMedications: missing in new (golden has 2)",
+        "$.activeSessions: missing in new (golden has 11)",
+        "$.adherenceEvents: missing in new (golden has 3)",
+        "$.embeddings: missing in new (golden has 930)",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.facilities: missing in new (golden has 49)",
+        "$.knowledgeDocuments: missing in new (golden has 7)",
+        "$.prescriptions: missing in new (golden has 5)",
+        "$.ragQueries: missing in new (golden has 40)",
+        "$.safetyEscalations: missing in new (golden has 62)"
+      ]
+    },
+    {
+      "step": "evaluation/run-controlled",
+      "problems": [
+        "status 201 != 404",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.evaluation: missing in new (golden has {\"contextPrecision\": 1, \"contextRecall\": 0.6, \"faithfulness\": 0.96, \"answerRelev)",
+        "$.executed: missing in new (golden has 25)",
+        "$.failed: missing in new (golden has 8)",
+        "$.successful: missing in new (golden has 17)",
+        "$.traceIds: missing in new (golden has [\"<uuid>\", \"<uuid>\", \"<uuid>\", \"<uuid>\", \"<uuid>\", \"<uuid>\", \"<uuid>\", \"<uuid>\",)"
+      ]
+    },
+    {
+      "step": "evaluation/rag-quality-after",
+      "problems": [
+        "status 200 != 404",
+        "$.breakdowns: missing in new (golden has {\"agent\": [{\"key\": \"safety-gate\", \"count\": 5}, {\"key\": \"Not available\", \"count\":)",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.evaluation: missing in new (golden has {\"totalCases\": 25, \"executedCases\": 25, \"successfulCases\": 17, \"failedCases\": 8,)",
+        "$.evaluationCount: missing in new (golden has 65)",
+        "$.operational: missing in new (golden has {\"totalEvaluationCases\": 65, \"averageRetrievalLatencyMs\": 139.08, \"averageRetrie)",
+        "$.traces: missing in new (golden has [{\"id\": \"<uuid>\", \"query\": \"should I take double the dose of my medicine\", \"norm)"
+      ]
+    },
+    {
+      "step": "evaluation/no-auth",
+      "problems": [
+        "status 401 != 404",
+        "$.error.code: \"TENANT_ACCESS_DENIED\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: \"Unauthorized\" != \"Not Found\"",
+        "$.error.detail.message: \"Missing Authorization header\" != \"Cannot GET /api/v1/admin/evaluation/rag-quality\"",
+        "$.error.detail.statusCode: 401 != 404",
+        "$.error.message: \"Access denied for the requested tenant or subject.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"Access denied for the requested tenant or subject.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।\" != \"अनुरोधित सत्र नहीं मिला।\""
+      ]
+    },
+    {
+      "step": "voice/stt-no-file",
+      "problems": [
+        "status 400 != 404",
+        "$.error.code: \"INVALID_REQUEST\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: \"Bad Request\" != \"Not Found\"",
+        "$.error.detail.message: \"A non-empty audio recording is required.\" != \"Cannot POST /api/v1/voice/stt\"",
+        "$.error.detail.statusCode: 400 != 404",
+        "$.error.message: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"अनुरोध मापदंड अमान्य या गायब हैं।\" != \"अनुरोधित सत्र नहीं मिला।\""
+      ]
+    },
+    {
+      "step": "voice/stt",
+      "problems": [
+        "status 201 != 404",
+        "$.detectedLanguage: missing in new (golden has \"hi-IN\")",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.fallbackReason: missing in new (golden has \"SERVICE_UNAVAILABLE\")",
+        "$.fallbackUsed: missing in new (golden has true)",
+        "$.model: missing in new (golden has \"saaras:v3\")",
+        "$.primaryProvider: missing in new (golden has \"sravaani\")",
+        "$.provider: missing in new (golden has \"sarvam\")",
+        "$.transcript: missing in new (golden has \"नमस्ते।\")"
+      ]
+    },
+    {
+      "step": "voice/stt-silence",
+      "problems": [
+        "status 503 != 404",
+        "$.error.code: \"RATE_LIMITER_UNAVAILABLE\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.category: missing in new (golden has \"SERVICE_UNAVAILABLE\")",
+        "$.error.detail.error: missing in golden (new has \"Not Found\")",
+        "$.error.detail.message: \"Voice service is currently unavailable.\" != \"Cannot POST /api/v1/voice/stt\"",
+        "$.error.detail.statusCode: missing in golden (new has 404)",
+        "$.error.message: \"Rate limiter service is currently unavailable. Please try again later.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"Rate limiter service is currently unavailable. Please try again later.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"दर सीमक सेवा वर्तमान में उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।\" != \"अनुरोधित सत्र नहीं मिला।\"",
+        "$.error.retryable: true != false"
+      ]
+    },
+    {
+      "step": "voice/stt-wrong-field-name",
+      "problems": [
+        "status 400 != 404",
+        "$.error.code: \"INVALID_REQUEST\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: \"Bad Request\" != \"Not Found\"",
+        "$.error.detail.message: \"Unexpected field - file\" != \"Cannot POST /api/v1/voice/stt\"",
+        "$.error.detail.statusCode: 400 != 404",
+        "$.error.message: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"अनुरोध मापदंड अमान्य या गायब हैं।\" != \"अनुरोधित सत्र नहीं मिला।\""
+      ]
+    },
+    {
+      "step": "voice/tts",
+      "problems": [
+        "status 201 != 404",
+        "content-type audio/mpeg != application/json"
+      ]
+    },
+    {
+      "step": "voice/tts-invalid-language",
+      "problems": [
+        "status 400 != 404",
+        "$.error.code: \"INVALID_REQUEST\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: \"Bad Request\" != \"Not Found\"",
+        "$.error.detail.message: type list != str ([\"language_code must be one of the following values: hi-IN, en-IN, ta-IN, kn-IN\" vs \"Cannot POST /api/v1/voice/tts\")",
+        "$.error.detail.statusCode: 400 != 404",
+        "$.error.message: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"The request parameters are invalid or missing.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"अनुरोध मापदंड अमान्य या गायब हैं।\" != \"अनुरोधित सत्र नहीं मिला।\""
+      ]
+    },
+    {
+      "step": "voice/tts-no-auth",
+      "problems": [
+        "status 401 != 404",
+        "$.error.code: \"TENANT_ACCESS_DENIED\" != \"SESSION_NOT_FOUND\"",
+        "$.error.detail.error: \"Unauthorized\" != \"Not Found\"",
+        "$.error.detail.message: \"Missing Authorization header\" != \"Cannot POST /api/v1/voice/tts\"",
+        "$.error.detail.statusCode: 401 != 404",
+        "$.error.message: \"Access denied for the requested tenant or subject.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.en: \"Access denied for the requested tenant or subject.\" != \"The requested session was not found.\"",
+        "$.error.patient_safe_message.hi: \"अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।\" != \"अनुरोधित सत्र नहीं मिला।\""
+      ]
+    },
+    {
+      "step": "observability/traces",
+      "problems": [
+        "status 200 != 404"
+      ]
+    },
+    {
+      "step": "observability/cost-summary",
+      "problems": [
+        "status 200 != 404"
+      ]
+    },
+    {
+      "step": "abdm/on-init",
+      "problems": [
+        "status 202 != 404",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.requestId: missing in new (golden has \"parity-req-1\")",
+        "$.status: missing in new (golden has \"ACCEPTED\")"
+      ]
+    },
+    {
+      "step": "abdm/notify",
+      "problems": [
+        "status 202 != 404",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.requestId: missing in new (golden has \"parity-req-2\")",
+        "$.status: missing in new (golden has \"ACCEPTED\")"
+      ]
+    },
+    {
+      "step": "abdm/on-fetch",
+      "problems": [
+        "status 202 != 404",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.requestId: missing in new (golden has \"parity-req-3\")",
+        "$.status: missing in new (golden has \"ACCEPTED\")"
+      ]
+    },
+    {
+      "step": "abdm/on-request",
+      "problems": [
+        "status 202 != 404",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.requestId: missing in new (golden has \"parity-req-4\")",
+        "$.status: missing in new (golden has \"ACCEPTED\")"
+      ]
+    },
+    {
+      "step": "abdm/data-notification",
+      "problems": [
+        "status 202 != 404",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.requestId: missing in new (golden has \"parity-req-5\")",
+        "$.status: missing in new (golden has \"ACCEPTED\")"
+      ]
+    },
+    {
+      "step": "abdm/on-init-no-header",
+      "problems": [
+        "status 202 != 404",
+        "$.error: missing in golden (new has {\"code\": \"SESSION_NOT_FOUND\", \"message\": \"The requested session was not found.\",)",
+        "$.status: missing in new (golden has \"ACCEPTED\")"
+      ]
+    },
+    {
+      "step": "abdm/unprefixed-path",
+      "problems": [
+        "$.error.correlation_id: \"unknown\" != \"<correlation>\""
+      ]
+    }
+  ]
+}

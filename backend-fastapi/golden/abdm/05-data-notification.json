@@ -1,0 +1,33 @@
+{
+  "scenario": "abdm",
+  "today": "2026-12-07",
+  "step": "data-notification",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/api/v3/hiu/data/notification",
+    "auth": null,
+    "headers": {
+      "request-id": "parity-req-5"
+    },
+    "params": null,
+    "json": {
+      "transactionId": "parity-tx-1",
+      "pageNumber": 1,
+      "pageCount": 1,
+      "entries": []
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 202,
+    "content_type": "application/json",
+    "body": {
+      "status": "ACCEPTED",
+      "requestId": "parity-req-5"
+    }
+  },
+  "error": null
+}

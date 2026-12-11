@@ -1,0 +1,39 @@
+{
+  "scenario": "medications",
+  "today": "2026-12-07",
+  "step": "list-no-auth",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/patients/11111111-0000-0000-0000-000000000001/medications",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 401,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-845f6423-4f7b-44ff-b981-6a3d0252d73b",
+        "detail": {
+          "message": "Missing Authorization header",
+          "error": "Unauthorized",
+          "statusCode": 401
+        }
+      }
+    }
+  },
+  "error": null
+}

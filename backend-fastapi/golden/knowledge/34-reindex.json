@@ -1,0 +1,27 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "reindex",
+  "tags": [
+    "slow"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/knowledge/reindex",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "reindexedCount": 0
+    }
+  },
+  "error": null
+}

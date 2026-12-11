@@ -1,0 +1,37 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "search-filters",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/knowledge/search",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "query": "labour room equipment",
+      "domain": "clinical",
+      "language": "en",
+      "limit": "3",
+      "minRelevanceScore": "0.2"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "matchedChunks": [],
+      "sources": [],
+      "formattedKnowledgePrompt": "",
+      "retrievedCount": 0,
+      "intent": "GENERAL_HEALTH_QUERY",
+      "providerType": "postgres_pgvector",
+      "latencyMs": 41
+    }
+  },
+  "error": null
+}

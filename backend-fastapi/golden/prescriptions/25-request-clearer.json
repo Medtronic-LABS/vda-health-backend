@@ -1,0 +1,40 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "request-clearer",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/prescriptions/8e1be743-035f-4eac-a173-0c5b095d1594/request-clearer-image",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": {
+      "reason": "Image is blurred",
+      "note": "parity"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "id": "8e1be743-035f-4eac-a173-0c5b095d1594",
+      "prescriptionId": "8ac327fc-3013-433a-bee2-633f787b9cf3",
+      "sessionId": "00cb9b3b-048c-4fd6-b802-5badc80431e4",
+      "filename": "hba1c-photo.png",
+      "medications": [],
+      "investigations": [],
+      "extractionStatus": "REVIEW_REQUIRED",
+      "verificationStatus": "NEEDS_RESUBMISSION",
+      "activePlan": false,
+      "planRevision": 1,
+      "supersedesPrescriptionId": null,
+      "createdAt": "2026-12-07T11:54:26.617Z",
+      "updatedAt": "2026-12-07T11:54:26.638Z"
+    }
+  },
+  "error": null
+}

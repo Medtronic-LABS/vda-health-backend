@@ -1,0 +1,61 @@
+{
+  "scenario": "facilities",
+  "today": "2026-12-07",
+  "step": "admin-import-structured",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/facilities/import/structured",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "state": "Haryana",
+      "scheme": "PMJAY",
+      "source": "parity-test",
+      "sourceVersion": "1",
+      "rows": [
+        {
+          "hospitalCode": "HOSP99PARITY1",
+          "hospitalName": "Parity  Test   CHC",
+          "district": "Faridabad",
+          "hospitalType": "PUBLIC",
+          "specialityCodes": [
+            "GM"
+          ]
+        },
+        {
+          "hospitalCode": "HOSP99PARITY1",
+          "hospitalName": "Duplicate code",
+          "district": "Faridabad"
+        },
+        {
+          "hospitalCode": "Hospital code",
+          "hospitalName": "Header row",
+          "district": "District"
+        },
+        {
+          "hospitalCode": "HS99PARITY2",
+          "hospitalName": "Parity Private Hospital",
+          "district": "Faridabad",
+          "hospitalType": "PRIVATE"
+        }
+      ]
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "inserted": 2,
+      "updated": 0,
+      "associationsCreated": 2,
+      "skipped": 2,
+      "uniqueSourceCodes": 2
+    }
+  },
+  "error": null
+}

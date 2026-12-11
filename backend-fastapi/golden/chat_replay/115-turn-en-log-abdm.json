@@ -1,0 +1,243 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-log-abdm",
+  "tags": [
+    "ai"
+  ],
+  "note": "facility",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-log-abdm"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Nearby ABDM hospital",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 32,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "These hospitals are in Faridabad. Ask the hospital whether your scheme covers your treatment.",
+        "en": "These hospitals are in Faridabad. Ask the hospital whether your scheme covers your treatment.\n\nB K Civil Hospital: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCHC KHERI KALAN: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nchc tigaon: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)",
+        "cards": [
+          {
+            "title": "B K Civil Hospital",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "CHC KHERI KALAN",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "chc tigaon",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          }
+        ],
+        "facility_results": [
+          {
+            "name": "B K Civil Hospital",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "BM",
+              "MC",
+              "SV",
+              "ER",
+              "MG",
+              "SG",
+              "IN",
+              "MO",
+              "MM",
+              "MN",
+              "SN",
+              "SO",
+              "SE",
+              "SM",
+              "SB",
+              "SL",
+              "MP",
+              "SS",
+              "SP",
+              "ST",
+              "MR",
+              "SC",
+              "SU",
+              "ID",
+              "OT"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "CHC KHERI KALAN",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG",
+              "ID"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "chc tigaon",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG",
+              "MN",
+              "SO",
+              "SB"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "Community Health Center, Kurali",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "Community Health Centre Pali",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          }
+        ],
+        "patient_text": "These hospitals are in Faridabad. Ask the hospital whether your scheme covers your treatment.\n\nB K Civil Hospital: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCHC KHERI KALAN: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nchc tigaon: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)",
+        "spoken_summary": "These hospitals are in Faridabad. Ask the hospital whether your scheme covers your treatment. B K Civil Hospital, Faridabad, Haryana. CHC KHERI KALAN, Faridabad, Haryana. chc tigaon, Faridabad, Haryana."
+      },
+      "correlation_id": "vda-08d75cdf-3a5d-4058-a97e-5e6bac1473b3",
+      "safety_status": "SAFE",
+      "intent": "FACILITY_QUERY",
+      "selected_agent": "facility-agent",
+      "latency": 7246,
+      "created_at": "2026-12-07T11:59:35.420Z"
+    }
+  },
+  "error": null
+}

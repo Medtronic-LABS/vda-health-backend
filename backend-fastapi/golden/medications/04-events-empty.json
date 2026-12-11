@@ -1,0 +1,23 @@
+{
+  "scenario": "medications",
+  "today": "2026-12-07",
+  "step": "events-empty",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/patients/11111111-0000-0000-0000-000000000001/medications/adherence/events",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": []
+  },
+  "error": null
+}

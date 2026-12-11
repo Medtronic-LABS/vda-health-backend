@@ -1,0 +1,46 @@
+{
+  "scenario": "chat_edges",
+  "today": "2026-12-07",
+  "step": "turn-missing-text",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/0e7c11f8-22db-434e-95d5-a44dfce61f3d/turns",
+    "auth": "{tok}",
+    "headers": {
+      "Idempotency-Key": "parity-edge-2"
+    },
+    "params": null,
+    "json": {
+      "speaker": "self"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-513953f9-78b2-4acf-a389-808e813e6f15",
+        "detail": {
+          "message": [
+            "input_text should not be empty",
+            "input_text must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

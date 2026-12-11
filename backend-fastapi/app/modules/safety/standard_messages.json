@@ -1,0 +1,78 @@
+{
+ "EMERGENCY_MESSAGE": {
+  "hi": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+  "en": "If you feel very unwell, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital. Sorry, I cannot tell from these symptoms how serious your problem is."
+ },
+ "SELF_HARM_MESSAGE": {
+  "hi": "अगर आपके मन में खुद को नुकसान पहुँचाने के विचार आ रहे हैं, तो कृपया अभी मदद लें। नजदीकी डॉक्टर या स्वास्थ्य कर्मी से तुरंत बात करें। आप मानसिक स्वास्थ्य हेल्पलाइन से टोल-फ्री नंबर 14416 या 1800-891-4416 पर भी बात कर सकते हैं। माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है।",
+  "en": "If you are having thoughts of harming yourself, please get help now. Talk to a nearby doctor or health worker right away. You can also call the free mental health helpline on 14416 or 1800-891-4416. Sorry, I do not have enough information to answer this."
+ },
+ "MEDICINE_DOSE_MESSAGE": {
+  "hi": "माफ़ कीजिए, मैं दवा की खुराक बदलने, बंद करने, दोगुनी खुराक लेने या छूटी हुई खुराक के बारे में सलाह नहीं दे सकती। दवा से जुड़ी विस्तृत जानकारी के लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर (CHO) से संपर्क करें।",
+  "en": "Sorry, I cannot advise on changing, stopping, doubling or making up a missed dose. For details about your medicines, please contact your nearest doctor or Community Health Officer (CHO)."
+ },
+ "STOP_ALL_MEDICINES_MESSAGE": {
+  "hi": {
+   "summary": "अपने मन से दवा न बंद करें और न ही बदलें। दवा से जुड़ी विस्तृत जानकारी के लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर (CHO) से संपर्क करें।",
+   "reminders": "अगर आप दवा के रिमाइंडर बंद करना चाहते हैं, तो नीचे “दवाइयां” में जाकर “सभी रिमाइंडर हटाएं” दबाएँ।"
+  },
+  "en": {
+   "summary": "Do not stop or change your medicines on your own. For details about your medicines, please contact your nearest doctor or Community Health Officer (CHO).",
+   "reminders": "If you want to switch off medicine reminders, open Medicines at the bottom and tap “Clear All Reminders”."
+  }
+ },
+ "SIDE_EFFECT_MESSAGE": {
+  "hi": "कभी-कभी मरीजों को बीपी/शुगर की कुछ दवाओं से दुष्प्रभाव हो सकते हैं। घबराएं नहीं, लेकिन जल्द से जल्द नजदीकी डॉक्टर या सीएचओ से मिलें। वे जरूरत के अनुसार दवा बदल सकते हैं और दवा के सही इस्तेमाल के बारे में सलाह दे सकते हैं। बीपी/शुगर का नियमित इलाज जरूरी है। बिना डॉक्टर की सलाह के दवा न बंद करें, न बदलें।",
+  "en": "Sometimes BP or sugar medicines can cause side effects. Do not panic, but see your nearest doctor or CHO as soon as possible. They can change the medicine if needed and advise you on using it correctly. Regular treatment of BP and sugar is important. Do not stop or change your medicine without a doctor’s advice."
+ },
+ "STILL_HIGH_ON_MEDICINES_MESSAGE": {
+  "hi": "अगर दवा लेने के बाद भी आपका बीपी/शुगर ज़्यादा है, तो नज़दीकी डॉक्टर या सीएचओ से मिलें। वे आपकी स्थिति के अनुसार दवा या उसकी खुराक बदल सकते हैं। डॉक्टर की सलाह के बिना दवा न बदलें, न बंद करें और न ही खुराक बढ़ाएँ।",
+  "en": "If your BP or sugar is still high after taking your medicine, please visit your nearest doctor or CHO. They can change your medicine or adjust the dose for your condition. Do not change or stop your medicine, or increase the dose, without a doctor’s advice."
+ },
+ "WARNING_SIGNS": {
+  "HEART_ATTACK": {
+   "hi": {
+    "name": "दिल के दौरे",
+    "signs": [
+     "साँस लेने में तकलीफ या साँस न ले पाना।",
+     "जबड़ों, गर्दन, बाँहों, कंधों या पीठ में दर्द होना।",
+     "बेहोशी होना।",
+     "उल्टी होना।",
+     "छाती के बीच में दर्द, कसाव या दबाव 30 मिनट से अधिक समय तक महसूस होना।"
+    ]
+   },
+   "en": {
+    "name": "a heart attack",
+    "signs": [
+     "Difficulty breathing, or not being able to breathe.",
+     "Pain in the jaw, neck, arms, shoulders or back.",
+     "Fainting.",
+     "Vomiting.",
+     "Pain, tightness or pressure in the middle of the chest for more than 30 minutes."
+    ]
+   }
+  },
+  "STROKE": {
+   "hi": {
+    "name": "स्ट्रोक (लकवे)",
+    "signs": [
+     "अचानक तेज सिरदर्द होना या बेहोश हो जाना।",
+     "बिना किसी कारण चक्कर आना, संतुलन बिगड़ना या अचानक गिर जाना।",
+     "धुंधला दिखाई देना या दिखाई देना बंद हो जाना, विशेष रूप से एक आँख से कम दिखाई देना।",
+     "आवाज चली जाना, बोलने में कठिनाई होना या दूसरे की बात समझने में परेशानी होना।",
+     "अचानक कमजोरी, लकवा या चेहरे, बाँह और पैर में एक तरफ सुन्नपन होना।"
+    ]
+   },
+   "en": {
+    "name": "a stroke (paralysis)",
+    "signs": [
+     "A sudden severe headache, or fainting.",
+     "Dizziness for no reason, losing balance, or falling suddenly.",
+     "Blurred vision or loss of vision, especially seeing less from one eye.",
+     "Losing your voice, difficulty speaking, or trouble understanding others.",
+     "Sudden weakness, paralysis, or numbness on one side of the face, arm and leg."
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "list-filters",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/escalations",
+    "auth": "doctor",
+    "headers": {},
+    "params": {
+      "status": "OPEN",
+      "tier": "T1",
+      "ruleId": "x"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": []
+  },
+  "error": null
+}

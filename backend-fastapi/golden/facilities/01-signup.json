@@ -1,0 +1,52 @@
+{
+  "scenario": "facilities",
+  "today": "2026-12-07",
+  "step": "signup",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "fullName": "Parity Directory",
+      "phone": "9800000010",
+      "pin": "1234",
+      "age": 60,
+      "gender": "male",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkNGMwYzUxOS01YjEyLTRmMjItYWY5NS1iNjVlNGQ2ZTlhYzIiLCJ0eXAiOiJtb2JpbGUiLCJ0ZW5hbnQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDAiLCJzaWQiOiJhMGI0MjBiYi0wYjJmLTRhNjItODRlNy1kOTdjYmY4MmZlYWYiLCJpYXQiOjE3OTY2NDQ0NTYsImV4cCI6MTc5NjY4NzY1Nn0.A5h2ZzVyaRXSUtAdb89wxr1rUvkkf22Lk1UFA9zSKEE",
+      "tokenType": "Bearer",
+      "expiresAt": "2026-12-07T23:54:16.665Z",
+      "expiresInSeconds": 43200,
+      "refreshToken": "-_fgbEJN_0D_5o0jS7tqHI2f82U5ULw2HTXx5o4OfcE",
+      "refreshExpiresAt": "2027-01-06T11:54:16.660Z",
+      "user": {
+        "id": "d4c0c519-5b12-4f22-af95-b65e4d6e9ac2",
+        "fullName": "Parity Directory",
+        "phone": "9800000010",
+        "age": 60,
+        "gender": "male",
+        "state": "Haryana",
+        "district": "Faridabad",
+        "language": "hi",
+        "preferredLanguage": "hi",
+        "createdAt": "2026-12-07T11:54:16.652Z",
+        "updatedAt": "2026-12-07T11:54:16.652Z"
+      }
+    }
+  },
+  "error": null
+}

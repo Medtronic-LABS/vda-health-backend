@@ -1,0 +1,28 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "demo-session",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/session",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "ac5055d6-9539-4090-9321-ea38cb9b351c",
+      "expires_at": "2026-12-07T15:54:15.664Z",
+      "context_loaded": true,
+      "development_demo": true
+    }
+  },
+  "error": null
+}

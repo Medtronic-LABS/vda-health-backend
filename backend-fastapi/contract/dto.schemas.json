@@ -1,0 +1,992 @@
+{
+  "MobileLoginDto": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "maxLength": 20,
+        "x-vda-ts-type": "string"
+      },
+      "pin": {
+        "type": "string",
+        "pattern": "^\\d{4}$",
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "phone",
+      "pin"
+    ],
+    "x-vda-source": "src/auth/dto/mobile-login.dto.ts:2"
+  },
+  "MobileRefreshDto": {
+    "type": "object",
+    "properties": {
+      "refreshToken": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{43}$",
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "refreshToken"
+    ],
+    "x-vda-source": "src/auth/dto/mobile-refresh.dto.ts:3"
+  },
+  "MobileRotateDto": {
+    "type": "object",
+    "properties": {
+      "nextRefreshToken": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{43}$",
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "nextRefreshToken"
+    ],
+    "x-vda-source": "src/auth/dto/mobile-refresh.dto.ts:7",
+    "x-vda-extends": "MobileRefreshDto"
+  },
+  "MobileSignupDto": {
+    "type": "object",
+    "properties": {
+      "fullName": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 120,
+        "x-vda-ts-type": "string"
+      },
+      "phone": {
+        "type": "string",
+        "maxLength": 20,
+        "x-vda-ts-type": "string"
+      },
+      "pin": {
+        "type": "string",
+        "pattern": "^\\d{4}$",
+        "x-vda-ts-type": "string"
+      },
+      "age": {
+        "x-vda-nested": "() => Number",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "x-vda-ts-type": "number"
+      },
+      "gender": {
+        "enum": [
+          "male",
+          "female",
+          "other"
+        ],
+        "x-vda-ts-type": "'male' | 'female' | 'other'"
+      },
+      "state": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 100,
+        "x-vda-ts-type": "string"
+      },
+      "district": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100,
+        "x-vda-ts-type": "string"
+      },
+      "language": {
+        "enum": [
+          "hi",
+          "en",
+          "ta",
+          "kn"
+        ],
+        "x-vda-ts-type": "'hi' | 'en' | 'ta' | 'kn'"
+      },
+      "preferredLanguage": {
+        "enum": [
+          "hi",
+          "en",
+          "ta",
+          "kn"
+        ],
+        "x-vda-ts-type": "'hi' | 'en' | 'ta' | 'kn'"
+      },
+      "abhaNumber": {
+        "type": "string",
+        "maxLength": 50,
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "fullName",
+      "phone",
+      "pin",
+      "age",
+      "gender",
+      "state",
+      "district"
+    ],
+    "x-vda-source": "src/auth/dto/mobile-signup.dto.ts:3"
+  },
+  "UpdateMobileProfileDto": {
+    "type": "object",
+    "properties": {
+      "fullName": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 120,
+        "x-vda-ts-type": "string"
+      },
+      "age": {
+        "x-vda-nested": "() => Number",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 120,
+        "x-vda-ts-type": "number"
+      },
+      "gender": {
+        "enum": [
+          "male",
+          "female",
+          "other"
+        ],
+        "x-vda-ts-type": "'male' | 'female' | 'other'"
+      },
+      "state": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 100,
+        "x-vda-ts-type": "string"
+      },
+      "district": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100,
+        "x-vda-ts-type": "string"
+      },
+      "language": {
+        "enum": [
+          "hi",
+          "en",
+          "ta",
+          "kn"
+        ],
+        "x-vda-ts-type": "'hi' | 'en' | 'ta' | 'kn'"
+      },
+      "preferredLanguage": {
+        "enum": [
+          "hi",
+          "en",
+          "ta",
+          "kn"
+        ],
+        "x-vda-ts-type": "'hi' | 'en' | 'ta' | 'kn'"
+      },
+      "abhaNumber": {
+        "type": "string",
+        "maxLength": 50,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      }
+    },
+    "required": [],
+    "x-vda-source": "src/auth/dto/update-mobile-profile.dto.ts:3"
+  },
+  "EnvironmentVariables": {
+    "type": "object",
+    "properties": {
+      "NODE_ENV": {
+        "x-vda-enum": "Environment",
+        "x-vda-ts-type": "Environment"
+      },
+      "PORT": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "API_PREFIX": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "DB_HOST": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "DB_PORT": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": "number"
+      },
+      "DB_USERNAME": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "DB_PASSWORD": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "DB_DATABASE": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "DB_POOL_SIZE": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "minimum": 1,
+        "maximum": 20,
+        "x-vda-ts-type": ""
+      },
+      "DB_CONNECTION_TIMEOUT_MS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "minimum": 1000,
+        "maximum": 30000,
+        "x-vda-ts-type": ""
+      },
+      "REDIS_HOST": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "REDIS_PORT": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": "number"
+      },
+      "REDIS_PASSWORD": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "ABDM_ENABLED": {
+        "x-vda-ts-type": ""
+      },
+      "ABDM_BASE_URL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "ABDM_CLIENT_ID": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "ABDM_CLIENT_SECRET": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "ABDM_HIU_ID": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "ABDM_X_CM_ID": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "ABDM_CALLBACK_URL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "ABDM_TIMEOUT_MS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "ABDM_MAX_RETRIES": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "SARVAM_API_KEY": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "SARVAM_BASE_URL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "SARVAM_LLM_MODEL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "SARVAM_MODEL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "SARVAM_TRANSLATION_MODEL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "SARVAM_SAARAS_STT_MODEL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "SARVAM_BULBUL_TTS_MODEL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "SARVAM_ENABLED": {
+        "x-vda-ts-type": ""
+      },
+      "SARVAM_TIMEOUT_MS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "SARVAM_MAX_RETRIES": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "VOICE_STT_PROVIDER": {
+        "enum": [
+          "sravaani",
+          "sarvam"
+        ],
+        "x-vda-ts-type": "'sravaani' | 'sarvam'"
+      },
+      "VOICE_STT_FALLBACK_PROVIDER": {
+        "enum": [
+          "sravaani",
+          "sarvam"
+        ],
+        "x-vda-ts-type": "'sravaani' | 'sarvam'"
+      },
+      "VOICE_STT_FALLBACK_ENABLED": {
+        "x-vda-ts-type": ""
+      },
+      "SRAVAANI_BASE_URL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "VOICE_STT_TIMEOUT_MS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "VOICE_TTS_PROVIDER": {
+        "enum": [
+          "dhvaani",
+          "sarvam"
+        ],
+        "x-vda-ts-type": "'dhvaani' | 'sarvam'"
+      },
+      "VOICE_TTS_FALLBACK_PROVIDER": {
+        "enum": [
+          "dhvaani",
+          "sarvam"
+        ],
+        "x-vda-ts-type": "'dhvaani' | 'sarvam'"
+      },
+      "VOICE_TTS_FALLBACK_ENABLED": {
+        "x-vda-ts-type": ""
+      },
+      "DHVAANI_BASE_URL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "VOICE_TTS_TIMEOUT_MS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "GEMINI_API_KEY": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "GEMINI_API_KEY_1": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "GEMINI_API_KEY_2": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "GEMINI_API_KEY_3": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "GEMINI_API_KEY_4": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "GEMINI_MODEL_ID": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "GEMINI_MODEL": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "AI_PROVIDER_ENABLED": {
+        "x-vda-ts-type": ""
+      },
+      "GEMINI_TIMEOUT_MS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "GEMINI_MAX_RETRIES": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "GEMINI_KEY_COOLDOWN_SECONDS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "AI_MAX_INPUT_LENGTH": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "AI_MAX_OUTPUT_LENGTH": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "CLINICIAN_LEASE_TTL_SECONDS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "RAGAS_THRESHOLD_FAITHFULNESS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "RAGAS_THRESHOLD_ANSWER_RELEVANCY": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "RAGAS_THRESHOLD_CONTEXT_RECALL": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "RAGAS_THRESHOLD_CONTEXT_PRECISION": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "RAGAS_THRESHOLD_ESCALATION_RECALL": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "X_CORRELATION_ID_HEADER": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "DEV_AUTH_ENABLED": {
+        "x-vda-ts-type": ""
+      },
+      "DEV_AUTH_PARTNER_ID": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "DEV_AUTH_TENANT_ID": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "DEV_AUTH_EXTERNAL_ID": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "DEV_AUTH_SUBJECT_ABHA_REF": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "DEV_AUTH_TOKEN": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "DEV_AUTH_CONTEXT_COMPLETENESS": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "MOBILE_AUTH_JWT_SECRET": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "MOBILE_AUTH_TOKEN_TTL_SECONDS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "MOBILE_AUTH_TENANT_ID": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "MOBILE_AUTH_MAX_REQUESTS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "LOCAL_PATIENT_SUMMARY_PATH": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "LOCAL_PATIENT_BUNDLES_PATH": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "AUDIT_HMAC_KEY_ID": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "AUDIT_HMAC_SECRET": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "IDEMPOTENCY_WAIT_TIMEOUT_MS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "SESSION_EXPIRED_HTTP_STATUS": {
+        "x-vda-nested": "() => Number",
+        "type": "number",
+        "x-vda-ts-type": ""
+      },
+      "LANGCHAIN_TRACING_V2": {
+        "x-vda-ts-type": ""
+      },
+      "LANGCHAIN_API_KEY": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "LANGCHAIN_PROJECT": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "LANGCHAIN_ENDPOINT": {
+        "type": "string",
+        "x-vda-ts-type": ""
+      },
+      "LANGSMITH_TRACING": {
+        "x-vda-ts-type": ""
+      },
+      "LANGSMITH_API_KEY": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "LANGSMITH_PROJECT": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "DB_HOST",
+      "DB_PORT",
+      "DB_USERNAME",
+      "DB_PASSWORD",
+      "DB_DATABASE",
+      "REDIS_HOST",
+      "REDIS_PORT"
+    ],
+    "x-vda-source": "src/configuration/env.validation.ts:20"
+  },
+  "CreateTurnDto": {
+    "type": "object",
+    "properties": {
+      "input_text": {
+        "x-vda-ApiProperty": "{\n    description: 'The text input from the patient/user',\n    example: 'I have a mild fever and cough.',\n  }",
+        "type": "string",
+        "minLength": 1,
+        "x-vda-ts-type": "string"
+      },
+      "speaker": {
+        "x-vda-ApiProperty": "{\n    description: 'The speaker context (must align with session speaker)',\n    example: 'self',\n    required: false,\n  }",
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "subject_ref": {
+        "x-vda-ApiProperty": "{\n    description:\n      'Opaque subject/patient identity reference (must align with session)',\n    example: 'dev-subject-abha-ref-123',\n    required: false,\n  }",
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "modality": {
+        "x-vda-ApiProperty": "{\n    description: 'The input modality',\n    example: 'text',\n    required: false,\n  }",
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "language": {
+        "x-vda-ApiProperty": "{\n    description: 'The input language/locale hint',\n    example: 'en',\n    required: false,\n  }",
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "prescription_id": {
+        "x-vda-ApiProperty": "{\n    description: 'The exact uploaded prescription record to use for a prescription-scoped explanation turn',\n    required: false,\n  }",
+        "type": "string",
+        "format": "uuid",
+        "x-vda-ts-type": "string"
+      },
+      "prescription_context_required": {
+        "type": "boolean",
+        "x-vda-ts-type": "boolean"
+      },
+      "report_id": {
+        "type": "string",
+        "format": "uuid",
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "input_text"
+    ],
+    "x-vda-source": "src/conversations/dto/create-turn.dto.ts:4"
+  },
+  "ReviewClinicalEscalationDto": {
+    "type": "object",
+    "properties": {
+      "outcome": {
+        "enum": [
+          "TRUE_POSITIVE",
+          "FALSE_POSITIVE",
+          "ANNOTATED"
+        ],
+        "x-vda-ts-type": "'TRUE_POSITIVE' | 'FALSE_POSITIVE' | 'ANNOTATED'"
+      },
+      "note": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "outcome"
+    ],
+    "x-vda-source": "src/escalation/escalation.controller.ts:9"
+  },
+  "ReviewClinicalResponseDto": {
+    "type": "object",
+    "properties": {
+      "decision": {
+        "enum": [
+          "APPROVED",
+          "CORRECTED",
+          "ANNOTATED"
+        ],
+        "x-vda-ts-type": "'APPROVED' | 'CORRECTED' | 'ANNOTATED'"
+      },
+      "note": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "correctedResponse": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "decision"
+    ],
+    "x-vda-source": "src/escalation/escalation.controller.ts:14"
+  },
+  "SendClinicianMessageDto": {
+    "type": "object",
+    "properties": {
+      "message": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4000,
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "message"
+    ],
+    "x-vda-source": "src/escalation/escalation.controller.ts:20"
+  },
+  "RecordFollowUpAttendanceDto": {
+    "type": "object",
+    "properties": {
+      "attended": {
+        "type": "boolean",
+        "x-vda-ts-type": "boolean"
+      }
+    },
+    "required": [
+      "attended"
+    ],
+    "x-vda-source": "src/follow-ups/dto/record-follow-up-attendance.dto.ts:3"
+  },
+  "PrescriptionReminderContextDto": {
+    "type": "object",
+    "properties": {
+      "medicine_name": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "reminder_times": {
+        "type": "array",
+        "maxItems": 4,
+        "items": {
+          "type": "string",
+          "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "x-vda-ts-type": "string[]"
+      }
+    },
+    "required": [
+      "medicine_name",
+      "reminder_times"
+    ],
+    "x-vda-source": "src/prescription-context/dto/refresh-prescription-session-context.dto.ts:4"
+  },
+  "RefreshPrescriptionSessionContextDto": {
+    "type": "object",
+    "properties": {
+      "prescription_id": {
+        "type": "string",
+        "format": "uuid",
+        "x-vda-ts-type": "string"
+      },
+      "plan_revision": {
+        "type": "integer",
+        "minimum": 1,
+        "x-vda-ts-type": "number"
+      },
+      "reminders": {
+        "type": "array",
+        "maxItems": 20,
+        "x-vda-nested": "() => PrescriptionReminderContextDto",
+        "items": {
+          "x-vda-ValidateNested": true
+        },
+        "x-vda-ts-type": "PrescriptionReminderContextDto[]"
+      }
+    },
+    "required": [
+      "prescription_id",
+      "plan_revision"
+    ],
+    "x-vda-source": "src/prescription-context/dto/refresh-prescription-session-context.dto.ts:16"
+  },
+  "VerifiedMedicationDto": {
+    "type": "object",
+    "properties": {
+      "medicationName": {
+        "type": "string",
+        "maxLength": 200,
+        "x-vda-ts-type": "string"
+      },
+      "normalizedName": {
+        "type": "string",
+        "maxLength": 120,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "strength": {
+        "type": "string",
+        "maxLength": 80,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "dosage": {
+        "type": "string",
+        "maxLength": 120,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "dosageForm": {
+        "type": "string",
+        "maxLength": 80,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "route": {
+        "type": "string",
+        "maxLength": 80,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "frequency": {
+        "type": "string",
+        "maxLength": 120,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "timing": {
+        "type": "string",
+        "maxLength": 120,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "duration": {
+        "type": "string",
+        "maxLength": 120,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "instructions": {
+        "type": "string",
+        "maxLength": 500,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      }
+    },
+    "required": [
+      "medicationName"
+    ],
+    "x-vda-source": "src/prescriptions/dto/verify-prescription.dto.ts:4"
+  },
+  "VerifiedInvestigationDto": {
+    "type": "object",
+    "properties": {
+      "rawName": {
+        "type": "string",
+        "maxLength": 200,
+        "x-vda-ts-type": "string"
+      },
+      "normalizedName": {
+        "type": "string",
+        "maxLength": 200,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "reason": {
+        "type": "string",
+        "maxLength": 500,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      },
+      "instructions": {
+        "type": "string",
+        "maxLength": 500,
+        "nullable": true,
+        "x-vda-ts-type": "string | null"
+      }
+    },
+    "required": [
+      "rawName"
+    ],
+    "x-vda-source": "src/prescriptions/dto/verify-prescription.dto.ts:17"
+  },
+  "VerifyPrescriptionDto": {
+    "type": "object",
+    "properties": {
+      "medications": {
+        "type": "array",
+        "x-vda-nested": "() => VerifiedMedicationDto",
+        "items": {
+          "x-vda-ValidateNested": true
+        },
+        "x-vda-ts-type": "VerifiedMedicationDto[]"
+      },
+      "investigations": {
+        "type": "array",
+        "x-vda-nested": "() => VerifiedInvestigationDto",
+        "items": {
+          "x-vda-ValidateNested": true
+        },
+        "x-vda-ts-type": "VerifiedInvestigationDto[]"
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 1000,
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "medications",
+      "investigations"
+    ],
+    "x-vda-source": "src/prescriptions/dto/verify-prescription.dto.ts:24"
+  },
+  "PrescriptionDecisionDto": {
+    "type": "object",
+    "properties": {
+      "reason": {
+        "type": "string",
+        "maxLength": 500,
+        "x-vda-ts-type": "string"
+      },
+      "note": {
+        "type": "string",
+        "maxLength": 1000,
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "reason"
+    ],
+    "x-vda-source": "src/prescriptions/dto/verify-prescription.dto.ts:32"
+  },
+  "CreateSessionDto": {
+    "type": "object",
+    "properties": {
+      "external_id": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "subject_abha_ref": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "speaker": {
+        "type": "string",
+        "minLength": 1,
+        "x-vda-ts-type": "string"
+      },
+      "device_class": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "locale_hint": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "assist_context_id": {
+        "type": "string",
+        "x-vda-ts-type": "string"
+      },
+      "consent_artefact_id": {
+        "type": "string",
+        "format": "uuid",
+        "x-vda-ts-type": "string"
+      }
+    },
+    "required": [
+      "speaker"
+    ],
+    "x-vda-source": "src/sessions/dto/create-session.dto.ts:3"
+  },
+  "VoiceTtsDto": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "maxLength": 2500,
+        "x-vda-ts-type": "string"
+      },
+      "language_code": {
+        "enum": [
+          "hi-IN",
+          "en-IN",
+          "ta-IN",
+          "kn-IN"
+        ],
+        "x-vda-ts-type": "'hi-IN' | 'en-IN' | 'ta-IN' | 'kn-IN'"
+      },
+      "voice_id": {
+        "enum": [
+          "priya",
+          "ishita",
+          "neha"
+        ],
+        "x-vda-ts-type": "'priya' | 'ishita' | 'neha'"
+      },
+      "pace": {
+        "type": "number",
+        "minimum": 0.8,
+        "maximum": 1,
+        "x-vda-ts-type": "number"
+      }
+    },
+    "required": [
+      "text",
+      "language_code"
+    ],
+    "x-vda-source": "src/voice/dto/voice-tts.dto.ts:3"
+  }
+}

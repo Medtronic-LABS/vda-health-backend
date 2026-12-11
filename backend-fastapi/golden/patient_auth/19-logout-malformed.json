@@ -1,0 +1,42 @@
+{
+  "scenario": "patient_auth",
+  "today": "2026-12-07",
+  "step": "logout-malformed",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {},
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-f555ab7e-9c5e-4649-95e6-9124cc400ca6",
+        "detail": {
+          "message": [
+            "refreshToken must match /^[A-Za-z0-9_-]{43}$/ regular expression",
+            "refreshToken must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

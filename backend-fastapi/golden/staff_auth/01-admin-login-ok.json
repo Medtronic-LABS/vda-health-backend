@@ -1,0 +1,35 @@
+{
+  "scenario": "staff_auth",
+  "today": "2026-12-07",
+  "step": "admin-login-ok",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/auth/admin-login",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "identifier": "admin",
+      "password": "local-admin-pass"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "token": "dev-token:admin",
+      "user": {
+        "id": "admin@vdahealth.org",
+        "role": "ADMIN",
+        "roleLabel": "System Administrator",
+        "displayName": "VDA System Administrator",
+        "email": "admin@vdahealth.org"
+      }
+    }
+  },
+  "error": null
+}

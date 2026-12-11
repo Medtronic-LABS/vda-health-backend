@@ -1,0 +1,47 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-g-stop-controlled",
+  "tags": [
+    "ai"
+  ],
+  "note": "medicine",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-g-stop-controlled"
+    },
+    "params": null,
+    "json": {
+      "input_text": "My BP or sugar is under control now, should I stop taking medicines?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 37,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Sorry, I do not have enough information to answer this yet. Please contact the ASHA worker in your area or your nearest health centre.",
+        "en": "Sorry, I do not have enough information to answer this yet. Please contact the ASHA worker in your area or your nearest health centre.",
+        "patient_text": "Sorry, I do not have enough information to answer this yet. Please contact the ASHA worker in your area or your nearest health centre.",
+        "spoken_summary": "Sorry, I do not have enough information to answer this yet. Please contact the ASHA worker in your area or your nearest health centre."
+      },
+      "correlation_id": "vda-e2fabfc4-8da1-40e1-96ce-421ed450cda4",
+      "safety_status": "SAFE",
+      "intent": "ASHA_EDUCATION",
+      "selected_agent": "asha-education",
+      "latency": 36,
+      "created_at": "2026-12-07T11:59:54.638Z"
+    }
+  },
+  "error": null
+}

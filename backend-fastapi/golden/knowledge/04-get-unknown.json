@@ -1,0 +1,39 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "get-unknown",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/knowledge/documents/00000000-0000-0000-0000-000000000001",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "vda-8dd54942-f24e-43eb-96ed-c4758f910ab8",
+        "detail": {
+          "message": "Document not found",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}

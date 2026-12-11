@@ -1,0 +1,67 @@
+{
+  "scenario": "schemes",
+  "today": "2026-12-07",
+  "step": "patient-list",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/patient/schemes",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "state": "Haryana",
+      "eligibilityStatus": "ELIGIBILITY_CHECK_REQUIRED",
+      "schemes": [
+        {
+          "id": "PARITY-NATIONAL",
+          "name": "Parity National Scheme",
+          "description": "Test scheme",
+          "geographyScope": "NATIONAL",
+          "state": null,
+          "eligibilityCriteria": "All citizens",
+          "benefitsDescription": "Free care",
+          "coverageInformation": "Up to 5 lakh",
+          "requiredDocuments": [
+            "Aadhaar",
+            "Ration card"
+          ],
+          "applicationProcess": "Visit hospital",
+          "officialUrl": "https://example.org/national",
+          "helpline": "1800",
+          "sourceVersion": "2022",
+          "eligibilityStatus": "ELIGIBILITY_CHECK_REQUIRED"
+        },
+        {
+          "id": "PARITY-HARYANA",
+          "name": "Parity Haryana Scheme",
+          "description": "Test scheme",
+          "geographyScope": "STATE",
+          "state": "Haryana",
+          "eligibilityCriteria": "All citizens",
+          "benefitsDescription": "Free care",
+          "coverageInformation": "Up to 5 lakh",
+          "requiredDocuments": [
+            "Aadhaar",
+            "Ration card"
+          ],
+          "applicationProcess": "Visit hospital",
+          "officialUrl": "https://example.org/haryana",
+          "helpline": "14555",
+          "sourceVersion": "2022",
+          "eligibilityStatus": "ELIGIBILITY_CHECK_REQUIRED"
+        }
+      ],
+      "notice": "Eligibility requires official verification through the scheme authority."
+    }
+  },
+  "error": null
+}

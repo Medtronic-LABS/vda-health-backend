@@ -1,0 +1,57 @@
+{
+  "scenario": "schemes",
+  "today": "2026-12-07",
+  "step": "admin-unknown-document",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/schemes",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "schemeId": "X3",
+      "name": "Parity National Scheme",
+      "description": "Test scheme",
+      "geographyScope": "NATIONAL",
+      "eligibilityCriteria": "All citizens",
+      "benefitsDescription": "Free care",
+      "coverageInformation": "Up to 5 lakh",
+      "requiredDocuments": [
+        "Aadhaar",
+        "Ration card"
+      ],
+      "applicationProcess": "Visit hospital",
+      "officialUrl": "https://example.org/national",
+      "helpline": "14555",
+      "sourceDocumentId": "00000000-0000-0000-0000-000000000001",
+      "sourceVersion": "2022",
+      "active": true
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-fc7f33d6-87ae-4ea8-8a5b-1f4a7c0ca424",
+        "detail": {
+          "message": "SCHEME_SOURCE_DOCUMENT_MUST_BE_ACTIVE",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

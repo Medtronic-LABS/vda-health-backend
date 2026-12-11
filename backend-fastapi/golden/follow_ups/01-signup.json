@@ -1,0 +1,52 @@
+{
+  "scenario": "follow_ups",
+  "today": "2026-12-07",
+  "step": "signup",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "fullName": "Parity Patient A",
+      "phone": "9800000003",
+      "pin": "1234",
+      "age": 45,
+      "gender": "female",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0YWQ2ZGEyNC03NDA2LTQ2ZTAtYjk5My0zMWU0MTk5ZjdiZDciLCJ0eXAiOiJtb2JpbGUiLCJ0ZW5hbnQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDAiLCJzaWQiOiJiOTU2YWFlZC1jZTJjLTQ5NDEtOTQ2NS1mODkwMjI0Y2Y2MjIiLCJpYXQiOjE3OTY2NDQ0NTUsImV4cCI6MTc5NjY4NzY1NX0.D1ocgXb82yUx-v_AHhh5LT5YauVh6xrTGSlz6Y_43HQ",
+      "tokenType": "Bearer",
+      "expiresAt": "2026-12-07T23:54:15.986Z",
+      "expiresInSeconds": 43200,
+      "refreshToken": "s-txcD38dpP8vd1jpsrqpJGtsYT4qisuVCKitBMBep4",
+      "refreshExpiresAt": "2027-01-06T11:54:15.982Z",
+      "user": {
+        "id": "4ad6da24-7406-46e0-b993-31e4199f7bd7",
+        "fullName": "Parity Patient A",
+        "phone": "9800000003",
+        "age": 45,
+        "gender": "female",
+        "state": "Haryana",
+        "district": "Faridabad",
+        "language": "hi",
+        "preferredLanguage": "hi",
+        "createdAt": "2026-12-07T11:54:15.972Z",
+        "updatedAt": "2026-12-07T11:54:15.972Z"
+      }
+    }
+  },
+  "error": null
+}

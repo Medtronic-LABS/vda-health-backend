@@ -1,0 +1,47 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-hi-06-hi",
+  "tags": [
+    "ai"
+  ],
+  "note": "medicine",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/53e09da7-aa8b-42b2-a098-f772823fa206/turns",
+    "auth": "{tok_hi}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-hi-06-hi"
+    },
+    "params": null,
+    "json": {
+      "input_text": "मेरी दवाइयों के नाम बताओ।",
+      "speaker": "self",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 16,
+      "session_id": "53e09da7-aa8b-42b2-a098-f772823fa206",
+      "response_type": "text",
+      "content": {
+        "summary": "अभी आपकी कोई मंज़ूर दवा नहीं है।",
+        "hi": "अभी आपकी कोई मंज़ूर दवा नहीं है।",
+        "patient_text": "अभी आपकी कोई मंज़ूर दवा नहीं है।",
+        "spoken_summary": "अभी आपकी कोई मंज़ूर दवा नहीं है।"
+      },
+      "correlation_id": "vda-e92ac884-d918-4dda-bdb5-732f24088591",
+      "safety_status": "SAFE",
+      "intent": "MEDICATION_QUERY",
+      "selected_agent": "medication-agent",
+      "latency": 72,
+      "created_at": "2026-12-07T11:55:37.991Z"
+    }
+  },
+  "error": null
+}

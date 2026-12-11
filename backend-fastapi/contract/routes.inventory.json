@@ -1,0 +1,2875 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/v3/hiu/consent/request/on-init",
+    "handler": "AbdmHiuCallbackController.handleConsentInitCallback",
+    "file": "src/abdm/controllers/abdm-hiu-callback.controller.ts",
+    "line": 24,
+    "guards": [],
+    "httpCode": "HttpStatus.ACCEPTED",
+    "headers": [],
+    "interceptors": [],
+    "returnType": "Record<string, unknown>",
+    "params": [
+      {
+        "kind": "Headers",
+        "key": "request-id",
+        "name": "requestId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/v3/hiu/consent/request/notify",
+    "handler": "AbdmHiuCallbackController.handleConsentNotifyCallback",
+    "file": "src/abdm/controllers/abdm-hiu-callback.controller.ts",
+    "line": 40,
+    "guards": [],
+    "httpCode": "HttpStatus.ACCEPTED",
+    "headers": [],
+    "interceptors": [],
+    "returnType": "Record<string, unknown>",
+    "params": [
+      {
+        "kind": "Headers",
+        "key": "request-id",
+        "name": "requestId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/v3/hiu/consent/on-fetch",
+    "handler": "AbdmHiuCallbackController.handleConsentOnFetchCallback",
+    "file": "src/abdm/controllers/abdm-hiu-callback.controller.ts",
+    "line": 56,
+    "guards": [],
+    "httpCode": "HttpStatus.ACCEPTED",
+    "headers": [],
+    "interceptors": [],
+    "returnType": "Record<string, unknown>",
+    "params": [
+      {
+        "kind": "Headers",
+        "key": "request-id",
+        "name": "requestId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/v3/hiu/health-information/on-request",
+    "handler": "AbdmHiuCallbackController.handleHealthInfoOnRequestCallback",
+    "file": "src/abdm/controllers/abdm-hiu-callback.controller.ts",
+    "line": 72,
+    "guards": [],
+    "httpCode": "HttpStatus.ACCEPTED",
+    "headers": [],
+    "interceptors": [],
+    "returnType": "Record<string, unknown>",
+    "params": [
+      {
+        "kind": "Headers",
+        "key": "request-id",
+        "name": "requestId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/v3/hiu/data/notification",
+    "handler": "AbdmHiuCallbackController.handleDataPushNotification",
+    "file": "src/abdm/controllers/abdm-hiu-callback.controller.ts",
+    "line": 88,
+    "guards": [],
+    "httpCode": "HttpStatus.ACCEPTED",
+    "headers": [],
+    "interceptors": [],
+    "returnType": "Promise<Record<string, unknown>>",
+    "params": [
+      {
+        "kind": "Headers",
+        "key": "request-id",
+        "name": "requestId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "{\n      transactionId: string;\n      pageNumber: number;\n      pageCount: number;\n      entries: Array<{\n        content: string;\n        media: string;\n        checksum?: string;\n        careContextReference?: string;\n      }>;\n      keyMaterial?: {\n        cryptoAlg: string;\n        curve: string;\n        dhPublicKey: { keyValue: string };\n        nonce: string;\n      };\n    }"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/",
+    "handler": "AppController.getHello",
+    "file": "src/app.controller.ts",
+    "line": 15,
+    "guards": [],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": "string",
+    "params": []
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "handler": "AppController.getHealth",
+    "file": "src/app.controller.ts",
+    "line": 20,
+    "guards": [],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Res",
+        "key": "",
+        "name": "res",
+        "type": "Response"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/auth/admin-login",
+    "handler": "DevAuthController.adminLogin",
+    "file": "src/auth/dev-auth.controller.ts",
+    "line": 33,
+    "guards": [],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "{ identifier?: string; password?: string }"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/dev/auth/token",
+    "handler": "DevAuthController.getDevToken",
+    "file": "src/auth/dev-auth.controller.ts",
+    "line": 69,
+    "guards": [],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "Request"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/auth/signup",
+    "handler": "MobileAuthController.signup",
+    "file": "src/auth/mobile-auth.controller.ts",
+    "line": 14,
+    "guards": [
+      "TenantRateLimiterGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "MobileSignupDto"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "handler": "MobileAuthController.login",
+    "file": "src/auth/mobile-auth.controller.ts",
+    "line": 15,
+    "guards": [
+      "TenantRateLimiterGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "MobileLoginDto"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/auth/refresh",
+    "handler": "MobileAuthController.refresh",
+    "file": "src/auth/mobile-auth.controller.ts",
+    "line": 16,
+    "guards": [],
+    "httpCode": "200",
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "MobileRotateDto"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/auth/logout",
+    "handler": "MobileAuthController.logout",
+    "file": "src/auth/mobile-auth.controller.ts",
+    "line": 17,
+    "guards": [],
+    "httpCode": "200",
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "MobileRefreshDto"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/auth/profile",
+    "handler": "MobileAuthController.profile",
+    "file": "src/auth/mobile-auth.controller.ts",
+    "line": 18,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "PUT",
+    "path": "/auth/profile",
+    "handler": "MobileAuthController.updateProfile",
+    "file": "src/auth/mobile-auth.controller.ts",
+    "line": 21,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "Record<string, unknown>"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "UpdateMobileProfileDto"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:session_id/turns",
+    "handler": "TurnsController.create",
+    "file": "src/conversations/turns.controller.ts",
+    "line": 30,
+    "guards": [
+      "AuthGuard",
+      "TenantRateLimiterGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [
+      "IdempotencyInterceptor"
+    ],
+    "returnType": "Promise<TurnResponseDto>",
+    "params": [
+      {
+        "kind": "Param",
+        "key": "session_id",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "CreateTurnDto"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/demo/session",
+    "handler": "DevDemoController.createSession",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 32,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/dev/demo/patients",
+    "handler": "DevDemoController.listPatients",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 59,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/dev/demo/patient-selection",
+    "handler": "DevDemoController.listLocalPatients",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 66,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/demo/patient-selection/:id/session",
+    "handler": "DevDemoController.startLocalPatientSession",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 72,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/demo/patients",
+    "handler": "DevDemoController.createPatient",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 100,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "input",
+        "type": "SyntheticPatientInput"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/dev/demo/patients/:id",
+    "handler": "DevDemoController.getPatient",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 109,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/dev/demo/patients/:id",
+    "handler": "DevDemoController.updatePatient",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 115,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "input",
+        "type": "Partial<SyntheticPatientInput>"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/dev/demo/patients/:id",
+    "handler": "DevDemoController.deletePatient",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 121,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/demo/patients/:id/session",
+    "handler": "DevDemoController.startPatientSession",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 128,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/dev/demo/sessions/:sessionId/patient-context",
+    "handler": "DevDemoController.patientContext",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 145,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/demo/feedback",
+    "handler": "DevDemoController.feedback",
+    "file": "src/dev/dev-demo.controller.ts",
+    "line": 173,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "input",
+        "type": "{ syntheticPatientId: string; sessionId: string; responseId?: string; helpful: boolean; reason?: string }"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/escalations",
+    "handler": "EscalationController.list",
+    "file": "src/escalation/escalation.controller.ts",
+    "line": 28,
+    "guards": [
+      "AuthGuard",
+      "ClinicalEscalationAccessGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user: HostIdentity }"
+      },
+      {
+        "kind": "Query",
+        "key": "status",
+        "name": "status",
+        "type": "string"
+      },
+      {
+        "kind": "Query",
+        "key": "tier",
+        "name": "tier",
+        "type": "string"
+      },
+      {
+        "kind": "Query",
+        "key": "ruleId",
+        "name": "ruleId",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/escalations/open-count",
+    "handler": "EscalationController.openCount",
+    "file": "src/escalation/escalation.controller.ts",
+    "line": 29,
+    "guards": [
+      "AuthGuard",
+      "ClinicalEscalationAccessGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user: HostIdentity }"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/escalations/:id",
+    "handler": "EscalationController.get",
+    "file": "src/escalation/escalation.controller.ts",
+    "line": 30,
+    "guards": [
+      "AuthGuard",
+      "ClinicalEscalationAccessGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user: HostIdentity }"
+      },
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/escalations/:id/messages",
+    "handler": "EscalationController.sendClinicianMessage",
+    "file": "src/escalation/escalation.controller.ts",
+    "line": 31,
+    "guards": [
+      "AuthGuard",
+      "ClinicalEscalationAccessGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [
+      "IdempotencyInterceptor"
+    ],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user: HostIdentity; correlationId?: string }"
+      },
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "SendClinicianMessageDto"
+      },
+      {
+        "kind": "Headers",
+        "key": "idempotency-key",
+        "name": "idempotencyKey",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/escalations/:id/end-clinical-chat",
+    "handler": "EscalationController.endClinicalChat",
+    "file": "src/escalation/escalation.controller.ts",
+    "line": 35,
+    "guards": [
+      "AuthGuard",
+      "ClinicalEscalationAccessGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [
+      "IdempotencyInterceptor"
+    ],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user: HostIdentity }"
+      },
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/escalations/:id/review",
+    "handler": "EscalationController.review",
+    "file": "src/escalation/escalation.controller.ts",
+    "line": 39,
+    "guards": [
+      "AuthGuard",
+      "ClinicalEscalationAccessGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user: HostIdentity }"
+      },
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "ReviewClinicalEscalationDto"
+      }
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/escalations/:id/response-review",
+    "handler": "EscalationController.reviewResponse",
+    "file": "src/escalation/escalation.controller.ts",
+    "line": 40,
+    "guards": [
+      "AuthGuard",
+      "ClinicalEscalationAccessGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user: HostIdentity }"
+      },
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "ReviewClinicalResponseDto"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/:sessionId/clinical-review",
+    "handler": "PatientClinicalReviewController.state",
+    "file": "src/escalation/escalation.controller.ts",
+    "line": 48,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user: HostIdentity }"
+      },
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:sessionId/clinical-review/teleconsultation",
+    "handler": "PatientClinicalReviewController.requestTeleconsultation",
+    "file": "src/escalation/escalation.controller.ts",
+    "line": 53,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user: HostIdentity }"
+      },
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/evaluation/rag-quality",
+    "handler": "RagEvaluationController.dashboard",
+    "file": "src/evaluation/rag-evaluation.controller.ts",
+    "line": 9,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/evaluation/dashboard-summary",
+    "handler": "RagEvaluationController.summary",
+    "file": "src/evaluation/rag-evaluation.controller.ts",
+    "line": 10,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/evaluation/rag-quality/run-controlled",
+    "handler": "RagEvaluationController.runControlled",
+    "file": "src/evaluation/rag-evaluation.controller.ts",
+    "line": 11,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/facilities/import/structured",
+    "handler": "FacilityAdminController.importStructured",
+    "file": "src/facilities/facility-admin.controller.ts",
+    "line": 31,
+    "guards": [
+      "AuthGuard",
+      "WorkerRoleGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "input",
+        "type": "any"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/facilities/import/documents/:documentId",
+    "handler": "FacilityAdminController.importDocument",
+    "file": "src/facilities/facility-admin.controller.ts",
+    "line": 35,
+    "guards": [
+      "AuthGuard",
+      "WorkerRoleGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "documentId",
+        "name": "documentId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "meta",
+        "type": "FacilityImportMetadata"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/facilities/import/documents/:documentId/file",
+    "handler": "FacilityAdminController.importSourceFile",
+    "file": "src/facilities/facility-admin.controller.ts",
+    "line": 47,
+    "guards": [
+      "AuthGuard",
+      "WorkerRoleGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [
+      "FileInterceptor('file')"
+    ],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "documentId",
+        "name": "documentId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "meta",
+        "type": "FacilityImportMetadata"
+      },
+      {
+        "kind": "UploadedFile",
+        "key": "",
+        "name": "file",
+        "type": "any"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/facilities",
+    "handler": "FacilityAdminController.list",
+    "file": "src/facilities/facility-admin.controller.ts",
+    "line": 67,
+    "guards": [
+      "AuthGuard",
+      "WorkerRoleGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Query",
+        "key": "",
+        "name": "query",
+        "type": "Record<string, string>"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/patient/facilities",
+    "handler": "PatientFacilityController.list",
+    "file": "src/facilities/patient-facility.controller.ts",
+    "line": 30,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "RequestWithIdentity"
+      },
+      {
+        "kind": "Query",
+        "key": "",
+        "name": "query",
+        "type": "Record<string, string>"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/:sessionId/follow-ups",
+    "handler": "FollowUpController.list",
+    "file": "src/follow-ups/follow-up.controller.ts",
+    "line": 12,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:sessionId/follow-ups/:followUpId/attendance",
+    "handler": "FollowUpController.recordAttendance",
+    "file": "src/follow-ups/follow-up.controller.ts",
+    "line": 18,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "followUpId",
+        "name": "followUpId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "RecordFollowUpAttendanceDto"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/health/liveness",
+    "handler": "HealthDiagnosticsController.getLiveness",
+    "file": "src/health/health-diagnostics.controller.ts",
+    "line": 11,
+    "guards": [],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Res",
+        "key": "",
+        "name": "res",
+        "type": "Response"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/health/readiness",
+    "handler": "HealthDiagnosticsController.getReadiness",
+    "file": "src/health/health-diagnostics.controller.ts",
+    "line": 17,
+    "guards": [],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Res",
+        "key": "",
+        "name": "res",
+        "type": "Response"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/health",
+    "handler": "HealthDiagnosticsController.getRootHealth",
+    "file": "src/health/health-diagnostics.controller.ts",
+    "line": 26,
+    "guards": [],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Res",
+        "key": "",
+        "name": "res",
+        "type": "Response"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/knowledge/documents",
+    "handler": "AdminKnowledgeController.createDocument",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 31,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [
+      "FileInterceptor('file')"
+    ],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "Record<string, any>"
+      },
+      {
+        "kind": "UploadedFile",
+        "key": "",
+        "name": "file",
+        "type": "any"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/knowledge/documents",
+    "handler": "AdminKnowledgeController.listDocuments",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 56,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Query",
+        "key": "domain",
+        "name": "domain",
+        "type": "string"
+      },
+      {
+        "kind": "Query",
+        "key": "status",
+        "name": "status",
+        "type": "KnowledgeStatus"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/knowledge/documents/:id",
+    "handler": "AdminKnowledgeController.getDocument",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 64,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "PATCH",
+    "path": "/admin/knowledge/documents/:id",
+    "handler": "AdminKnowledgeController.updateDocument",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 69,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "Record<string, any>"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/admin/knowledge/documents/:id",
+    "handler": "AdminKnowledgeController.deleteDocument",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 77,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/knowledge/documents/:id/process",
+    "handler": "AdminKnowledgeController.processDocument",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 83,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/knowledge/documents/:id/approve",
+    "handler": "AdminKnowledgeController.approveDocument",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 88,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/knowledge/documents/:id/publish",
+    "handler": "AdminKnowledgeController.publishDocument",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 93,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/knowledge/documents/:id/supersede",
+    "handler": "AdminKnowledgeController.supersedeDocument",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 98,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "newVersionId",
+        "name": "newVersionId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/knowledge/reindex",
+    "handler": "AdminKnowledgeController.reindexAll",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 106,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/knowledge/search",
+    "handler": "AdminKnowledgeController.search",
+    "file": "src/knowledge/controllers/admin-knowledge.controller.ts",
+    "line": 111,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Query",
+        "key": "query",
+        "name": "query",
+        "type": "string"
+      },
+      {
+        "kind": "Query",
+        "key": "domain",
+        "name": "domain",
+        "type": "string"
+      },
+      {
+        "kind": "Query",
+        "key": "language",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "kind": "Query",
+        "key": "limit",
+        "name": "limit",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "any"
+      },
+      {
+        "kind": "Query",
+        "key": "minRelevanceScore",
+        "name": "minRelevanceScore",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/dev/demo/patients/:patientId/medications",
+    "handler": "MedicationController.list",
+    "file": "src/medications/medication.controller.ts",
+    "line": 12,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "patientId",
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/demo/patients/:patientId/medications/:medicationId/confirm",
+    "handler": "MedicationController.confirm",
+    "file": "src/medications/medication.controller.ts",
+    "line": 13,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "patientId",
+        "name": "_patientId",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "medicationId",
+        "name": "medicationId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/dev/demo/patients/:patientId/medications/adherence/events",
+    "handler": "MedicationController.events",
+    "file": "src/medications/medication.controller.ts",
+    "line": 14,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "patientId",
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/demo/patients/:patientId/medications/:medicationId/adherence",
+    "handler": "MedicationController.record",
+    "file": "src/medications/medication.controller.ts",
+    "line": 15,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "patientId",
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "medicationId",
+        "name": "medicationId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "{ scheduledDate: string; scheduleSlot?: string; status: AdherenceStatus; notes?: string }"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/dev/demo/patients/:patientId/medications/:medicationId/adherence/prompt-eligibility/:scheduledDate/:scheduleSlot",
+    "handler": "MedicationController.promptEligibility",
+    "file": "src/medications/medication.controller.ts",
+    "line": 16,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "patientId",
+        "name": "_patientId",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "medicationId",
+        "name": "medicationId",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "scheduledDate",
+        "name": "scheduledDate",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "scheduleSlot",
+        "name": "scheduleSlot",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/mobile/push/devices",
+    "handler": "PushNotificationsController.register",
+    "file": "src/notifications/push-notifications.controller.ts",
+    "line": 19,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": "Promise<{ registered: true }>",
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user?: HostIdentity }"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "{ token?: string }"
+      }
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/mobile/push/devices",
+    "handler": "PushNotificationsController.unregister",
+    "file": "src/notifications/push-notifications.controller.ts",
+    "line": 26,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": "Promise<{ unregistered: true }>",
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "{ user?: HostIdentity }"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/metrics",
+    "handler": "MetricsController.getMetrics",
+    "file": "src/observability/metrics.controller.ts",
+    "line": 8,
+    "guards": [],
+    "httpCode": null,
+    "headers": [
+      "'Content-Type': 'text/plain; version=0.0.4; charset=utf-8'"
+    ],
+    "interceptors": [],
+    "returnType": "string",
+    "params": []
+  },
+  {
+    "method": "GET",
+    "path": "/telemetry/traces",
+    "handler": "TelemetryController.getTraces",
+    "file": "src/observability/telemetry.controller.ts",
+    "line": 9,
+    "guards": [],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": "TurnTraceSummary[]",
+    "params": [
+      {
+        "kind": "Query",
+        "key": "limit",
+        "name": "limit",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/telemetry/cost-summary",
+    "handler": "TelemetryController.getCostSummary",
+    "file": "src/observability/telemetry.controller.ts",
+    "line": 15,
+    "guards": [],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": []
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:session_id/prescription-context",
+    "handler": "PrescriptionSessionContextController.refresh",
+    "file": "src/prescription-context/prescription-session-context.controller.ts",
+    "line": 11,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": "HttpStatus.NO_CONTENT",
+    "headers": [],
+    "interceptors": [],
+    "returnType": "Promise<void>",
+    "params": [
+      {
+        "kind": "Param",
+        "key": "session_id",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "RefreshPrescriptionSessionContextDto"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/demo/patients/:patientId/prescriptions",
+    "handler": "PrescriptionController.upload",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 16,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [
+      "FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } })"
+    ],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "patientId",
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "kind": "UploadedFile",
+        "key": "",
+        "name": "file",
+        "type": "any"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/dev/demo/patients/:patientId/prescriptions",
+    "handler": "PrescriptionController.list",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 16,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "patientId",
+        "name": "patientId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/dev/demo/patients/:patientId/prescriptions/:id/approve",
+    "handler": "PrescriptionController.approve",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 16,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:sessionId/prescriptions",
+    "handler": "PatientPrescriptionController.upload",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 51,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [
+      "FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } })"
+    ],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "UploadedFile",
+        "key": "",
+        "name": "file",
+        "type": "any"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/:sessionId/prescriptions",
+    "handler": "PatientPrescriptionController.list",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 62,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/:sessionId/prescriptions/current",
+    "handler": "PatientPrescriptionController.current",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 67,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/prescriptions",
+    "handler": "PrescriptionVerificationController.list",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 77,
+    "guards": [
+      "AuthGuard",
+      "WorkerVerificationGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Query",
+        "key": "status",
+        "name": "status",
+        "type": "PrescriptionVerificationStatus | undefined"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/prescriptions/:id/source",
+    "handler": "PrescriptionVerificationController.source",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 78,
+    "guards": [
+      "AuthGuard",
+      "WorkerVerificationGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      },
+      {
+        "kind": "Res",
+        "key": "{ passthrough: true }",
+        "name": "response",
+        "type": "Response"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/prescriptions/:id",
+    "handler": "PrescriptionVerificationController.detail",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 79,
+    "guards": [
+      "AuthGuard",
+      "WorkerVerificationGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/prescriptions/:id/verify",
+    "handler": "PrescriptionVerificationController.verify",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 80,
+    "guards": [
+      "AuthGuard",
+      "WorkerVerificationGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "VerifyPrescriptionDto"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/prescriptions/:id/reject",
+    "handler": "PrescriptionVerificationController.reject",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 81,
+    "guards": [
+      "AuthGuard",
+      "WorkerVerificationGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "PrescriptionDecisionDto"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/prescriptions/:id/request-clearer-image",
+    "handler": "PrescriptionVerificationController.requestClearerImage",
+    "file": "src/prescriptions/prescription.controller.ts",
+    "line": 82,
+    "guards": [
+      "AuthGuard",
+      "WorkerVerificationGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "PrescriptionDecisionDto"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:sessionId/reports",
+    "handler": "MedicalReportController.upload",
+    "file": "src/reports/medical-report.controller.ts",
+    "line": 16,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [
+      "'Cache-Control': 'private, no-store'"
+    ],
+    "interceptors": [
+      "FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } })"
+    ],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "UploadedFile",
+        "key": "",
+        "name": "file",
+        "type": "any"
+      },
+      {
+        "kind": "Body",
+        "key": "report_consent",
+        "name": "consent",
+        "type": "string"
+      },
+      {
+        "kind": "Body",
+        "key": "language",
+        "name": "language",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/:sessionId/reports",
+    "handler": "MedicalReportController.list",
+    "file": "src/reports/medical-report.controller.ts",
+    "line": 25,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [
+      "'Cache-Control': 'private, no-store'"
+    ],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/:sessionId/reports/:id",
+    "handler": "MedicalReportController.detail",
+    "file": "src/reports/medical-report.controller.ts",
+    "line": 31,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [
+      "'Cache-Control': 'private, no-store'"
+    ],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/:sessionId/reports/:id/source",
+    "handler": "MedicalReportController.source",
+    "file": "src/reports/medical-report.controller.ts",
+    "line": 37,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      },
+      {
+        "kind": "Res",
+        "key": "{ passthrough: true }",
+        "name": "response",
+        "type": "Response"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:sessionId/reports/:id/confirm-replacement",
+    "handler": "MedicalReportController.confirmReplacement",
+    "file": "src/reports/medical-report.controller.ts",
+    "line": 48,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [
+      "'Cache-Control': 'private, no-store'"
+    ],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "DELETE",
+    "path": "/sessions/:sessionId/reports/:id",
+    "handler": "MedicalReportController.remove",
+    "file": "src/reports/medical-report.controller.ts",
+    "line": 54,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "sessionId",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Param",
+        "key": "id",
+        "name": "id",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/patient/schemes",
+    "handler": "PatientSchemeController.list",
+    "file": "src/schemes/patient-scheme.controller.ts",
+    "line": 31,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "RequestWithIdentity"
+      },
+      {
+        "kind": "Query",
+        "key": "query",
+        "name": "query",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/patient/schemes/:schemeId/eligibility",
+    "handler": "PatientSchemeController.eligibility",
+    "file": "src/schemes/patient-scheme.controller.ts",
+    "line": 50,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "request",
+        "type": "RequestWithIdentity"
+      },
+      {
+        "kind": "Param",
+        "key": "schemeId",
+        "name": "schemeId",
+        "type": "string"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/schemes",
+    "handler": "SchemeAdminController.list",
+    "file": "src/schemes/scheme-admin.controller.ts",
+    "line": 8,
+    "guards": [
+      "AuthGuard",
+      "WorkerRoleGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Query",
+        "key": "",
+        "name": "query",
+        "type": "Record<string, string>"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/admin/schemes",
+    "handler": "SchemeAdminController.upsert",
+    "file": "src/schemes/scheme-admin.controller.ts",
+    "line": 9,
+    "guards": [
+      "AuthGuard",
+      "WorkerRoleGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "input",
+        "type": "SchemeInput"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/admin/schemes/:schemeId/eligibility",
+    "handler": "SchemeAdminController.eligibility",
+    "file": "src/schemes/scheme-admin.controller.ts",
+    "line": 10,
+    "guards": [
+      "AuthGuard",
+      "WorkerRoleGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "schemeId",
+        "name": "schemeId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "any"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sessions",
+    "handler": "SessionsController.create",
+    "file": "src/sessions/sessions.controller.ts",
+    "line": 27,
+    "guards": [
+      "AuthGuard",
+      "TenantRateLimiterGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [
+      "IdempotencyInterceptor"
+    ],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "dto",
+        "type": "CreateSessionDto"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/:session_id/close",
+    "handler": "SessionsController.close",
+    "file": "src/sessions/sessions.controller.ts",
+    "line": 58,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": "HttpStatus.NO_CONTENT",
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Param",
+        "key": "session_id",
+        "name": "sessionId",
+        "type": "string"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/voice/stt",
+    "handler": "VoiceController.stt",
+    "file": "src/voice/voice.controller.ts",
+    "line": 22,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [
+      "FileInterceptor('audio', { limits: { fileSize: 10 * 1024 * 1024 } })"
+    ],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "UploadedFile",
+        "key": "",
+        "name": "audio",
+        "type": "{ buffer: Buffer; mimetype: string } | undefined"
+      },
+      {
+        "kind": "Body",
+        "key": "language_code",
+        "name": "languageCode",
+        "type": "string | undefined"
+      },
+      {
+        "kind": "Body",
+        "key": "provider",
+        "name": "requestedProviderValue",
+        "type": "string | undefined"
+      },
+      {
+        "kind": "Body",
+        "key": "duration_ms",
+        "name": "durationValue",
+        "type": "string | undefined"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/voice/tts",
+    "handler": "VoiceController.tts",
+    "file": "src/voice/voice.controller.ts",
+    "line": 83,
+    "guards": [
+      "AuthGuard"
+    ],
+    "httpCode": null,
+    "headers": [],
+    "interceptors": [],
+    "returnType": null,
+    "params": [
+      {
+        "kind": "Body",
+        "key": "",
+        "name": "body",
+        "type": "VoiceTtsDto"
+      },
+      {
+        "kind": "Req",
+        "key": "",
+        "name": "req",
+        "type": "Record<string, unknown>"
+      },
+      {
+        "kind": "Res",
+        "key": "",
+        "name": "res",
+        "type": "Response"
+      }
+    ]
+  }
+]

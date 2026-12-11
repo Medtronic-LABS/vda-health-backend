@@ -1,0 +1,58 @@
+{
+  "scenario": "schemes",
+  "today": "2026-12-07",
+  "step": "admin-national-with-state",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/schemes",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "schemeId": "X1",
+      "name": "Parity National Scheme",
+      "description": "Test scheme",
+      "geographyScope": "NATIONAL",
+      "eligibilityCriteria": "All citizens",
+      "benefitsDescription": "Free care",
+      "coverageInformation": "Up to 5 lakh",
+      "requiredDocuments": [
+        "Aadhaar",
+        "Ration card"
+      ],
+      "applicationProcess": "Visit hospital",
+      "officialUrl": "https://example.org/national",
+      "helpline": "14555",
+      "sourceDocumentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+      "sourceVersion": "2022",
+      "active": true,
+      "state": "Haryana"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-06f052c6-d7dc-407c-b07e-c6ba7495f11c",
+        "detail": {
+          "message": "A national scheme must not have a state.",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

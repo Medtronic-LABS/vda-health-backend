@@ -1,0 +1,47 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-g-complications",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-g-complications"
+    },
+    "params": null,
+    "json": {
+      "input_text": "What are some of the complications of diabetes and hypertension?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 40,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Sorry, I do not have enough information to answer this yet. Please contact the ASHA worker in your area or your nearest health centre.",
+        "en": "Sorry, I do not have enough information to answer this yet. Please contact the ASHA worker in your area or your nearest health centre.",
+        "patient_text": "Sorry, I do not have enough information to answer this yet. Please contact the ASHA worker in your area or your nearest health centre.",
+        "spoken_summary": "Sorry, I do not have enough information to answer this yet. Please contact the ASHA worker in your area or your nearest health centre."
+      },
+      "correlation_id": "vda-343a46c7-b8f1-4424-baf6-2563f2bdf1b1",
+      "safety_status": "SAFE",
+      "intent": "ASHA_EDUCATION",
+      "selected_agent": "asha-education",
+      "latency": 41,
+      "created_at": "2026-12-07T12:00:04.532Z"
+    }
+  },
+  "error": null
+}

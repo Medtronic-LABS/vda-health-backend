@@ -1,0 +1,67 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "verify",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/prescriptions/109f2e52-ad43-4824-8b51-63a12c7b3dd4/verify",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": {
+      "medications": [
+        {
+          "medicationName": "Metformin",
+          "strength": "500 mg",
+          "frequency": "BD",
+          "timing": "after food"
+        }
+      ],
+      "investigations": [
+        {
+          "rawName": "HbA1c",
+          "reason": "follow-up"
+        }
+      ],
+      "note": "parity verify"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "id": "109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+      "prescriptionId": "e9409f72-b5aa-4c8b-ad2c-84d396af67a4",
+      "sessionId": "00cb9b3b-048c-4fd6-b802-5badc80431e4",
+      "filename": "hba1c-photo.png",
+      "medications": [
+        {
+          "medicationName": "Metformin",
+          "strength": "500 mg",
+          "frequency": "BD",
+          "timing": "after food",
+          "confidence": "WORKER_VERIFIED"
+        }
+      ],
+      "investigations": [
+        {
+          "rawName": "HbA1c",
+          "reason": "follow-up",
+          "confidence": "WORKER_VERIFIED"
+        }
+      ],
+      "extractionStatus": "REVIEW_REQUIRED",
+      "verificationStatus": "VERIFIED",
+      "activePlan": true,
+      "planRevision": 1,
+      "supersedesPrescriptionId": null,
+      "createdAt": "2026-12-07T11:54:21.719Z",
+      "updatedAt": "2026-12-07T11:54:21.930Z"
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,42 @@
+{
+  "scenario": "patient_auth",
+  "today": "2026-12-07",
+  "step": "login-wrong-pin-3",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "phone": "9800000001",
+      "pin": "9999"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 401,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-dd2aa880-241e-4236-ba4b-01f741cf2513",
+        "detail": {
+          "message": "Invalid mobile number or PIN.",
+          "error": "Unauthorized",
+          "statusCode": 401
+        }
+      }
+    }
+  },
+  "error": null
+}

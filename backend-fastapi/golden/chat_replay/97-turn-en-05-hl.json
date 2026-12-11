@@ -1,0 +1,60 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-05-hl",
+  "tags": [
+    "ai"
+  ],
+  "note": "scheme",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-05-hl"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 14,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Government schemes are available only for eligible people. You must check if you qualify.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "sections": [
+          {
+            "title": "Available Schemes",
+            "bullets": [
+              "Parity National Scheme is open to eligible citizens nationwide.",
+              "Parity Haryana Scheme is available for eligible Haryana residents.",
+              "Visit an Arogya Mitra at an approved hospital to check your eligibility."
+            ]
+          }
+        ],
+        "cards": [],
+        "actions": [],
+        "patient_text": "Government schemes are available only for eligible people. You must check if you qualify.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\nAvailable Schemes\n• Parity National Scheme is open to eligible citizens nationwide.\n• Parity Haryana Scheme is available for eligible Haryana residents.\n• Visit an Arogya Mitra at an approved hospital to check your eligibility.",
+        "en": "Government schemes are available only for eligible people. You must check if you qualify.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\nAvailable Schemes\n• Parity National Scheme is open to eligible citizens nationwide.\n• Parity Haryana Scheme is available for eligible Haryana residents.\n• Visit an Arogya Mitra at an approved hospital to check your eligibility.",
+        "provenance": "KNOWLEDGE",
+        "spoken_summary": "Government schemes are available only for eligible people. You must check if you qualify. You can change the language to Hindi in your Profile to get answers in Hindi. Parity National Scheme is open to eligible citizens nationwide. Parity Haryana Scheme is available for eligible Haryana residents. Visit an Arogya Mitra at an approved hospital to check your eligibility."
+      },
+      "correlation_id": "vda-47347f41-eece-48ac-93d2-cf65d1d49b4c",
+      "safety_status": "SAFE",
+      "intent": "GOVERNMENT_SCHEME_QUERY",
+      "selected_agent": "scheme-agent",
+      "latency": 6988,
+      "created_at": "2026-12-07T11:58:46.509Z"
+    }
+  },
+  "error": null
+}

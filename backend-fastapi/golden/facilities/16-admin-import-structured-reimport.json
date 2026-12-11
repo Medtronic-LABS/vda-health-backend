@@ -1,0 +1,51 @@
+{
+  "scenario": "facilities",
+  "today": "2026-12-07",
+  "step": "admin-import-structured-reimport",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/facilities/import/structured",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "state": "Haryana",
+      "scheme": "PMJAY",
+      "source": "parity-test",
+      "sourceVersion": "2",
+      "rows": [
+        {
+          "hospitalCode": "HOSP99PARITY1",
+          "hospitalName": "Parity Test CHC Renamed",
+          "district": "Faridabad"
+        }
+      ]
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-cb53ebfc-e633-4c04-8a35-78478f38f480",
+        "detail": {
+          "message": "FACILITY_CODE_CONFLICT:HOSP99PARITY1",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

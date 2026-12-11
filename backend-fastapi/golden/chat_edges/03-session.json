@@ -1,0 +1,40 @@
+{
+  "scenario": "chat_edges",
+  "today": "2026-12-07",
+  "step": "session",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions",
+    "auth": "{tok}",
+    "headers": {
+      "Idempotency-Key": "parity-edge-s1"
+    },
+    "params": null,
+    "json": {
+      "speaker": "self",
+      "locale_hint": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "0e7c11f8-22db-434e-95d5-a44dfce61f3d",
+      "subject_abha_ref": "mobile-user:530fbf98-6858-4ee0-969b-c12a99b22216",
+      "speaker": "self",
+      "context_loaded": true,
+      "context_completeness": "COMPLETE",
+      "expires_at": "2026-12-07T15:54:37.478Z",
+      "capabilities": {
+        "voice": true,
+        "text": true,
+        "streaming": false
+      }
+    }
+  },
+  "error": null
+}

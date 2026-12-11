@@ -1,0 +1,41 @@
+{
+  "scenario": "sessions",
+  "today": "2026-12-07",
+  "step": "create-session-no-idempotency-key",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions",
+    "auth": "{tok_b}",
+    "headers": {},
+    "params": null,
+    "json": {
+      "speaker": "self"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-d779ca5a-3809-46ed-ae89-8ce0c6849923",
+        "detail": {
+          "message": "INVALID_REQUEST",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,141 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "search-low-threshold-3",
+  "tags": [
+    "rag"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/knowledge/search",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "query": "staffing norms for a sub health centre",
+      "minRelevanceScore": "0.1",
+      "limit": "5"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "matchedChunks": [
+        {
+          "chunkId": "e255638b-0026-49e4-a8cc-4645a20e7e8c",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "While planning for human resource, it is important to prioritize in-house hiring of such staff which is required\nfor rendering clinical services (eg Specialists, GDMOs, Nurses, Technicians, etc) rather than those whose\nservices can be outsourced like Security guard, data entry operators and other group-IV employees. The IPHS\nnorms should be looked as standardised norms for achieving Essential services and should aspire to achieve\ndesirable norms. The norms permit any addition of human resources based on the criteria given under the\nIPHS guidelines. Apart from this, since health is a dynamic subject, various programmes and schemes when\nimplemented keep on adding human resources. When such programmes/schemes are integrated at the\npublic health facilities, addition of staff shall also be based on the principles & norms defined under IPHS.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.6286,
+          "distance": 0.3714,
+          "metadata": {
+            "chunkIndex": 138,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "6de3ef66-df36-4803-9904-9239514c6ef5",
+          "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - CHC Guidelines",
+          "content": "While IPHS norms for human resources for health at various levels of facilities is a good starting point to\nidentify positions and vacancies, the actual number to be deployed at a particular facility will depend upon\ncertain performance parameters for nurses, including nurse to patient ratio differential in terms of level\nof care provided. For allied health professionals, the parameters are based on the amount of work done\nper shift. Care should be taken that the human resource for health should not be below an agreed critical\nnumber. Details are placed at Annexure 6. It should also be noted that transfer/deputation of staff in less than three years to other service areas/\nfacilities should be avoided. If there is a need for additional staff, it should be based on the service area\nperformance against agreed targets and standards. Staffing requirements (especially for nursing and allied\nhealth professionals) should also include arrangements to cover for leave and holidays.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.6202,
+          "distance": 0.3798,
+          "metadata": {
+            "chunkIndex": 92,
+            "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+            "documentTitle": "IPHS 2022 - CHC Guidelines"
+          }
+        },
+        {
+          "chunkId": "5fd84bae-39ea-43ab-b9d7-51bead7d987f",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "This should be factored in when developing performance indicators for staff,\nduring staff appraisals and when assessing work load of the unit (for example, when requesting for\nadditional staff )\nFinancial and non-financial incentives such as additional weightage for further education ( specialist post-\ngraduation training and continued professional development), preferential access to quality education for\nchildren and job opportunities for spouses, staff accommodation or house rent allowance, insurance cover\nand other benefits will greatly facilitate the achievement of IPHS and retention of human resources for\nhealth in public health system. Annual performance appraisals based on ToRs developed for each category\nof staff should be done. Regular health check-up of all categories of staff should be done. The Human Resources for Health for health and general principles for identifying the number of health\nworkforce under each category recommended for District Hospitals and Sub District Hospitals is described\nunder five broad categories. Some of the key responsibilities and number required of certain. staff is\ndescribed here.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.6023,
+          "distance": 0.3977,
+          "metadata": {
+            "chunkIndex": 145,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "da9d58d4-0e86-4d8d-aede-4f0850d77085",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "Such staff have\nalready been considered while calculating the number and type of human resource for health required. It is pertinent to note here that to ensure delivery of assured comprehensive services, an integrated and\nrational deployment plan should be adhered to. Isolation and verticality of programmes should be avoided\nat all levels. Whenever an administrative post is considered for a doctor/nurse sanctioned to provide a clinical service,\nthe following principles should apply:\ny \tDedicated time should be set aside and allotted for staff to provide their programme manager/\nadministrative function – in addition to their clinical duties (example one day/week or 2 hours/day\nfor program activities).",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.5963,
+          "distance": 0.4037,
+          "metadata": {
+            "chunkIndex": 144,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "51da9026-262b-4c2a-84fe-401970877c09",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "performance appraisal, target setting and monitoring, social audit, displaying citizens’ charter); patient\ncentric services (patient feedback, reducing out-of-pocket expenditure, improving the patient experience,\ngrievance redressal); compliance with statutory norms (acts and regulations) and ensuring robust clinical\ngovernance (adherence with SoPs and standard treatment guidelines, adverse incident reporting, near miss\nreporting, clinical audits and MDSR/CDR). Some aspects of governance mechanisms in the public health facilities are described below:\n7.7.3.1. RKS/HMC\nThese are health facility-based committees (at PHC, CHC, SDH and DH level) that have been created to hold\nhospital management and administration accountable for ensuring access to equitable and high-quality\nservices without financial hardship to service users and to enable community oversight in the functioning\nof health facilities. The RKS should be constituted according to national guidance. It should play an active role in the supervision\nof provision of quality services and improving the patient experience through regular meetings and follow-\nup.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.585,
+          "distance": 0.415,
+          "metadata": {
+            "chunkIndex": 197,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        },
+        {
+          "title": "IPHS 2022 - CHC Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        }
+      ],
+      "formattedKnowledgePrompt": "[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nWhile planning for human resource, it is important to prioritize in-house hiring of such staff which is required\nfor rendering clinical services (eg Specialists, GDMOs, Nurses, Technicians, etc) rather than those whose\nservices can be outsourced like Security guard, data entry operators and other group-IV employees. The IPHS\nnorms should be looked as standardised norms for achieving Essential services and should aspire to achieve\ndesirable norms. The norms permit any addition of human resources based on the criteria given under the\nIPHS guidelines. Apart from this, since health is a dynamic subject, various programmes and schemes when\nimplemented keep on adding human resources. When such programmes/schemes are integrated at the\npublic health facilities, addition of staff shall also be based on the principles & norms defined under IPHS.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - CHC Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nWhile IPHS norms for human resources for health at various levels of facilities is a good starting point to\nidentify positions and vacancies, the actual number to be deployed at a particular facility will depend upon\ncertain performance parameters for nurses, including nurse to patient ratio differential in terms of level\nof care provided. For allied health professionals, the parameters are based on the amount of work done\nper shift. Care should be taken that the human resource for health should not be below an agreed critical\nnumber. Details are placed at Annexure 6. It should also be noted that transfer/deputation of staff in less than three years to other service areas/\nfacilities should be avoided. If there is a need for additional staff, it should be based on the service area\nperformance against agreed targets and standards. Staffing requirements (especially for nursing and allied\nhealth professionals) should also include arrangements to cover for leave and holidays.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nThis should be factored in when developing performance indicators for staff,\nduring staff appraisals and when assessing work load of the unit (for example, when requesting for\nadditional staff )\nFinancial and non-financial incentives such as additional weightage for further education ( specialist post-\ngraduation training and continued professional development), preferential access to quality education for\nchildren and job opportunities for spouses, staff accommodation or house rent allowance, insurance cover\nand other benefits will greatly facilitate the achievement of IPHS and retention of human resources for\nhealth in public health system. Annual performance appraisals based on ToRs developed for each category\nof staff should be done. Regular health check-up of all categories of staff should be done. The Human Resources for Health for health and general principles for identifying the number of health\nworkforce under each category recommended for District Hospitals and Sub District Hospitals is described\nunder five broad categories. Some of the key responsibilities and number required of certain. staff is\ndescribed here.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nSuch staff have\nalready been considered while calculating the number and type of human resource for health required. It is pertinent to note here that to ensure delivery of assured comprehensive services, an integrated and\nrational deployment plan should be adhered to. Isolation and verticality of programmes should be avoided\nat all levels. Whenever an administrative post is considered for a doctor/nurse sanctioned to provide a clinical service,\nthe following principles should apply:\ny \tDedicated time should be set aside and allotted for staff to provide their programme manager/\nadministrative function – in addition to their clinical duties (example one day/week or 2 hours/day\nfor program activities).\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nperformance appraisal, target setting and monitoring, social audit, displaying citizens’ charter); patient\ncentric services (patient feedback, reducing out-of-pocket expenditure, improving the patient experience,\ngrievance redressal); compliance with statutory norms (acts and regulations) and ensuring robust clinical\ngovernance (adherence with SoPs and standard treatment guidelines, adverse incident reporting, near miss\nreporting, clinical audits and MDSR/CDR). Some aspects of governance mechanisms in the public health facilities are described below:\n7.7.3.1. RKS/HMC\nThese are health facility-based committees (at PHC, CHC, SDH and DH level) that have been created to hold\nhospital management and administration accountable for ensuring access to equitable and high-quality\nservices without financial hardship to service users and to enable community oversight in the functioning\nof health facilities. The RKS should be constituted according to national guidance. It should play an active role in the supervision\nof provision of quality services and improving the patient experience through regular meetings and follow-\nup.\n[/KNOWLEDGE SOURCE]",
+      "retrievedCount": 5,
+      "intent": "GENERAL_HEALTH_QUERY",
+      "providerType": "postgres_pgvector",
+      "latencyMs": 7
+    }
+  },
+  "error": null
+}

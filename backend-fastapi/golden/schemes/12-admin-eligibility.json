@@ -1,0 +1,50 @@
+{
+  "scenario": "schemes",
+  "today": "2026-12-07",
+  "step": "admin-eligibility",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/schemes/PARITY-NATIONAL/eligibility",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "status": "ELIGIBILITY_CHECK_REQUIRED",
+      "scheme": {
+        "id": "386c3256-4b2d-47b4-a560-8ebe554f572f",
+        "tenantId": "00000000-0000-0000-0000-000000000000",
+        "schemeId": "PARITY-NATIONAL",
+        "name": "Parity National Scheme",
+        "description": "Test scheme",
+        "geographyScope": "NATIONAL",
+        "state": null,
+        "eligibilityCriteria": "All citizens",
+        "benefitsDescription": "Free care",
+        "coverageInformation": "Up to 5 lakh",
+        "requiredDocuments": [
+          "Aadhaar",
+          "Ration card"
+        ],
+        "applicationProcess": "Visit hospital",
+        "officialUrl": "https://example.org/national",
+        "helpline": "1800",
+        "sourceDocumentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+        "sourceVersion": "2022",
+        "active": true,
+        "createdAt": "2026-12-07T11:54:17.380Z",
+        "updatedAt": "2026-12-07T11:54:17.465Z"
+      },
+      "message": "Eligibility has not been verified. Please use the official route or assistance described by the source."
+    }
+  },
+  "error": null
+}

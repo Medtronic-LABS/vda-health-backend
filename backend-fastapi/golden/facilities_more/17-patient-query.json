@@ -1,0 +1,454 @@
+{
+  "scenario": "facilities_more",
+  "today": "2026-12-07",
+  "step": "patient-query",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/patient/facilities",
+    "auth": "{tok}",
+    "headers": {},
+    "params": {
+      "query": "Parity"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "scope": {
+        "state": "Haryana",
+        "district": "Faridabad",
+        "matchType": "AREA"
+      },
+      "facilities": [
+        {
+          "id": "HOSP6P121285",
+          "name": "AASTHA EYE CENTRE",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "5-R/5,NIT,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9811605066",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P03717",
+          "name": "AL FALAH SCHOOL OF MEDICAL SCIENCES AND RESEARCH CENTER",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "AL FALAH UNIVERSITY CAMPUS ,FATEHPUR TAGA ROAD",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9968261616",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P147601",
+          "name": "Amrita Institute of Medical Sciences and Research Centre",
+          "facilityType": "Medical College Hospital",
+          "ownership": "PRIVATE",
+          "address": "Amrita Hospital,Sector-88",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9213183001",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P03654",
+          "name": "Apurva Nursing Home",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "2N/74, B.P. NIT",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9810057675",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P01772",
+          "name": "Arsh Hospital",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "opp era redwood residency, tigaon road sector 78 faridabad",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9311545199",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6G02631",
+          "name": "B K Civil Hospital",
+          "facilityType": "Hospital",
+          "ownership": "GOVERNMENT",
+          "address": "B.k Chowk,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9899692259",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P26107980",
+          "name": "BATRA HEART AND MULTISPECIALITY HOSPITAL ( A UNIT OF WONDER HOSPITAL PRIVATE LIMITED)",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "Health Site, Spring Field Colony, Sector-31, Faridabad-121003, Haryana,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9818283123",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P04071",
+          "name": "Centre for Sight",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "Plot No. 1 Huda Market No.1 Beside Hanuman Mandir ,Sector 16A Near Old Faridabad Metro Station Faridabad",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9958422442",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6G03414",
+          "name": "CHC KHERI KALAN",
+          "facilityType": "Hospital",
+          "ownership": "GOVERNMENT",
+          "address": "VPO. KHERI KALAN ,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "8814094202",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "CHC",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6G179009",
+          "name": "chc tigaon",
+          "facilityType": "Hospital",
+          "ownership": "GOVERNMENT",
+          "address": "village tigaon chc tigaon,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "8130106018",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "CHC",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6G178989",
+          "name": "Community Health Center, Kurali",
+          "facilityType": "Hospital",
+          "ownership": "GOVERNMENT",
+          "address": "Vill Kurali Teh Ballabgarh Distt Faridabad,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9953515333",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "CHC",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6G178577",
+          "name": "Community Health Centre Pali",
+          "facilityType": "Hospital",
+          "ownership": "GOVERNMENT",
+          "address": "Village - Pali ,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "7015531843",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "CHC",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P88062",
+          "name": "Doctor Today Multispecialty hospital",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "5C 2BP RAILWAY ROAD NIT ,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "8826898788",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P25128318",
+          "name": "DR Suraj Prakash Arogya Kendra",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "Site No-2 Sector-8 ,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9811065081",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P119714",
+          "name": "DRISHTI EYE CENTRE",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "20-21 F FRUIT GARDEN, GREEN BAJAJ AUTOMOBILE SHOWROOM NIT 5 FBD",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9810258228",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6G03756",
+          "name": "ESI HOSPITAL SECTOR 8 FARIDABAD",
+          "facilityType": "Hospital",
+          "ownership": "GOVERNMENT",
+          "address": "ESI HOSPITAL SECTOR 8 FARIDABAD",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "8168109296",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6G03413",
+          "name": "FRU1",
+          "facilityType": "Hospital",
+          "ownership": "GOVERNMENT",
+          "address": "fru-1, sec-30,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9810931369",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6G03438",
+          "name": "FRU2",
+          "facilityType": "Hospital",
+          "ownership": "GOVERNMENT",
+          "address": "FRU-2,SEC-3,FARIDABAD,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9711447527",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P25139220",
+          "name": "gandhi eye centre",
+          "facilityType": "Daycare Centre",
+          "ownership": "PRIVATE",
+          "address": "sco 118,sector-10",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9818219196",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P02045",
+          "name": "Goyal Hospital",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "sITE nO 2,OPPOSITE HANUMAN MANDIR SECTOR-8",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9416068690",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        }
+      ],
+      "notice": "Facilities are matched to your registered area. Current services and availability must be confirmed with the facility."
+    }
+  },
+  "error": null
+}

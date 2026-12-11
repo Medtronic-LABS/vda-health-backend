@@ -1,0 +1,45 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "update-patient",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/dev/demo/patients/60baf6d7-a0d6-4ef5-801d-9ca84a5cf1b6",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "age": 53
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "id": "60baf6d7-a0d6-4ef5-801d-9ca84a5cf1b6",
+      "tenantId": "00000000-0000-0000-0000-000000000000",
+      "syntheticPatientId": "dev-f563eb22-5e0b-49fd-aa5f-b42384ac2690",
+      "name": "Parity Synthetic",
+      "age": 53,
+      "dateOfBirth": null,
+      "gender": "male",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "city": null,
+      "locality": null,
+      "language": "hi",
+      "timezone": "Asia/Kolkata",
+      "phoneNumber": null,
+      "clinicalProfile": {
+        "bp": "150/95"
+      },
+      "createdAt": "2026-12-07T11:54:15.537Z",
+      "updatedAt": "2026-12-07T11:54:15.574Z"
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,42 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "context-wrong-revision",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/00cb9b3b-048c-4fd6-b802-5badc80431e4/prescription-context",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": {
+      "prescription_id": "109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+      "plan_revision": 99
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-70f2f8fc-441f-461c-83eb-3cc37f99dddf",
+        "detail": {
+          "message": "VERIFIED_PRESCRIPTION_REQUIRED",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

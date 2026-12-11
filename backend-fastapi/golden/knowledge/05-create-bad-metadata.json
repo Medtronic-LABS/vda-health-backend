@@ -1,0 +1,54 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "create-bad-metadata",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/knowledge/documents",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": {
+      "title": "Parity Hypertension Note",
+      "source": "Parity",
+      "version": "1",
+      "language": "en",
+      "domain": "clinical",
+      "category": "general_education",
+      "state": "Haryana",
+      "metadata": "{not json"
+    },
+    "files": {
+      "file": {
+        "filename": "note.txt",
+        "bytes": 219,
+        "content_type": "text/plain"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-c0d5e082-4cc7-4c1f-abc1-0fe785ffbb80",
+        "detail": {
+          "message": "metadata must be valid JSON.",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

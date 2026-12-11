@@ -1,0 +1,35 @@
+{
+  "scenario": "evaluation",
+  "today": "2026-12-07",
+  "step": "dashboard-summary",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/evaluation/dashboard-summary",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "syntheticPatients": 4,
+      "activeMedications": 2,
+      "prescriptions": 5,
+      "adherenceEvents": 3,
+      "facilities": 49,
+      "knowledgeDocuments": 7,
+      "activeKnowledgeDocuments": 5,
+      "embeddings": 930,
+      "activeSessions": 11,
+      "ragQueries": 40,
+      "safetyEscalations": 62
+    }
+  },
+  "error": null
+}

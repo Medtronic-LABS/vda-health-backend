@@ -1,0 +1,39 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "response-review",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/admin/escalations/33333333-0000-0000-0000-000000000001/response-review",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": {
+      "decision": "CORRECTED",
+      "correctedResponse": "Call 108 now.",
+      "note": "parity"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 500,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INTERNAL_SERVER_ERROR",
+        "message": "A temporary system issue occurred. Please try again later.",
+        "retryable": true,
+        "patient_safe_message": {
+          "en": "A temporary system issue occurred. Please try again later.",
+          "hi": "एक अस्थायी सिस्टम समस्या उत्पन्न हुई। कृपया बाद में पुनः प्रयास करें।"
+        },
+        "correlation_id": "vda-ee40410c-2f07-4f4e-a01c-cf5de51ded19",
+        "detail": {}
+      }
+    }
+  },
+  "error": null
+}

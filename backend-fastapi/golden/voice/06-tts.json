@@ -1,0 +1,33 @@
+{
+  "scenario": "voice",
+  "today": "2026-12-07",
+  "step": "tts",
+  "tags": [
+    "ai",
+    "binary"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/voice/tts",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": {
+      "text": "नमस्ते",
+      "language_code": "hi-IN"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "audio/mpeg",
+    "body": {
+      "__binary__": true,
+      "bytes": 10449,
+      "content_type": "audio/mpeg"
+    }
+  },
+  "error": null
+}

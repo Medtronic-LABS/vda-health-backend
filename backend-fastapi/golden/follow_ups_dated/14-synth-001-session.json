@@ -1,0 +1,29 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "synth-001-session",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients/synth-patient-001/session",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "d158cad8-8c4c-4144-be7b-9972c136b98f",
+      "synthetic_patient_id": "bbb36d80-e274-4135-9d01-08b47033d611",
+      "patient_name": "Vijay Chauhan",
+      "locale": "hi",
+      "development_demo": true
+    }
+  },
+  "error": null
+}

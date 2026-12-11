@@ -1,0 +1,23 @@
+{
+  "scenario": "health",
+  "today": "2026-12-07",
+  "step": "root",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "text/html",
+    "body": "Hello World!"
+  },
+  "error": null
+}

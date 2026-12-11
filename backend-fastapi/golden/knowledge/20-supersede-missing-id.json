@@ -1,0 +1,39 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "supersede-missing-id",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/knowledge/documents/2106a808-cd88-4d9d-b83c-51f26cf3dab9/supersede",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {},
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-373702d9-f4aa-4f54-a82a-5cc823ae8e88",
+        "detail": {
+          "message": "Only approved or published documents can be superseded.",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

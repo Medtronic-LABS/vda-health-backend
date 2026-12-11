@@ -1,0 +1,30 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "feedback-ok",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/feedback",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "syntheticPatientId": "60baf6d7-a0d6-4ef5-801d-9ca84a5cf1b6",
+      "sessionId": "efecc112-a84d-463f-8198-1bc0d9dc694f",
+      "helpful": true,
+      "reason": "parity"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "recorded": true
+    }
+  },
+  "error": null
+}

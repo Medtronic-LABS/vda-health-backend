@@ -1,0 +1,57 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "list-admin-token",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/escalations",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": [
+      {
+        "id": "33333333-0000-0000-0000-000000000001",
+        "tenantId": "00000000-0000-0000-0000-000000000000",
+        "turnId": "33333333-0000-0000-0000-0000000000a1",
+        "sessionId": null,
+        "subjectRefHash": "parity-subject-hash",
+        "correlationId": "parity-correlation-1",
+        "tier": "T1",
+        "clinicalCategory": "CARDIAC",
+        "ruleId": "chest-pain-breathlessness",
+        "ruleVersion": "v1",
+        "language": "hi",
+        "sanitizedInputText": "chest pain and breathlessness",
+        "patientSafeResponse": "Call 108 immediately.",
+        "originalPatientResponse": "Call 108 immediately.",
+        "originalResponseContext": null,
+        "responseReviewDecision": null,
+        "correctedPatientResponse": null,
+        "responseReviewerId": null,
+        "responseReviewedAt": null,
+        "status": "OPEN",
+        "reviewOutcome": null,
+        "reviewerId": null,
+        "reviewerNote": null,
+        "reviewedAt": null,
+        "teleconsultationOfferedAt": null,
+        "teleconsultationRequestedAt": null,
+        "clinicalConversationClosedAt": null,
+        "clinicalConversationClosedBy": null,
+        "reviewHistory": [],
+        "createdAt": "2026-12-07T11:54:12.883Z",
+        "updatedAt": "2026-12-07T11:54:12.883Z"
+      }
+    ]
+  },
+  "error": null
+}

@@ -1,0 +1,25 @@
+{
+  "scenario": "facilities_more",
+  "today": "2026-12-07",
+  "step": "locality",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/facilities",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "locality": "ballab"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": []
+  },
+  "error": null
+}

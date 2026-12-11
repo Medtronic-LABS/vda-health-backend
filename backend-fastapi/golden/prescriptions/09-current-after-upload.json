@@ -1,0 +1,48 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "current-after-upload",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/00cb9b3b-048c-4fd6-b802-5badc80431e4/prescriptions/current",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "activePlan": null,
+      "latestSubmission": {
+        "id": "109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+        "prescriptionId": "e9409f72-b5aa-4c8b-ad2c-84d396af67a4",
+        "filename": "hba1c-photo.png",
+        "extractionStatus": "REVIEW_REQUIRED",
+        "verificationStatus": "UNVERIFIED",
+        "activePlan": false,
+        "planRevision": 1,
+        "patientReviewReason": null,
+        "extractedDetails": {
+          "medications": [],
+          "investigations": [
+            {
+              "name": "HbA1c",
+              "uncertain": false
+            }
+          ]
+        },
+        "createdAt": "2026-12-07T11:54:21.719Z",
+        "updatedAt": "2026-12-07T11:54:21.719Z"
+      }
+    }
+  },
+  "error": null
+}

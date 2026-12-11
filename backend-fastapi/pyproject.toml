@@ -1,0 +1,95 @@
+[project]
+name = "vda-backend-fastapi"
+version = "0.1.0"
+description = "VDA (Sehat Saathi) backend rebuilt in FastAPI with the same API contract as the NestJS backend"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30",
+    "pgvector>=0.3",
+    "alembic>=1.14",
+    "redis>=5.2",
+    "pyjwt>=2.10",
+    "bcrypt>=4.2",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.18",
+    "pypdf>=5.1",
+    "mammoth>=1.8",
+    "firebase-admin>=7.8.0",
+    "httpx>=0.28",
+    "pytesseract>=0.3.13",
+    "pillow>=13.0.0",
+    "pypdfium2>=5.15.2",
+    "onnxruntime==1.26.0",
+    "tokenizers>=0.23.3",
+    "numpy>=2.5.5",
+    "regex>=2026.12.6",
+    "langsmith>=0.16.10",
+]
+
+[dependency-groups]
+# Phase 0 tooling: recording and replaying golden request/response pairs.
+parity = ["httpx>=0.28", "genson>=1.3", "pyyaml>=6.0"]
+
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "pytest-cov>=6.0",
+    "httpx>=0.28",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-regex>=2026.12.6.20261207",
+    "schemathesis>=4.35.3",
+]
+
+[tool.uv]
+default-groups = ["parity", "dev"]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "S", "ASYNC", "SIM", "RUF"]
+ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/core/errors.py" = ["E501"]
+# Patterns copied verbatim from the TS source (one regex per line, as reviewed by the clinical team).
+"app/modules/safety/*.py" = ["E501"]
+"app/integrations/gemini_prompts.py" = ["E501"]
+"app/modules/chat/approved_answers.py" = ["E501"]  # patterns verbatim from the TS source
+"app/modules/chat/orchestrator*.py" = ["E501"]  # patterns and patient texts verbatim from the TS source
+"app/modules/reports/service.py" = ["E501"]
+"app/modules/voice/*.py" = ["E501"]  # provider messages and speech rules verbatim from the TS source  # answerQuestion patterns and patient texts verbatim from the TS source
+"tests/**" = ["S", "N802", "E501"]
+"parity/**" = ["S", "E501"]
+"tools/**" = ["S", "E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app"]
+plugins = []
+
+[[tool.mypy.overrides]]
+module = ["mammoth", "firebase_admin", "firebase_admin.*", "pytesseract", "pypdfium2", "pypdfium2.*", "onnxruntime", "onnxruntime.*", "mammoth.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+# Measure Python subprocesses too (the in-pytest golden replay runs the backend as one) and save data on SIGTERM.
+patch = ["subprocess"]
+sigterm = true

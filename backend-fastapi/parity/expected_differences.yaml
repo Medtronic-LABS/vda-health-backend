@@ -1,0 +1,32 @@
+# Approved differences between the old and new backend. Anything not listed here that differs is a failure.
+#
+# kind: error_code  -> the new backend sends `new_code` (with its patient-safe message and retryable flag) where the
+#                      old one sent a status-derived code. Everything else in the response (status, detail) must match.
+#
+# Also known and accepted, but not tied to a recorded step:
+# - Malformed JSON body: error.detail.message carries the parser's own wording (V8 vs Python), and the old backend
+#   reports correlation_id "unknown". Approved: Aditya, 2026-12-07.
+# kind: float_tolerance -> numbers at JSON paths matching `path_regex` may differ by at most `tolerance`.
+# kind: field_value -> only JSON paths matching `path_regex` may differ; everything else must match.
+#
+# - Uploads over 10 MB: FILE_TOO_LARGE instead of INTERNAL_SERVER_ERROR (status 413 unchanged).
+
+- {scenario: patient_auth, step: signup-duplicate-phone, kind: error_code, old_code: IDEMPOTENCY_CONFLICT, new_code: PHONE_ALREADY_REGISTERED, approved_by: Aditya, date: 2026-12-07}
+- {scenario: patient_auth, step: login-wrong-pin-1, kind: error_code, old_code: TENANT_ACCESS_DENIED, new_code: INVALID_CREDENTIALS, approved_by: Aditya, date: 2026-12-07}
+- {scenario: patient_auth, step: login-wrong-pin-2, kind: error_code, old_code: TENANT_ACCESS_DENIED, new_code: INVALID_CREDENTIALS, approved_by: Aditya, date: 2026-12-07}
+- {scenario: patient_auth, step: login-wrong-pin-3, kind: error_code, old_code: TENANT_ACCESS_DENIED, new_code: INVALID_CREDENTIALS, approved_by: Aditya, date: 2026-12-07}
+- {scenario: patient_auth, step: login-wrong-pin-4, kind: error_code, old_code: TENANT_ACCESS_DENIED, new_code: INVALID_CREDENTIALS, approved_by: Aditya, date: 2026-12-07}
+- {scenario: patient_auth, step: login-wrong-pin-5, kind: error_code, old_code: TENANT_ACCESS_DENIED, new_code: INVALID_CREDENTIALS, approved_by: Aditya, date: 2026-12-07}
+- {scenario: patient_auth, step: login-unknown-phone, kind: error_code, old_code: TENANT_ACCESS_DENIED, new_code: INVALID_CREDENTIALS, approved_by: Aditya, date: 2026-12-07}
+- {scenario: patient_auth, step: login-after-lockout, kind: error_code, old_code: TOO_MANY_REQUESTS, new_code: ACCOUNT_LOCKED, approved_by: Aditya, date: 2026-12-07}
+- {scenario: schemes, step: admin-eligibility-unknown, kind: error_code, old_code: SESSION_NOT_FOUND, new_code: SCHEME_NOT_FOUND, approved_by: Aditya, date: 2026-12-07}
+- {scenario: schemes, step: patient-eligibility-unknown, kind: error_code, old_code: SESSION_NOT_FOUND, new_code: SCHEME_NOT_FOUND, approved_by: Aditya, date: 2026-12-07}
+- {scenario: medications, step: confirm-unknown, kind: error_code, old_code: SESSION_NOT_FOUND, new_code: MEDICATION_NOT_FOUND, approved_by: Aditya, date: 2026-12-07}
+- {scenario: prescriptions, step: detail-unknown, kind: error_code, old_code: SESSION_NOT_FOUND, new_code: PRESCRIPTION_NOT_FOUND, approved_by: Aditya, date: 2026-12-07}
+- {scenario: reports, step: get-unknown, kind: error_code, old_code: SESSION_NOT_FOUND, new_code: REPORT_NOT_FOUND, approved_by: Aditya, date: 2026-12-07}
+- {scenario: reports, step: get-deleted, kind: error_code, old_code: SESSION_NOT_FOUND, new_code: REPORT_NOT_FOUND, approved_by: Aditya, date: 2026-12-07}
+- {scenario: reports, step: upload-photo, kind: field_value, path_regex: '^\$\.facts\.tests\[\d+\]\.source\.confidence$', reason: "OCR engine: Tesseract 5.5.1 + Pillow vs tesseract.js 5.1 + sharp (known-quirks Q20)", approved_by: Aditya, date: 2026-12-08}
+- {scenario: reports, step: list, kind: field_value, path_regex: '^\$\[\d+\]\.facts\.tests\[\d+\]\.source\.confidence$', reason: "OCR engine (known-quirks Q20)", approved_by: Aditya, date: 2026-12-08}
+- {scenario: reports, step: get, kind: field_value, path_regex: '^\$\.facts\.tests\[\d+\]\.source\.confidence$', reason: "OCR engine (known-quirks Q20)", approved_by: Aditya, date: 2026-12-08}
+- {scenario: knowledge, step: update, kind: float_tolerance, path_regex: '^\$\.chunks\[\d+\]\.embedding\.embedding\[\d+\]$', tolerance: 1.0e-6, reason: "float32 rounding: onnxruntime-node 1.14 vs onnxruntime 1.26 (cosine 0.9999999; check 5 bar 0.999)", approved_by: Aditya, date: 2026-12-08}
+- {scenario: knowledge, step: get-superseded, kind: float_tolerance, path_regex: '^\$\.chunks\[\d+\]\.embedding\.embedding\[\d+\]$', tolerance: 1.0e-6, reason: "float32 rounding: onnxruntime-node 1.14 vs onnxruntime 1.26 (cosine 0.9999999; check 5 bar 0.999)", approved_by: Aditya, date: 2026-12-08}

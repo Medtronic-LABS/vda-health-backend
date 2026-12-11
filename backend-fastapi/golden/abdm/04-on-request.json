@@ -1,0 +1,33 @@
+{
+  "scenario": "abdm",
+  "today": "2026-12-07",
+  "step": "on-request",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/api/v3/hiu/health-information/on-request",
+    "auth": null,
+    "headers": {
+      "request-id": "parity-req-4"
+    },
+    "params": null,
+    "json": {
+      "hiRequest": {
+        "transactionId": "parity-tx-1",
+        "sessionStatus": "REQUESTED"
+      }
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 202,
+    "content_type": "application/json",
+    "body": {
+      "status": "ACCEPTED",
+      "requestId": "parity-req-4"
+    }
+  },
+  "error": null
+}

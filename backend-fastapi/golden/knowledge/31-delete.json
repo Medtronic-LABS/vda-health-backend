@@ -1,0 +1,26 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "delete",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/admin/knowledge/documents/0c0caa32-4660-4ffa-a1a4-eb650b1ad59a",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "status": "DELETED",
+      "id": "0c0caa32-4660-4ffa-a1a4-eb650b1ad59a"
+    }
+  },
+  "error": null
+}

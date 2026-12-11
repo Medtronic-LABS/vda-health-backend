@@ -1,0 +1,39 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "get-unknown",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/escalations/00000000-0000-0000-0000-000000000001",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "vda-3eb85ed9-95d3-4342-9a1a-1d9d621df24d",
+        "detail": {
+          "message": "CLINICAL_ESCALATION_NOT_FOUND",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}

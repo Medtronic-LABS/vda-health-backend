@@ -1,0 +1,35 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "patient-context",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/sessions/efecc112-a84d-463f-8198-1bc0d9dc694f/patient-context",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "development_demo": true,
+      "patient": {
+        "name": "Parity Synthetic",
+        "age": 53,
+        "gender": "male",
+        "language": "hi",
+        "dataSource": "synthetic",
+        "conditions": [],
+        "medications": [],
+        "labs": []
+      }
+    }
+  },
+  "error": null
+}

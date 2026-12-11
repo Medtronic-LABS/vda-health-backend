@@ -1,0 +1,25 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "delete-patient",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/dev/demo/patients/60baf6d7-a0d6-4ef5-801d-9ca84a5cf1b6",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "deleted": true
+    }
+  },
+  "error": null
+}

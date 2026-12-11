@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-g-high-on-meds",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-g-high-on-meds"
+    },
+    "params": null,
+    "json": {
+      "input_text": "My BP or sugar is very high despite taking medicines, what shall I do?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 39,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "If your BP or sugar is still high after taking your medicine, please visit your nearest doctor or CHO. They can change your medicine or adjust the dose for your condition. Do not change or stop your medicine, or increase the dose, without a doctor’s advice.",
+        "en": "If your BP or sugar is still high after taking your medicine, please visit your nearest doctor or CHO. They can change your medicine or adjust the dose for your condition. Do not change or stop your medicine, or increase the dose, without a doctor’s advice.",
+        "actions": [
+          {
+            "label": "Find a nearby hospital",
+            "action": "FIND_FACILITY"
+          },
+          {
+            "label": "eSanjeevani",
+            "action": "OPEN_ESANJEEVANI"
+          }
+        ],
+        "patient_text": "If your BP or sugar is still high after taking your medicine, please visit your nearest doctor or CHO. They can change your medicine or adjust the dose for your condition. Do not change or stop your medicine, or increase the dose, without a doctor’s advice.",
+        "spoken_summary": "If your BP or sugar is still high after taking your medicine, please visit your nearest doctor or CHO. They can change your medicine or adjust the dose for your condition. Do not change or stop your medicine, or increase the dose, without a doctor’s advice."
+      },
+      "correlation_id": "vda-d2652db2-7156-4090-b83c-30ba8ebf55cf",
+      "safety_status": "SAFE",
+      "intent": "MEDICATION_QUERY",
+      "selected_agent": "authority-boundary",
+      "latency": 6251,
+      "created_at": "2026-12-07T11:59:58.253Z"
+    }
+  },
+  "error": null
+}

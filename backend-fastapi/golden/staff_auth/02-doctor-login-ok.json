@@ -1,0 +1,35 @@
+{
+  "scenario": "staff_auth",
+  "today": "2026-12-07",
+  "step": "doctor-login-ok",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/auth/admin-login",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "identifier": "Doctor@vdahealth.org",
+      "password": "local-doctor-pass"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "token": "dev-token:medical-officer",
+      "user": {
+        "id": "doctor@vdahealth.org",
+        "role": "MEDICAL_OFFICER",
+        "roleLabel": "Medical Officer (Prescription Reviewer)",
+        "displayName": "Dr. Ananya Sharma (CHO / Medical Officer)",
+        "email": "doctor@vdahealth.org"
+      }
+    }
+  },
+  "error": null
+}

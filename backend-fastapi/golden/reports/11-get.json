@@ -1,0 +1,63 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "get",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports/13399c63-0d5f-41a3-a49a-ba3082948e83",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "id": "13399c63-0d5f-41a3-a49a-ba3082948e83",
+      "filename": "hba1c-photo.png",
+      "mimeType": "image/png",
+      "facts": {
+        "tests": [
+          {
+            "name": "HbA1c",
+            "unit": "%",
+            "value": "6.2",
+            "source": {
+              "bbox": {
+                "x0": 84,
+                "x1": 577,
+                "y0": 139,
+                "y1": 174
+              },
+              "page": 1,
+              "confidence": 89,
+              "rotationDegrees": 0
+            },
+            "evidence": "HbA1c 6.2 % 4.0-5.6 %",
+            "referenceRange": "4.0-5.6 %"
+          }
+        ],
+        "reportDate": null,
+        "reportName": null,
+        "verification": "INDEPENDENT_OCR_V1",
+        "partialReading": false
+      },
+      "reportType": "HBA1C",
+      "explanation": "HbA1c: यह पिछले लगभग 3 महीनों की औसत शुगर का संकेत देती है। रिपोर्ट में 6.2% लिखा है। इस लैब की छपी सीमा 4.0–5.6 % है। आपका नतीजा इससे ज्यादा है।\n\nसीमा से बाहर नतीजों पर डॉक्टर से बात करें। दवा या खुराक डॉक्टर की सलाह के बिना न बदलें। असली रिपोर्ट से मिलाएँ।\n\nकुछ नतीजे छूट सकते हैं।",
+      "extractionStatus": "EXTRACTED",
+      "readingCompleteness": "UNCONFIRMED",
+      "createdAt": "2026-12-07T11:54:34.378Z",
+      "category": "HBA1C",
+      "isCurrent": true,
+      "replacementOf": null
+    }
+  },
+  "error": null
+}

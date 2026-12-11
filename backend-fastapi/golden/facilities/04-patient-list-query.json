@@ -1,0 +1,140 @@
+{
+  "scenario": "facilities",
+  "today": "2026-12-07",
+  "step": "patient-list-query",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/patient/facilities",
+    "auth": "{tok}",
+    "headers": {},
+    "params": {
+      "query": "civil",
+      "limit": "5"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "scope": {
+        "state": "Haryana",
+        "district": "Faridabad",
+        "matchType": "AREA"
+      },
+      "facilities": [
+        {
+          "id": "HOSP6P121285",
+          "name": "AASTHA EYE CENTRE",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "5-R/5,NIT,",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9811605066",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P03717",
+          "name": "AL FALAH SCHOOL OF MEDICAL SCIENCES AND RESEARCH CENTER",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "AL FALAH UNIVERSITY CAMPUS ,FATEHPUR TAGA ROAD",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9968261616",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P147601",
+          "name": "Amrita Institute of Medical Sciences and Research Centre",
+          "facilityType": "Medical College Hospital",
+          "ownership": "PRIVATE",
+          "address": "Amrita Hospital,Sector-88",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9213183001",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P03654",
+          "name": "Apurva Nursing Home",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "2N/74, B.P. NIT",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9810057675",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        },
+        {
+          "id": "HOSP6P01772",
+          "name": "Arsh Hospital",
+          "facilityType": "Hospital",
+          "ownership": "PRIVATE",
+          "address": "opp era redwood residency, tigaon road sector 78 faridabad",
+          "city": "Faridabad",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "contactNumber": "9311545199",
+          "schemes": [
+            "PMJAY"
+          ],
+          "pmjayListed": true,
+          "iphsLevel": "UNKNOWN",
+          "emergencyCapability": "UNKNOWN",
+          "distanceKm": null,
+          "travelTimeMinutes": null,
+          "sourceKind": "NHA_FACILITY_DIRECTORY",
+          "sourceVersion": "1.0.0"
+        }
+      ],
+      "notice": "Facilities are matched to your registered area. Current services and availability must be confirmed with the facility."
+    }
+  },
+  "error": null
+}

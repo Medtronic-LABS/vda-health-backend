@@ -1,0 +1,49 @@
+{
+  "scenario": "voice",
+  "today": "2026-12-07",
+  "step": "stt-silence",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/voice/stt",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": {
+      "language_code": "hi-IN",
+      "duration_ms": "1000"
+    },
+    "files": {
+      "audio": {
+        "filename": "a.wav",
+        "bytes": 44,
+        "content_type": "audio/wav"
+      }
+    }
+  },
+  "response": {
+    "status": 503,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "RATE_LIMITER_UNAVAILABLE",
+        "message": "Rate limiter service is currently unavailable. Please try again later.",
+        "retryable": true,
+        "patient_safe_message": {
+          "en": "Rate limiter service is currently unavailable. Please try again later.",
+          "hi": "दर सीमक सेवा वर्तमान में उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।"
+        },
+        "correlation_id": "vda-fa025316-575e-4e8a-93b8-7ce054c9544c",
+        "detail": {
+          "message": "Voice service is currently unavailable.",
+          "category": "SERVICE_UNAVAILABLE"
+        }
+      }
+    }
+  },
+  "error": null
+}

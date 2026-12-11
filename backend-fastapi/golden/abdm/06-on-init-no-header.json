@@ -1,0 +1,25 @@
+{
+  "scenario": "abdm",
+  "today": "2026-12-07",
+  "step": "on-init-no-header",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/api/v3/hiu/consent/request/on-init",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {},
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 202,
+    "content_type": "application/json",
+    "body": {
+      "status": "ACCEPTED"
+    }
+  },
+  "error": null
+}

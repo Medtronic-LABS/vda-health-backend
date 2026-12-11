@@ -1,0 +1,50 @@
+{
+  "scenario": "patient_auth",
+  "today": "2026-12-07",
+  "step": "signup-invalid-pin",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "fullName": "Parity Patient A",
+      "phone": "9800000002",
+      "pin": "12",
+      "age": 45,
+      "gender": "female",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-754a0606-5f29-4eab-bdb0-963b8d386dd9",
+        "detail": {
+          "message": [
+            "pin must match /^\\d{4}$/ regular expression"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

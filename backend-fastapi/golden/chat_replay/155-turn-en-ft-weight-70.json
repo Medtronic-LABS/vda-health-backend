@@ -1,0 +1,56 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-ft-weight-70",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-ft-weight-70"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Kya mera 70kg vajan jyada hai",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 72,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "There are two ways to check your weight: your waist size and your BMI.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "There are two ways to check your weight: your waist size and your BMI.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• A waist over 90 centimetres in men or 80 centimetres in women raises the risk of disease.\n• A BMI between 18.5 and 22.9 is normal.\n• To know your BMI, tell me your height and weight, for example: height 160 cm, weight 60 kg.",
+        "sections": [
+          {
+            "bullets": [
+              "A waist over 90 centimetres in men or 80 centimetres in women raises the risk of disease.",
+              "A BMI between 18.5 and 22.9 is normal.",
+              "To know your BMI, tell me your height and weight, for example: height 160 cm, weight 60 kg."
+            ]
+          }
+        ],
+        "patient_text": "There are two ways to check your weight: your waist size and your BMI.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• A waist over 90 centimetres in men or 80 centimetres in women raises the risk of disease.\n• A BMI between 18.5 and 22.9 is normal.\n• To know your BMI, tell me your height and weight, for example: height 160 cm, weight 60 kg.",
+        "spoken_summary": "There are two ways to check your weight: your waist size and your BMI. You can change the language to Hindi in your Profile to get answers in Hindi. A waist over 90 centimetres in men or 80 centimetres in women raises the risk of disease. A BMI between 18.5 and 22.9 is normal. To know your BMI, tell me your height and weight, for example: height 160 cm, weight 60 kg."
+      },
+      "correlation_id": "vda-0bb628d0-6347-478b-af3f-05e73dda6848",
+      "safety_status": "SAFE",
+      "intent": "GENERAL_HEALTH_QUERY",
+      "selected_agent": "approved-answer",
+      "latency": 52,
+      "created_at": "2026-12-07T12:01:07.349Z"
+    }
+  },
+  "error": null
+}

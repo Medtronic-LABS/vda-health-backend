@@ -1,0 +1,27 @@
+{
+  "scenario": "medications",
+  "today": "2026-12-07",
+  "step": "eligibility-before",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/patients/11111111-0000-0000-0000-000000000001/medications/22222222-0000-0000-0000-000000000002/adherence/prompt-eligibility/2026-12-04/morning",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "eligible": true,
+      "cooldownMinutes": 240,
+      "reason": "NO_RECENT_SCHEDULE_CONTEXT_CONFIRMATION"
+    }
+  },
+  "error": null
+}

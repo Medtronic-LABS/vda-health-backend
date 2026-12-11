@@ -1,0 +1,43 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "list-derived",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/846dfb41-f539-41d3-a5b1-3cf44bb058b9/follow-ups",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "asOfDate": "2026-12-07",
+      "timezone": "Asia/Kolkata",
+      "followUps": [
+        {
+          "id": "cfu_c2e2647d85cc9ea0e851e8fb",
+          "type": "CLINICAL_REVIEW",
+          "title": "Hypertension follow-up",
+          "dueDate": "2026-12-12",
+          "dateSource": "DERIVED_30_DAY",
+          "condition": "Hypertension",
+          "daysUntil": 5,
+          "status": "UPCOMING",
+          "attendanceStatus": "PENDING",
+          "requiresAttendanceCheck": false
+        }
+      ],
+      "progress": {
+        "completedFollowUpCount": 0
+      }
+    }
+  },
+  "error": null
+}

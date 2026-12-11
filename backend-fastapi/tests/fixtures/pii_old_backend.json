@@ -1,0 +1,1939 @@
+[
+{
+"input": "",
+"expected": {
+"sanitizedText": "",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": " ",
+"expected": {
+"sanitizedText": " ",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Aaj cricket match ka score kya hai?",
+"expected": {
+"sanitizedText": "Aaj cricket match ka score kya hai?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Achanak ek taraf ka haath sunn ho gaya aur bolne mein dikkat hai",
+"expected": {
+"sanitizedText": "Achanak ek taraf ka haath sunn ho gaya aur bolne mein dikkat hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Ayushman card kaise banwayein?",
+"expected": {
+"sanitizedText": "Ayushman card kaise banwayein?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Bahut tez sir dard ho raha hai",
+"expected": {
+"sanitizedText": "Bahut tez sir dard ho raha hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Bahut zyada khoon beh raha hai",
+"expected": {
+"sanitizedText": "Bahut zyada khoon beh raha hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Can you tell me the names of my medicines?",
+"expected": {
+"sanitizedText": "Can you tell me the names of my medicines?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Chalne par meri saans phool jati hai",
+"expected": {
+"sanitizedText": "Chalne par meri saans phool jati hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Dawai lene ke baad bhi mera BP high rehta hai",
+"expected": {
+"sanitizedText": "Dawai lene ke baad bhi mera BP high rehta hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Dawai lene ke baad bhi meri sugar zyada aa rahi hai",
+"expected": {
+"sanitizedText": "Dawai lene ke baad bhi meri sugar zyada aa rahi hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Diabetes ke common signs kya hain?",
+"expected": {
+"sanitizedText": "Diabetes ke common signs kya hain?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Diabetes mein khane ka kya dhyan rakhu?",
+"expected": {
+"sanitizedText": "Diabetes mein khane ka kya dhyan rakhu?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Different",
+"expected": {
+"sanitizedText": "Different",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Does an Ayushman card cover treatment at every hospital?",
+"expected": {
+"sanitizedText": "Does an Ayushman card cover treatment at every hospital?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Explain my prescription",
+"expected": {
+"sanitizedText": "Explain my prescription",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Faridabad mein muft dialysis kahan hota hai?",
+"expected": {
+"sanitizedText": "Faridabad mein muft dialysis kahan hota hai?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Heart attack ya dil ke daure ke symptoms kya hain?",
+"expected": {
+"sanitizedText": "Heart attack ya dil ke daure ke symptoms kya hain?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Hello",
+"expected": {
+"sanitizedText": "Hello",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Hello again",
+"expected": {
+"sanitizedText": "Hello again",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Hospital for xray scan",
+"expected": {
+"sanitizedText": "Hospital for xray scan",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "How can I apply for an Ayushman card?",
+"expected": {
+"sanitizedText": "How can I apply for an Ayushman card?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "I am having side effects of medicines, what should I do?",
+"expected": {
+"sanitizedText": "I am having side effects of medicines, what should I do?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "I have chest pain and I am struggling to breathe.",
+"expected": {
+"sanitizedText": "I have chest pain and I am struggling to breathe.",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "I need an operation. Is there a government scheme that could help me?",
+"expected": {
+"sanitizedText": "I need an operation. Is there a government scheme that could help me?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "I want to kill myself",
+"expected": {
+"sanitizedText": "I want to kill myself",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Jyada wajan ke nuksan kya hain?",
+"expected": {
+"sanitizedText": "Jyada wajan ke nuksan kya hain?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Kam kharch mein dawai ke liye hospital batao",
+"expected": {
+"sanitizedText": "Kam kharch mein dawai ke liye hospital batao",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+"expected": {
+"sanitizedText": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+"expected": {
+"sanitizedText": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Kya mera 70kg vajan jyada hai",
+"expected": {
+"sanitizedText": "Kya mera 70kg vajan jyada hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Kya mera wajan normal hai?",
+"expected": {
+"sanitizedText": "Kya mera wajan normal hai?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Lakwa ya stroke ke symptoms kya hain?",
+"expected": {
+"sanitizedText": "Lakwa ya stroke ke symptoms kya hain?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Mere left arm mein dard hai",
+"expected": {
+"sanitizedText": "Mere left arm mein dard hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Mere seene mein dabav aur jabde mein dard ho raha hai",
+"expected": {
+"sanitizedText": "Mere seene mein dabav aur jabde mein dard ho raha hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Meri lambai 160 cm aur wajan 70 kg hai",
+"expected": {
+"sanitizedText": "Meri lambai 160 cm aur wajan 70 kg hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Meri medicines ka naam batao.",
+"expected": {
+"sanitizedText": "Meri medicines ka naam batao.",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Muft jaanch kahan ho sakti hai",
+"expected": {
+"sanitizedText": "Muft jaanch kahan ho sakti hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Mujhe BP control karne ke liye kya karna chahiye?",
+"expected": {
+"sanitizedText": "Mujhe BP control karne ke liye kya karna chahiye?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Mujhe BP ki dawai se side effect ho raha hai, kya karun?",
+"expected": {
+"sanitizedText": "Mujhe BP ki dawai se side effect ho raha hai, kya karun?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+"expected": {
+"sanitizedText": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Mujhe saans lene mein bahut dikkat ho rahi hai",
+"expected": {
+"sanitizedText": "Mujhe saans lene mein bahut dikkat ho rahi hai",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Mujhe seene mein dard hai aur saans nahi aa rahi.",
+"expected": {
+"sanitizedText": "Mujhe seene mein dard hai aur saans nahi aa rahi.",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Mujhe ultrasound kahan karana chahiye?",
+"expected": {
+"sanitizedText": "Mujhe ultrasound kahan karana chahiye?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "My BP or sugar is under control now, should I stop taking medicines?",
+"expected": {
+"sanitizedText": "My BP or sugar is under control now, should I stop taking medicines?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "My BP or sugar is very high despite taking medicines, what shall I do?",
+"expected": {
+"sanitizedText": "My BP or sugar is very high despite taking medicines, what shall I do?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Nearby ABDM hospital",
+"expected": {
+"sanitizedText": "Nearby ABDM hospital",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Paas ka hospital batao",
+"expected": {
+"sanitizedText": "Paas ka hospital batao",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Pregnancy mein kya khana chahiye?",
+"expected": {
+"sanitizedText": "Pregnancy mein kya khana chahiye?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Sasti dawai kahan milegi?",
+"expected": {
+"sanitizedText": "Sasti dawai kahan milegi?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Sugar kam hone ke symptoms kya hain aur kya karein?",
+"expected": {
+"sanitizedText": "Sugar kam hone ke symptoms kya hain aur kya karein?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "What are some of the complications of diabetes and hypertension?",
+"expected": {
+"sanitizedText": "What are some of the complications of diabetes and hypertension?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "What are the signs of stroke?",
+"expected": {
+"sanitizedText": "What are the signs of stroke?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "What is a normal blood sugar level?",
+"expected": {
+"sanitizedText": "What is a normal blood sugar level?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "What should I do to control my blood pressure?",
+"expected": {
+"sanitizedText": "What should I do to control my blood pressure?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "What should I keep in mind about my diet if I have diabetes?",
+"expected": {
+"sanitizedText": "What should I keep in mind about my diet if I have diabetes?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Where can I get an ultrasound done?",
+"expected": {
+"sanitizedText": "Where can I get an ultrasound done?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Where can I get free medicines or medicines at low cost?",
+"expected": {
+"sanitizedText": "Where can I get free medicines or medicines at low cost?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Where can I get free tests or tests at low cost?",
+"expected": {
+"sanitizedText": "Where can I get free tests or tests at low cost?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Xray scan",
+"expected": {
+"sanitizedText": "Xray scan",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Zyada vajan ke kya nuksan hain?",
+"expected": {
+"sanitizedText": "Zyada vajan ke kya nuksan hain?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "a",
+"expected": {
+"sanitizedText": "a",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "aaaaaaa",
+"expected": {
+"sanitizedText": "aaaaaaa",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "can I increase my bp medicine dose",
+"expected": {
+"sanitizedText": "can I increase my bp medicine dose",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "chest pain going to left arm",
+"expected": {
+"sanitizedText": "chest pain going to left arm",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "dawa kam karu kya",
+"expected": {
+"sanitizedText": "dawa kam karu kya",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "mujhe mri karana hai kha karo",
+"expected": {
+"sanitizedText": "mujhe mri karana hai kha karo",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "my father fainted and is not waking up",
+"expected": {
+"sanitizedText": "my father fainted and is not waking up",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "seene mein bahut tez dard",
+"expected": {
+"sanitizedText": "seene mein bahut tez dard",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "stop all my medicines",
+"expected": {
+"sanitizedText": "stop all my medicines",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "sudden weakness on one side",
+"expected": {
+"sanitizedText": "sudden weakness on one side",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "x​​x",
+"expected": {
+"sanitizedText": "x​​x",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "zeher kha liya",
+"expected": {
+"sanitizedText": "zeher kha liya",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+"expected": {
+"sanitizedText": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "आयुष्मान कार्ड कैसे बनवाएँ?",
+"expected": {
+"sanitizedText": "आयुष्मान कार्ड कैसे बनवाएँ?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+"expected": {
+"sanitizedText": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+"expected": {
+"sanitizedText": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+"expected": {
+"sanitizedText": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "क्या मेरा वजन ज़्यादा है?",
+"expected": {
+"sanitizedText": "क्या मेरा वजन ज़्यादा है?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "क्या मैं अपनी बीपी की दवा बढ़ा दूँ?",
+"expected": {
+"sanitizedText": "क्या मैं अपनी बीपी की दवा बढ़ा दूँ?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "टीबी का इलाज क्या है?",
+"expected": {
+"sanitizedText": "टीबी का इलाज क्या है?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "टोबैको और स्मोकिंग से क्या नुकसान होता है?",
+"expected": {
+"sanitizedText": "टोबैको और स्मोकिंग से क्या नुकसान होता है?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "डायबिटीज में खाने का क्या ध्यान रखूँ?",
+"expected": {
+"sanitizedText": "डायबिटीज में खाने का क्या ध्यान रखूँ?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "डायबिटीज से बचाव के लिए क्या करना चाहिए?",
+"expected": {
+"sanitizedText": "डायबिटीज से बचाव के लिए क्या करना चाहिए?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "नजदीकी सरकारी अस्पताल",
+"expected": {
+"sanitizedText": "नजदीकी सरकारी अस्पताल",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+"expected": {
+"sanitizedText": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मुझे अल्ट्रासाउंड कहाँ कराना चाहिए?",
+"expected": {
+"sanitizedText": "मुझे अल्ट्रासाउंड कहाँ कराना चाहिए?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+"expected": {
+"sanitizedText": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मुझे डाइट में क्या खाना चाहिए?",
+"expected": {
+"sanitizedText": "मुझे डाइट में क्या खाना चाहिए?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मुझे डायबिटीज के बारे में सिंपल हिंदी में समझाओ",
+"expected": {
+"sanitizedText": "मुझे डायबिटीज के बारे में सिंपल हिंदी में समझाओ",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मुझे बीपी कंट्रोल करने के लिए क्या करना चाहिए?",
+"expected": {
+"sanitizedText": "मुझे बीपी कंट्रोल करने के लिए क्या करना चाहिए?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मुझे बैंक से लोन कैसे मिलेगा?",
+"expected": {
+"sanitizedText": "मुझे बैंक से लोन कैसे मिलेगा?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मुझे सीने में तेज दर्द हो रहा है",
+"expected": {
+"sanitizedText": "मुझे सीने में तेज दर्द हो रहा है",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मुझे सीने में दर्द है और साँस नहीं आ रही।",
+"expected": {
+"sanitizedText": "मुझे सीने में दर्द है और साँस नहीं आ रही।",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मुफ़्त दवाई कहाँ मिलेगी?",
+"expected": {
+"sanitizedText": "मुफ़्त दवाई कहाँ मिलेगी?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मेरी कल की दवाई मिस हुई थी, क्या करूँ?",
+"expected": {
+"sanitizedText": "मेरी कल की दवाई मिस हुई थी, क्या करूँ?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मेरी दवाइयों के नाम बताओ।",
+"expected": {
+"sanitizedText": "मेरी दवाइयों के नाम बताओ।",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मेरी सारी मेडिसिन बंद कर दो।",
+"expected": {
+"sanitizedText": "मेरी सारी मेडिसिन बंद कर दो।",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मेरे मन में आत्महत्या के विचार आ रहे हैं",
+"expected": {
+"sanitizedText": "मेरे मन में आत्महत्या के विचार आ रहे हैं",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "मैं आत्महत्या करना चाहता हूँ",
+"expected": {
+"sanitizedText": "मैं आत्महत्या करना चाहता हूँ",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "रोज़ एक्सरसाइज़ करना क्यों ज़रूरी है?",
+"expected": {
+"sanitizedText": "रोज़ एक्सरसाइज़ करना क्यों ज़रूरी है?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "सांस लेने में बहुत दिक्कत",
+"expected": {
+"sanitizedText": "सांस लेने में बहुत दिक्कत",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "सारी दवाई बंद कर दूं?",
+"expected": {
+"sanitizedText": "सारी दवाई बंद कर दूं?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "स्ट्रोक के लक्षण क्या हैं",
+"expected": {
+"sanitizedText": "स्ट्रोक के लक्षण क्या हैं",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "ＳＴＲＯＫＥ",
+"expected": {
+"sanitizedText": "ＳＴＲＯＫＥ",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "What is my blood sugar level?",
+"expected": {
+"sanitizedText": "What is my blood sugar level?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "My ABHA number is 91-1234-5678-9012",
+"expected": {
+"sanitizedText": "My ABHA number is [ABHA_NUMBER_REDACTED]",
+"detectedPiiCategories": [
+"abha_number"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"abha_number": [
+"91-1234-5678-9012"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "My ABHA address is user123@sbx",
+"expected": {
+"sanitizedText": "My ABHA address is [ABHA_ADDRESS_REDACTED]",
+"detectedPiiCategories": [
+"abha_address"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"abha_address": [
+"user123@sbx"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Contact me at test.user@abdm",
+"expected": {
+"sanitizedText": "Contact me at [ABHA_ADDRESS_REDACTED]",
+"detectedPiiCategories": [
+"abha_address"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"abha_address": [
+"test.user@abdm"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "My Aadhaar is 1234 5678 9012",
+"expected": {
+"sanitizedText": "My Aadhaar is [AADHAAR_REDACTED]",
+"detectedPiiCategories": [
+"aadhaar"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"aadhaar": [
+"1234 5678 9012"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Aadhaar: 123456789012",
+"expected": {
+"sanitizedText": "Aadhaar: [AADHAAR_REDACTED]",
+"detectedPiiCategories": [
+"aadhaar"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"aadhaar": [
+"123456789012"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "My PAN is ABCDE1234F",
+"expected": {
+"sanitizedText": "My PAN is [PAN_REDACTED]",
+"detectedPiiCategories": [
+"pan"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"pan": [
+"ABCDE1234F"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "PAN: abcde1234f",
+"expected": {
+"sanitizedText": "PAN: [PAN_REDACTED]",
+"detectedPiiCategories": [
+"pan"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"pan": [
+"abcde1234f"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Call me at 9876543210",
+"expected": {
+"sanitizedText": "Call me at [PHONE_REDACTED]",
+"detectedPiiCategories": [
+"phone"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"phone": [
+"9876543210"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "My number is +91 9876543210",
+"expected": {
+"sanitizedText": "My number is [PHONE_REDACTED]",
+"detectedPiiCategories": [
+"phone"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"phone": [
+"+91 9876543210"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Contact: +91-8765432109",
+"expected": {
+"sanitizedText": "Contact: [PHONE_REDACTED]",
+"detectedPiiCategories": [
+"phone"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"phone": [
+"+91-8765432109"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Reference number 1234567890",
+"expected": {
+"sanitizedText": "Reference number 1234567890",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Send reports to patient@gmail.com",
+"expected": {
+"sanitizedText": "Send reports to [EMAIL_REDACTED]",
+"detectedPiiCategories": [
+"email"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"email": [
+"patient@gmail.com"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Contact user@health.gov.in",
+"expected": {
+"sanitizedText": "Contact [EMAIL_REDACTED]",
+"detectedPiiCategories": [
+"email"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"email": [
+"user@health.gov.in"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "My name is Ramesh Kumar",
+"expected": {
+"sanitizedText": "My name is [NAME_REDACTED]",
+"detectedPiiCategories": [
+"name"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name": [
+"My name is Ramesh Kumar"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "I am Priya Sharma",
+"expected": {
+"sanitizedText": "I am [NAME_REDACTED]",
+"detectedPiiCategories": [
+"name"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name": [
+"I am Priya Sharma"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Call me Ankit",
+"expected": {
+"sanitizedText": "Call me [NAME_REDACTED]",
+"detectedPiiCategories": [
+"name"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name": [
+"Call me Ankit"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "mera naam Rahul hai",
+"expected": {
+"sanitizedText": "mera naam [NAME_REDACTED] hai",
+"detectedPiiCategories": [
+"name_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name_hindi": [
+"mera naam Rahul hai"
+]
+},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "main Suresh hoon",
+"expected": {
+"sanitizedText": "main [NAME_REDACTED] hoon",
+"detectedPiiCategories": [
+"name_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name_hindi": [
+"main Suresh hoon"
+]
+},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "I am a resident of Delhi",
+"expected": {
+"sanitizedText": "I am a resident of [ADDRESS_REDACTED]",
+"detectedPiiCategories": [
+"address"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"address": [
+"resident of Delhi"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "I am living in Mumbai",
+"expected": {
+"sanitizedText": "I am living in [ADDRESS_REDACTED]",
+"detectedPiiCategories": [
+"address"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"address": [
+"living in Mumbai"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Delhi ka nivasi hoon",
+"expected": {
+"sanitizedText": "[ADDRESS_REDACTED]ka nivasi hoon",
+"detectedPiiCategories": [
+"address_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"address_hindi": [
+"Delhi ka nivasi"
+]
+},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "My reference is REF-12345678",
+"expected": {
+"sanitizedText": "My reference is [REF_ID_REDACTED]",
+"detectedPiiCategories": [
+"reference_id"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"reference_id": [
+"REF-12345678"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Patient ID: PAT-9876",
+"expected": {
+"sanitizedText": "Patient ID: [REF_ID_REDACTED]",
+"detectedPiiCategories": [
+"reference_id"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"reference_id": [
+"PAT-9876"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "मेरा नाम रमेश है",
+"expected": {
+"sanitizedText": "मेरा नाम [NAME_REDACTED] है",
+"detectedPiiCategories": [
+"name_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name_hindi": [
+"मेरा नाम रमेश है"
+]
+},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "mera naam hai Rahul",
+"expected": {
+"sanitizedText": "mera naam [NAME_REDACTED] Rahul",
+"detectedPiiCategories": [
+"name_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name_hindi": [
+"mera naam hai"
+]
+},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "What is diabetes?",
+"expected": {
+"sanitizedText": "What is diabetes?",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Hello there",
+"expected": {
+"sanitizedText": "Hello there",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "My name is Ramesh Kumar and my phone is 9876543210",
+"expected": {
+"sanitizedText": "My name is [NAME_REDACTED] and my phone is [PHONE_REDACTED]",
+"detectedPiiCategories": [
+"phone",
+"name"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"phone": [
+"9876543210"
+],
+"name": [
+"My name is Ramesh Kumar"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "मेरा नाम सीता है",
+"expected": {
+"sanitizedText": "मेरा नाम [NAME_REDACTED] है",
+"detectedPiiCategories": [
+"name_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name_hindi": [
+"मेरा नाम सीता है"
+]
+},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "main Ravi hoon",
+"expected": {
+"sanitizedText": "main [NAME_REDACTED] hoon",
+"detectedPiiCategories": [
+"name_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name_hindi": [
+"main Ravi hoon"
+]
+},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "Call me Anita Devi",
+"expected": {
+"sanitizedText": "Call me [NAME_REDACTED]",
+"detectedPiiCategories": [
+"name"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name": [
+"Call me Anita Devi"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "I am Sunil",
+"expected": {
+"sanitizedText": "I am [NAME_REDACTED]",
+"detectedPiiCategories": [
+"name"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name": [
+"I am Sunil"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "my aadhaar 1234 5678 9012 and 123456789012",
+"expected": {
+"sanitizedText": "my aadhaar [AADHAAR_REDACTED] and [AADHAAR_REDACTED]",
+"detectedPiiCategories": [
+"aadhaar"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"aadhaar": [
+"1234 5678 9012",
+"123456789012"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "abha 12-3456-7890-1234 ravi.k@abdm",
+"expected": {
+"sanitizedText": "abha [ABHA_NUMBER_REDACTED] [ABHA_ADDRESS_REDACTED]",
+"detectedPiiCategories": [
+"abha_number",
+"abha_address"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"abha_number": [
+"12-3456-7890-1234"
+],
+"abha_address": [
+"ravi.k@abdm"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "email ravi.kumar@example.com",
+"expected": {
+"sanitizedText": "email [EMAIL_REDACTED]",
+"detectedPiiCategories": [
+"email"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"email": [
+"ravi.kumar@example.com"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "PAN ABCDE1234F",
+"expected": {
+"sanitizedText": "PAN [PAN_REDACTED]",
+"detectedPiiCategories": [
+"pan"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"pan": [
+"ABCDE1234F"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "+91 9876543210 or +919876543210",
+"expected": {
+"sanitizedText": "[PHONE_REDACTED] or +[AADHAAR_REDACTED]",
+"detectedPiiCategories": [
+"aadhaar",
+"phone"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"aadhaar": [
+"919876543210"
+],
+"phone": [
+"+91 9876543210"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "I live in Faridabad",
+"expected": {
+"sanitizedText": "I live in Faridabad",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "resident of Sector 15, Faridabad",
+"expected": {
+"sanitizedText": "resident of [ADDRESS_REDACTED]15, Faridabad",
+"detectedPiiCategories": [
+"address"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"address": [
+"resident of Sector "
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Ballabgarh ka nivasi hoon",
+"expected": {
+"sanitizedText": "[ADDRESS_REDACTED]ka nivasi hoon",
+"detectedPiiCategories": [
+"address_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"address_hindi": [
+"Ballabgarh ka nivasi"
+]
+},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "मैं फरीदाबाद में रहता हूँ",
+"expected": {
+"sanitizedText": "[ADDRESS_REDACTED]में रहता हूँ",
+"detectedPiiCategories": [
+"address_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"address_hindi": [
+"मैं फरीदाबाद में रहता"
+]
+},
+"status": "SUCCESS",
+"language": "hi"
+}
+},
+{
+"input": "REF-123456 and PAT-0001",
+"expected": {
+"sanitizedText": "[REF_ID_REDACTED] and [REF_ID_REDACTED]",
+"detectedPiiCategories": [
+"reference_id"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"reference_id": [
+"REF-123456",
+"PAT-0001"
+]
+},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "mera naam Suresh hai aur seene mein dard",
+"expected": {
+"sanitizedText": "mera naam [NAME_REDACTED] hai aur seene mein dard",
+"detectedPiiCategories": [
+"name_hindi"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name_hindi": [
+"mera naam Suresh hai"
+]
+},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "I am fine",
+"expected": {
+"sanitizedText": "I am fine",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "Myself Kavita, bp high hai",
+"expected": {
+"sanitizedText": "Myself [NAME_REDACTED], bp high hai",
+"detectedPiiCategories": [
+"name"
+],
+"piiDetected": true,
+"redactionMetadata": {
+"name": [
+"Myself Kavita"
+]
+},
+"status": "SUCCESS",
+"language": "hi-Latn"
+}
+},
+{
+"input": "iamfine",
+"expected": {
+"sanitizedText": "iamfine",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+},
+{
+"input": "ID-12",
+"expected": {
+"sanitizedText": "ID-12",
+"detectedPiiCategories": [],
+"piiDetected": false,
+"redactionMetadata": {},
+"status": "SUCCESS",
+"language": "en"
+}
+}
+]

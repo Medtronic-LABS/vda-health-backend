@@ -1,0 +1,48 @@
+{
+  "scenario": "patient_auth",
+  "today": "2026-12-07",
+  "step": "signup-duplicate-phone",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "fullName": "Parity Patient A",
+      "phone": "9800000001",
+      "pin": "1234",
+      "age": 45,
+      "gender": "female",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 409,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "IDEMPOTENCY_CONFLICT",
+        "message": "An operations conflict occurred due to duplicate request parameters.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "An operations conflict occurred due to duplicate request parameters.",
+          "hi": "समान अनुरोध मापदंडों के कारण परिचालन संघर्ष हुआ।"
+        },
+        "correlation_id": "vda-8e46a991-9949-4107-86ca-b4be1341f08a",
+        "detail": {
+          "message": "An account already exists for this mobile number.",
+          "error": "Conflict",
+          "statusCode": 409
+        }
+      }
+    }
+  },
+  "error": null
+}

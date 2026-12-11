@@ -1,0 +1,50 @@
+{
+  "scenario": "chat_edges",
+  "today": "2026-12-07",
+  "step": "turn-unknown-prescription",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/0e7c11f8-22db-434e-95d5-a44dfce61f3d/turns",
+    "auth": "{tok}",
+    "headers": {
+      "Idempotency-Key": "parity-edge-7"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Explain my prescription",
+      "speaker": "self",
+      "prescription_id": "00000000-0000-0000-0000-000000000001",
+      "prescription_context_required": true
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-cd030fe2-a2c3-4821-8e3e-d05066ae11e8",
+        "detail": {
+          "message": [
+            "prescription_id must be a UUID"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

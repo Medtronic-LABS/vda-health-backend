@@ -1,0 +1,25 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "delete",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports/ddb8470e-c5e9-4f96-a45e-8d138c88ccd7",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "deleted": true
+    }
+  },
+  "error": null
+}

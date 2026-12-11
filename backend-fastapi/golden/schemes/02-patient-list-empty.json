@@ -1,0 +1,28 @@
+{
+  "scenario": "schemes",
+  "today": "2026-12-07",
+  "step": "patient-list-empty",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/patient/schemes",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "state": "Haryana",
+      "eligibilityStatus": "ELIGIBILITY_CHECK_REQUIRED",
+      "schemes": [],
+      "notice": "Eligibility requires official verification through the scheme authority."
+    }
+  },
+  "error": null
+}

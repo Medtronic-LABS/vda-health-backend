@@ -1,0 +1,44 @@
+{
+  "scenario": "sessions",
+  "today": "2026-12-07",
+  "step": "create-session-missing-speaker",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions",
+    "auth": "{tok_b}",
+    "headers": {
+      "Idempotency-Key": "parity-session-2"
+    },
+    "params": null,
+    "json": {},
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-61ba7bd5-bdfe-41db-8a6a-f9267d22883e",
+        "detail": {
+          "message": [
+            "speaker should not be empty",
+            "speaker must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

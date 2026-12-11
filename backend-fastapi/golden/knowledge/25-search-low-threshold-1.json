@@ -1,0 +1,117 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "search-low-threshold-1",
+  "tags": [
+    "rag"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/knowledge/search",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "query": "labour room equipment at CHC",
+      "minRelevanceScore": "0.1",
+      "limit": "5"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "matchedChunks": [
+        {
+          "chunkId": "7bb87b97-a772-41d5-aa56-e6e1663133e7",
+          "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - CHC Guidelines",
+          "content": "Facility for parking, recreational activities, play areas\nshould be made available. Well-equipped transit accommodation facilities at larger facilities such as District\nHospitals and geographically and strategically selected SDHs can serve as a hub for health workers of all\ngrades posted at nearby CHCs. Transport arrangements (such as employees led pooled shuttle service to and from the accommodation to\nthe facility) will allow for staff to work at remote facilities while providing their families greater opportunities\nfor quality education and employment. Alternatively, house rent allowance can be provided. 8.1.2.6. Guest House\nCHCs/UCHCs having 100 or more beds can have linkages with the accrediatated nearby guesthouses/\ndharamshalas etc for relatives and visitors of admitted patients. List of such guest houses can be provided to\nthose patient’s attendants who desires to avail these services at their own cost. 8.1.2.7. Toilets\nFunctional and clean toilets that are gender friendly and suitable for those who are specially challenged\nmust have a facility for running water and flush. Cleanliness of toilets determines the cleanliness of the\nhospital.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.5807,
+          "distance": 0.4193,
+          "metadata": {
+            "chunkIndex": 89,
+            "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+            "documentTitle": "IPHS 2022 - CHC Guidelines"
+          }
+        },
+        {
+          "chunkId": "82bfa21b-3824-4f60-b356-03e289b018fc",
+          "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - CHC Guidelines",
+          "content": "Following principles\nshould duly considered while planning the Labour Delivery Recovery Complex:\ny \tIt should not be a thoroughfare and have provisions to change footwear at the entry. y \tA dedicated triage space should be ensured. y \tThe unit should be air conditioned with an attached toilet with each labour bed. Drinking water and\nhot water facilities should be available. y \tSeparate areas for dirty linen and decontamination should be clearly demarcated. y \tOther facilities such as Doctors Duty Room, nursing station, staff changing room, store with capacity\nto keep consumption worth not more than one week should be provisioned for. y \tCleanliness shall always be maintained by regular washing and mopping with disinfectants and\nshould be done after every delivery. Autoclaved delivery kits and other instruments should be\nensured. y \tThe area should be away from draught of air and should have power connection for plugging in the\nradiant warmer. Clear floor area should be provided in the room for New-Born Care Corner (NBCC). It is a\nspace within the labour room, (20-30 sq ft in size), where a functional radiant warmer is present. 15.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.575,
+          "distance": 0.425,
+          "metadata": {
+            "chunkIndex": 76,
+            "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+            "documentTitle": "IPHS 2022 - CHC Guidelines"
+          }
+        },
+        {
+          "chunkId": "e7613b81-5d4f-4275-9275-070ab970a81f",
+          "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - CHC Guidelines",
+          "content": "It should have adequate space for an examination\ntable, curtains (wheeled, wall mounted, single piece), free movement around the examination table and\nwall mounted cupboard where Essential equipment and registers can be kept. Three colours should not\nbe used in clinical service areas of a health facility – red/pink, blue and yellow to avoid interference with\nexamining pallor, cyanosis, and icterus respectively. Larger examination rooms/OPDs will be needed for\ncertain specialties, e.g., dentistry (for dental chair) and eye care (for vision testing). In FRU CHCs, ultrasound services, nursing station and separate toilet should be attached/at one place for\nobstetrics and gynaecology services. The Ultrasound room attached to the obstetric services should contain\na patient couch, chair and adequate space for the equipment. The lighting must be appropriate for proper\nexamination. Hand-washing facility and toilet should be attached with ultrasound room. Immunization\nclinic with waiting room having an area of 3 m × 4 m and cold chain facility in Maternity/Paediatric Clinic\nmust also be provided. 7.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.5704,
+          "distance": 0.4296,
+          "metadata": {
+            "chunkIndex": 62,
+            "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+            "documentTitle": "IPHS 2022 - CHC Guidelines"
+          }
+        },
+        {
+          "chunkId": "1fbec403-aa8a-43f2-a188-aa54d254a432",
+          "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - CHC Guidelines",
+          "content": "Operation theatre complex\nIn FRU CHC, one elective and one round-the clock Operation Theatre (one additional OT in 100 bedded UCHC\nFRU) should be provisioned for. Location of OT complex should be in a quiet environment, free from noise\nand other disturbances, contamination, and possible cross infection. Close linkages with the surgical ward,\nimaging, laboratory, blood bank/storage unit, and Theatre Sterile Supply Unit (TSSU) should be ensured. This unit also needs constant specialised services such as piped suction and medical gas supply, electric\nsupply, heating, air-conditioning (Air Handling Unit), ventilation and an efficient lift service, if theatres are\nlocated on upper floors. Ductless Air Handling Units should be preferred. Zoning should be maintained to keep theatres free from microorganisms. There should be four well defined\nzones of varying degree of cleanliness/asepsis; namely, Protective Zone, Clean Zone, Aseptic or Sterile Zone\nand Disposal or Dirty Zone. Normally there are three types of traffic flow, namely, patients, staff, and supplies. All these should be properly channelised.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.5401,
+          "distance": 0.4599,
+          "metadata": {
+            "chunkIndex": 71,
+            "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+            "documentTitle": "IPHS 2022 - CHC Guidelines"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "IPHS 2022 - CHC Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        }
+      ],
+      "formattedKnowledgePrompt": "[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - CHC Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nFacility for parking, recreational activities, play areas\nshould be made available. Well-equipped transit accommodation facilities at larger facilities such as District\nHospitals and geographically and strategically selected SDHs can serve as a hub for health workers of all\ngrades posted at nearby CHCs. Transport arrangements (such as employees led pooled shuttle service to and from the accommodation to\nthe facility) will allow for staff to work at remote facilities while providing their families greater opportunities\nfor quality education and employment. Alternatively, house rent allowance can be provided. 8.1.2.6. Guest House\nCHCs/UCHCs having 100 or more beds can have linkages with the accrediatated nearby guesthouses/\ndharamshalas etc for relatives and visitors of admitted patients. List of such guest houses can be provided to\nthose patient’s attendants who desires to avail these services at their own cost. 8.1.2.7. Toilets\nFunctional and clean toilets that are gender friendly and suitable for those who are specially challenged\nmust have a facility for running water and flush. Cleanliness of toilets determines the cleanliness of the\nhospital.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - CHC Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nFollowing principles\nshould duly considered while planning the Labour Delivery Recovery Complex:\ny \tIt should not be a thoroughfare and have provisions to change footwear at the entry. y \tA dedicated triage space should be ensured. y \tThe unit should be air conditioned with an attached toilet with each labour bed. Drinking water and\nhot water facilities should be available. y \tSeparate areas for dirty linen and decontamination should be clearly demarcated. y \tOther facilities such as Doctors Duty Room, nursing station, staff changing room, store with capacity\nto keep consumption worth not more than one week should be provisioned for. y \tCleanliness shall always be maintained by regular washing and mopping with disinfectants and\nshould be done after every delivery. Autoclaved delivery kits and other instruments should be\nensured. y \tThe area should be away from draught of air and should have power connection for plugging in the\nradiant warmer. Clear floor area should be provided in the room for New-Born Care Corner (NBCC). It is a\nspace within the labour room, (20-30 sq ft in size), where a functional radiant warmer is present. 15.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - CHC Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nIt should have adequate space for an examination\ntable, curtains (wheeled, wall mounted, single piece), free movement around the examination table and\nwall mounted cupboard where Essential equipment and registers can be kept. Three colours should not\nbe used in clinical service areas of a health facility – red/pink, blue and yellow to avoid interference with\nexamining pallor, cyanosis, and icterus respectively. Larger examination rooms/OPDs will be needed for\ncertain specialties, e.g., dentistry (for dental chair) and eye care (for vision testing). In FRU CHCs, ultrasound services, nursing station and separate toilet should be attached/at one place for\nobstetrics and gynaecology services. The Ultrasound room attached to the obstetric services should contain\na patient couch, chair and adequate space for the equipment. The lighting must be appropriate for proper\nexamination. Hand-washing facility and toilet should be attached with ultrasound room. Immunization\nclinic with waiting room having an area of 3 m × 4 m and cold chain facility in Maternity/Paediatric Clinic\nmust also be provided. 7.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - CHC Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nOperation theatre complex\nIn FRU CHC, one elective and one round-the clock Operation Theatre (one additional OT in 100 bedded UCHC\nFRU) should be provisioned for. Location of OT complex should be in a quiet environment, free from noise\nand other disturbances, contamination, and possible cross infection. Close linkages with the surgical ward,\nimaging, laboratory, blood bank/storage unit, and Theatre Sterile Supply Unit (TSSU) should be ensured. This unit also needs constant specialised services such as piped suction and medical gas supply, electric\nsupply, heating, air-conditioning (Air Handling Unit), ventilation and an efficient lift service, if theatres are\nlocated on upper floors. Ductless Air Handling Units should be preferred. Zoning should be maintained to keep theatres free from microorganisms. There should be four well defined\nzones of varying degree of cleanliness/asepsis; namely, Protective Zone, Clean Zone, Aseptic or Sterile Zone\nand Disposal or Dirty Zone. Normally there are three types of traffic flow, namely, patients, staff, and supplies. All these should be properly channelised.\n[/KNOWLEDGE SOURCE]",
+      "retrievedCount": 4,
+      "intent": "GENERAL_HEALTH_QUERY",
+      "providerType": "postgres_pgvector",
+      "latencyMs": 34
+    }
+  },
+  "error": null
+}

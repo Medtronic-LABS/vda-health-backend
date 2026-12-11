@@ -1,0 +1,56 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "list-after-upload",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/00cb9b3b-048c-4fd6-b802-5badc80431e4/prescriptions",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": [
+      {
+        "id": "109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+        "prescriptionId": "e9409f72-b5aa-4c8b-ad2c-84d396af67a4",
+        "sessionId": "00cb9b3b-048c-4fd6-b802-5badc80431e4",
+        "filename": "hba1c-photo.png",
+        "medications": [],
+        "investigations": [],
+        "extractionStatus": "REVIEW_REQUIRED",
+        "verificationStatus": "UNVERIFIED",
+        "activePlan": false,
+        "planRevision": 1,
+        "supersedesPrescriptionId": null,
+        "createdAt": "2026-12-07T11:54:21.719Z",
+        "updatedAt": "2026-12-07T11:54:21.719Z"
+      },
+      {
+        "id": "fd47ff0b-8338-4312-9323-298f3160dfc1",
+        "prescriptionId": "23279efb-6021-414b-862f-109fdae790b8",
+        "sessionId": "00cb9b3b-048c-4fd6-b802-5badc80431e4",
+        "filename": "notes.txt",
+        "medications": [],
+        "investigations": [],
+        "extractionStatus": "REVIEW_REQUIRED",
+        "verificationStatus": "UNVERIFIED",
+        "activePlan": false,
+        "planRevision": 1,
+        "supersedesPrescriptionId": null,
+        "createdAt": "2026-12-07T11:54:18.865Z",
+        "updatedAt": "2026-12-07T11:54:18.865Z"
+      }
+    ]
+  },
+  "error": null
+}

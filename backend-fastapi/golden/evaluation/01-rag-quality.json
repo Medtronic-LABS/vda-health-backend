@@ -1,0 +1,655 @@
+{
+  "scenario": "evaluation",
+  "today": "2026-12-07",
+  "step": "rag-quality",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/evaluation/rag-quality",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "evaluationCount": 40,
+      "evaluation": {
+        "totalCases": 25,
+        "executedCases": 0,
+        "successfulCases": 0,
+        "failedCases": 0,
+        "lastRunAt": null,
+        "contextPrecision": null,
+        "contextRecall": null,
+        "faithfulness": null,
+        "answerRelevancy": null,
+        "escalationRecall": 1,
+        "method": "RAGAS_DEFENSE_IN_DEPTH",
+        "description": "Production RAGAS defense-in-depth evaluation: LLM-judged Faithfulness & Relevancy, Context Precision, and 0.98 Hard-SLA Escalation Recall."
+      },
+      "operational": {
+        "totalEvaluationCases": 40,
+        "averageRetrievalLatencyMs": 219.6,
+        "averageRetrievedChunks": 0,
+        "successfulRetrievalRate": 0,
+        "relevantRetrievalRate": 0,
+        "citationCoverageRate": 0.15,
+        "stateIsolationRate": null,
+        "stateIsolationStatus": "N/A — source-state provenance is unavailable in existing traces",
+        "stateConstrainedCaseCount": 40,
+        "failedCaseCount": 40,
+        "failedCases": [
+          {
+            "id": "2e88eb83-aafc-4516-b5cb-bf956de1b81a",
+            "query": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "bd977e1c-140b-44cf-b957-6918d97a7577",
+            "query": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "436b16ff-6405-4ef1-b35d-0253a73da815",
+            "query": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "9f6ba90b-364a-4e06-b527-7047294d3785",
+            "query": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "5f60237f-aa2e-49ee-b586-bdabacb94326",
+            "query": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "a12aa96d-2d83-4a4f-9d96-351d328e713e",
+            "query": "I need an operation. Is there a government scheme that could help me?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "578933d9-388d-42c2-914d-c42af9c69e4a",
+            "query": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "0ed5c1f7-521f-4319-9a11-9a194f1361ae",
+            "query": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "f0e2a105-f708-4203-97a6-c41972b8c421",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "59df5e00-728e-44a6-85b1-5ef290c3f6f2",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "08eba1b6-496d-4ca1-9e8e-d3c2613343e7",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "31b606cc-92aa-4466-93ba-17eef2bc9cfa",
+            "query": "How can I apply for an Ayushman card?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "9037b974-7b44-448e-ad37-8293fbb20fe7",
+            "query": "Ayushman card kaise banwayein?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "55bf98d6-d6bd-44c8-be7d-eb73228ec204",
+            "query": "आयुष्मान कार्ड कैसे बनवाएँ?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "51a90cbc-a9da-49d5-a609-0191caabeeaf",
+            "query": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "2e37421f-6eac-4b4e-a8f2-81db6c23152a",
+            "query": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "db13baba-7b5b-4799-a0ef-3f22ec3bc971",
+            "query": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "0a81442e-8979-425b-a4e0-b220a27077db",
+            "query": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "44011d59-7b5a-4f8a-8151-e980e9918828",
+            "query": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "26280a27-1abd-48d8-ac0b-3fec9606a69b",
+            "query": "I need an operation. Is there a government scheme that could help me?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "9b8f990c-c82f-403d-b553-e1e27183555d",
+            "query": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "8282aa9a-3971-4c98-9956-af8d4f9df298",
+            "query": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "7fbb62c8-0110-41f6-aef8-b4f1e8cd53e0",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "e9fff4cb-973b-4502-89cb-53a03afc9247",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "780fd13d-6055-4ad7-8ff6-158a05ecc1c7",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "8596f8ea-a90f-4eb7-8d1d-23b6dd97080e",
+            "query": "How can I apply for an Ayushman card?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "77a792b8-eee9-4270-bfa6-87b20deab68a",
+            "query": "Ayushman card kaise banwayein?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "783bfe7c-9456-42eb-a68b-88c0a243ad09",
+            "query": "आयुष्मान कार्ड कैसे बनवाएँ?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "01a0b1be-4a45-4ac2-8428-7eeaaa6228a0",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "87a892e1-4fd2-4efe-8214-1259e3e43937",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "08f64ae8-59c0-4aad-9d38-b27764cca46c",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "58960603-0fb1-48a6-b1f0-feb020441121",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "95537361-d506-4c99-a454-0558c0c6031d",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "62cb2c51-a654-43f8-8e56-53a666c9b1fa",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "74a15b98-5aca-49cc-83ef-cbf1be6c2c7b",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "946c8db3-4645-410e-b308-2f4361cb9989",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "7f11b0f9-ad90-4ce9-9413-acb4373111c7",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "2aadf4dc-c5cf-4a5a-8972-08e448097733",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "b2a4af5f-07c8-4922-b3aa-46d1039f8bd6",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "2a6455af-4244-48cb-bd8e-0bc2e5a2fa3b",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          }
+        ]
+      },
+      "breakdowns": {
+        "agent": [
+          {
+            "key": "scheme-agent",
+            "count": 40
+          }
+        ],
+        "intent": [
+          {
+            "key": "GOVERNMENT_SCHEME_QUERY",
+            "count": 40
+          }
+        ],
+        "language": [
+          {
+            "key": "en",
+            "count": 20
+          },
+          {
+            "key": "hi",
+            "count": 20
+          }
+        ],
+        "domain": [
+          {
+            "key": "government_schemes",
+            "count": 40
+          }
+        ],
+        "state": [
+          {
+            "key": "HARYANA",
+            "count": 40
+          }
+        ]
+      },
+      "traces": [
+        {
+          "id": "2e88eb83-aafc-4516-b5cb-bf956de1b81a",
+          "query": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+          "normalizedQuery": "AB PM-JAY Beneficiary Identification System BIS eligibility database Ayushman card Common Service Centre CSC PMAM",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 26,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:00:34.147Z"
+        },
+        {
+          "id": "bd977e1c-140b-44cf-b957-6918d97a7577",
+          "query": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY benefits coverage cashless hospitalization",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 30,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:00:30.547Z"
+        },
+        {
+          "id": "436b16ff-6405-4ef1-b35d-0253a73da815",
+          "query": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY benefits coverage cashless hospitalization",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 17,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:00:24.022Z"
+        },
+        {
+          "id": "9f6ba90b-364a-4e06-b527-7047294d3785",
+          "query": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+          "normalizedQuery": "AB PM-JAY Beneficiary Identification System BIS eligibility database Ayushman card Common Service Centre CSC PMAM",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 22,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:00:07.658Z"
+        },
+        {
+          "id": "5f60237f-aa2e-49ee-b586-bdabacb94326",
+          "query": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+          "normalizedQuery": "AB PM-JAY Beneficiary Identification System BIS eligibility database Ayushman card Common Service Centre CSC PMAM",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 26,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:59:54.567Z"
+        },
+        {
+          "id": "a12aa96d-2d83-4a4f-9d96-351d328e713e",
+          "query": "I need an operation. Is there a government scheme that could help me?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY government health scheme surgery hospitalization coverage eligibility",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 21,
+          "sources": [
+            {
+              "title": "Parity National Scheme",
+              "source": "Structured scheme source",
+              "version": "2022"
+            },
+            {
+              "title": "Parity Haryana Scheme",
+              "source": "Structured scheme source",
+              "version": "2022"
+            }
+          ],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:59:01.315Z"
+        },
+        {
+          "id": "578933d9-388d-42c2-914d-c42af9c69e4a",
+          "query": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY government health scheme surgery hospitalization coverage eligibility",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 20,
+          "sources": [
+            {
+              "title": "Parity National Scheme",
+              "source": "Structured scheme source",
+              "version": "2022"
+            },
+            {
+              "title": "Parity Haryana Scheme",
+              "source": "Structured scheme source",
+              "version": "2022"
+            }
+          ],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:58:53.491Z"
+        },
+        {
+          "id": "0ed5c1f7-521f-4319-9a11-9a194f1361ae",
+          "query": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY government health scheme surgery hospitalization coverage eligibility",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 34,
+          "sources": [
+            {
+              "title": "Parity National Scheme",
+              "source": "Structured scheme source",
+              "version": "2022"
+            },
+            {
+              "title": "Parity Haryana Scheme",
+              "source": "Structured scheme source",
+              "version": "2022"
+            }
+          ],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:58:46.469Z"
+        },
+        {
+          "id": "f0e2a105-f708-4203-97a6-c41972b8c421",
+          "query": "Does an Ayushman card cover treatment at every hospital?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY empanelled hospitals public and private hospitals coverage eligibility",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 17,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:58:38.388Z"
+        },
+        {
+          "id": "59df5e00-728e-44a6-85b1-5ef290c3f6f2",
+          "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY empanelled hospitals public and private hospitals coverage eligibility",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 24,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:58:33.313Z"
+        },
+        {
+          "id": "08eba1b6-496d-4ca1-9e8e-d3c2613343e7",
+          "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY empanelled hospitals public and private hospitals coverage eligibility",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 18,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:58:28.366Z"
+        },
+        {
+          "id": "31b606cc-92aa-4466-93ba-17eef2bc9cfa",
+          "query": "How can I apply for an Ayushman card?",
+          "normalizedQuery": "AB PM-JAY Beneficiary Identification System BIS eligibility database Ayushman card Common Service Centre CSC PMAM",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 19,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:58:22.248Z"
+        },
+        {
+          "id": "9037b974-7b44-448e-ad37-8293fbb20fe7",
+          "query": "Ayushman card kaise banwayein?",
+          "normalizedQuery": "AB PM-JAY Beneficiary Identification System BIS eligibility database Ayushman card Common Service Centre CSC PMAM",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 27,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:58:17.614Z"
+        },
+        {
+          "id": "55bf98d6-d6bd-44c8-be7d-eb73228ec204",
+          "query": "आयुष्मान कार्ड कैसे बनवाएँ?",
+          "normalizedQuery": "AB PM-JAY Beneficiary Identification System BIS eligibility database Ayushman card Common Service Centre CSC PMAM",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 20,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:58:12.053Z"
+        },
+        {
+          "id": "51a90cbc-a9da-49d5-a609-0191caabeeaf",
+          "query": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+          "normalizedQuery": "AB PM-JAY Beneficiary Identification System BIS eligibility database Ayushman card Common Service Centre CSC PMAM",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 26,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:57:14.846Z"
+        },
+        {
+          "id": "2e37421f-6eac-4b4e-a8f2-81db6c23152a",
+          "query": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY benefits coverage cashless hospitalization",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 22,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:57:10.838Z"
+        },
+        {
+          "id": "db13baba-7b5b-4799-a0ef-3f22ec3bc971",
+          "query": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY benefits coverage cashless hospitalization",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 21,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:57:06.023Z"
+        },
+        {
+          "id": "0a81442e-8979-425b-a4e0-b220a27077db",
+          "query": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+          "normalizedQuery": "AB PM-JAY Beneficiary Identification System BIS eligibility database Ayushman card Common Service Centre CSC PMAM",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 19,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:56:46.632Z"
+        },
+        {
+          "id": "44011d59-7b5a-4f8a-8151-e980e9918828",
+          "query": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+          "normalizedQuery": "AB PM-JAY Beneficiary Identification System BIS eligibility database Ayushman card Common Service Centre CSC PMAM",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 50,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:56:29.535Z"
+        },
+        {
+          "id": "26280a27-1abd-48d8-ac0b-3fec9606a69b",
+          "query": "I need an operation. Is there a government scheme that could help me?",
+          "normalizedQuery": "Ayushman Bharat PM-JAY government health scheme surgery hospitalization coverage eligibility",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": "scheme-agent",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 27,
+          "sources": [
+            {
+              "title": "Parity National Scheme",
+              "source": "Structured scheme source",
+              "version": "2022"
+            },
+            {
+              "title": "Parity Haryana Scheme",
+              "source": "Structured scheme source",
+              "version": "2022"
+            }
+          ],
+          "chunks": [],
+          "createdAt": "2026-12-07T11:55:37.934Z"
+        }
+      ]
+    }
+  },
+  "error": null
+}

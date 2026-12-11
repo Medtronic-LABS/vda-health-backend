@@ -1,0 +1,147 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "search-low-threshold-5",
+  "tags": [
+    "rag"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/knowledge/search",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "query": "प्रसव कक्ष उपकरण",
+      "minRelevanceScore": "0.1",
+      "limit": "5"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "matchedChunks": [
+        {
+          "chunkId": "4c1ef5a0-3ca0-4619-a0e0-25c2d2a0b689",
+          "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - CHC Guidelines",
+          "content": "Administrative and Secretarial Support\nS. No. Name \tDesignation\n1. Brig. Sanjay Baweja \tPrincipal Administrative Officer\n2. Ms. Garima Verma \tConsultant, Publications\n3. Ms. Megha Mathur \tConsultant, Publications\n4. Ms. Manju Bisht \tSecretarial Assistant\n5. Mr. Ravi Kumar \tOffice Assistant\n6. Mr. Prakash Chemjung \tOffice Assistant -- 173 of 176 -- NOTES -- 174 of 176 -- -- 175 of 176 -- Ministry of Health and Family Welfare\nGovernment of India -- 176 of 176 --",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.3474,
+          "distance": 0.6526,
+          "metadata": {
+            "chunkIndex": 294,
+            "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+            "documentTitle": "IPHS 2022 - CHC Guidelines"
+          }
+        },
+        {
+          "chunkId": "f8793c40-2704-4644-a996-ab67850711fb",
+          "documentId": "69f57553-8baf-4ac8-890e-3fef8231ef0c",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SHC HWC UHWC Guidelines",
+          "content": "Prakash Chemjung \tOffice Assistant -- 115 of 120 -- NOTES -- 116 of 120 -- NOTES -- 117 of 120 -- NOTES -- 118 of 120 -- -- 119 of 120 -- Ministry of Health and Family Welfare\nGovernment of India -- 120 of 120 --",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.3294,
+          "distance": 0.6706,
+          "metadata": {
+            "chunkIndex": 181,
+            "documentId": "69f57553-8baf-4ac8-890e-3fef8231ef0c",
+            "documentTitle": "IPHS 2022 - SHC HWC UHWC Guidelines"
+          }
+        },
+        {
+          "chunkId": "03876cc4-dd47-437a-b34b-5e0088dad7ce",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "Ashok Roy \tDirector, RRCNE\n2. Dr. Joydeep Das \tLead Consultant, RRCNE\n3. Dr. Pankaj Thomas \tSr. Consultant, RRCNE\n4. Dr. Surajit Choud’hury \tConsultant, RRCNE\n5. Dr. Sidharth Maurya \tConsultant, RRCNE\n6. Ms. Sagarika Kalita \tConsultant, RRCNE\n6. Administrative and Secretarial Support\nS. No. Name \tDesignation\n1. Brig. Sanjay Baweja \tPrincipal Administrative Officer\n2. Ms. Garima Verma \tConsultant, Publications\n3. Ms. Megha Mathur \tConsultant, Publications\n4. Ms. Manju Bisht \tSecretarial Assistant\n5. Mr. Ravi Kumar \tOffice Assistant\n6. Mr. Prakash Chemjung \tOffice Assistant -- 242 of 244 -- -- 243 of 244 -- Ministry of Health and Family Welfare\nGovernment of India -- 244 of 244 --",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.2866,
+          "distance": 0.7134,
+          "metadata": {
+            "chunkIndex": 450,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "1e92f1c9-2685-4896-a598-dcd5c2140c73",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "-- 185 of 244 -- 156 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nEssential Medicines Recommended for District Hospital (DH)\nS. No.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.2533,
+          "distance": 0.7467,
+          "metadata": {
+            "chunkIndex": 347,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "ab888945-3ca1-453d-9e11-b8a553432c14",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "-- 187 of 244 -- 158 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nEssential Medicines Recommended for District Hospital (DH)\nS. No.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.2491,
+          "distance": 0.7509,
+          "metadata": {
+            "chunkIndex": 350,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "IPHS 2022 - CHC Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        },
+        {
+          "title": "IPHS 2022 - SHC HWC UHWC Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        },
+        {
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        }
+      ],
+      "formattedKnowledgePrompt": "[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - CHC Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nAdministrative and Secretarial Support\nS. No. Name \tDesignation\n1. Brig. Sanjay Baweja \tPrincipal Administrative Officer\n2. Ms. Garima Verma \tConsultant, Publications\n3. Ms. Megha Mathur \tConsultant, Publications\n4. Ms. Manju Bisht \tSecretarial Assistant\n5. Mr. Ravi Kumar \tOffice Assistant\n6. Mr. Prakash Chemjung \tOffice Assistant -- 173 of 176 -- NOTES -- 174 of 176 -- -- 175 of 176 -- Ministry of Health and Family Welfare\nGovernment of India -- 176 of 176 --\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SHC HWC UHWC Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nPrakash Chemjung \tOffice Assistant -- 115 of 120 -- NOTES -- 116 of 120 -- NOTES -- 117 of 120 -- NOTES -- 118 of 120 -- -- 119 of 120 -- Ministry of Health and Family Welfare\nGovernment of India -- 120 of 120 --\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nAshok Roy \tDirector, RRCNE\n2. Dr. Joydeep Das \tLead Consultant, RRCNE\n3. Dr. Pankaj Thomas \tSr. Consultant, RRCNE\n4. Dr. Surajit Choud’hury \tConsultant, RRCNE\n5. Dr. Sidharth Maurya \tConsultant, RRCNE\n6. Ms. Sagarika Kalita \tConsultant, RRCNE\n6. Administrative and Secretarial Support\nS. No. Name \tDesignation\n1. Brig. Sanjay Baweja \tPrincipal Administrative Officer\n2. Ms. Garima Verma \tConsultant, Publications\n3. Ms. Megha Mathur \tConsultant, Publications\n4. Ms. Manju Bisht \tSecretarial Assistant\n5. Mr. Ravi Kumar \tOffice Assistant\n6. Mr. Prakash Chemjung \tOffice Assistant -- 242 of 244 -- -- 243 of 244 -- Ministry of Health and Family Welfare\nGovernment of India -- 244 of 244 --\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\n-- 185 of 244 -- 156 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nEssential Medicines Recommended for District Hospital (DH)\nS. No.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\n-- 187 of 244 -- 158 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nEssential Medicines Recommended for District Hospital (DH)\nS. No.\n[/KNOWLEDGE SOURCE]",
+      "retrievedCount": 5,
+      "intent": "GENERAL_HEALTH_QUERY",
+      "providerType": "postgres_pgvector",
+      "latencyMs": 7
+    }
+  },
+  "error": null
+}

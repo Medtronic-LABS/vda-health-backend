@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.hypothesis/
+.schemathesis/
+*.log
+.env.*
+!.env.example
+# The parent repo ignores *.sql; the parity harness needs these two.
+!*.sql

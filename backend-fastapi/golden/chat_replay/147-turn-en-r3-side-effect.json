@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-r3-side-effect",
+  "tags": [
+    "ai"
+  ],
+  "note": "medicine",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-r3-side-effect"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Mujhe BP ki dawai se side effect ho raha hai, kya karun?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 64,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Sometimes BP or sugar medicines can cause side effects. Do not panic, but see your nearest doctor or CHO as soon as possible. They can change the medicine if needed and advise you on using it correctly. Regular treatment of BP and sugar is important. Do not stop or change your medicine without a doctor’s advice.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "Sometimes BP or sugar medicines can cause side effects. Do not panic, but see your nearest doctor or CHO as soon as possible. They can change the medicine if needed and advise you on using it correctly. Regular treatment of BP and sugar is important. Do not stop or change your medicine without a doctor’s advice.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "actions": [
+          {
+            "label": "Find a nearby hospital",
+            "action": "FIND_FACILITY"
+          },
+          {
+            "label": "eSanjeevani",
+            "action": "OPEN_ESANJEEVANI"
+          }
+        ],
+        "patient_text": "Sometimes BP or sugar medicines can cause side effects. Do not panic, but see your nearest doctor or CHO as soon as possible. They can change the medicine if needed and advise you on using it correctly. Regular treatment of BP and sugar is important. Do not stop or change your medicine without a doctor’s advice.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "spoken_summary": "Sometimes BP or sugar medicines can cause side effects. Do not panic, but see your nearest doctor or CHO as soon as possible. They can change the medicine if needed and advise you on using it correctly. Regular treatment of BP and sugar is important. Do not stop or change your medicine without a doctor’s advice. You can change the language to Hindi in your Profile to get answers in Hindi."
+      },
+      "correlation_id": "vda-2b6664d9-6c4f-4ab9-9a6e-23f58ebea4bd",
+      "safety_status": "SAFE",
+      "intent": "MEDICATION_QUERY",
+      "selected_agent": "authority-boundary",
+      "latency": 3430,
+      "created_at": "2026-12-07T12:00:34.955Z"
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,50 @@
+{
+  "scenario": "schemes",
+  "today": "2026-12-07",
+  "step": "patient-list-query",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/patient/schemes",
+    "auth": "{tok}",
+    "headers": {},
+    "params": {
+      "query": "haryana"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "state": "Haryana",
+      "eligibilityStatus": "ELIGIBILITY_CHECK_REQUIRED",
+      "schemes": [
+        {
+          "id": "PARITY-HARYANA",
+          "name": "Parity Haryana Scheme",
+          "description": "Test scheme",
+          "geographyScope": "STATE",
+          "state": "Haryana",
+          "eligibilityCriteria": "All citizens",
+          "benefitsDescription": "Free care",
+          "coverageInformation": "Up to 5 lakh",
+          "requiredDocuments": [
+            "Aadhaar",
+            "Ration card"
+          ],
+          "applicationProcess": "Visit hospital",
+          "officialUrl": "https://example.org/haryana",
+          "helpline": "14555",
+          "sourceVersion": "2022",
+          "eligibilityStatus": "ELIGIBILITY_CHECK_REQUIRED"
+        }
+      ],
+      "notice": "Eligibility requires official verification through the scheme authority."
+    }
+  },
+  "error": null
+}

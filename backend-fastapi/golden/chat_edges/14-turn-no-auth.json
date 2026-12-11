@@ -1,0 +1,44 @@
+{
+  "scenario": "chat_edges",
+  "today": "2026-12-07",
+  "step": "turn-no-auth",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/0e7c11f8-22db-434e-95d5-a44dfce61f3d/turns",
+    "auth": null,
+    "headers": {
+      "Idempotency-Key": "parity-edge-8"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Hello",
+      "speaker": "self"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 401,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-dc839902-40b6-4c23-a965-58c52ce21455",
+        "detail": {
+          "message": "Missing Authorization header",
+          "error": "Unauthorized",
+          "statusCode": 401
+        }
+      }
+    }
+  },
+  "error": null
+}

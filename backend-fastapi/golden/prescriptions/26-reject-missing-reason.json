@@ -1,0 +1,42 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "reject-missing-reason",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/prescriptions/8e1be743-035f-4eac-a173-0c5b095d1594/reject",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": {},
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-f4111362-0fb7-4a26-81f7-e1430d22f790",
+        "detail": {
+          "message": [
+            "reason must be shorter than or equal to 500 characters",
+            "reason must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

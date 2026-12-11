@@ -1,0 +1,35 @@
+{
+  "scenario": "observability",
+  "today": "2026-12-07",
+  "step": "cost-summary",
+  "tags": [
+    "nondeterministic"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/telemetry/cost-summary",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "totalTurns": 100,
+      "totalCostUsd": 0.034144,
+      "totalTokens": 150102,
+      "avgLatencyMs": 6492,
+      "unnecessaryCallsRate": 0.2,
+      "optimizationTips": [
+        "Multiple LLM calls were made in this turn (e.g. classification + generation). Consider fused classification-generation or few-shot routing caching to reduce latency.",
+        "Response generation required a retry due to invalid JSON schema. Enforcing stricter model schema constraints can eliminate duplicate token costs."
+      ]
+    }
+  },
+  "error": null
+}

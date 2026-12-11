@@ -1,0 +1,44 @@
+{
+  "scenario": "chat_edges",
+  "today": "2026-12-07",
+  "step": "turn-unknown-session",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/00000000-0000-0000-0000-000000000001/turns",
+    "auth": "{tok}",
+    "headers": {
+      "Idempotency-Key": "parity-edge-6"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Hello",
+      "speaker": "self"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "vda-60ded777-31f1-4f40-93d6-5b0c13990b28",
+        "detail": {
+          "message": "SESSION_NOT_FOUND",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}
