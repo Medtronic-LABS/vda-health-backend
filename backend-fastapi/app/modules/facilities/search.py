@@ -189,7 +189,11 @@ def distance_km(facility: Facility, f: FacilitySearch) -> float | None:
     lat, lon = float(facility.latitude), float(facility.longitude)
     if not (math.isfinite(lat) and math.isfinite(lon)):
         return None
-    olat, olon = float(f.origin_latitude or 0), float(f.origin_longitude or 0)
+    return km_between(lat, lon, float(f.origin_latitude or 0), float(f.origin_longitude or 0))
+
+
+def km_between(lat: float, lon: float, olat: float, olon: float) -> float:
+    """Straight-line distance on the earth (haversine), in km to one decimal."""
     rad = math.pi / 180
     a = (
         math.sin((lat - olat) * rad / 2) ** 2
