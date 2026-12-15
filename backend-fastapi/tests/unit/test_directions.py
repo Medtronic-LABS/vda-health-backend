@@ -23,7 +23,6 @@ from app.modules.directions.service import Json, spoken
 from tests.conftest import make_settings
 
 HARPHALA, MOHNA = "63510", "63582"
-LEVELS = {"FBD-083": "SDH", "FBD-084": "DH", "FBD-072": "PHC", "FBD-079": "CHC", "FBD-078": "CHC"}
 
 
 @pytest.fixture(scope="module")
@@ -145,7 +144,7 @@ def test_another_centre_twice_gives_two_new_centres(agent: DirectionsAgent) -> N
     two = second["understood"]["facilityId"]
     assert len({"FBD-083", one, two}) == 3
     assert first["reply"]["hi"].startswith("एक और विकल्प:")
-    assert {LEVELS.get(one), LEVELS.get(two)} <= {"CHC", "SDH", "DH"}
+    assert {agent.service.facilities[f]["level"] for f in (one, two)} <= {"CHC", "SDH", "DH"}
 
 
 def test_the_village_said_in_the_question_wins(agent: DirectionsAgent) -> None:
@@ -252,6 +251,14 @@ def test_the_checker_reads_only_what_the_tools_found(agent: DirectionsAgent) -> 
     nothing = Context(village=HARPHALA, need="hospital", private=False, exclude=set())
     assert agent.check("यह आयुष्मान से जुड़ा है।", nothing)[1] == "PM-JAY claim not in our data"
     assert agent.check("x" * 800, ctx)[1] == "empty or too long"
+
+
+def test_the_checker_does_not_confuse_centres_whose_names_differ_only_in_numbers(agent: DirectionsAgent) -> None:
+    ctx = Context(village=HARPHALA, need="hospital", private=False, exclude=set())
+    fru2 = agent.tool_route(ctx, "FBD-082")  # "सेक्टर 3 ... (FRU-2)"; FRU-1 is "सेक्टर 30 ... (FRU-1)"
+    reply = f"{fru2['nameHi']} लगभग {fru2['distanceHi']} दूर है। फ़ोन नंबर: {fru2['phone']}।"
+    assert agent.check(reply, ctx) == (True, "")
+    assert agent.check(f"{reply} या बादशाह खान अस्पताल जाएँ।", ctx)[0] is False  # not looked up: still caught
 
 
 # ---- the Gemini brain ----------------------------------------------------------------------------------------------

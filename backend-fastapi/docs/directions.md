@@ -78,6 +78,13 @@ Everything else works with no setting and no network.
 
 Updating the data means replacing these files: no code change.
 
+Location grades: A gate GPS, B OpenStreetMap match, C 2019 government (NIN) point inside its own village, D only the
+village, town, sector or road is known, "-" no point (not offered). On 15 Dec 2026 there were no A points: 21 B, 28 C,
+42 D, 12 none. That day 10 centres with no point (FRU-1 Sector 30, FRU-2 Sector 3, UHC Mewla Maharajpur,
+UHC SGM Nagar and 6 private hospitals) were placed at the sector or road their official address names (grade D).
+Distances for every other pair did not change. A gate pin from the three most-used centres (Ballabgarh SDH, CHC Kurali,
+PHC Seekri) would make most pilot answers grade A.
+
 ## Speed
 
 The data is read once per process (about 50 ms). An answer is 30 to 100 ms of name matching, so it runs in a
@@ -86,7 +93,7 @@ worker thread (`asyncio.to_thread`) and never blocks the event loop. The name ke
 ## Checks run (14 Dec 2026, Windows laptop)
 
 - `ruff check .`, `ruff format --check .` and `mypy app` (strict): clean.
-- `tests/unit/test_directions.py`: 54 passed.
+- `tests/unit/test_directions.py`: 55 passed (15 Dec 2026, after the data update).
 - The whole unit suite: 10,735 passed. 38 failed only because this laptop has no `tzdata` and no `../Backend`
   fixtures; none of them touches directions.
 - The same 50 scorecard questions through the original agent and this module: 48 identical. The other 2 add "एक और

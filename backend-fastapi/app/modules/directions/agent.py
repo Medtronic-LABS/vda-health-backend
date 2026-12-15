@@ -784,11 +784,21 @@ class DirectionsAgent:
             if name_key(word) not in blob_key:
                 return False, f"place not in our data: {word}"
         text_key = name_key(text)
+        # name_key drops numbers and brackets, so "Sector 3 (FRU-2)" and "Sector 30 (FRU-1)" share a key: a name that
+        # cannot be told apart from a centre we looked up is that centre (numbers are checked above, digit by digit)
+        looked_up = {
+            name_key(n)
+            for fid, f in self.service.facilities.items()
+            if fid in blob
+            for n in (f["name"], f.get("name_hi"))
+            if n
+        }
         for fid, f in self.service.facilities.items():
             if fid in blob:
                 continue
             for name in (f["name"], f.get("name_hi")):
-                if name and len(name_key(name)) >= 8 and name_key(name) in text_key:
+                key = name_key(name) if name else ""
+                if len(key) >= 8 and key not in looked_up and key in text_key:
                     return False, f"centre not looked up: {f['name']}"
         if re.search(r"आयुष्मान|ayushman|pm-?jay", text, re.I) and "'pmjay': True" not in blob:
             return False, "PM-JAY claim not in our data"
