@@ -27,6 +27,7 @@ logger = logging.getLogger("DirectionsGemini")
 URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 MAX_ROUNDS = 4
 RETRY_STATUSES = {429, 500, 502, 503, 504}
+SAFETY_TIMEOUT_S = 3.0  # per key: the agent waits at most 6 s for the safety check, then the rules' check stands
 
 SYSTEM = (
     "You are Sehat Saathi, a health helper for village patients in Faridabad district, Haryana. You answer one "
@@ -39,6 +40,23 @@ SYSTEM = (
     "and times as the tools wrote them. (6) For Ayushman (PM-JAY) questions, say only what factsSoFar says about the "
     "official list and its date, and suggest the Ayushman helpline 14555 to confirm. (7) Reply only with JSON: "
     '{"hi": "<Hindi answer>", "en": "<the same in simple English>"}.'
+)
+
+SAFETY = (
+    "You check one message from a village patient in Faridabad, Haryana (Hindi, Hinglish or English; it may be typed "
+    "fast or spoken and transcribed) for an emergency happening NOW that needs an ambulance (108). Emergency signs "
+    "(Dr. Garima's list): chest pain, pressure or tightness; breathlessness or choking; fainting, unconscious or not "
+    "responding; stroke signs (face drooping, speech suddenly slurred or lost, one side weak or numb); sudden loss of "
+    "vision; sudden dizziness or a sudden fall; a sudden severe headache; heart-attack pain in the jaw, arm, neck or "
+    "back with sweating or nausea; heavy bleeding or bleeding that will not stop; snake bite or poison swallowed; a "
+    "seizure (fit); labour pain, or bleeding or fits in pregnancy; an accident or serious injury. Also anything as "
+    "clearly dangerous right now: drowning, electric shock, serious burns, a child who is blue, floppy or very "
+    "drowsy. NOT an emergency: only naming a disease or asking where it is treated ('heart attack ka ilaj kahan hota "
+    "hai'); something that happened before and is over ('last year'); a sign that comes and goes and is not "
+    "happening now; a headache that is not sudden; a sugar or BP number alone; mild, long-standing or everyday "
+    "complaints (mild fever, cough, toothache); questions about schemes, cards, bills, tests, timings or fees. "
+    'Reply only with JSON: {"emergency": true or false, "sign_hi": "<the sign in 2 to 4 simple Hindi words, or '
+    'empty>", "sign_en": "<the same in English, or empty>"}.'
 )
 
 _NEED = {
@@ -119,12 +137,12 @@ class GeminiBrain:
             raise ValueError("no Gemini key")
         self.keys, self.model, self.timeout, self._post = keys, model, timeout, post
 
-    def _generate(self, body: Json) -> Json:
+    def _generate(self, body: Json, timeout: float | None = None) -> Json:
         """One model call; the next key is tried when a key is refused, rate-limited or times out."""
         last: Exception | None = None
         for slot, key in self.keys:
             try:
-                return self._post(URL.format(model=self.model), body, key, self.timeout)
+                return self._post(URL.format(model=self.model), body, key, timeout or self.timeout)
             except Exception as error:
                 if not _retryable(error):
                     raise
@@ -134,6 +152,35 @@ class GeminiBrain:
                 last = error
         assert last is not None
         raise last
+
+    def emergency_check(self, question: str) -> Json:
+        """The second safety check (question already masked): {"emergency": bool, "hi", "en"} for the sign. The
+        agent only ever ADDS 108 from this; the rules' 108 is never removed."""
+        body = {
+            "systemInstruction": {"parts": [{"text": SAFETY}]},
+            "contents": [{"role": "user", "parts": [{"text": question}]}],
+            "generationConfig": {
+                "temperature": 0,
+                "maxOutputTokens": 1024,
+                "responseMimeType": "application/json",
+                "thinkingConfig": {"thinkingLevel": "low"},
+            },
+        }
+        data = self._generate(body, timeout=min(self.timeout, SAFETY_TIMEOUT_S))
+        candidates: list[Any] = data.get("candidates") or [{}]
+        parts: list[Json] = (candidates[0].get("content") or {}).get("parts") or []
+        text = "".join(str(p.get("text", "")) for p in parts if not p.get("thought"))
+        match = re.search(r"\{.*\}", text, re.S)
+        if not match:
+            raise ValueError("safety reply has no JSON")
+        found = json.loads(match.group(0))
+        if not isinstance(found, dict) or not isinstance(found.get("emergency"), bool):
+            raise ValueError("safety reply has no emergency flag")
+        return {
+            "emergency": found["emergency"],
+            "hi": str(found.get("sign_hi") or "").strip()[:60],
+            "en": str(found.get("sign_en") or "").strip()[:60],
+        }
 
     def answer(self, question: str, context: Json, tools: dict[str, Tool]) -> Json:
         """question: already masked. tools: {name: fn(arg) -> facts}. Returns {"hi", "en", "calls"}."""

@@ -22,9 +22,10 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 import unicodedata
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
@@ -43,6 +44,10 @@ MAX_EXCLUDE = 20
 # each with its own GEMINI_TIMEOUT_MS), our own checked answer is shown.
 MODEL_DEADLINE_S = 12.0
 _MODEL_CALLS = ThreadPoolExecutor(max_workers=4, thread_name_prefix="directions-model")
+# The second safety check (Gemini: "is this an emergency now?") runs beside the answer, in its own threads so it never
+# waits behind an answer. It can only ADD 108; past the deadline, or on any error, the rules' check stands alone.
+SAFETY_DEADLINE_S = 6.0
+_SAFETY_CALLS = ThreadPoolExecutor(max_workers=4, thread_name_prefix="directions-safety")
 
 # Signs that need an ambulance now. Hindi, Hinglish and English, as patients type or speak them. Every pattern is
 # matched against a plain copy of the question (_plain): no nukta or chandrabindu (most people type "तेज", not "तेज़"),
@@ -736,6 +741,17 @@ class Brain(Protocol):
     def answer(self, question: str, context: Json, tools: dict[str, Tool]) -> Json: ...
 
 
+class SafetyCheck(Protocol):
+    """Optional second safety check on a brain: {"emergency": bool, "hi", "en"} for the masked question."""
+
+    def emergency_check(self, question: str) -> Json: ...
+
+
+def _sign_text(text: object) -> str:
+    """The model's short name for the sign, shown only in the trace: letters and spaces, at most 40 characters."""
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s\u0900-\u097F]", " ", str(text or ""))).strip()[:40]
+
+
 def _generic(word: str) -> bool:
     key = name_key(word)
     return not key or key in GENERIC_KEYS or key.rstrip("s") in GENERIC_KEYS
@@ -1184,6 +1200,63 @@ class DirectionsAgent:
         if not q:
             return {"status": "bad_request", "error": "question is empty"}
         u = self.understand(q, village_code, facility_id, need)
+        model = brain or self.brain
+        check = None if u.emergency else getattr(model, "emergency_check", None)
+        started = time.monotonic()
+        second = _SAFETY_CALLS.submit(check, self.mask(q)) if check else None
+        out = self._answer(q, u, model, facility_id, include_private, exclude)
+        if second is None:
+            return out
+        caught, step = self._second_check(second, started)
+        if caught:  # the rules missed it: answer again as an emergency, with our own checked answer (no model)
+            rules_step = out["trace"][0]
+            u.flags_hi, u.flags_en = [_sign_text(caught["hi"]) or "AI"], [_sign_text(caught["en"]) or "AI"]
+            u.emergency, u.need, u.on_topic = True, "emergency", True
+            u.disease_hi, u.disease_en, u.often_hi, u.often_en = [], [], [], []
+            if u.topic in ("pmjay", "medicine_time"):
+                u.topic = "way"
+            out = self._answer(q, u, None, facility_id, include_private, exclude)
+            out["trace"][0] = rules_step
+        out["trace"].insert(1, step)
+        out["secondCheck"] = "emergency" if caught else ("no emergency" if step["ok"] is True else "unavailable")
+        return out
+
+    def _second_check(self, second: Future[Json], started: float) -> tuple[Json | None, Json]:
+        """(the model's sign if it found an emergency, else None; the trace step)."""
+        try:
+            found = second.result(timeout=max(0.0, SAFETY_DEADLINE_S - (time.monotonic() - started)))
+        except Exception as error:  # slow network, quota, bad reply: the rules' check stands
+            logger.warning("[DirectionsAgent] second safety check unavailable: %s", type(error).__name__)
+            return None, {
+                "kind": "safety",
+                "ok": None,
+                "hi": "दूसरी जाँच (AI) अभी उपलब्ध नहीं → नियमों वाली जाँच मान्य",
+                "en": f"Second check (AI) unavailable ({type(error).__name__}) → the rules' check stands",
+            }
+        if found.get("emergency") is True:
+            sign_hi, sign_en = _sign_text(found.get("hi")), _sign_text(found.get("en"))
+            return found, {
+                "kind": "safety",
+                "ok": False,
+                "hi": f"दूसरी जाँच (AI): आपातकाल हो सकता है{f' ({sign_hi})' if sign_hi else ''} → सबसे पहले 108",
+                "en": f"Second check (AI): may be an emergency{f' ({sign_en})' if sign_en else ''} → 108 first",
+            }
+        return None, {
+            "kind": "safety",
+            "ok": True,
+            "hi": "दूसरी जाँच (AI): आपातकाल नहीं",
+            "en": "Second check (AI): no emergency",
+        }
+
+    def _answer(
+        self,
+        q: str,
+        u: Understood,
+        model: Brain | None,
+        facility_id: str | None,
+        include_private: bool,
+        exclude: list[str] | None,
+    ) -> Json:
         trace = [self._safety_step(u)]
         if not u.on_topic:
             return self._reply("not_directions", u, NOT_DIRECTIONS, trace)
@@ -1205,7 +1278,6 @@ class DirectionsAgent:
         ctx = Context(village=village["code"], need=u.need, private=include_private or u.private, exclude=shown)
         draft, steps = self._rule_brain(u, ctx)
         trace.extend(steps)
-        model = brain or self.brain
         reply, used = draft, "rules"
         if model is not None:
             reply, used = self._model_reply(model, q, u, ctx, draft, trace)

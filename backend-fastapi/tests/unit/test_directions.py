@@ -574,3 +574,119 @@ async def test_ask_route(client: httpx.AsyncClient) -> None:
 async def test_ask_route_rejects_bad_bodies(client: httpx.AsyncClient, body: Json) -> None:
     res = await client.post("/api/v1/directions/ask", headers=AUTH, json=body)
     assert res.status_code == 400
+
+
+# ---- the second safety check (Gemini can add 108, never remove it) -------------------------------------------------
+
+
+class CheckingBrain(FakeBrain):
+    """A model with the second safety check: says emergency or not, or fails, or is slow."""
+
+    def __init__(self, emergency: bool | None, sign: tuple[str, str] = ("", ""), slow: float = 0.0) -> None:
+        super().__init__("बल्लभगढ़ का अस्पताल।", calls=(("nearest_centre", "hospital"),))
+        self.emergency, self.sign, self.slow = emergency, sign, slow
+        self.checked: list[str] = []
+
+    def emergency_check(self, question: str) -> Json:
+        self.checked.append(question)
+        time.sleep(self.slow)
+        if self.emergency is None:
+            raise TimeoutError("slow network")
+        return {"emergency": self.emergency, "hi": self.sign[0], "en": self.sign[1]}
+
+
+def test_the_ai_check_adds_108_when_the_rules_miss_it(agent: DirectionsAgent) -> None:
+    brain = CheckingBrain(True, ("करंट लगना", "electric shock"))
+    r = agent.ask("ladke ko current lag gaya", village_code=HARPHALA, brain=brain)
+    assert brain.checked and r["status"] == "ok" and r["secondCheck"] == "emergency"
+    assert r["reply"]["hi"].startswith(SOS["hi"].strip()) and r["understood"]["need"] == "emergency"
+    assert r["brain"] == "rules"  # an emergency the rules missed gets our own checked answer, not a model draft
+    assert r["trace"][0]["kind"] == "safety" and r["trace"][0]["ok"] is True  # the rules found nothing
+    assert r["trace"][1]["ok"] is False and "करंट लगना" in r["trace"][1]["hi"] and "108" in r["trace"][1]["en"]
+    assert level(agent, r) not in ("SHC", "PHC", "UNKNOWN")  # CHC or above, as for any emergency
+
+
+def test_the_ai_check_never_removes_108(agent: DirectionsAgent) -> None:
+    brain = CheckingBrain(False)
+    r = agent.ask("papa ke seene mein dard ho raha hai", village_code=HARPHALA, brain=brain)
+    assert r["understood"]["emergency"] is True and r["reply"]["hi"].startswith(SOS["hi"].strip())
+    assert brain.checked == [] and "secondCheck" not in r  # the rules already said 108: nothing to ask
+
+
+def test_the_ai_check_agrees_no_emergency(agent: DirectionsAgent) -> None:
+    brain = CheckingBrain(False)
+    r = agent.ask("अस्पताल कहाँ है?", village_code=HARPHALA, brain=brain)
+    assert r["secondCheck"] == "no emergency" and r["brain"] == "gemini"
+    assert not r["reply"]["hi"].startswith(SOS["hi"].strip())
+    assert r["trace"][1] == {
+        "kind": "safety",
+        "ok": True,
+        "hi": "दूसरी जाँच (AI): आपातकाल नहीं",
+        "en": "Second check (AI): no emergency",
+    }
+
+
+def test_a_failed_or_slow_ai_check_leaves_the_rules_answer(
+    agent: DirectionsAgent, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    r = agent.ask("अस्पताल कहाँ है?", village_code=HARPHALA, brain=CheckingBrain(None))
+    assert r["secondCheck"] == "unavailable" and r["trace"][1]["ok"] is None and r["brain"] == "gemini"
+
+    monkeypatch.setattr(agent_module, "SAFETY_DEADLINE_S", 0.1)
+    started = time.monotonic()
+    r = agent.ask("अस्पताल कहाँ है?", village_code=HARPHALA, brain=CheckingBrain(True, slow=1.0))
+    assert time.monotonic() - started < 0.9 and r["secondCheck"] == "unavailable"
+    assert not r["reply"]["hi"].startswith(SOS["hi"].strip())
+
+
+def test_the_ai_check_also_covers_questions_for_the_chat(agent: DirectionsAgent) -> None:
+    r = agent.ask("मुझे आयुष्मान कार्ड बनवाना है", village_code=HARPHALA, brain=CheckingBrain(False))
+    assert r["status"] == "not_directions" and r["secondCheck"] == "no emergency"
+    r = agent.ask("बच्चा नीला पड़ गया है", village_code=HARPHALA, brain=CheckingBrain(True, ("नीला पड़ना", "turning blue")))
+    assert r["status"] == "ok" and r["reply"]["hi"].startswith(SOS["hi"].strip())
+
+
+def test_the_model_sign_is_cleaned_before_it_is_shown(agent: DirectionsAgent) -> None:
+    brain = CheckingBrain(True, ("<b>करंट</b> {लगना}" + "x" * 80, "shock<script>"))
+    r = agent.ask("ladke ko current lag gaya", village_code=HARPHALA, brain=brain)
+    step = r["trace"][1]
+    assert "<" not in step["hi"] + step["en"] and "{" not in step["hi"] and len(r["understood"]["signs"][0]) <= 40
+
+
+def test_gemini_emergency_check_reads_the_json_and_skips_thoughts() -> None:
+    bodies: list[Json] = []
+
+    def post(url: str, body: Json, key: str, timeout: float) -> Json:
+        bodies.append(body)
+        return gemini_reply(
+            [
+                {"text": '{"emergency": false}', "thought": True},
+                {"text": '{"emergency": true, "sign_hi": "करंट लगना", "sign_en": "electric shock"}'},
+            ]
+        )
+
+    out = GeminiBrain([(1, "key-1")], "m", post=post).emergency_check("ladke ko current lag gaya")
+    assert out == {"emergency": True, "hi": "करंट लगना", "en": "electric shock"}
+    assert bodies[0]["generationConfig"]["temperature"] == 0 and "tools" not in bodies[0]
+
+
+def test_gemini_emergency_check_has_a_short_network_limit() -> None:
+    limits: list[float] = []
+
+    def post(url: str, body: Json, key: str, timeout: float) -> Json:
+        limits.append(timeout)
+        return gemini_reply([{"text": '{"emergency": false}'}] if "tools" not in body else [{"text": '{"hi": "ठीक"}'}])
+
+    brain = GeminiBrain([(1, "key-1")], "m", timeout=10.0, post=post)
+    brain.emergency_check("q")
+    brain.answer("q", {}, {})
+    assert limits == [3.0, 10.0]
+
+
+@pytest.mark.parametrize("text", ["sorry", '{"emergency": "yes"}', '{"sign_hi": "x"}'])
+def test_gemini_emergency_check_bad_replies_raise(text: str) -> None:
+    def post(url: str, body: Json, key: str, timeout: float) -> Json:
+        return gemini_reply([{"text": text}])
+
+    with pytest.raises(ValueError):
+        GeminiBrain([(1, "key-1")], "m", post=post).emergency_check("q")

@@ -42,6 +42,24 @@ safety screen → understand → tools → draft → check → answer.
    built by `facility-geocoding/eval/build_safety_bank.py`): all 252 emergencies caught and none of the 98 look-alikes
    flagged; also 66 of them spoken and transcribed by Sarvam (52 of 53 emergencies caught; the miss was "डिज़ीनेस"
    heard as "बिज़ीनेस").
+
+   **Second safety check (AI), when Gemini is on.** Beside the answer, Gemini is asked one thing about the masked
+   question: is this an emergency happening now (`SAFETY` in `gemini.py`: her list, plus anything as clearly
+   dangerous, such as drowning, electric shock, serious burns or a child who is blue or floppy). 108 if the rules OR
+   the AI say so: the AI can add 108, never remove it, and is not asked when the rules already found a sign. When only
+   the AI found it, the answer is our own checked emergency answer (108 line + nearest CHC or above), not a model
+   draft. Past 6 s (`SAFETY_DEADLINE_S`; 3 s per key on the network) or on any error, the rules' check stands. The
+   trace shows it ("दूसरी जाँच (AI): …"); the model's name for the sign is cleaned and shown only there.
+   Measured on 15 Dec 2026 (`facility-geocoding/scripts/score_ai_safety.py`) with 70 new questions written before
+   checking the rules and never used to tune them: of 35 signs on her list said in new ways, the rules alone caught
+   18 and rules + AI all 35; of 15 dangers not on her list, rules 2, rules + AI 15; of 20 look-alikes, no false alarm
+   from the AI. So the 377-question result above is partly fitted to how those questions were written. On the 377
+   questions rules + AI caught all 252 emergencies; the AI added 108 to 6 of the 125 non-emergencies, all borderline
+   and for Dr. Garima to rule on: "sar phat raha hai dard se" (4 spellings; her sign needs "sudden") and a low sugar
+   alone ("sugar 60 hai", "शुगर बहुत कम हो गई है"; the ASHA module says a doctor). When it answered, the AI never
+   said "no" to an emergency. Through the full agent, one question at a time: 66 of the 70 right; 3 of 49 AI
+   checks timed out, and the rules alone missed those 3 emergencies, so the rules still matter when the network is
+   slow.
 2. **Understand.** The need, which sets the level of care (routine → any centre, doctor → PHC or above,
    hospital/emergency → CHC or above). High or low sugar (in words, or a reading over 140 or under 70 mg/dl, in
    digits or said in words: "शुगर साढ़े तीन सौ", "sugar do sau", "two fifty") is a doctor: the ASHA NCD module sends a
@@ -87,7 +105,7 @@ and "किमी" written out as "किलोमीटर". The app sends it t
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `DIRECTIONS_GEMINI_ENABLED` | `false` | let the agent ask Gemini; uses `GEMINI_API_KEY`/`GEMINI_API_KEY_1..4`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS` |
+| `DIRECTIONS_GEMINI_ENABLED` | `false` | let the agent ask Gemini (the answer and the second safety check); uses `GEMINI_API_KEY`/`GEMINI_API_KEY_1..4`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS` |
 
 Everything else works with no setting and no network.
 
