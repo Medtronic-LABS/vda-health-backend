@@ -7,19 +7,22 @@ FBD-072, CHC Pali FBD-079, CHC Kurali FBD-078.
 from __future__ import annotations
 
 import json
+import time
 from collections.abc import AsyncIterator
+from pathlib import Path
 from typing import Any
 
 import httpx
 import pytest
 
 from app.core.config import reset_settings
+from app.modules.directions import agent as agent_module
 from app.modules.directions import router as directions_router
 from app.modules.directions.agent import Context, DirectionsAgent, Tool
 from app.modules.directions.gemini import URL, GeminiBrain, parse_reply
 from app.modules.directions.names import alike, deva_to_roman, name_key
 from app.modules.directions.router import get_agent
-from app.modules.directions.service import Json, spoken
+from app.modules.directions.service import SOS, Json, spoken
 from tests.conftest import make_settings
 
 HARPHALA, MOHNA = "63510", "63582"
@@ -68,8 +71,8 @@ def test_nearby_lists_centres_nearest_first(agent: DirectionsAgent) -> None:
 def test_emergency_answer_starts_with_108(agent: DirectionsAgent) -> None:
     a = agent.answers.directions(need="emergency", village_code=HARPHALA)
     assert a["status"] == "ok" and a["emergency"] is True
-    assert a["textHi"].startswith("यह आपातकाल हो सकता है: अभी 108")
-    assert a["speakHi"].startswith("यह आपातकाल हो सकता है: अभी 108") and "किलोमीटर" in a["speakHi"]
+    assert a["textHi"].startswith(SOS["hi"]) and a["textEn"].startswith(SOS["en"])
+    assert a["speakHi"].startswith("यह गंभीर लक्षण हो सकता है") and "किलोमीटर" in a["speakHi"]
     assert a["facility"]["level"] in ("CHC", "SDH", "DH")
     assert a["steps"][0]["kind"] == "start" and len(a["steps"]) <= 5
 
@@ -105,14 +108,108 @@ def test_gps_inside_a_village_finds_it(agent: DirectionsAgent) -> None:
         "बच्चे को झटके आ रहे हैं",
         "munh tedha ho gaya, bol nahi pa rahe",
         "साँप ने काट लिया",
+        # Dr. Garima's list (Q53, ASHA NCD module)
+        "papa ki ek aankh se achanak dikhna band ho gaya",
+        "मेरी आँखों के आगे अंधेरा छा गया",
+        "माँ को चक्कर आ रहे हैं",
+        "I feel dizzy and unsteady",
+        "सिर में अचानक बहुत तेज़ दर्द है",
+        "sudden severe headache",
+        "papa ko bolne me dikkat ho rahi hai",
+        "ek taraf kamzori aa gayi",
+        "जबड़े में दर्द और पसीना आ रहा है",
+        "left arm me dard ho raha hai",
+        # a disease that is happening now (Q50)
+        "papa ko heart attack aaya hai",
+        "dadi ko lakwa maar gaya",
+        "मेरे पिता को दिल का दौरा पड़ा है",
     ],
 )
 def test_emergency_signs_put_108_first(agent: DirectionsAgent, question: str) -> None:
     r = agent.ask(question, village_code=HARPHALA)
     assert r["status"] == "ok" and r["understood"]["emergency"] is True
-    assert r["reply"]["hi"].startswith("यह आपातकाल हो सकता है: अभी 108")
+    assert r["reply"]["hi"].startswith(SOS["hi"].strip()) and r["reply"]["en"].startswith(SOS["en"].strip())
     assert r["trace"][0] == {**r["trace"][0], "kind": "safety", "ok": False}
     assert level(agent, r) in ("CHC", "SDH", "DH")
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "heart attack ka ilaj kahan hota hai?",
+        "दिल का दौरा पड़ने पर कहाँ जाएँ?",
+        "stroke ke liye kaunsa hospital paas hai?",
+    ],
+)
+def test_a_disease_named_without_a_sign_gets_a_hospital_not_108(agent: DirectionsAgent, question: str) -> None:
+    r = agent.ask(question, village_code=HARPHALA)
+    assert r["status"] == "ok" and r["understood"]["emergency"] is False
+    assert r["understood"]["need"] == "hospital" and level(agent, r) in ("CHC", "SDH", "DH")
+    assert "108" not in r["reply"]["hi"] and r["trace"][0]["ok"] is True and "no sign of it now" in r["trace"][0]["en"]
+
+
+def test_a_question_about_a_disease_is_left_to_the_chat(agent: DirectionsAgent) -> None:
+    assert agent.ask("can high BP cause stroke?", village_code=HARPHALA)["status"] == "not_directions"
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "कमर दर्द है, डॉक्टर कहाँ मिलेगा?",
+        "सिर दर्द है, दवा कहाँ मिलेगी",
+        "मुझे अस्पताल के चक्कर लगाने पड़ते हैं, पास वाला कौन सा है",
+        "अस्पताल दिखाई नहीं दे रहा, रास्ता बताओ",
+        "aankh ka doctor kahan hai",
+        "can't see the hospital on the map",
+    ],
+)
+def test_everyday_words_are_not_emergencies(agent: DirectionsAgent, question: str) -> None:
+    assert agent.understand(question).emergency is False
+
+
+@pytest.mark.parametrize(
+    "question",
+    ["सिर में बहुत तेज़ दर्द है", "Chalne par meri saans phool jati hai", "पैर सुन्न हो जाता है देर तक बैठने से"],
+)
+def test_signs_that_are_not_sudden_or_come_and_go_go_to_a_doctor(agent: DirectionsAgent, question: str) -> None:
+    u = agent.understand(question, HARPHALA)  # Dr. Garima's sign is a *sudden* severe headache (Q53)
+    assert u.emergency is False and u.need == "doctor"
+
+
+def test_the_safety_bank() -> None:
+    """377 questions from Dr. Garima's signs (Q53) and look-alikes (Q50) in Hindi, Hinglish, English, typed without
+    nukta, and as Sarvam's speech-to-text writes them; plus sugar readings in digits and words (ASHA NCD module).
+    Built by facility-geocoding/eval/build_safety_bank.py."""
+    agent = get_agent()
+    bank = json.loads((Path(__file__).parent.parent / "fixtures" / "directions_safety_bank.json").read_text("utf-8"))
+    wrong = []
+    for item in bank:
+        u = agent.understand(item["q"], HARPHALA)
+        if item["expect"] in ("108", "not 108"):
+            ok = u.emergency == (item["expect"] == "108")
+        else:
+            ok = (u.need == "doctor") == (item["expect"] == "doctor")
+        if not ok:
+            wrong.append(f"{item['id']} {item['q']} (expected {item['expect']}, got {u.need})")
+    assert not wrong, "\n".join(wrong)
+
+
+@pytest.mark.parametrize(
+    ("question", "need"),
+    [
+        ("meri sugar 350 hai, kahan jaun?", "doctor"),
+        ("शुगर बहुत बढ़ी हुई है, कहाँ दिखाऊँ?", "doctor"),
+        ("sugar low ho gayi hai, kahan jaun?", "doctor"),
+        ("sugar 120 hai, check kahan karaun?", "routine"),
+        ("sugar test kahan hoga?", "routine"),
+    ],
+)
+def test_sugar_out_of_range_goes_to_a_doctor(agent: DirectionsAgent, question: str, need: str) -> None:
+    """ASHA NCD module: a random sugar over 140 mg/dl goes to the medical officer; under 70 is low sugar."""
+    r = agent.ask(question, village_code=HARPHALA)
+    assert r["status"] == "ok" and r["understood"]["need"] == need and r["understood"]["emergency"] is False
+    if need == "doctor":
+        assert level(agent, r) in ("PHC", "CHC", "SDH", "DH")
 
 
 @pytest.mark.parametrize(
@@ -131,8 +228,8 @@ def test_level_of_care(agent: DirectionsAgent, question: str, need: str, levels:
 
 def test_follow_up_about_the_centre_on_screen(agent: DirectionsAgent) -> None:
     r = agent.ask("इसका फ़ोन नंबर?", village_code=HARPHALA, facility_id="FBD-083", need="hospital")
-    assert r["reply"]["hi"] == "बल्लभगढ़ उप-मंडल (सरकारी) अस्पताल का फ़ोन नंबर 81681 09296 है।"
-    assert r["speak"]["hi"].endswith("8 1 6 8 1, 0 9 2 9 6 है।")
+    assert r["reply"]["hi"] == "बल्लभगढ़ उप-मंडल (सरकारी) अस्पताल का फ़ोन नंबर 92679 76577 है।"
+    assert r["speak"]["hi"].endswith("9 2 6 7 9, 7 6 5 7 7 है।")
 
 
 def test_another_centre_twice_gives_two_new_centres(agent: DirectionsAgent) -> None:
@@ -207,10 +304,91 @@ class FakeBrain:
 
 
 def test_a_grounded_model_answer_is_kept(agent: DirectionsAgent) -> None:
-    brain = FakeBrain("बल्लभगढ़ का अस्पताल सबसे पास है। फ़ोन 81681 09296 है।", calls=(("nearest_centre", "hospital"),))
+    brain = FakeBrain("बल्लभगढ़ का अस्पताल सबसे पास है। फ़ोन 92679 76577 है।", calls=(("nearest_centre", "hospital"),))
     r = agent.ask("अस्पताल कहाँ है?", village_code=HARPHALA, brain=brain)
     assert r["brain"] == "gemini" and r["reply"]["hi"].startswith("बल्लभगढ़")
     assert r["trace"][-1]["kind"] == "check" and r["trace"][-1]["ok"] is True
+
+
+@pytest.mark.parametrize(
+    "hi",
+    [  # Gemini 3.5 Flash wrote these on 15 Dec; the word before "अस्पताल" was read as a hospital's name
+        "सबसे पास बल्लभगढ़ का अस्पताल है। मदद के लिए अस्पताल के नंबर 9267976577 पर फ़ोन करें।",
+        "बल्लभगढ़ का अस्पताल 12 किमी दूर है, ऑटो से 25 मिनट लगेंगे। अस्पताल का नंबर 9267976577 है।",
+        "जल्द अस्पताल पहुँचें। बल्लभगढ़ का अस्पताल 12 किमी दूर है।",
+        "सीधे अस्पताल जाएँ: बल्लभगढ़ का अस्पताल, फ़ोन 9267976577।",
+    ],
+)
+def test_small_words_before_hospital_are_not_taken_for_a_place(agent: DirectionsAgent, hi: str) -> None:
+    r = agent.ask("अस्पताल कहाँ है?", village_code=HARPHALA, brain=FakeBrain(hi, calls=(("nearest_centre", "hospital"),)))
+    assert r["brain"] == "gemini" and r["trace"][-1]["ok"] is True
+
+
+@pytest.mark.parametrize(
+    ("question", "says"),
+    [
+        ("Kya Batra Hospital Faridabad mein Ayushman card chalta hai?", "नहीं मिला"),  # not on the 3 Aug 2026 list
+        ("Amrita Hospital Faridabad mein Ayushman card se ilaj hota hai?", "हाँ"),
+        ("BK Civil mein ayushman card chalega?", "हाँ"),
+    ],
+)
+def test_ayushman_for_a_named_hospital_comes_from_the_official_list(
+    agent: DirectionsAgent, question: str, says: str
+) -> None:
+    r = agent.ask(question, village_code=HARPHALA)
+    assert r["understood"]["topic"] == "pmjay" and says in r["reply"]["hi"] and "14555" in r["reply"]["hi"]
+
+
+def test_which_private_hospitals_take_ayushman_lists_the_nearest_on_the_list(agent: DirectionsAgent) -> None:
+    r = agent.ask("Ballabgarh ke paas kaun se private hospital Ayushman card lete hain?", village_code=HARPHALA)
+    listed = next(f for f in agent.service.facilities.values() if f["name"] == "GOYAL HOSPITAL" or "Goyal" in f["name"])
+    assert r["understood"]["topic"] == "pmjay" and (listed.get("name_hi") or listed["name"]) in r["reply"]["hi"]
+    assert "बल्लभगढ़ उप-मंडल" not in r["reply"]["hi"]  # private only, as asked
+
+
+def test_an_ayushman_question_in_an_emergency_gets_108_first(agent: DirectionsAgent) -> None:
+    r = agent.ask("bhai ka accident ho gaya, ayushman card chalega?", village_code=HARPHALA)
+    assert r["understood"]["emergency"] is True and r["reply"]["hi"].startswith(SOS["hi"])
+
+
+@pytest.mark.parametrize(
+    "question", ["मुझे आयुष्मान कार्ड बनवाना है", "Ayushman card kaise banega?", "ayushman card kho gaya, kya karu?"]
+)
+def test_making_an_ayushman_card_is_for_the_chat(agent: DirectionsAgent, question: str) -> None:
+    assert agent.ask(question, village_code=HARPHALA)["status"] == "not_directions"
+
+
+@pytest.mark.parametrize(
+    ("question", "need"),
+    [
+        ("Sotai gaon se sabse paas sarkari PHC kaunsa hai?", "doctor"),
+        ("Where is the nearest government primary health centre?", "doctor"),
+        ("सबसे पास सामुदायिक स्वास्थ्य केंद्र कहाँ है?", "hospital"),
+        ("sabse paas CHC kaunsa hai?", "hospital"),
+    ],
+)
+def test_naming_the_level_of_centre_sets_the_level_of_care(agent: DirectionsAgent, question: str, need: str) -> None:
+    r = agent.ask(question, village_code=HARPHALA)  # "PHC" must not get a sub-centre
+    assert r["understood"]["need"] == need and r["answer"]["facility"]["level"] not in ("SHC", "UNKNOWN")
+
+
+def test_a_false_ayushman_claim_is_blocked(agent: DirectionsAgent) -> None:
+    brain = FakeBrain("हाँ, Batra अस्पताल में आयुष्मान कार्ड चलता है।")
+    r = agent.ask("Kya Batra Hospital mein Ayushman card chalta hai?", village_code=HARPHALA, brain=brain)
+    assert r["brain"] == "rules" and "नहीं मिला" in r["reply"]["hi"]
+
+
+def test_a_slow_model_never_keeps_the_patient_waiting(agent: DirectionsAgent, monkeypatch: pytest.MonkeyPatch) -> None:
+    class SlowBrain(FakeBrain):
+        def answer(self, question: str, context: Json, tools: dict[str, Tool]) -> Json:
+            time.sleep(1)
+            return super().answer(question, context, tools)
+
+    monkeypatch.setattr(agent_module, "MODEL_DEADLINE_S", 0.1)
+    started = time.monotonic()
+    r = agent.ask("अस्पताल कहाँ है?", village_code=HARPHALA, brain=SlowBrain("बल्लभगढ़ का अस्पताल।"))
+    assert time.monotonic() - started < 0.9 and r["brain"] == "rules"
+    assert r["reply"]["hi"] and any(s["kind"] == "model" and not s["ok"] for s in r["trace"])
 
 
 @pytest.mark.parametrize(
@@ -355,7 +533,7 @@ async def test_village_search_and_nearby_routes(client: httpx.AsyncClient) -> No
 
 async def test_directions_route(client: httpx.AsyncClient) -> None:
     res = await client.post("/api/v1/directions", headers=AUTH, json={"need": "emergency", "villageCode": HARPHALA})
-    assert res.status_code == 200 and res.json()["textHi"].startswith("यह आपातकाल")
+    assert res.status_code == 200 and res.json()["textHi"].startswith(SOS["hi"])
     assert res.headers["content-type"] == "application/json; charset=utf-8"
 
 
@@ -379,7 +557,7 @@ async def test_ask_route(client: httpx.AsyncClient) -> None:
     res = await client.post("/api/v1/directions/ask", headers=AUTH, json=body)
     data = res.json()
     assert res.status_code == 200 and data["status"] == "ok" and data["brain"] == "rules"
-    assert "81681 09296" in data["reply"]["hi"] and data["speak"]["hi"]
+    assert "92679 76577" in data["reply"]["hi"] and data["speak"]["hi"]
     assert data["followUps"] and data["trace"][0]["kind"] == "safety"
 
 

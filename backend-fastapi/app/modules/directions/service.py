@@ -53,9 +53,10 @@ FILLER_WORDS = {
     "hoon", "hun", "ka", "ki", "ke", "me", "mein", "ji", "near", "from",
     "गाँव", "गांव", "गाव", "ग्राम", "मेरा", "मेरे", "मैं", "से", "हूँ", "हूं", "का", "की", "के", "में", "जी", "पास",
 }  # fmt: skip
-SOS = {
-    "hi": "यह आपातकाल हो सकता है: अभी 108 पर फ़ोन करें, एम्बुलेंस बुलाएँ। ",
-    "en": "This may be an emergency: call 108 now for an ambulance. ",
+SOS = {  # Dr. Garima's wording (questionnaire Q55, 15 Dec)
+    "hi": "यह गंभीर लक्षण हो सकता है। तुरंत एम्बुलेंस बुलाएँ (108 या 112) या तुरंत नज़दीकी अस्पताल जाएँ। कृपया देर न करें। ",
+    "en": "This may be an emergency situation. Call an ambulance now (108 or 112) or go to the nearest hospital "
+    "immediately. Please do not delay. ",
 }
 
 Ring = list[list[float]]

@@ -36,7 +36,8 @@ SYSTEM = (
     "suggest calling the centre's number from the tools. (3) Never give medicine names or doses. (4) Prefer the "
     "nearest government centre of the right level. For 'another centre', use next_centre: it skips the centres in "
     "alreadyShown. (5) Simple, warm, spoken Hindi a village elder understands, at most 3 short sentences; distances "
-    "and times as the tools wrote them. (6) Reply only with JSON: "
+    "and times as the tools wrote them. (6) For Ayushman (PM-JAY) questions, say only what factsSoFar says about the "
+    "official list and its date, and suggest the Ayushman helpline 14555 to confirm. (7) Reply only with JSON: "
     '{"hi": "<Hindi answer>", "en": "<the same in simple English>"}.'
 )
 
@@ -144,7 +145,11 @@ class GeminiBrain:
                 "systemInstruction": {"parts": [{"text": SYSTEM}]},
                 "contents": contents,
                 "tools": TOOLS,
-                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 600},
+                "generationConfig": {  # 3.5 Flash thinks first; at 600 tokens the thinking used 573 and cut the reply
+                    "temperature": 0.2,
+                    "maxOutputTokens": 2048,
+                    "thinkingConfig": {"thinkingLevel": "low"},
+                },
             }
             data = self._generate(body)
             candidates: list[Any] = data.get("candidates") or [{}]

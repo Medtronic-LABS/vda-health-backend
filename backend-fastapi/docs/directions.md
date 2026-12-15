@@ -26,15 +26,37 @@ Bad input is a 400 in the backend's usual error envelope.
 
 safety screen → understand → tools → draft → check → answer.
 
-1. **Safety, by rule, before any model.** Chest pain, breathlessness, fainting, stroke signs, heavy bleeding, snake
-   bite or poison, seizure, labour pain and accidents, in Hindi, Hinglish and English. When one is found, the answer
-   starts with "call 108", whatever a model says.
+1. **Safety, by rule, before any model.** The signs on Dr. Garima's list (questionnaire Q53, from the ASHA NCD
+   module): chest pain, breathlessness, fainting, stroke signs (face, speech, one-sided weakness or numbness), sudden
+   loss of vision, dizziness or a sudden fall, a sudden severe headache, and heart-attack pain in the jaw, arm, neck or
+   back with sweating or nausea; also heavy bleeding, snake bite or poison, seizure, labour pain and accidents, in
+   Hindi, Hinglish and English. When one is found, the answer starts with her emergency sentence (Q55): "This may be
+   an emergency situation. Call an ambulance now (108 or 112) or go to the nearest hospital immediately. Please do not
+   delay.", whatever a model says. Naming a disease is not a sign (Q50): "heart attack ka ilaj kahan hota hai?" gets
+   the nearest hospital without the 108 line; "papa ko heart attack aaya hai" is an emergency, but "a heart attack
+   last year" is not. A headache needs the word "sudden" (her sign is a sudden severe headache), and a sign that comes
+   and goes ("चलने पर साँस फूल जाती है", "पैर सुन्न हो जाता है बैठने से") goes to a doctor unless it is happening now.
+   The rules read a plain copy of the question: Hindi without nukta or chandrabindu (as most people type it), English
+   words that speech-to-text writes in Devanagari turned back into English ("चेस्ट में पेन", "ब्रीदिंग प्रॉब्लम"), and
+   typed shortcuts spelt out ("nhi", "rha"). Tested on 377 questions (`tests/fixtures/directions_safety_bank.json`,
+   built by `facility-geocoding/eval/build_safety_bank.py`): all 252 emergencies caught and none of the 98 look-alikes
+   flagged; also 66 of them spoken and transcribed by Sarvam (52 of 53 emergencies caught; the miss was "डिज़ीनेस"
+   heard as "बिज़ीनेस").
 2. **Understand.** The need, which sets the level of care (routine → any centre, doctor → PHC or above,
-   hospital/emergency → CHC or above). The topic (the way, distance, phone, timing, cost, services, another centre).
+   hospital/emergency → CHC or above). High or low sugar (in words, or a reading over 140 or under 70 mg/dl, in
+   digits or said in words: "शुगर साढ़े तीन सौ", "sugar do sau", "two fifty") is a doctor: the ASHA NCD module sends a
+   random sugar over 140 to the medical officer. The topic (the way, distance, phone, timing, cost, services, another centre, Ayushman).
    A centre the patient names ("BK Civil", "Kurali CHC"). The village, if the patient says it ("मैं मोहना से हूँ");
    otherwise the app's village.
 3. **Tools.** These come from the directions service itself: the nearest centre for a need, the next centre not
    shown yet, the way to one centre, and a centre's details.
+   **Ayushman (PM-JAY).** Answered from the official Faridabad list of empanelled hospitals as on 3 Aug 2026
+   (questionnaire Q44), never from memory: "Kya Batra Hospital mein Ayushman card chalta hai?" → "not found on the
+   official list (3 Aug 2026); call the Ayushman helpline 14555 to be sure"; "Amrita mein?" → yes, on the list;
+   "kaun se private hospital Ayushman lete hain?" → the three nearest on the list, by road, with distance. An eye
+   centre is named only for an eye question. In an emergency the 108 answer comes first. In a side-by-side test,
+   plain Gemini and Gemini with Google Search both said Ayushman is accepted at hospitals that are not on the list;
+   the checker blocks such a claim (`facility-geocoding/scripts/compare_with_plain_gemini.py`).
 4. **Draft.** The built-in brain says the facts plainly. With `DIRECTIONS_GEMINI_ENABLED=true` and a Gemini key,
    Gemini writes the answer with the same tools (function calling).
 5. **Check.** Every number, phone and place in a model's answer must come from what the tools returned. The check
@@ -71,8 +93,10 @@ Everything else works with no setting and no network.
 
 ## Data (built offline in the facility-geocoding project)
 
-- `directions_bundle.json` (0.9 MB): 192 villages (Faridabad, 3 pilot villages), 103 centres with their level,
+- `directions_bundle.json` (1 MB): 192 villages (Faridabad, 3 pilot villages), 101 centres with their level,
   phone, point and confidence, road distances and times, village boundaries, checked landmarks, and route hints.
+  Phones of PM-JAY hospitals come from the PM-JAY list of empanelled hospitals for Faridabad as on 3 Aug 2026, the
+  source Dr. Garima named (Q44); two private hospitals that are no longer on it are left out.
 - `route_lines.json` (0.3 MB): the road line drawn on the map, for each pilot village and centre.
 - `pmjay_ids.json`: centre id → PM-JAY hospital id, so the app can match the hospital cards.
 
