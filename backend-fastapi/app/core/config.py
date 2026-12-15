@@ -432,6 +432,11 @@ class Settings:
         return self._bool("AI_PROVIDER_ENABLED")
 
     @property
+    def directions_gemini_enabled(self) -> bool:
+        """Not in the NestJS backend: lets the directions agent ask Gemini (app/modules/directions). Off by default."""
+        return self._bool("DIRECTIONS_GEMINI_ENABLED")
+
+    @property
     def gemini_timeout_ms(self) -> int:
         return int(_truthy_or(self.get("GEMINI_TIMEOUT_MS"), 10000))
 

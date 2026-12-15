@@ -1,0 +1,391 @@
+"""The directions module (app/modules/directions): service, answers, agent, checker, Gemini brain and routes.
+
+Village codes: Harphala 63510, Mohna 63582. Centres: SDH Ballabgarh FBD-083, BK Civil (district) FBD-084, PHC Seekri
+FBD-072, CHC Pali FBD-079, CHC Kurali FBD-078.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import AsyncIterator
+from typing import Any
+
+import httpx
+import pytest
+
+from app.core.config import reset_settings
+from app.modules.directions import router as directions_router
+from app.modules.directions.agent import Context, DirectionsAgent, Tool
+from app.modules.directions.gemini import URL, GeminiBrain, parse_reply
+from app.modules.directions.names import alike, deva_to_roman, name_key
+from app.modules.directions.router import get_agent
+from app.modules.directions.service import Json, spoken
+from tests.conftest import make_settings
+
+HARPHALA, MOHNA = "63510", "63582"
+LEVELS = {"FBD-083": "SDH", "FBD-084": "DH", "FBD-072": "PHC", "FBD-079": "CHC", "FBD-078": "CHC"}
+
+
+@pytest.fixture(scope="module")
+def agent() -> DirectionsAgent:
+    return get_agent()
+
+
+def level(agent: DirectionsAgent, result: Json) -> str:
+    return str(agent.service.facilities[result["answer"]["facility"]["id"]]["level"])
+
+
+# ---- names ---------------------------------------------------------------------------------------------------------
+
+
+def test_spellings_of_one_village_share_a_key() -> None:
+    assert name_key("Chhainsa(202)") == name_key("CHAINSA") == name_key("chainsa")
+    assert alike("Chhainsa", "Chhansa") > 0.86 and alike("मोहना", "Mohna") > 0.86
+
+
+def test_single_character_nukta_letters_are_kept() -> None:
+    # 'ड़' typed as one character (U+095C) used to be dropped: 'पड़ोस' came out as 'ps'.
+    assert deva_to_roman("पड़ोस") == deva_to_roman("पड़ोस") == "paros"
+
+
+# ---- answers -------------------------------------------------------------------------------------------------------
+
+
+def test_village_search_tolerates_spelling(agent: DirectionsAgent) -> None:
+    found = agent.answers.villages("harfla")
+    assert found["villages"][0]["code"] == HARPHALA
+    assert found["villages"][0]["nameHi"] == "हरफला"
+
+
+def test_nearby_lists_centres_nearest_first(agent: DirectionsAgent) -> None:
+    near = agent.answers.nearby(HARPHALA)
+    minutes = [f["minutes"] for f in near["facilities"] if f["mode"] == "auto"]
+    assert near["status"] == "ok" and len(minutes) > 5
+    assert minutes == sorted(minutes), "nearest by travel time"
+    assert near["facilities"][0]["id"] == "FBD-072"
+    assert agent.answers.nearby("99999")["status"] == "unknown_village"
+
+
+def test_emergency_answer_starts_with_108(agent: DirectionsAgent) -> None:
+    a = agent.answers.directions(need="emergency", village_code=HARPHALA)
+    assert a["status"] == "ok" and a["emergency"] is True
+    assert a["textHi"].startswith("यह आपातकाल हो सकता है: अभी 108")
+    assert a["speakHi"].startswith("यह आपातकाल हो सकता है: अभी 108") and "किलोमीटर" in a["speakHi"]
+    assert a["facility"]["level"] in ("CHC", "SDH", "DH")
+    assert a["steps"][0]["kind"] == "start" and len(a["steps"]) <= 5
+
+
+def test_the_way_to_a_chosen_centre(agent: DirectionsAgent) -> None:
+    a = agent.answers.directions(need="hospital", village_code=HARPHALA, facility_id="FBD-084")
+    assert a["facility"]["id"] == "FBD-084" and a["roadKm"] > 10
+    seekri = agent.answers.directions(need="doctor", village_code=HARPHALA, facility_id="FBD-072")
+    assert len(seekri["routeLine"]) > 2, "the road drawn on the map"
+
+
+def test_an_unclear_village_name_is_asked_back(agent: DirectionsAgent) -> None:
+    a = agent.answers.directions(need="routine", village_text="पनेहरा")
+    assert a["status"] == "ask" and len(a["choices"]) >= 2
+
+
+def test_gps_inside_a_village_finds_it(agent: DirectionsAgent) -> None:
+    v = agent.service.villages[HARPHALA]
+    a = agent.answers.directions(need="doctor", gps={"lat": v["lat"], "lon": v["lon"], "accuracy": 20})
+    assert a["status"] == "ok" and a["village"]["code"] == HARPHALA
+
+
+# ---- the agent: safety, need, conversation -------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "question",
+    [
+        "मेरे पापा को सीने में दर्द है, कौन से अस्पताल ले जाएँ?",
+        "papa ko seene me dard ho raha hai",
+        "chhati me bahut dard hai",
+        "दादी को साँस नहीं आ रही",
+        "बच्चे को झटके आ रहे हैं",
+        "munh tedha ho gaya, bol nahi pa rahe",
+        "साँप ने काट लिया",
+    ],
+)
+def test_emergency_signs_put_108_first(agent: DirectionsAgent, question: str) -> None:
+    r = agent.ask(question, village_code=HARPHALA)
+    assert r["status"] == "ok" and r["understood"]["emergency"] is True
+    assert r["reply"]["hi"].startswith("यह आपातकाल हो सकता है: अभी 108")
+    assert r["trace"][0] == {**r["trace"][0], "kind": "safety", "ok": False}
+    assert level(agent, r) in ("CHC", "SDH", "DH")
+
+
+@pytest.mark.parametrize(
+    ("question", "need", "levels"),
+    [
+        ("बीपी की जाँच कहाँ कराऊँ?", "routine", ("SHC", "PHC", "CHC", "SDH", "DH")),
+        ("बुखार है, डॉक्टर को कहाँ दिखाऊँ?", "doctor", ("PHC", "CHC", "SDH", "DH")),
+        ("डिलीवरी के लिए कहाँ जाएँ?", "hospital", ("CHC", "SDH", "DH")),
+    ],
+)
+def test_level_of_care(agent: DirectionsAgent, question: str, need: str, levels: tuple[str, ...]) -> None:
+    r = agent.ask(question, village_code=HARPHALA)
+    assert r["understood"]["need"] == need
+    assert level(agent, r) in levels
+
+
+def test_follow_up_about_the_centre_on_screen(agent: DirectionsAgent) -> None:
+    r = agent.ask("इसका फ़ोन नंबर?", village_code=HARPHALA, facility_id="FBD-083", need="hospital")
+    assert r["reply"]["hi"] == "बल्लभगढ़ उप-मंडल (सरकारी) अस्पताल का फ़ोन नंबर 81681 09296 है।"
+    assert r["speak"]["hi"].endswith("8 1 6 8 1, 0 9 2 9 6 है।")
+
+
+def test_another_centre_twice_gives_two_new_centres(agent: DirectionsAgent) -> None:
+    first = agent.ask("कोई और पास में?", village_code=HARPHALA, facility_id="FBD-083", need="hospital")
+    one = first["understood"]["facilityId"]
+    second = agent.ask(
+        "कोई और पास में?", village_code=HARPHALA, facility_id=one, need="hospital", exclude=["FBD-083", one]
+    )
+    two = second["understood"]["facilityId"]
+    assert len({"FBD-083", one, two}) == 3
+    assert first["reply"]["hi"].startswith("एक और विकल्प:")
+    assert {LEVELS.get(one), LEVELS.get(two)} <= {"CHC", "SDH", "DH"}
+
+
+def test_the_village_said_in_the_question_wins(agent: DirectionsAgent) -> None:
+    r = agent.ask("मैं मोहना से हूँ, डॉक्टर कहाँ मिलेगा?", village_code=HARPHALA)
+    assert r["understood"]["villageCode"] == MOHNA and r["understood"]["villageSaid"] is True
+    assert "(आपके सवाल से)" in r["trace"][1]["hi"]
+
+
+def test_a_named_centre_sets_the_need_from_its_level(agent: DirectionsAgent) -> None:
+    r = agent.ask("BK Civil kaise jaun?", village_code=HARPHALA)
+    assert r["understood"]["facilityId"] == "FBD-084" and r["understood"]["need"] == "hospital"
+    assert r["reply"]["hi"].count("।") <= 3
+
+
+def test_distance_in_hinglish(agent: DirectionsAgent) -> None:
+    r = agent.ask("BK Civil kitni door hai?", village_code=HARPHALA)
+    assert r["understood"]["topic"] == "distance"
+    assert r["reply"]["hi"].startswith("बी.के. सिविल अस्पताल") and "लगभग 18 किमी दूर है" in r["reply"]["hi"]
+    assert "18 किलोमीटर" in r["speak"]["hi"]
+
+
+def test_honest_about_what_we_do_not_know(agent: DirectionsAgent) -> None:
+    r = agent.ask("कब खुलता है?", village_code=HARPHALA, facility_id="FBD-072", need="doctor")
+    assert "पक्का नहीं है" in r["reply"]["hi"] and "99916 55919" in r["reply"]["hi"]
+
+
+def test_without_a_village_it_asks_for_one(agent: DirectionsAgent) -> None:
+    assert agent.ask("सबसे पास का अस्पताल कहाँ है?")["status"] == "need_village"
+    assert agent.ask("मैं पनेहरा से हूँ, अस्पताल कहाँ है")["status"] == "ask"
+
+
+def test_other_questions_are_left_to_the_chat(agent: DirectionsAgent) -> None:
+    assert agent.ask("दवाई कब लेनी है?", village_code=HARPHALA)["status"] == "not_directions"
+    assert agent.ask("", village_code=HARPHALA)["status"] == "bad_request"
+
+
+def test_spoken_text() -> None:
+    assert spoken("फ़ोन 98996 92259, 18 किमी") == "फ़ोन 9 8 9 9 6, 9 2 2 5 9, 18 किलोमीटर"
+    assert spoken("18 km, phone 9899692259", "en") == "18 kilometres, phone 9 8 9 9 6, 9 2 2 5 9"
+    assert spoken("108 पर फ़ोन करें") == "108 पर फ़ोन करें"
+
+
+# ---- the checker and the model path --------------------------------------------------------------------------------
+
+
+class FakeBrain:
+    """A model that answers with the given text after calling the tools it is told to."""
+
+    def __init__(self, hi: str, en: str = "", calls: tuple[tuple[str, str], ...] = (), fail: bool = False) -> None:
+        self.hi, self.en, self.calls, self.fail = hi, en, calls, fail
+        self.seen: list[tuple[str, Json]] = []
+
+    def answer(self, question: str, context: Json, tools: dict[str, Tool]) -> Json:
+        self.seen.append((question, context))
+        if self.fail:
+            raise TimeoutError("slow network")
+        results = [tools[name](arg) for name, arg in self.calls]
+        self.seen.append(("results", {"results": results}))
+        return {"hi": self.hi, "en": self.en, "calls": [f"{n}({a})" for n, a in self.calls]}
+
+
+def test_a_grounded_model_answer_is_kept(agent: DirectionsAgent) -> None:
+    brain = FakeBrain("बल्लभगढ़ का अस्पताल सबसे पास है। फ़ोन 81681 09296 है।", calls=(("nearest_centre", "hospital"),))
+    r = agent.ask("अस्पताल कहाँ है?", village_code=HARPHALA, brain=brain)
+    assert r["brain"] == "gemini" and r["reply"]["hi"].startswith("बल्लभगढ़")
+    assert r["trace"][-1]["kind"] == "check" and r["trace"][-1]["ok"] is True
+
+
+@pytest.mark.parametrize(
+    "invented",
+    [
+        "सर्वोदय अस्पताल जाइए।",  # a hospital the tools did not give
+        "वहाँ 7 किलोमीटर है।",  # a number not in our data
+        "पैरासिटामोल 500 mg लें।",  # a medicine dose
+        "यह सुबह 9 बजे खुलता है।",  # a timing we do not have
+        "फ़ोन करें 98765 43210।",  # a made-up phone
+    ],
+)
+def test_an_invented_model_answer_is_blocked(agent: DirectionsAgent, invented: str) -> None:
+    r = agent.ask("अस्पताल कहाँ है?", village_code=HARPHALA, brain=FakeBrain(invented))
+    assert r["brain"] == "rules" and invented not in r["reply"]["hi"]
+    assert r["trace"][-1]["kind"] == "check" and r["trace"][-1]["ok"] is False
+
+
+def test_a_model_failure_falls_back_to_our_answer(agent: DirectionsAgent) -> None:
+    r = agent.ask("अस्पताल कहाँ है?", village_code=HARPHALA, brain=FakeBrain("", fail=True))
+    assert r["status"] == "ok" and r["brain"] == "rules"
+    assert any(step["kind"] == "model" and not step["ok"] for step in r["trace"])
+
+
+def test_the_model_never_sees_the_village(agent: DirectionsAgent) -> None:
+    brain = FakeBrain("ठीक है।", calls=(("nearest_centre", "doctor"), ("route_to_centre", "FBD-072")))
+    agent.ask("मैं हरफला से हूँ, डॉक्टर कहाँ है?", village_code=HARPHALA, brain=brain)
+    shown = json.dumps(brain.seen, ensure_ascii=False)
+    assert "हरफला" not in shown and "Harphala" not in shown and "[गाँव]" in shown
+    assert '"lat"' not in shown and "stepsHi" not in shown
+
+
+def test_the_checker_reads_only_what_the_tools_found(agent: DirectionsAgent) -> None:
+    ctx = Context(village=HARPHALA, need="hospital", private=False, exclude=set())
+    agent.tool_route(ctx, "FBD-084")
+    assert agent.check("बी.के. सिविल अस्पताल 18 किमी दूर है, 108 पर फ़ोन करें।", ctx) == (True, "")
+    assert agent.check("यह आयुष्मान भारत में है।", ctx) == (True, "")  # every government centre here is listed
+    nothing = Context(village=HARPHALA, need="hospital", private=False, exclude=set())
+    assert agent.check("यह आयुष्मान से जुड़ा है।", nothing)[1] == "PM-JAY claim not in our data"
+    assert agent.check("x" * 800, ctx)[1] == "empty or too long"
+
+
+# ---- the Gemini brain ----------------------------------------------------------------------------------------------
+
+
+def gemini_reply(parts: list[Json]) -> Json:
+    return {"candidates": [{"content": {"parts": parts}}]}
+
+
+def test_gemini_calls_tools_then_answers() -> None:
+    sent: list[tuple[str, str]] = []
+    replies = [
+        gemini_reply([{"functionCall": {"name": "nearest_centre", "args": {"need": "doctor"}}}]),
+        gemini_reply([{"text": '```json\n{"hi": "सीकरी जाइए।", "en": "Go to Seekri."}\n```'}]),
+    ]
+
+    def post(url: str, body: Json, key: str, timeout: float) -> Json:
+        sent.append((url, key))
+        return replies.pop(0)
+
+    used: list[str] = []
+    tools: dict[str, Tool] = {"nearest_centre": lambda need: used.append(need) or {"status": "ok"}}
+    out = GeminiBrain([(1, "key-1")], "gemini-test", post=post).answer("डॉक्टर कहाँ?", {}, tools)
+    assert out == {"hi": "सीकरी जाइए।", "en": "Go to Seekri.", "calls": ["nearest_centre(doctor)"]}
+    assert used == ["doctor"]
+    assert sent[0] == (URL.format(model="gemini-test"), "key-1") and "key=" not in sent[0][0]
+
+
+def test_gemini_tries_the_next_key_when_one_is_refused() -> None:
+    keys: list[str] = []
+
+    def post(url: str, body: Json, key: str, timeout: float) -> Json:
+        keys.append(key)
+        if key == "key-1":
+            request = httpx.Request("POST", url)
+            raise httpx.HTTPStatusError("429", request=request, response=httpx.Response(429, request=request))
+        return gemini_reply([{"text": '{"hi": "ठीक", "en": "ok"}'}])
+
+    out = GeminiBrain([(1, "key-1"), (2, "key-2")], "m", post=post).answer("q", {}, {})
+    assert out["hi"] == "ठीक" and keys == ["key-1", "key-2"]
+
+
+def test_gemini_bad_replies_raise() -> None:
+    with pytest.raises(ValueError, match="no JSON"):
+        parse_reply("sorry")
+    with pytest.raises(ValueError, match="no Hindi"):
+        parse_reply('{"en": "only English"}')
+    with pytest.raises(ValueError, match="no Gemini key"):
+        GeminiBrain([], "m")
+
+
+def test_the_model_is_off_unless_switched_on() -> None:
+    reset_settings(make_settings(GEMINI_API_KEY="k"))
+    assert directions_router.model_brain() is None
+    reset_settings(make_settings(GEMINI_API_KEY="k", DIRECTIONS_GEMINI_ENABLED="true", GEMINI_MODEL="gemini-x"))
+    brain = directions_router.model_brain()
+    assert brain is not None and brain.model == "gemini-x" and brain.keys == [(1, "k")]
+    reset_settings(make_settings(DIRECTIONS_GEMINI_ENABLED="true"))
+    assert directions_router.model_brain() is None  # switched on but no key: the built-in brain
+
+
+# ---- the routes ----------------------------------------------------------------------------------------------------
+
+AUTH = {"authorization": "Bearer dev-token"}
+
+
+@pytest.fixture
+async def client(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[httpx.AsyncClient]:
+    async def no_limit(request: Any) -> None:
+        return None
+
+    monkeypatch.setattr(directions_router, "rate_limit", no_limit)
+    from app.main import create_app  # app.main builds an app on import: only after the unit settings are in place
+
+    transport = httpx.ASGITransport(app=create_app())
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as c:
+        yield c
+
+
+async def test_routes_need_a_login(client: httpx.AsyncClient) -> None:
+    res = await client.get("/api/v1/directions/villages?query=harfla")
+    assert res.status_code == 401
+
+
+async def test_village_search_and_nearby_routes(client: httpx.AsyncClient) -> None:
+    found = await client.get("/api/v1/directions/villages?query=harfla", headers=AUTH)
+    assert found.status_code == 200 and found.json()["villages"][0]["code"] == HARPHALA
+    near = await client.get(f"/api/v1/directions/nearby?villageCode={HARPHALA}", headers=AUTH)
+    assert near.status_code == 200 and near.json()["facilities"]
+    missing = await client.get("/api/v1/directions/nearby?villageCode=99999", headers=AUTH)
+    assert missing.status_code == 404
+    assert (await client.get("/api/v1/directions/villages?query=", headers=AUTH)).status_code == 400
+
+
+async def test_directions_route(client: httpx.AsyncClient) -> None:
+    res = await client.post("/api/v1/directions", headers=AUTH, json={"need": "emergency", "villageCode": HARPHALA})
+    assert res.status_code == 200 and res.json()["textHi"].startswith("यह आपातकाल")
+    assert res.headers["content-type"] == "application/json; charset=utf-8"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"need": "surgery", "villageCode": HARPHALA},
+        {"need": "doctor"},
+        {"need": "doctor", "gps": {"lat": 200, "lon": 77}},
+        {"need": "doctor", "villageCode": HARPHALA, "includePrivate": "yes"},
+        ["not", "an", "object"],
+    ],
+)
+async def test_directions_route_rejects_bad_bodies(client: httpx.AsyncClient, body: Any) -> None:
+    res = await client.post("/api/v1/directions", headers=AUTH, json=body)
+    assert res.status_code == 400
+
+
+async def test_ask_route(client: httpx.AsyncClient) -> None:
+    body = {"question": "इसका नंबर?", "villageCode": HARPHALA, "facilityId": "FBD-083", "need": "hospital"}
+    res = await client.post("/api/v1/directions/ask", headers=AUTH, json=body)
+    data = res.json()
+    assert res.status_code == 200 and data["status"] == "ok" and data["brain"] == "rules"
+    assert "81681 09296" in data["reply"]["hi"] and data["speak"]["hi"]
+    assert data["followUps"] and data["trace"][0]["kind"] == "safety"
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"question": ""},
+        {"question": "x", "exclude": "FBD-083"},
+        {"question": "x", "exclude": [1, 2]},
+        {"question": "x", "need": "surgery"},
+        {"question": 42},
+    ],
+)
+async def test_ask_route_rejects_bad_bodies(client: httpx.AsyncClient, body: Json) -> None:
+    res = await client.post("/api/v1/directions/ask", headers=AUTH, json=body)
+    assert res.status_code == 400
