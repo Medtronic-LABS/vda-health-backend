@@ -8,6 +8,7 @@
   :root { --bg:#eef2f6; --card:#fff; --ink:#1f2933; --muted:#5f6b7a; --brand:#1f6f5c; --brand-ink:#fff;
           --me:#dff3ec; --line:#d9e0e7; --warn:#b3261e; --warn-bg:#fdecea; --chip:#eef4ff; --chip-ink:#2f5d9f; }
   * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
   body { margin:0; background:var(--bg); color:var(--ink);
          font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif; }
   .phone { max-width:480px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; background:var(--bg); }
@@ -52,6 +53,30 @@
   .login { padding:20px; display:flex; flex-direction:column; gap:10px; }
   .login input { border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit; }
   .note { font-size:12px; color:var(--muted); }
+  nav.views { display:flex; background:var(--card); border-bottom:1px solid var(--line); }
+  nav.views button { flex:1; border:0; background:none; padding:10px; font:inherit; cursor:pointer; color:var(--muted); border-bottom:3px solid transparent; }
+  nav.views button[aria-selected="true"] { color:var(--brand); border-bottom-color:var(--brand); font-weight:600; }
+  #meds { flex:1; padding:12px; display:flex; flex-direction:column; gap:12px; }
+  .box { background:var(--card); border-radius:14px; padding:12px 14px; box-shadow:0 1px 1px rgba(0,0,0,.05); }
+  .box h2 { font-size:16px; margin:0 0 8px; }
+  .upload { display:flex; flex-direction:column; gap:8px; }
+  .upload label.btn, .bigbtn { background:var(--brand); color:#fff; border:0; border-radius:12px; padding:12px; text-align:center; font-weight:600; cursor:pointer; font:inherit; }
+  .upload input { display:none; }
+  .msgline { font-size:14px; padding:8px 10px; border-radius:10px; }
+  .msgline.ok { background:var(--me); } .msgline.bad { background:var(--warn-bg); color:var(--warn); }
+  .rxrow { display:flex; justify-content:space-between; gap:8px; font-size:14px; padding:6px 0; border-top:1px solid var(--line); }
+  .rxrow:first-of-type { border-top:0; }
+  .med { padding:8px 0; border-top:1px solid var(--line); } .med:first-of-type { border-top:0; }
+  .med b { display:block; } .med .when { font-size:13px; color:var(--muted); }
+  .times { display:grid; grid-template-columns:1fr auto; gap:6px 10px; align-items:center; }
+  .times input { border:1px solid var(--line); border-radius:8px; padding:6px; font:inherit; }
+  .dose { border:1px solid var(--line); border-radius:12px; padding:10px; margin-top:8px; }
+  .dose.due { border-color:var(--brand); box-shadow:0 0 0 2px var(--me); }
+  .dose .btns { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .dose .btns button { flex:1; border:1px solid var(--line); background:var(--card); border-radius:10px; padding:8px; font:inherit; cursor:pointer; }
+  .dose .btns button.taken { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .done { color:var(--brand); font-weight:600; font-size:14px; }
+  .draft { font-size:11px; color:var(--muted); text-align:center; }
 </style>
 </head>
 <body>
@@ -63,7 +88,12 @@
       <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
     </div>
   </header>
+  <nav class="views" role="tablist">
+    <button type="button" role="tab" id="v-chat" aria-selected="true"></button>
+    <button type="button" role="tab" id="v-meds" aria-selected="false"></button>
+  </nav>
   <main id="chat" aria-live="polite"></main>
+  <section id="meds" hidden aria-live="polite"></section>
   <form id="ask">
     <textarea id="q" rows="1" maxlength="500" required></textarea>
     <button id="send" type="submit"></button>
@@ -91,6 +121,24 @@ const T = {
         today: "Today", page: "page", login: "Welcome to Sehat Saathi", loginLabel: "Your mobile number (test only)",
         loginNote: "POC: any 10-digit number. Your chat is shown for at least the last 7 days.", go: "Start",
         error: "Something went wrong. Please try again.",
+        chat: "Chat", meds: "My medicines",
+        upTitle: "Add a prescription", upBtn: "Take a photo of your prescription", upNote: "Photograph the whole card in good light. Your ANM / doctor checks it before any reminder starts.",
+        sending: "Sending…", sent: "Sent. Your ANM / doctor will check it; your reminders start after that.",
+        retake: { too_small: "The photo is too small.", too_dark: "The photo is too dark.", too_bright: "The photo is too bright.", blurred: "The photo is blurred." },
+        retakeEnd: "Please take the photo again.",
+        rxTitle: "Your prescriptions", rxStatus: { uploaded: "Being checked", masking: "Being checked", reading: "Being checked",
+          awaiting_verification: "Waiting for your ANM / doctor", not_sent: "Waiting for your ANM / doctor", verified: "Checked",
+          rejected: "Not accepted", clearer_photo_requested: "Please send a clearer photo", failed: "Please send it again" },
+        current: "current", planTitle: "Your medicines", none: "No checked prescription yet.",
+        asNeeded: "Only when needed (no reminder)", until: "until", days: "days",
+        slot: { morning: "Morning", afternoon: "Afternoon", night: "Night", any: "Once a day" },
+        food: { before: "before food", before_breakfast: "before breakfast", after: "after food" },
+        timesTitle: "Your reminder times", timesNote: "Choose when you want to be reminded.", save: "Save times", saved: "Saved",
+        todayTitle: "Today's reminders", needTimes: "Choose your reminder times above to see today's reminders.",
+        taken: "Taken", notTaken: "Not taken", later: "Later", tookIt: "Taken ✓", remindAgain: "We will remind you again in 1 hour.",
+        noMore: "No more reminders for this dose today.", visit: "Visit the health centre on", tests: "Get your tests done before your visit on",
+        didYouGo: "Did you go for your visit?", yes: "Yes", no: "No",
+        draft: "Draft wording: to be approved by Dr. Garima.",
         suggest: ["How much salt should I eat in a day?", "Why should I check my BP regularly?", "My BP is 150/95, is that high?", "What should I eat if I have diabetes?"] },
   hi: { sub: "स्वास्थ्य सहायक (POC)", ph: "अपना सवाल लिखें…", send: "भेजें", close: "बंद करें",
         understood: "इस तरह समझा गया:", refer: "कृपया स्वास्थ्य केंद्र जाएँ", typing: "जवाब ढूँढ रहे हैं…",
@@ -98,6 +146,24 @@ const T = {
         today: "आज", page: "पृष्ठ", login: "सेहत साथी में आपका स्वागत है", loginLabel: "आपका मोबाइल नंबर (केवल परीक्षण)",
         loginNote: "POC: कोई भी 10 अंकों का नंबर। आपकी बातचीत कम से कम पिछले 7 दिनों तक दिखेगी।", go: "शुरू करें",
         error: "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
+        chat: "बातचीत", meds: "मेरी दवाइयाँ",
+        upTitle: "पर्चा जोड़ें", upBtn: "अपने पर्चे की फ़ोटो लें", upNote: "पूरे कार्ड की फ़ोटो अच्छी रोशनी में लें। किसी भी रिमाइंडर से पहले आपकी एएनएम / डॉक्टर इसे जाँचेंगी।",
+        sending: "भेज रहे हैं…", sent: "भेज दिया गया। आपकी एएनएम / डॉक्टर इसे जाँचेंगी; उसके बाद आपके रिमाइंडर शुरू होंगे।",
+        retake: { too_small: "फ़ोटो बहुत छोटी है।", too_dark: "फ़ोटो में बहुत अँधेरा है।", too_bright: "फ़ोटो में बहुत ज़्यादा रोशनी है।", blurred: "फ़ोटो धुंधली है।" },
+        retakeEnd: "कृपया फ़ोटो फिर से लें।",
+        rxTitle: "आपके पर्चे", rxStatus: { uploaded: "जाँच हो रही है", masking: "जाँच हो रही है", reading: "जाँच हो रही है",
+          awaiting_verification: "आपकी एएनएम / डॉक्टर की जाँच बाकी है", not_sent: "आपकी एएनएम / डॉक्टर की जाँच बाकी है", verified: "जाँच हो गई",
+          rejected: "स्वीकार नहीं हुआ", clearer_photo_requested: "कृपया साफ़ फ़ोटो भेजें", failed: "कृपया फिर से भेजें" },
+        current: "मौजूदा", planTitle: "आपकी दवाइयाँ", none: "अभी कोई जाँचा हुआ पर्चा नहीं है।",
+        asNeeded: "सिर्फ़ ज़रूरत पड़ने पर (रिमाइंडर नहीं)", until: "तक", days: "दिन",
+        slot: { morning: "सुबह", afternoon: "दोपहर", night: "रात", any: "दिन में एक बार" },
+        food: { before: "खाने से पहले", before_breakfast: "नाश्ते से पहले", after: "खाने के बाद" },
+        timesTitle: "आपके रिमाइंडर का समय", timesNote: "चुनें कि आपको कब याद दिलाया जाए।", save: "समय सेव करें", saved: "सेव हो गया",
+        todayTitle: "आज के रिमाइंडर", needTimes: "आज के रिमाइंडर देखने के लिए ऊपर अपना समय चुनें।",
+        taken: "ले ली", notTaken: "नहीं ली", later: "बाद में", tookIt: "ले ली ✓", remindAgain: "हम 1 घंटे बाद फिर याद दिलाएँगे।",
+        noMore: "आज इस खुराक के लिए और रिमाइंडर नहीं।", visit: "स्वास्थ्य केंद्र जाने की तारीख़", tests: "अपनी जाँचें इस तारीख़ की मुलाक़ात से पहले करवा लें:",
+        didYouGo: "क्या आप अपनी मुलाक़ात पर गए?", yes: "हाँ", no: "नहीं",
+        draft: "मसौदा: डॉ. गरिमा की मंज़ूरी बाकी है।",
         suggest: ["एक दिन में कितना नमक खाना चाहिए?", "बीपी नियमित रूप से क्यों जाँचना चाहिए?", "mera BP 150/95 hai, kya ye zyada hai?", "डायबिटीज़ में क्या खाना चाहिए?"] },
 };
 const $ = (id) => document.getElementById(id);
@@ -180,6 +246,127 @@ async function openSource(id) {
   } catch {}
 }
 
+// ------------------------------------------------------------ My medicines
+let view = store.get("view") || "chat";
+let upMsg = null;          // the upload result stays on screen until the next upload or leaving the tab
+let medsTimer = null;
+function showView(v) {
+  if (v !== view) upMsg = null;
+  view = v; store.set("view", v);
+  $("chat").hidden = v !== "chat"; $("ask").hidden = v !== "chat"; $("meds").hidden = v !== "meds";
+  $("v-chat").setAttribute("aria-selected", String(v === "chat")); $("v-meds").setAttribute("aria-selected", String(v === "meds"));
+  if (v === "meds" && patient) loadMeds();
+}
+const get = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); };
+const postJ = (u, b) => fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+const fmtDay = (iso) => new Date(iso + "T00:00:00").toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short" });
+
+async function loadMeds() {
+  const t = T[lang], box = $("meds");
+  let rx = [], plan = null, today = null;
+  try { [rx, plan, today] = await Promise.all([get(`/api/rx?patient_id=${encodeURIComponent(patient)}`),
+        get(`/api/plan?patient_id=${encodeURIComponent(patient)}`), get(`/api/today?patient_id=${encodeURIComponent(patient)}`)]); }
+  catch { box.replaceChildren(el("div", "box", t.error)); return; }
+  const parts = [];
+  // upload
+  const up = el("div", "box upload"); up.append(el("h2", null, t.upTitle));
+  const lbl = el("label", "btn", t.upBtn); const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = "image/*"; inp.setAttribute("capture", "environment"); lbl.append(inp);
+  const status = el("div"); up.append(lbl, el("div", "note", t.upNote), status);
+  if (upMsg) status.replaceChildren(el("div", "msgline " + upMsg.cls, upMsg.text));
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    upMsg = null; status.replaceChildren(el("div", "msgline", t.sending));
+    const fd = new FormData(); fd.append("patient_id", patient); fd.append("photo", f);
+    try {
+      const r = await fetch("/api/rx", { method: "POST", body: fd }); const d = await r.json();
+      if (d.status === "retake") upMsg = { cls: "bad", text: d.problems.map((p) => t.retake[p] || p).join(" ") + " " + t.retakeEnd };
+      else upMsg = { cls: "ok", text: t.sent };
+    } catch { upMsg = { cls: "bad", text: t.error }; }
+    loadMeds();
+    inp.value = "";
+  };
+  parts.push(up);
+  // history
+  if (rx.length) {
+    const hb = el("div", "box"); hb.append(el("h2", null, t.rxTitle));
+    for (const r of rx) hb.append(el("div", "rxrow", null));
+    [...hb.querySelectorAll(".rxrow")].forEach((row, i) => { const r = rx[i];
+      row.append(el("span", null, new Date(r.uploaded_at).toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short" })),
+        el("span", null, (t.rxStatus[r.status] || r.status) + (r.active ? ` (${t.current})` : "") + (r.note ? `: ${r.note}` : ""))); });
+    parts.push(hb);
+  }
+  // today
+  if (plan.medicines.length || (today.visits || []).length) {
+    const tb = el("div", "box"); tb.append(el("h2", null, t.todayTitle));
+    if (today.needs_times) tb.append(el("div", "note", t.needTimes));
+    for (const v of today.visits) {
+      const d = el("div", "dose due");
+      if (v.ask_if_done) {
+        d.append(el("div", null, t.didYouGo + ` (${fmtDay(v.due_date)})`));
+        const b = el("div", "btns");
+        for (const [lab, val] of [[t.yes, true], [t.no, false]]) { const x = el("button", null, lab); x.type = "button";
+          x.onclick = async () => { await postJ("/api/visit", { patient_id: patient, followup_id: v.id, visited: val }); loadMeds(); }; b.append(x); }
+        d.append(b);
+      } else d.append(el("div", null, `${v.kind === "test" ? t.tests : t.visit} ${fmtDay(v.due_date)}`));
+      tb.append(d);
+    }
+    for (const x of today.doses) {
+      const d = el("div", "dose" + (x.due_now ? " due" : ""));
+      const amount = `${x.amount} ${x.unit || ""}`.trim();
+      d.append(el("b", null, `${x.time} · ${t.slot[x.slot]}`), el("div", null, `${x.name}${x.strength ? " " + x.strength : ""} · ${amount}${x.food ? " · " + (t.food[x.food] || x.food) : ""}`));
+      if (x.response === "taken") d.append(el("div", "done", t.tookIt));
+      else if (x.later_count >= 3) d.append(el("div", "note", t.noMore));
+      else {
+        if (x.response) d.append(el("div", "note", t.remindAgain));
+        const b = el("div", "btns");
+        for (const [lab, val, cls] of [[t.taken, "taken", "taken"], [t.notTaken, "not_taken", ""], [t.later, "later", ""]]) {
+          const btn = el("button", cls, lab); btn.type = "button";
+          btn.onclick = async () => { await postJ("/api/dose", { patient_id: patient, line_id: x.line_id, slot: x.slot, response: val }); loadMeds(); };
+          b.append(btn);
+        }
+        d.append(b);
+      }
+      tb.append(d);
+    }
+    parts.push(tb);
+  }
+  // plan
+  const pb = el("div", "box"); pb.append(el("h2", null, t.planTitle));
+  if (!plan.medicines.length && !plan.as_needed.length) pb.append(el("div", "note", t.none));
+  for (const m of plan.medicines) {
+    const ORDER = ["morning", "afternoon", "night", "any"];
+    const when = Object.entries(m.slots).sort((x, y) => ORDER.indexOf(x[0]) - ORDER.indexOf(y[0])).map(([s, a]) => `${t.slot[s]} ${a}`).join(" · ");
+    pb.append(el("div", "med", null));
+    const row = pb.lastChild;
+    row.append(el("b", null, `${m.name}${m.strength ? " " + m.strength : ""}`),
+      el("div", "when", `${when}${m.food ? " · " + (t.food[m.food] || m.food) : ""}${m.until ? ` · ${t.until} ${fmtDay(m.until)}` : ""}`));
+  }
+  if (plan.as_needed.length) { pb.append(el("div", "note", t.asNeeded));
+    for (const m of plan.as_needed) pb.append(el("div", "med", `${m.name}${m.strength ? " " + m.strength : ""}`)); }
+  parts.push(pb);
+  // times
+  const slots = [...new Set(plan.medicines.flatMap((m) => Object.keys(m.slots)))].sort((a, b) => ["morning","afternoon","night","any"].indexOf(a) - ["morning","afternoon","night","any"].indexOf(b));
+  if (slots.length) {
+    const defaults = { morning: "08:00", afternoon: "14:00", night: "21:00", any: "09:00" };
+    const tm = el("div", "box"); tm.append(el("h2", null, t.timesTitle), el("div", "note", t.timesNote));
+    const grid = el("div", "times"); const inputs = {};
+    for (const s of slots) { const i = document.createElement("input"); i.type = "time"; i.value = plan.times[s] || defaults[s]; inputs[s] = i;
+      grid.append(el("span", null, t.slot[s]), i); }
+    const save = el("button", "bigbtn", t.save); save.type = "button";
+    save.onclick = async () => { const times = {}; for (const s of slots) times[s] = inputs[s].value;
+      await postJ("/api/reminder-times", { patient_id: patient, times }); save.textContent = t.saved; setTimeout(loadMeds, 600); };
+    tm.append(grid, save); parts.push(tm);
+  }
+  parts.push(el("div", "draft", t.draft));
+  box.replaceChildren(...parts);
+  clearTimeout(medsTimer);
+  if (rx.some((r) => ["uploaded", "masking", "reading"].includes(r.status)) && view === "meds") medsTimer = setTimeout(loadMeds, 10000);
+}
+$("v-chat").onclick = () => showView("chat");
+$("v-meds").onclick = () => showView("meds");
+setInterval(() => { if (view === "meds" && patient && !document.hidden) loadMeds(); }, 60000);
+
 function applyLang() {
   document.documentElement.lang = lang;
   for (const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
@@ -187,17 +374,19 @@ function applyLang() {
   $("q").placeholder = T[lang].ph; $("send").textContent = T[lang].send; $("src-close").textContent = T[lang].close;
   $("login-title").textContent = T[lang].login; $("login-label").textContent = T[lang].loginLabel;
   $("login-note").textContent = T[lang].loginNote; $("login-go").textContent = T[lang].go;
+  $("v-chat").textContent = T[lang].chat; $("v-meds").textContent = T[lang].meds;
 }
 
 for (const b of document.querySelectorAll(".lang button"))
-  b.onclick = () => { lang = b.dataset.lang; store.set("lang", lang); applyLang(); if (patient) loadHistory(); };
+  b.onclick = () => { lang = b.dataset.lang; store.set("lang", lang); applyLang(); if (patient) { loadHistory(); if (view === "meds") loadMeds(); } };
 $("ask").onsubmit = (e) => { e.preventDefault(); send($("q").value); };
 $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("q").value); } });
 $("src-close").onclick = () => $("src").close();
 $("login").addEventListener("cancel", (e) => e.preventDefault());  // a number is needed to chat
-$("login-form").onsubmit = () => { patient = $("pid").value.trim(); store.set("patient", patient); applyLang(); loadHistory(); };
+$("login-form").onsubmit = () => { patient = $("pid").value.trim(); store.set("patient", patient); applyLang(); loadHistory(); showView(view); };
 
 applyLang();
+showView(view);
 if (patient) loadHistory(); else $("login").showModal();
 </script>
 </body>

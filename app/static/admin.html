@@ -263,6 +263,7 @@
         <div class="kpi-group"><h3>Usage<button type="button" class="info" aria-label="About: Usage" data-info="Volume in the selected period:&#10;- Questions and distinct patients&#10;- BP-value and emergency replies: fixed wording, no LLM">i</button></h3><div class="kpis" id="m-usage"></div></div>
         <div class="kpi-group"><h3>Answer quality<button type="button" class="info" aria-label="About: Answer quality" data-info="What happened to each question:&#10;- Answered: with citations&#10;- Not covered: no approved chunk answered it&#10;- Errors: the patient saw &quot;please try again&quot;&#10;- Median best match: how close the best chunk was">i</button></h3><div class="kpis" id="m-quality"></div></div>
         <div class="kpi-group"><h3>Speed<button type="button" class="info" aria-label="About: Speed" data-info="Time from question received to answer stored.&#10;- Includes rewrite, search and the LLM call&#10;- p95: 95% of answers are faster than this">i</button></h3><div class="kpis" id="m-speed"></div></div>
+        <div class="kpi-group"><h3>Prescriptions<button type="button" class="info" aria-label="About: Prescriptions" data-info="Prescription photos uploaded in the selected period.&#10;- Sent to the AI: the privacy check masked the photo safely&#10;- Names corrected: the ANM/MO changed the AI&#x27;s reading of a medicine name, on prescriptions verified in the period&#10;- Test uploads are included">i</button></h3><div class="kpis" id="m-rx"></div></div>
         <div class="card"><div class="card-head"><div><h2>Questions per day, by outcome<button type="button" class="info" aria-label="About: Questions per day, by outcome" data-info="One bar per day, split by outcome:&#10;- Answered, not covered, BP value, emergency, error&#10;- Hover a bar to see the numbers">i</button></h2><p>Hover a day for details.</p></div></div><div class="viz" id="m-perday"></div></div>
         <div class="cols-2">
           <div class="card"><div class="card-head"><div><h2>Where the time goes<button type="button" class="info" aria-label="About: Where the time goes" data-info="Median and p95 time of each step:&#10;- Rewrite: extra LLM call for follow-ups, Hinglish or multi-part questions&#10;- Search: embedding the question + vector search&#10;- LLM answer: writing the answer from the chunks&#10;Only questions that ran a step are counted for it.">i</button></h2><p>Median per step; p95 is the slow tail patients sometimes notice.</p></div></div><div class="bars" id="m-steps"></div></div>
@@ -887,6 +888,14 @@ async function loadMetrics() {
   $("m-speed").replaceChildren(
     kpi(t.latency_median != null ? `${(t.latency_median / 1000).toFixed(1)} s` : "–", "Median answer time", "Question in, answer out"),
     kpi(t.latency_p95 != null ? `${(t.latency_p95 / 1000).toFixed(1)} s` : "–", "p95 answer time", "95% of answers are faster"));
+  const rx = m.prescriptions || {};
+  $("m-rx").replaceChildren(
+    kpi(rx.uploaded, "Photos uploaded", rx.failed ? `${rx.failed} failed` : "None failed", rx.failed ? "warn" : ""),
+    kpi(pct(rx.sent_to_ai, rx.uploaded), "Sent to the AI", `${rx.not_sent} typed in by the ANM/MO`, "", "Share of photos the privacy check masked safely.\n- The rest are not sent: the ANM/MO types the medicines from the photo"),
+    kpi(rx.reading_seconds_median != null ? `${rx.reading_seconds_median} s` : "–", "Median reading time", "AI reading of the masked copy"),
+    kpi(rx.names_corrected_verified, "Names corrected", rx.ai_lines_verified ? `${pct(rx.names_corrected_verified, rx.ai_lines_verified)} of ${rx.ai_lines_verified} AI-read lines on ${rx.verified} verified prescriptions` : "No verified prescriptions yet",
+        rx.names_corrected_verified ? "warn" : "", "How often the ANM/MO corrected the AI's reading of a medicine name.\n- Counted on prescriptions verified in the period, where every line was checked\n- A running measure of reading accuracy\n- The AI's original reading is kept on each line"),
+    kpi(rx.masking_reports, "Masking problems reported", rx.masking_reports ? "Open the prescriptions to see them" : "None", rx.masking_reports ? "bad" : "good"));
   stackedBars($("m-perday"), m.per_day, OUTCOMES);
   const steps = Object.entries(m.steps).filter(([, s]) => s.count), smax = Math.max(1, ...steps.map(([, s]) => s.median || 0));
   bars($("m-steps"), steps.map(([k, s]) => ({ label: { rewrite: "Question rewrite", search: "Search", llm: "LLM answer" }[k], value: s.median, max: smax,

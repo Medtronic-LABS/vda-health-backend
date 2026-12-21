@@ -51,6 +51,8 @@ for i, p in enumerate(cards, 1):
             dr.polygon([(sx, yl_t), (W, yr_t), (W, yr_b), (sx, yl_b)], fill="black")
         im.save(f"{out}/{cid}.jpg", quality=90)
     report.append({"card": cid, "source": os.path.relpath(p, root), "masked": ok,
-                   "labels": {k: v[1] for k, v in found.items() if k != "age"}})
+                   # never the OCR text: it can contain the name or village (masking rule 8)
+                   "labels": {k: "fallback: Age/Sex row" if v[1].startswith("(") else "found"
+                              for k, v in found.items() if k != "age"}})
 json.dump(report, open(f"{out}/masking-report.json", "w"), indent=1, ensure_ascii=False)
 print(sum(r["masked"] for r in report), "of", len(report), "masked; failed:", [r["card"] for r in report if not r["masked"]])

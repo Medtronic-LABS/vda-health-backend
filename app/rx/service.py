@@ -1,0 +1,169 @@
+"""Prescription flow: photo -> privacy gateway -> AI reading -> rules -> waits for the ANM/MO.
+
+A small background worker (one prescription at a time) runs the slow steps after the upload:
+  uploaded -> masking -> reading -> awaiting_verification
+                     \-> not_sent (the gateway is not sure: nothing goes to the AI; the ANM/MO types the lines)
+Only the masked copy ever reaches the AI. The original stays in data/rx/<id>/original.jpg for the patient and
+the ANM/MO.
+"""
+import re
+import threading
+
+from psycopg.types.json import Jsonb
+
+from .. import config, db
+from ..privacy import photo
+from ..util import log
+from . import read, rules
+
+_stop = threading.Event()
+_wake = threading.Event()
+
+
+def folder(rx_id: int):
+    d = config.RX_DIR / str(rx_id)
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+# ------------------------------------------------------------------ upload
+def upload(patient_id: str, data: bytes) -> dict:
+    """Quality check first: a bad photo is not stored, the app asks for a retake."""
+    img = photo.decode(data)
+    q = photo.quality(img)
+    if not q["ok"]:
+        return {"status": "retake", "problems": q["problems"]}
+    with db.connect() as conn:
+        rx_id = conn.execute("INSERT INTO prescriptions (patient_id, status, quality) VALUES (%s, 'uploaded', %s) RETURNING id",
+                             (patient_id, Jsonb(q["measures"]))).fetchone()[0]
+        db.event(conn, "patient", "prescription", rx_id, "uploaded")
+    (folder(rx_id) / "original.jpg").write_bytes(data)
+    _wake.set()
+    return {"status": "uploaded", "id": rx_id}
+
+
+# ------------------------------------------------------------------ processing
+def start() -> threading.Thread:
+    with db.connect() as conn:   # interrupted by a restart: start again
+        conn.execute("UPDATE prescriptions SET status = 'uploaded' WHERE status IN ('masking', 'reading')")
+    t = threading.Thread(target=_loop, name="rx-worker", daemon=True)
+    t.start()
+    return t
+
+
+def stop() -> None:
+    _stop.set()
+    _wake.set()
+
+
+def _loop() -> None:
+    while not _stop.is_set():
+        with db.connect() as conn:
+            row = conn.execute("""UPDATE prescriptions SET status = 'masking'
+                                   WHERE id = (SELECT id FROM prescriptions WHERE status = 'uploaded' ORDER BY id
+                                               FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id""").fetchone()
+        if not row:
+            _wake.wait(3)
+            _wake.clear()
+            continue
+        try:
+            process(row[0])
+        except Exception as exc:  # the worker must keep going
+            log.exception("prescription %s failed", row[0])
+            with db.connect() as conn:
+                conn.execute("UPDATE prescriptions SET status = 'failed', error = %s WHERE id = %s", (str(exc)[:300], row[0]))
+                db.event(conn, "system", "prescription", row[0], "failed", {"error": str(exc)[:200]})
+
+
+def process(rx_id: int) -> None:
+    d = folder(rx_id)
+    res = photo.mask((d / "original.jpg").read_bytes())
+    with db.connect() as conn:
+        conn.execute("UPDATE prescriptions SET mask = %s WHERE id = %s", (Jsonb(res["report"]), rx_id))
+        db.event(conn, "system", "prescription", rx_id, "masked",
+                 {"decision": res["decision"], "method": res["report"]["method"], "reasons": res["report"]["reasons"]})
+        if res["decision"] != "send":
+            conn.execute("UPDATE prescriptions SET status = 'not_sent' WHERE id = %s", (rx_id,))
+            return
+        conn.execute("UPDATE prescriptions SET status = 'reading' WHERE id = %s", (rx_id,))
+    (d / "masked.jpg").write_bytes(res["image"])
+    reading = read.read(res["image"])                     # only the masked copy is sent
+    meds = reading.get("medicines") or []
+    written = [m.get("written") or "" for m in meds]
+    try:
+        ai_lines = read.interpret(written)
+    except Exception as exc:
+        log.warning("prescription %s: AI cross-check failed (%s); lines are flagged", rx_id, exc)
+        ai_lines = None
+    try:
+        names = {x.get("n"): x.get("suggested_name") for x in read.suggest(written)}
+    except Exception:
+        names = {}
+    with db.connect() as conn:
+        for i, m in enumerate(meds, 1):
+            line = build_line(m.get("written") or "", m.get("form") or "tablet", m.get("status"),
+                              ai=None if ai_lines is None else next((x for x in ai_lines if x.get("n") == i), {}))
+            _insert_line(conn, rx_id, i, "ai", m.get("name"), names.get(i), m.get("strength"), m.get("status"), line)
+        for o in reading.get("other") or []:
+            add_followup_from_text(conn, rx_id, o.get("type"), o.get("text") or "")
+        keep = {k: reading.get(k) for k in ("date_on_card", "diagnosis", "other", "_meta")}
+        conn.execute("UPDATE prescriptions SET status = 'awaiting_verification', reading = %s WHERE id = %s",
+                     (Jsonb(keep), rx_id))
+        db.event(conn, "system", "prescription", rx_id, "read", {"lines": len(meds), "model": reading["_meta"]["model"],
+                                                                  "seconds": reading["_meta"]["seconds"]})
+
+
+def build_line(written: str, form: str, line_status: str | None, ai: dict | None = None) -> dict:
+    """Fixed rules (+ the AI's cross-check when given) -> schedule, flags and confidence."""
+    if line_status == "already_on" and "continue" not in written.lower():
+        rl = {"kind": "history", "slots": {}, "dose_unit": None, "days": None, "food": None, "flags": [], "notes": []}
+    elif line_status == "crossed_out":
+        rl = {"kind": "crossed_out", "slots": {}, "dose_unit": None, "days": None, "food": None, "flags": [], "notes": []}
+    else:
+        rl = rules.rules(written, form)
+    flags = list(rl.get("flags", []))
+    diffs = []
+    if ai is None:
+        flags.append("AI cross-check not available")
+    elif ai:
+        diffs = rules.compare(ai, rl)
+        flags += diffs + [f"AI: {u}" for u in (ai.get("unclear") or [])]
+    return {"kind": rl["kind"], "slots": rl.get("slots") or {}, "dose_unit": rl.get("dose_unit"), "days": rl.get("days"),
+            "food": rl.get("food"), "notes": rl.get("notes", []), "flags": flags, "ai": ai or None, "form": form,
+            "confidence": "flagged" if flags else "confident", "written": written}
+
+
+def _insert_line(conn, rx_id, n, source, name, suggested, strength, line_status, ln) -> int:
+    return conn.execute(
+        """INSERT INTO rx_lines (prescription_id, n, source, written, name, suggested_name, form, strength, line_status,
+                                 kind, slots, dose_unit, days, food, notes, flags, ai, confidence)
+           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
+        (rx_id, n, source, ln["written"], name, suggested if suggested and suggested != name else None, ln["form"], strength,
+         line_status, ln["kind"], Jsonb(ln["slots"]), ln["dose_unit"], ln["days"], ln["food"], Jsonb(ln["notes"]),
+         Jsonb(ln["flags"]), Jsonb(ln["ai"]) if ln["ai"] else None, ln["confidence"])).fetchone()[0]
+
+
+def add_line(conn, rx_id: int, written: str, form: str, by: str) -> int:
+    """A line typed by the ANM/MO (missed by the AI, or a photo that was not sent)."""
+    n = conn.execute("SELECT coalesce(max(n), 0) + 1 FROM rx_lines WHERE prescription_id = %s", (rx_id,)).fetchone()[0]
+    ln = build_line(written, form, "new", ai={})
+    line_id = _insert_line(conn, rx_id, n, "anm", None, None, None, "new", ln)
+    db.event(conn, by, "prescription", rx_id, "line_added", {"line": n})
+    return line_id
+
+
+TEST_HINT = re.compile(r"report|hba1c|fbg|ppbg|rbs|sugar|kft|rft|lft|cbc|lipid|profile|panel|renal|electrolyte|thyroid|tsh|"
+                       r"urine|ecg|x-?ray|test|investigation", re.I)
+
+
+def add_followup_from_text(conn, rx_id: int, kind: str | None, text: str) -> None:
+    """A follow-up becomes a visit reminder (backlog 15a); a review "with reports" also gets a test reminder,
+    about 5 days before the visit. Tests without a follow-up get no reminder of their own."""
+    if kind != "follow_up" or not text.strip():
+        return
+    days = rules.follow_up(text)
+    conn.execute("INSERT INTO rx_followups (prescription_id, kind, text, days) VALUES (%s, 'visit', %s, %s)",
+                 (rx_id, text, days))
+    if TEST_HINT.search(text):
+        conn.execute("INSERT INTO rx_followups (prescription_id, kind, text, days) VALUES (%s, 'test', %s, %s)",
+                     (rx_id, text, max(days - 5, 1) if days else None))

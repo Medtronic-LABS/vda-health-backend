@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prescription verification</title>
+<style>
+  :root { --bg:#f3f5f8; --surface:#fff; --sunken:#f7f9fb; --ink:#16202b; --muted:#5b6876; --faint:#8592a0; --line:#e3e8ee;
+          --brand:#11695a; --brand-strong:#0c5246; --brand-weak:#e5f2ef; --ok:#1e7d3a; --ok-bg:#e6f4ea; --warn:#8a5300;
+          --warn-bg:#fff3dd; --bad:#b3261e; --bad-bg:#fdecea; --info:#2f5d9f; --info-bg:#e8f0fb; --grey-bg:#eceff3; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif; }
+  button, input, select, textarea { font:inherit; color:inherit; }
+  header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--surface); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  header h1 { font-size:17px; margin:0; flex:1; } header .me { font-size:12px; color:var(--muted); }
+  .linkbtn { background:none; border:0; color:var(--brand); cursor:pointer; text-decoration:underline; padding:0; font-size:12px; }
+  .wrap { display:grid; grid-template-columns:300px 1fr; gap:16px; padding:16px; max-width:1500px; margin:0 auto; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .queue h2, .card h2 { font-size:14px; margin:0 0 8px; }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .filters button { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:3px 10px; cursor:pointer; font-size:12px; }
+  .filters button[aria-pressed="true"] { background:var(--brand-weak); border-color:var(--brand); color:var(--brand-strong); font-weight:600; }
+  .qitem { display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:9px 10px; margin-bottom:6px; cursor:pointer; }
+  .qitem[aria-current="true"] { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand-weak); }
+  .qitem b { display:block; } .qitem .small { color:var(--muted); font-size:12px; }
+  .badge { display:inline-block; border-radius:999px; font-size:11px; padding:1px 8px; font-weight:600; background:var(--grey-bg); color:var(--muted); }
+  .b-awaiting_verification { background:var(--warn-bg); color:var(--warn); } .b-not_sent { background:var(--bad-bg); color:var(--bad); }
+  .b-verified { background:var(--ok-bg); color:var(--ok); } .b-masking, .b-reading, .b-uploaded { background:var(--info-bg); color:var(--info); }
+  .detail { display:grid; grid-template-columns:minmax(300px, 42%) 1fr; gap:16px; align-items:start; }
+  .photo { position:sticky; top:66px; }
+  .photo .tabs { display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap; }
+  .photo .tabs button { border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:4px 10px; cursor:pointer; }
+  .photo .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .photo img { width:100%; border-radius:8px; border:1px solid var(--line); cursor:zoom-in; background:#fff; }
+  .note { font-size:12px; color:var(--muted); }
+  .alert { border-radius:10px; padding:10px 12px; margin-bottom:10px; font-size:13px; }
+  .alert.bad { background:var(--bad-bg); color:var(--bad); } .alert.warn { background:var(--warn-bg); color:var(--warn); }
+  .alert.ok { background:var(--ok-bg); color:var(--ok); } .alert.info { background:var(--info-bg); color:var(--info); }
+  .line { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:var(--surface); }
+  .line.flagged { border-left:4px solid var(--warn); } .line.checked { border-left:4px solid var(--ok); }
+  .line.grey { opacity:.55; background:var(--sunken); }
+  .written { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:var(--sunken); border-radius:6px; padding:4px 8px; margin:4px 0 8px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin:6px 0; }
+  .row label { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:2px; }
+  .row input, .row select { border:1px solid var(--line); border-radius:6px; padding:4px 6px; background:#fff; }
+  .row input[type=number] { width:64px; }
+  .flags { margin:6px 0 0; padding:0; list-style:none; } .flags li { font-size:12px; color:var(--warn); }
+  .flags li::before { content:"⚠ "; }
+  .suggest { font-size:12px; background:var(--info-bg); color:var(--info); border-radius:6px; padding:3px 8px; display:inline-flex; gap:8px; align-items:center; }
+  .check { display:flex; align-items:center; gap:8px; font-weight:600; margin-top:8px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .btn { border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:7px 14px; cursor:pointer; }
+  .btn.primary { background:var(--brand); color:#fff; border-color:var(--brand); font-weight:600; }
+  .btn.danger { color:var(--bad); border-color:var(--bad); }
+  .btn:disabled { opacity:.45; cursor:not-allowed; }
+  .fu { display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-top:1px solid var(--line); padding:8px 0; }
+  .fu:first-of-type { border-top:0; }
+  details summary { cursor:pointer; color:var(--muted); font-size:12px; }
+  .events { font-size:12px; color:var(--muted); margin:6px 0 0; padding-left:16px; }
+  dialog { border:0; border-radius:12px; padding:0; max-width:min(560px, 94vw); width:100%; }
+  dialog.big { max-width:96vw; } dialog.big img { max-width:94vw; max-height:90vh; display:block; }
+  dialog::backdrop { background:rgba(0,0,0,.4); }
+  .dlg { padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .dlg input, .dlg textarea { border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .empty { color:var(--muted); text-align:center; padding:40px 10px; }
+  .spin { display:inline-block; width:12px; height:12px; border:2px solid var(--info-bg); border-top-color:var(--info); border-radius:50%;
+          animation:spin .8s linear infinite; vertical-align:-2px; margin-right:6px; }
+  .spin.big { width:18px; height:18px; border-width:3px; vertical-align:-4px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration:2.4s; } }
+  .qitem.busy { background:var(--sunken); border-style:dashed; }
+  .qitem .step { color:var(--info); font-size:12px; font-weight:600; }
+  .steps { display:flex; gap:6px; margin:10px 0 2px; flex-wrap:wrap; }
+  .steps span { font-size:12px; padding:3px 10px; border-radius:999px; background:var(--grey-bg); color:var(--faint); }
+  .steps span.done { background:var(--ok-bg); color:var(--ok); } .steps span.now { background:var(--info-bg); color:var(--info); font-weight:600; }
+  .b-failed { background:var(--bad-bg); color:var(--bad); }
+  @media (max-width: 980px) { .wrap { grid-template-columns:1fr; } .detail { grid-template-columns:1fr; } .photo { position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Prescription verification <span class="note">ANM / MO · POC</span></h1>
+  <span class="me">Signed in as <b id="me"></b> · <button class="linkbtn" id="change">change</button></span>
+</header>
+<div class="wrap">
+  <aside class="queue card">
+    <h2>Prescriptions</h2>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </aside>
+  <main id="detail"><div class="card empty">Choose a prescription from the list.</div></main>
+</div>
+
+<dialog id="signin"><form class="dlg" method="dialog" id="si-form">
+  <h2 style="margin:0">Sign in</h2>
+  <label>Your name (recorded with every change)<br><input id="si-name" required style="width:100%"></label>
+  <label id="si-tokbox">Admin password (POC)<br><input id="si-tok" type="password" style="width:100%"></label>
+  <button class="btn primary">Continue</button>
+</form></dialog>
+<dialog id="ask"><form class="dlg" method="dialog" id="ask-form">
+  <h2 style="margin:0" id="ask-title"></h2><div class="note" id="ask-text"></div>
+  <textarea id="ask-note" rows="3" maxlength="500"></textarea>
+  <div class="actions"><button class="btn primary" value="ok" id="ask-ok">Send</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div>
+</form></dialog>
+<dialog id="zoom" class="big"><img id="zoom-img" alt="Prescription photo, full size"></dialog>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const store = { get(k, s = sessionStorage) { try { return s.getItem(k); } catch { return null; } },
+                set(k, v, s = sessionStorage) { try { s.setItem(k, v); } catch {} } };
+let token = store.get("admin_token") || "", me = store.get("admin_name", localStorage) || "";
+let filter = "awaiting_verification,uploaded,masking,reading,failed", current = null, rx = null, view = "original", listTimer = null;
+const STATUS = { uploaded:"Uploaded", masking:"Masking", reading:"Reading", awaiting_verification:"To verify",
+  not_sent:"Type in by hand", verified:"Verified", rejected:"Rejected", clearer_photo_requested:"Clearer photo asked", failed:"Failed" };
+const BUSY = ["uploaded", "masking", "reading"];
+const STEP = { uploaded:"Photo uploaded, waiting…", masking:"Hiding patient details…", reading:"AI is reading the masked copy…" };
+const FILTERS = [["awaiting_verification,uploaded,masking,reading,failed","To verify"],["not_sent","Type in by hand"],["verified","Verified"],["","All"]];
+const KIND = { home:"Reminder (home medicine)", as_needed:"Only when needed (SOS): no reminder", history:"Already taking (history): no reminder",
+  clinic:"Given at the clinic: no reminder", anm_sets:"Decide: needs your choice", crossed_out:"Crossed out: not shown to patient",
+  removed:"Not a medicine / remove" };
+const COND = [["", "— choose —"],["htn","Hypertension"],["dm","Diabetes"],["both","Both"],["neither","Neither"],["not_known","Not known"]];
+const FOOD = [["","—"],["before","Before food"],["before_breakfast","Before breakfast"],["after","After food"]];
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) e[k] = v; else if (k === "class") e.className = v; else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+async function api(path, opts = {}) {
+  opts.headers = { ...(opts.headers || {}), "X-Admin-Token": token };
+  const r = await fetch(path, opts);
+  if (r.status === 401) { signin(true); throw new Error("Password needed"); }
+  if (!r.ok) { let m = r.statusText; try { m = (await r.json()).detail || m; } catch {} throw new Error(typeof m === "string" ? m : JSON.stringify(m)); }
+  return r.json();
+}
+const post = (path, body) => api(path, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) });
+const fmt = (iso) => iso ? new Date(iso).toLocaleString("en-IN", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" }) : "";
+const badge = (s) => el("span", { class:`badge b-${s}` }, STATUS[s] || s);
+// Photos are fetched with the password in a header (never in the URL: URLs end up in server logs) and shown as blobs.
+const photoCache = {};
+async function photoBlobUrl(id, which) {
+  const key = `${id}:${which}`;
+  if (!photoCache[key]) {
+    const r = await fetch(`/admin/api/rx/${id}/photo?which=${which}`, { headers: { "X-Admin-Token": token }, cache: "no-store" });
+    if (r.status === 401) { signin(true); throw new Error("Password needed"); }
+    if (!r.ok) throw new Error("Photo not available");
+    photoCache[key] = URL.createObjectURL(await r.blob());
+  }
+  return photoCache[key];
+}
+
+function signin(needToken) { $("si-name").value = me; $("si-tokbox").hidden = !needToken && !!token; if (!$("signin").open) $("signin").showModal(); }
+$("si-form").onsubmit = () => { me = $("si-name").value.trim(); store.set("admin_name", me, localStorage);
+  if ($("si-tok").value) { token = $("si-tok").value; store.set("admin_token", token); } $("me").textContent = me; loadList(); };
+$("signin").addEventListener("cancel", (e) => { if (!me) e.preventDefault(); });
+$("change").onclick = () => signin(false);
+
+function ask(title, text, okLabel) {
+  return new Promise((resolve) => {
+    $("ask-title").textContent = title; $("ask-text").textContent = text; $("ask-note").value = ""; $("ask-ok").textContent = okLabel;
+    $("ask").onclose = () => resolve($("ask").returnValue === "ok" ? $("ask-note").value.trim() : null);
+    $("ask").showModal();
+  });
+}
+
+// ------------------------------------------------------------ queue
+function renderFilters() {
+  $("filters").replaceChildren(...FILTERS.map(([v, l]) =>
+    el("button", { "aria-pressed": String(filter === v), onclick: () => { filter = v; renderFilters(); loadList(); } }, l)));
+}
+async function loadList() {
+  clearTimeout(listTimer);
+  let rows = [];
+  try { rows = await api(`/admin/api/rx?status=${encodeURIComponent(filter)}`); }
+  catch (e) { $("list").replaceChildren(el("div", { class:"note" }, e.message)); listTimer = setTimeout(loadList, 15000); return; }
+  const busy = rows.filter((r) => BUSY.includes(r.status));
+  rows = [...busy, ...rows.filter((r) => !BUSY.includes(r.status))];     // photos still being processed first
+  listTimer = setTimeout(loadList, busy.length ? 4000 : 15000);          // refresh often while something is processing
+  if (!rows.length) { $("list").replaceChildren(el("div", { class:"note" }, "Nothing here.")); return; }
+  $("list").replaceChildren(...rows.map((r) => {
+    const isBusy = BUSY.includes(r.status);
+    return el("button", { class:`qitem${isBusy ? " busy" : ""}`, "aria-current": String(r.id === current), "aria-busy": String(isBusy),
+                          onclick: () => open(r.id) },
+      el("b", {}, `Patient ${r.patient_id}`),
+      el("div", { class:"small" }, `#${r.id} · ${fmt(r.uploaded_at)}`),
+      isBusy ? el("div", { class:"step", role:"status" }, el("span", { class:"spin", "aria-hidden":"true" }), STEP[r.status])
+             : el("div", { class:"small" }, badge(r.status), r.lines ? ` ${r.checked}/${r.lines} checked` : "",
+                 r.flagged ? ` · ${r.flagged} to look at` : "", r.masking_reports ? ` · masking reported` : ""));
+  }));
+}
+
+// ------------------------------------------------------------ one prescription
+async function open(id) { current = id; view = "original"; await reload(); loadList(); }
+async function reload() {
+  try { rx = await api(`/admin/api/rx/${current}`); } catch (e) { $("detail").replaceChildren(el("div", { class:"card" }, e.message)); return; }
+  render();
+}
+const editable = () => ["awaiting_verification", "not_sent"].includes(rx.status);
+
+async function saveLine(l, changes) {
+  try { await post(`/admin/api/rx/${current}/lines/${l.id}`, { by: me, ...changes }); await reload(); }
+  catch (e) { alert(e.message); }
+}
+
+function photoPanel() {
+  const tabs = [["original", "Original photo"]];
+  if (rx.has_masked) tabs.push(["masked", "What the AI saw"]);
+  const img = el("img", { alt: view === "masked" ? "The masked copy sent to the AI" : "The original prescription photo",
+                          onclick: () => { $("zoom-img").src = img.src; $("zoom").showModal(); } });
+  photoBlobUrl(current, view).then((u) => { img.src = u; }).catch(() => { img.alt = "Photo not available"; });
+  return el("section", { class:"photo card" },
+    el("div", { class:"tabs" }, tabs.map(([v, l]) => el("button", { "aria-pressed": String(view === v), onclick: () => { view = v; render(); } }, l))),
+    img,
+    el("div", { class:"note" }, "Click the photo to enlarge it. ", view === "masked" ? "This is the only copy the AI received." : ""),
+    rx.has_masked ? el("div", { class:"actions" },
+      el("button", { class:"btn danger", onclick: async () => {
+        const note = await ask("Report masking problem", "Something on the masked copy should have been hidden, or medicines/diagnosis were covered. Say what (no names, please).", "Report");
+        if (note === null) return;
+        try { await post(`/admin/api/rx/${current}/masking-problem`, { by: me, note }); await reload(); } catch (e) { alert(e.message); }
+      } }, "Report masking problem"),
+      rx.masking_reports.length ? el("span", { class:"note" }, `${rx.masking_reports.length} report(s) so far`) : null) : null);
+}
+
+function lineCard(l) {
+  const grey = ["crossed_out", "removed", "history"].includes(l.kind);
+  const dis = !editable();
+  const slots = l.slots || {};
+  const slotInput = (s, label) => el("label", {}, label, el("input", { type:"number", min:"0", step:"0.5", value: slots[s] ?? "", disabled: dis || l.kind !== "home",
+    onchange: (e) => { const v = { ...slots }; const n = parseFloat(e.target.value); if (n > 0) v[s] = n; else delete v[s]; saveLine(l, { slots: v }); } }));
+  return el("div", { class: `line ${l.checked ? "checked" : l.confidence === "flagged" ? "flagged" : ""} ${grey ? "grey" : ""}` },
+    el("div", { class:"note" }, `Line ${l.n}${l.source === "anm" ? " · typed by ANM/MO" : ""}`),
+    el("div", { class:"written", title:"The whole line as the AI read it from the card" }, l.written),
+    l.name_corrected_by ? el("div", { class:"note" }, `Name corrected by ${l.name_corrected_by} · the AI read: "${l.ai_name}"`) : null,
+    el("div", { class:"row" },
+      el("label", { title:"What the AI read on the card. If it is wrong, type what the card actually says; the AI's reading is kept." },
+        l.name_corrected_by ? "Name on the card (corrected)" : "Name on the card (as the AI read it)", el("input", { value: l.name || "", disabled: dis, size: 14,
+        onchange: (e) => { const v = e.target.value.trim(); if (v) saveLine(l, { name: v }); else e.target.value = l.name || ""; } })),
+      el("label", {}, "Full name shown to the patient", el("input", { value: l.display_name || "", placeholder: "(as written)", disabled: dis, size: 16,
+        onchange: (e) => saveLine(l, { display_name: e.target.value.trim() || "" }) })),
+      el("label", {}, "Strength", el("input", { value: l.strength || "", disabled: dis, size: 8, onchange: (e) => saveLine(l, { strength: e.target.value.trim() }) }))),
+    l.suggested_name && !l.display_name && editable() ? el("div", { class:"suggest" }, `AI suggests: ${l.suggested_name}?`,
+      el("button", { class:"linkbtn", onclick: () => saveLine(l, { display_name: l.suggested_name }) }, "Accept"),
+      el("span", { class:"note" }, "or type another name above, or leave it")) : null,
+    el("div", { class:"row" },
+      el("label", {}, "Reminder", el("select", { disabled: dis, onchange: (e) => saveLine(l, { kind: e.target.value }) },
+        Object.entries(KIND).map(([k, v]) => el("option", { value: k, selected: l.kind === k }, v)))),
+      slotInput("morning", "Morning"), slotInput("afternoon", "Afternoon"), slotInput("night", "Night"), slotInput("any", "Once a day (any time)"),
+      el("label", {}, "Unit", el("input", { value: l.dose_unit || "", size: 7, disabled: dis || l.kind !== "home", onchange: (e) => saveLine(l, { dose_unit: e.target.value.trim() }) })),
+      el("label", {}, "Days", el("input", { type:"number", min:"1", value: l.days ?? "", disabled: dis || l.kind !== "home",
+        onchange: (e) => { const n = parseInt(e.target.value, 10); saveLine(l, n > 0 ? { days: n } : { clear_days: true }); } })),
+      el("label", {}, "Food", el("select", { disabled: dis || l.kind !== "home", onchange: (e) => saveLine(l, { food: e.target.value }) },
+        FOOD.map(([k, v]) => el("option", { value: k, selected: (l.food || "") === k }, v))))),
+    (l.notes || []).length ? el("div", { class:"note" }, "Note: ", l.notes.join("; ")) : null,
+    (l.flags || []).length ? el("ul", { class:"flags" }, l.flags.map((f) => el("li", {}, f))) : null,
+    el("label", { class:"check" }, el("input", { type:"checkbox", checked: l.checked, disabled: dis, onchange: (e) => saveLine(l, { checked: e.target.checked }) }),
+      l.checked ? `Checked by ${l.checked_by || ""}` : "I have checked this line against the photo"));
+}
+
+function followups() {
+  const dis = !editable();
+  return el("section", { class:"card", style:"margin-top:12px" },
+    el("h2", {}, "Visit and test reminders"),
+    el("div", { class:"note" }, "Visit: reminder 2 days before, on the day, and \"Did you go?\" the day after. Test: about 5 days before the visit. Days count from today's verification."),
+    rx.followups.length ? rx.followups.map((f) => el("div", { class:"fu" },
+      el("span", { class:"badge" }, f.kind === "visit" ? "Visit" : "Tests"), el("span", {}, f.text),
+      el("label", { class:"note" }, " in ", el("input", { type:"number", min:"1", value: f.days ?? "", disabled: dis, style:"width:64px",
+        onchange: async (e) => { try { await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, days: parseInt(e.target.value, 10) || null }); await reload(); } catch (err) { alert(err.message); } } }), " days"),
+      f.due_date ? el("span", { class:"note" }, `due ${f.due_date}`) : null,
+      editable() ? el("button", { class:"linkbtn", onclick: async () => { await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, remove: true }); reload(); } }, "remove") : null))
+      : el("div", { class:"note" }, "None on this card."),
+    editable() ? el("div", { class:"actions" },
+      el("button", { class:"btn", onclick: async () => { await post(`/admin/api/rx/${current}/followups`, { by: me, kind: "visit", text: "Follow-up visit (set by the ANM/MO)" }); reload(); } }, "+ Visit reminder"),
+      el("button", { class:"btn", onclick: async () => { await post(`/admin/api/rx/${current}/followups`, { by: me, kind: "test", text: "Tests before the visit (set by the ANM/MO)" }); reload(); } }, "+ Test reminder")) : null);
+}
+
+function progress(status) {               // uploaded -> hiding details -> AI reading -> ready to check
+  const order = ["uploaded", "masking", "reading", "ready"], at = order.indexOf(status);
+  const label = { uploaded:"Uploaded", masking:"Hiding details", reading:"AI reading", ready:"Ready to check" };
+  return el("div", { class:"steps" }, order.map((k, i) => el("span", { class: i < at ? "done" : i === at ? "now" : "" },
+    i < at ? `✓ ${label[k]}` : label[k])));
+}
+
+function render() {
+  const r = rx, lines = r.lines || [];
+  const allChecked = lines.length && lines.every((l) => l.checked);
+  const cond = el("select", { id:"cond", disabled: !editable() }, COND.map(([k, v]) => el("option", { value: k, selected: (r.condition || "") === k }, v)));
+  const verifyBtn = el("button", { class:"btn primary", disabled: !editable() || !allChecked, onclick: async () => {
+    if (!cond.value) { alert("Please confirm the condition first."); return; }
+    try { const res = await post(`/admin/api/rx/${current}/verify`, { by: me, condition: cond.value });
+          if (res.warning) alert(res.warning); await reload(); loadList(); } catch (e) { alert(e.message); } } }, "Verify: start reminders");
+  const decide = (path, title, text, label) => async () => {
+    const note = await ask(title, text, label); if (note === null) return;
+    try { await post(`/admin/api/rx/${current}/${path}`, { by: me, note }); await reload(); loadList(); } catch (e) { alert(e.message); } };
+  const reading = r.reading || {};
+  const statusMsg = {
+    not_sent: ["bad", "The privacy check was not sure this photo was masked safely, so it was NOT sent to the AI. Type the medicine lines below from the original photo."],
+    masking: ["info", "Hiding the patient's details… You can already look at the original photo."],
+    reading: ["info", "The AI is reading the masked copy (this can take a minute or two)…"],
+    uploaded: ["info", "Photo uploaded, waiting to be processed…"], failed: ["bad", "Processing failed: " + (r.error || "")],
+    verified: ["ok", `Verified by ${r.decided_by} on ${fmt(r.decided_at)}${r.active ? " · this is the patient's current plan" : " · not the current plan (a newer one exists)"}`],
+    rejected: ["bad", `Rejected by ${r.decided_by}: ${r.decision_note || ""}`],
+    clearer_photo_requested: ["warn", `Clearer photo asked by ${r.decided_by}: ${r.decision_note || ""}`] }[r.status];
+  const addLine = editable() ? el("form", { class:"row", onsubmit: async (e) => { e.preventDefault();
+      const w = e.target.w.value.trim(); if (!w) return;
+      try { await post(`/admin/api/rx/${current}/lines`, { by: me, written: w, form: e.target.f.value }); await reload(); } catch (err) { alert(err.message); } } },
+    el("label", { style:"flex:1" }, r.status === "not_sent" ? "Type each medicine line exactly as written on the photo" : "Add a line the AI missed (type it exactly as written)", el("input", { name:"w", placeholder:"e.g. T. Metformin 500mg BD x 1 month" })),
+    el("label", {}, "Form", el("select", { name:"f" }, ["tablet","capsule","syrup","inhaler","gel","drops","injection"].map((f) => el("option", { value:f }, f)))),
+    el("button", { class:"btn" }, "Add")) : null;
+
+  $("detail").replaceChildren(el("div", { class:"detail" },
+    photoPanel(),
+    el("div", {},
+      statusMsg ? el("div", { class:`alert ${statusMsg[0]}`, role: BUSY.includes(r.status) ? "status" : null },
+        BUSY.includes(r.status) ? el("span", { class:"spin big", "aria-hidden":"true" }) : null, statusMsg[1],
+        BUSY.includes(r.status) ? progress(r.status) : null) : null,
+      r.current_plan && editable() ? el("div", { class:"alert info" }, `This patient already has a verified plan (#${r.current_plan.id}). Verifying this newer prescription replaces it.`) : null,
+      BUSY.includes(r.status) ? el("section", { class:"card" },
+        el("h2", {}, `Patient ${r.patient_id} · prescription #${r.id}`),
+        el("div", { class:"note" }, `Uploaded ${fmt(r.uploaded_at)}`),
+        el("p", { class:"note" }, "The medicine lines, condition and reminders appear here when the AI has finished reading. This page updates by itself.")) : null,
+      BUSY.includes(r.status) ? null : el("section", { class:"card" },
+        el("h2", {}, `Patient ${r.patient_id} · prescription #${r.id}`),
+        el("div", { class:"note" }, `Uploaded ${fmt(r.uploaded_at)}`, reading._meta ? ` · read by ${reading._meta.model} in ${Math.round(reading._meta.seconds)} s` : "",
+           r.mask ? ` · masking: ${r.mask.method}` : ""),
+        reading.date_on_card ? el("div", {}, "Date on card: ", reading.date_on_card) : null,
+        el("div", {}, "Diagnosis as written: ", el("b", {}, reading.diagnosis || "—")),
+        el("div", { class:"row" }, el("label", {}, "Condition (confirm from the card)", cond))),
+      BUSY.includes(r.status) ? null : el("section", { class:"card", style:"margin-top:12px" },
+        el("h2", {}, `Medicine lines (${lines.filter((l) => l.checked).length} of ${lines.length} checked)`),
+        el("div", { class:"note", style:"margin-bottom:8px" }, "Check every line against the photo. Orange lines need a closer look; nothing is approved automatically."),
+        lines.length ? lines.map(lineCard) : el("div", { class:"note" }, "No lines yet."),
+        addLine),
+      BUSY.includes(r.status) ? null : followups(),
+      editable() ? el("div", { class:"actions" }, verifyBtn,
+        el("button", { class:"btn", onclick: decide("clearer-photo", "Ask for a clearer photo", "This message is shown to the patient.", "Ask") }, "Ask for a clearer photo"),
+        el("button", { class:"btn danger", onclick: decide("reject", "Reject this prescription", "Why? (e.g. not a prescription, not this patient)", "Reject") }, "Reject"),
+        !allChecked ? el("span", { class:"note" }, "Verify is possible once every line is checked.") : null) : null,
+      el("section", { class:"card", style:"margin-top:12px" }, el("details", {}, el("summary", {}, `History (${r.events.length})`),
+        el("ul", { class:"events" }, r.events.map((e) => el("li", {}, `${fmt(e.at)} · ${e.actor} · ${e.action.replaceAll("_", " ")}`))))))));
+  if (BUSY.includes(r.status)) setTimeout(async () => { if (current === r.id) { await reload(); if (!BUSY.includes(rx.status)) loadList(); } }, 3000);
+}
+
+renderFilters();
+$("me").textContent = me;
+if (!me) signin(!token); else loadList();
+// loadList schedules its own next refresh (4 s while a photo is processing, else 15 s)
+</script>
+</body>
+</html>

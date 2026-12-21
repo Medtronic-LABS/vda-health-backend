@@ -35,6 +35,15 @@ LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "600"))
 LLM_RETRIES = int(os.getenv("LLM_RETRIES", "2"))
 
+# Prescriptions: reading the masked photo, fallback, and the checking calls.
+# Reader (user's decision 2026-12-21): 3.6 Flash without thinking: 95% of set 1 lines in ~4 s, vs 3.1 Pro 97% in ~20 s
+# with waits of 4-5 minutes; the ANM/MO checks every line. Pro is the fallback. To re-check on 46 cards when set 2 is reviewed.
+RX_READ_MODEL = os.getenv("RX_READ_MODEL", "gemini-3.6-flash")
+RX_READ_THINKING = os.getenv("RX_READ_THINKING", "minimal")     # Gemini thinkingLevel; "minimal" = no thinking on Flash; "" = model default
+RX_FALLBACK_MODEL = os.getenv("RX_FALLBACK_MODEL", "gemini-3.1-pro-preview")
+RX_CHECK_MODEL = os.getenv("RX_CHECK_MODEL", "gemini-3.5-flash-lite")
+RX_DIR = DATA_DIR / "rx"              # per prescription: original.jpg (never sent) and masked.jpg
+
 TOP_K = int(os.getenv("TOP_K", "8"))
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.35"))
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "")

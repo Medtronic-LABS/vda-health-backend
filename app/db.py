@@ -99,6 +99,90 @@ CREATE TABLE IF NOT EXISTS messages (
     trace         JSONB NOT NULL DEFAULT '{{}}'   -- timings, rewrite mode, top score (no patient text)
 );
 CREATE INDEX IF NOT EXISTS messages_patient_idx ON messages (patient_id, created_at);
+
+-- Prescriptions (2026-12-17): photo -> privacy gateway -> AI reading -> rules -> ANM/MO verification -> reminders.
+CREATE TABLE IF NOT EXISTS prescriptions (
+    id            SERIAL PRIMARY KEY,
+    patient_id    TEXT NOT NULL,
+    uploaded_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    status        TEXT NOT NULL,              -- uploaded | masking | reading | awaiting_verification |
+                                              -- not_sent (masking not sure: the ANM/MO types the lines) |
+                                              -- verified | rejected | clearer_photo_requested | failed
+    quality       JSONB,                      -- photo quality measures
+    mask          JSONB,                      -- privacy gateway report (what was done; never OCR text)
+    reading       JSONB,                      -- AI reading: date, diagnosis as written, other notes, model, time
+    error         TEXT,
+    condition     TEXT,                       -- confirmed by the ANM/MO: htn | dm | both | neither | not_known
+    decided_by    TEXT,
+    decided_at    TIMESTAMPTZ,
+    decision_note TEXT,
+    active        BOOLEAN NOT NULL DEFAULT false   -- the verified plan the reminders follow (one per patient)
+);
+CREATE INDEX IF NOT EXISTS prescriptions_patient_idx ON prescriptions (patient_id, uploaded_at);
+
+CREATE TABLE IF NOT EXISTS rx_lines (
+    id             SERIAL PRIMARY KEY,
+    prescription_id INT NOT NULL REFERENCES prescriptions(id),
+    n              INT NOT NULL,
+    source         TEXT NOT NULL DEFAULT 'ai',     -- ai | anm (typed by the ANM/MO)
+    written        TEXT NOT NULL,                  -- exactly as written on the card
+    name           TEXT,                           -- as written, never expanded (Dr. Garima's rule)
+    suggested_name TEXT,                           -- AI suggestion for a short form; never applied by itself
+    display_name   TEXT,                           -- full name, only if the ANM/MO accepted or typed it
+    form           TEXT,
+    strength       TEXT,
+    line_status    TEXT,                           -- new | already_on | crossed_out (from the reading)
+    kind           TEXT NOT NULL,                  -- home | as_needed | history | clinic | anm_sets | crossed_out | removed
+    slots          JSONB NOT NULL DEFAULT '{{}}',  -- amount per time of day: morning, afternoon, night, or any (patient picks)
+    dose_unit      TEXT,
+    days           INT,
+    food           TEXT,
+    notes          JSONB NOT NULL DEFAULT '[]',
+    flags          JSONB NOT NULL DEFAULT '[]',    -- why the line needs the ANM/MO's attention
+    ai             JSONB,                          -- the AI's own schedule (cross-check)
+    confidence     TEXT,                           -- confident | flagged
+    checked        BOOLEAN NOT NULL DEFAULT false,
+    checked_by     TEXT,
+    checked_at     TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS rx_lines_rx_idx ON rx_lines (prescription_id, n);
+
+CREATE TABLE IF NOT EXISTS rx_followups (
+    id             SERIAL PRIMARY KEY,
+    prescription_id INT NOT NULL REFERENCES prescriptions(id),
+    kind           TEXT NOT NULL,                  -- visit | test
+    text           TEXT NOT NULL,                  -- as written ("Review after 1 month with reports")
+    days           INT,                            -- after verification; null = the ANM/MO sets the date
+    due_date       DATE,                           -- set at verification
+    visited        BOOLEAN                         -- the patient's answer to "Did you go?"
+);
+
+CREATE TABLE IF NOT EXISTS masking_reports (     -- "Report masking problem" (ANM/MO), counted for the rules
+    id             SERIAL PRIMARY KEY,
+    prescription_id INT NOT NULL REFERENCES prescriptions(id),
+    reported_by    TEXT NOT NULL,
+    at             TIMESTAMPTZ NOT NULL DEFAULT now(),
+    note           TEXT
+);
+
+CREATE TABLE IF NOT EXISTS reminder_times (       -- the clock times the patient chose
+    patient_id     TEXT NOT NULL,
+    slot           TEXT NOT NULL,                  -- morning | afternoon | night | any
+    time           TEXT NOT NULL,                  -- HH:MM
+    PRIMARY KEY (patient_id, slot)
+);
+
+CREATE TABLE IF NOT EXISTS doses (                -- the patient's answer to each reminder
+    id             BIGSERIAL PRIMARY KEY,
+    patient_id     TEXT NOT NULL,
+    line_id        INT NOT NULL REFERENCES rx_lines(id),
+    day            DATE NOT NULL,
+    slot           TEXT NOT NULL,
+    response       TEXT NOT NULL,                  -- taken | not_taken | later
+    later_count    INT NOT NULL DEFAULT 0,         -- "Later" / "Not taken": up to 3 more reminders, 1 hour apart
+    at             TIMESTAMPTZ NOT NULL DEFAULT now(),
+    UNIQUE (line_id, day, slot)
+);
 """
 
 pool: ConnectionPool | None = None
@@ -120,6 +204,11 @@ def init() -> None:
         # the result of the edition check {status: same|not_checked|different, note, checked_by, checked_at}.
         conn.execute("ALTER TABLE documents ADD COLUMN IF NOT EXISTS edition_of TEXT")
         conn.execute("ALTER TABLE documents ADD COLUMN IF NOT EXISTS edition_check JSONB")
+        # Correcting the AI's reading of a medicine name (2026-12-21): the AI's original is kept in ai_name the
+        # first time the ANM/MO changes name; who and when are recorded (a running measure of reading accuracy).
+        conn.execute("""ALTER TABLE rx_lines ADD COLUMN IF NOT EXISTS ai_name TEXT,
+                                             ADD COLUMN IF NOT EXISTS name_corrected_by TEXT,
+                                             ADD COLUMN IF NOT EXISTS name_corrected_at TIMESTAMPTZ""")
     pool = ConnectionPool(config.DATABASE_URL, min_size=1, max_size=8, configure=_configure, open=True)
 
 

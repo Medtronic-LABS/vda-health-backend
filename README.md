@@ -147,6 +147,52 @@ point to the PDF's pages.
 | `oversize` | still far above the size limit after splitting |
 | `form_fragment` | recovered text that is part of a form (blanks, Y/N, CBAC score rows) |
 
+## Prescriptions
+
+Flow (one background worker, one prescription at a time; `app/rx/service.py`):
+
+1. **Upload** (`POST /api/rx`): photo quality check (`photo.quality`: short side >= 700 px, brightness 60-252,
+   sharpness >= 25). A bad photo is not stored; the app asks for a retake.
+2. **Original** saved as `data/rx/<id>/original.jpg` (patient and ANM/MO only; never sent anywhere).
+3. **Privacy gateway** (`app/privacy/photo.py`, RapidOCR, offline): finds "Name:" / "Address:" (fallbacks: the
+   relative's label row, then the row above "Age/Sex"; Hindi labels with the Devanagari model), blacks out each
+   row from where the printed label ends to the right edge, following the tilt and stretched to the row's
+   handwriting but not into the next row. Checks after masking: no clinical text under a band, the lines
+   nearest the bands still read the same, nothing written in a thin strip above or below a band. Any doubt:
+   status `not_sent` (nothing goes to the AI; the ANM/MO types the lines). The report holds only what was done,
+   never OCR text. Fields are blacked out only on a recognised layout (`LAYOUTS`: the AIIMS Ballabgarh header); any
+   other card is cropped below the "Rx" / "Adv" line and the crop is checked for identity words and mobile numbers.
+   An AIIMS card that label masking holds back goes through the layout-free method (`app/privacy/body.py`):
+   everything above the lowest identity line is blacked out, then the printed Rx row and identity words further
+   down, then the result is read again (method `body_start`, details in `report.fallback`). With it all 50 sample
+   cards are sent. It is not used on other layouts: on outside cards it missed names written without a label.
+4. **Reading** (`app/rx/read.py`), masked copy only: `RX_READ_MODEL` (default gemini-3.6-flash with
+   `RX_READ_THINKING=minimal`, i.e. no thinking, about 4 s a card; since 2026-12-21) falls back to `RX_FALLBACK_MODEL`
+   (3.1 Pro, can take minutes), then a cross-check (`RX_CHECK_MODEL` 3.5 Flash-Lite) of the lines
+   and a name suggestion for short forms (never applied by itself). Prompts are the ones tested on 50 cards.
+5. **Rules** (`app/rx/rules.py`, approved by the programme's clinical lead): schedule per line; any disagreement with the AI,
+   or anything missing or odd, flags the line. Follow-ups become visit reminders; a review "with reports" or
+   naming tests also gets a test reminder about 5 days before.
+6. **Verification** (`/verify`, `/admin/api/rx...`): original photo and "What the AI saw" side by side,
+   "Report masking problem", every line editable (reminder type, amounts per time of day, unit, days, food,
+   accepted full name) and ticked; lines can be added; condition confirmed (HTN / DM / both / neither /
+   not known). The medicine name as the AI read it can be corrected (the AI's original is kept in
+   `rx_lines.ai_name`, with who and when). The list shows photos still being processed (spinner and current step,
+   refreshed every 4 s). Verify needs every line ticked, every home medicine with times and days, every TB / "decide" line
+   decided and every visit dated. Also: Reject, Ask for a clearer photo. Every change is an `events` row.
+7. **Plan**: the newest verified prescription is the patient's active plan (an older one verified later is not
+   activated, with a warning). Reminders only from it.
+8. **Patient** (`/api/plan`, `/api/reminder-times`, `/api/today`, `/api/dose`, `/api/visit`): chooses clock times
+   per time of day; today's reminders with Taken / Not taken / Later (up to 3 more, 1 hour apart; no "off");
+   visit reminders 2 days before and on the day, "Did you go?" from the day after; test reminders.
+
+Test: `tools/mask_eval.py` and `tools/body_eval.py gateway` run the gateway over sample cards (originals
+read-only, `--network none`). On 50 sample OPD cards (2026-12-21): 50/50 sent (37 by label masking, 13 by the
+layout-free fallback), 153/153 medicine lines kept, no name or address handwriting left. On 129 public prescriptions
+from other clinics: 20 sent (cropped below "Rx"), none showing patient details; the rest go to the ANM/MO.
+The admin Metrics tab has a "Prescriptions" group: uploads, share sent to the AI, median reading time, names
+corrected, masking problems reported.
+
 ## Test set
 
 ```bash
@@ -168,7 +214,7 @@ The Evaluation tab reads the same result files; one-question re-runs are left ou
 | `config/safety_rules.yaml` | emergency patterns and reply; BP thresholds and replies (drafts); the answer dose check (an answer stating a dose or tablet count is replaced by the "not covered" message) |
 | `config/quality_rules.yaml` | medicine names and the dose pattern for the `medicine_dose` flag |
 | `config/tagging_rules.yaml` | keyword tags (condition, content type) |
-| `.env` | Gemini key and model, admin password, `TOP_K`, `MIN_SCORE`, `MAX_CHUNK_WORDS` |
+| `.env` | Gemini key and model, admin password, `TOP_K`, `MIN_SCORE`, `MAX_CHUNK_WORDS`, `RX_READ_MODEL`, `RX_READ_THINKING`, `RX_FALLBACK_MODEL`, `RX_CHECK_MODEL` |
 
 Edits to `config/` apply to the next processed document / next question. Python changes need
 `docker compose restart app`; a restart re-queues any job that was running.

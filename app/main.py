@@ -20,6 +20,7 @@ from . import config, db, metrics, worker
 from .embeddings import embed_query
 from .pipeline import parse
 from .rag import answering, llm
+from .rx import routes as rx_routes, service as rx_service
 from .util import parse_page_ranges, sha256_file
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -38,12 +39,16 @@ async def lifespan(_app: FastAPI):
     db.init()
     embed_query("warm up")  # load BGE-M3 once, before the first question
     worker.start()
+    config.RX_DIR.mkdir(parents=True, exist_ok=True)
+    rx_service.start()
     log.info("Ready. LLM: %s", config.GEMINI_MODEL if llm.available() else "none (retrieval only)")
     yield
     worker.stop()
+    rx_service.stop()
 
 
 app = FastAPI(title="Sehat Saathi RAG POC", lifespan=lifespan)
+app.include_router(rx_routes.router)
 
 
 # ------------------------------------------------------------------ pages
@@ -55,6 +60,12 @@ def patient_page():
 @app.get("/admin", include_in_schema=False)
 def admin_page():
     return FileResponse(config.STATIC_DIR / "admin.html", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/verify", include_in_schema=False)
+def verify_page():
+    """Prescription verification by the ANM / MO."""
+    return FileResponse(config.STATIC_DIR / "verify.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/health")
@@ -397,7 +408,8 @@ def admin_metrics(days: int = Query(7, ge=1, le=90), include_eval: bool = False,
                   x_admin_token: str | None = Header(None)):
     _admin(x_admin_token)
     with db.connect() as conn:
-        return {**metrics.usage(conn, days, include_eval), "knowledge": metrics.knowledge(conn)}
+        return {**metrics.usage(conn, days, include_eval), "knowledge": metrics.knowledge(conn),
+                "prescriptions": metrics.prescriptions(conn, days)}
 
 
 EVAL_DIR = Path(__file__).resolve().parent.parent / "eval"

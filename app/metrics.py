@@ -91,3 +91,26 @@ def knowledge(conn) -> dict:
 
 def _r(x):
     return round(float(x)) if x is not None else None
+
+
+def prescriptions(conn, days: int) -> dict:
+    """Prescription photos in the period: uploads, masking, reading time, and how often the ANM/MO corrected the
+    AI's reading of a medicine name (lines on prescriptions verified in the period, so every line was checked)."""
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    up, sent, not_sent, failed, read_med = conn.execute(
+        """SELECT count(*), count(*) FILTER (WHERE mask->>'decision' = 'send'),
+                  count(*) FILTER (WHERE status = 'not_sent'), count(*) FILTER (WHERE status = 'failed'),
+                  percentile_cont(0.5) WITHIN GROUP (ORDER BY (reading->'_meta'->>'seconds')::float)
+             FROM prescriptions WHERE uploaded_at >= %s""", (since,)).fetchone()
+    verified, ai_lines, corrected = conn.execute(
+        """SELECT count(DISTINCT p.id), count(l.id) FILTER (WHERE l.source = 'ai'),
+                  count(l.id) FILTER (WHERE l.source = 'ai' AND l.name_corrected_by IS NOT NULL)
+             FROM prescriptions p LEFT JOIN rx_lines l ON l.prescription_id = p.id
+            WHERE p.status = 'verified' AND p.decided_at >= %s""", (since,)).fetchone()
+    corrected_any = conn.execute(
+        """SELECT count(*) FROM rx_lines l JOIN prescriptions p ON p.id = l.prescription_id
+            WHERE l.name_corrected_at >= %s""", (since,)).fetchone()[0]
+    reports = conn.execute("SELECT count(*) FROM masking_reports WHERE at >= %s", (since,)).fetchone()[0]
+    return {"uploaded": up, "sent_to_ai": sent, "not_sent": not_sent, "failed": failed,
+            "reading_seconds_median": _r(read_med), "verified": verified, "ai_lines_verified": ai_lines,
+            "names_corrected_verified": corrected, "names_corrected_any": corrected_any, "masking_reports": reports}
