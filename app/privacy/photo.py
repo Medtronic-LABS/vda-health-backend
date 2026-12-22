@@ -375,6 +375,8 @@ def mask(data: bytes, known=()) -> dict:
         crop = _crop_below_rx(img, before)
         if crop is not None:
             report["method"] = "crop_below_rx"
+            report["crop_top"] = round(1 - crop.shape[0] / H, 4)    # share of the photo cut off at the top (to map
+                                                                      # positions on the masked copy back to the photo)
             report["reasons"] = _check_crop(crop)
             out = None if report["reasons"] else crop
         else:

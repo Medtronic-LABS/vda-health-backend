@@ -205,6 +205,12 @@ corrected, masking problems reported.
   sign-off).
 * **Quick review screen** (`/verify`): only what the card says, a confidence badge, the name editable in place, one
   Approve button (`POST /admin/api/rx/{id}/approve`); the condition is guessed from the diagnosis.
+* **Review screen redesign:** the photo fills the screen height; what the AI read sits beside each written line
+  (numbered marks on the photo, connectors, exact confidence "High 95%"); queue as a strip at the bottom; key A
+  approves and opens the next, arrow keys step, Z zooms; phones show the photo, then the cards. Line positions
+  (`box_2d`) come from the CHECK reading (`read.CHECK_PROMPT`) and are copied onto the main reading's lines; stored as
+  `rx_lines.as_read.box` / `rx_followups.box` on the original photo. Older readings: `tools/backfill_boxes.py`
+  (positions) and `tools/backfill_scores.py` (scores).
 * **Privacy checks:** whole OCR lines are checked; the printed doctor label ("Name of the Doctor") is not patient
   identity; a names-list word right after a number ("x 7 dey") is a duration. `app/privacy/names.py` (Indian first
   names and surnames, `config/names/`, BSD-3) is used by the layout-free method. Tested only, not switched on: a local

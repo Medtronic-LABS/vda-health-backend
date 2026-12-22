@@ -214,6 +214,8 @@ def init() -> None:
         # so the review screen shows only what the card has.
         conn.execute("""ALTER TABLE rx_lines ADD COLUMN IF NOT EXISTS score INT,
                                              ADD COLUMN IF NOT EXISTS as_read JSONB""")
+        # Review screen (2026-12-22): where a visit / test note is written on the photo (normalised 0-1000 boxes)
+        conn.execute("ALTER TABLE rx_followups ADD COLUMN IF NOT EXISTS box JSONB")
     pool = ConnectionPool(config.DATABASE_URL, min_size=1, max_size=8, configure=_configure, open=True)
 
 

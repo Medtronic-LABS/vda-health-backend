@@ -3,111 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prescription verification</title>
+<title>Prescription review</title>
 <style>
-  :root { --bg:#f3f5f8; --surface:#fff; --sunken:#f7f9fb; --ink:#16202b; --muted:#5b6876; --faint:#8592a0; --line:#e3e8ee;
-          --brand:#11695a; --brand-strong:#0c5246; --brand-weak:#e5f2ef; --ok:#1e7d3a; --ok-bg:#e6f4ea; --warn:#8a5300;
-          --warn-bg:#fff3dd; --bad:#b3261e; --bad-bg:#fdecea; --info:#2f5d9f; --info-bg:#e8f0fb; --grey-bg:#eceff3; }
+  /* Review screen, redesigned 2026-12-22 for a 5-15 second review: the photo fills the height, what the AI read sits
+     beside each written line (same height, joined by a thin connector), one Approve. Queue as a strip at the bottom. */
+  :root { --bg:#eef1f4; --surface:#fff; --sunken:#f6f8fa; --ink:#16202b; --muted:#5b6876; --faint:#8a96a3; --line:#dfe4ea;
+          --brand:#0f6b5c; --brand-strong:#0b5145; --brand-weak:#e3f1ee; --ok:#1e7d3a; --ok-bg:#e6f4ea;
+          --warn:#8a5300; --warn-bg:#fff3dd; --bad:#b3261e; --bad-bg:#fdecea; --info:#2f5d9f; --info-bg:#e8f0fb;
+          --photo-bg:#dfe5ea; --shadow:0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08); }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+         display:grid; grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); overflow:hidden; }
   button, input, select, textarea { font:inherit; color:inherit; }
-  header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--surface); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
-  header h1 { font-size:17px; margin:0; flex:1; } header .me { font-size:12px; color:var(--muted); }
-  .linkbtn { background:none; border:0; color:var(--brand); cursor:pointer; text-decoration:underline; padding:0; font-size:12px; }
-  .wrap { display:grid; grid-template-columns:300px 1fr; gap:16px; padding:16px; max-width:1500px; margin:0 auto; }
-  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px; }
-  .queue h2, .card h2 { font-size:14px; margin:0 0 8px; }
-  .filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-  .filters button { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:3px 10px; cursor:pointer; font-size:12px; }
-  .filters button[aria-pressed="true"] { background:var(--brand-weak); border-color:var(--brand); color:var(--brand-strong); font-weight:600; }
-  .qitem { display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:9px 10px; margin-bottom:6px; cursor:pointer; }
-  .qitem[aria-current="true"] { border-color:var(--brand); box-shadow:0 0 0 2px var(--brand-weak); }
-  .qitem b { display:block; } .qitem .small { color:var(--muted); font-size:12px; }
-  .badge { display:inline-block; border-radius:999px; font-size:11px; padding:1px 8px; font-weight:600; background:var(--grey-bg); color:var(--muted); }
-  .b-awaiting_verification { background:var(--warn-bg); color:var(--warn); } .b-not_sent { background:var(--bad-bg); color:var(--bad); }
-  .b-verified { background:var(--ok-bg); color:var(--ok); } .b-masking, .b-reading, .b-uploaded { background:var(--info-bg); color:var(--info); }
-  .detail { display:grid; grid-template-columns:minmax(300px, 42%) 1fr; gap:16px; align-items:start; }
-  .photo { position:sticky; top:66px; }
-  .photo .tabs { display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap; }
-  .photo .tabs button { border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:4px 10px; cursor:pointer; }
-  .photo .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .photo img { width:100%; border-radius:8px; border:1px solid var(--line); cursor:zoom-in; background:#fff; }
-  .note { font-size:12px; color:var(--muted); }
-  .alert { border-radius:10px; padding:10px 12px; margin-bottom:10px; font-size:13px; }
-  .alert.bad { background:var(--bad-bg); color:var(--bad); } .alert.warn { background:var(--warn-bg); color:var(--warn); }
-  .alert.ok { background:var(--ok-bg); color:var(--ok); } .alert.info { background:var(--info-bg); color:var(--info); }
-  .line { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:var(--surface); }
-  .line.flagged { border-left:4px solid var(--warn); } .line.checked { border-left:4px solid var(--ok); }
-  .line.grey { opacity:.55; background:var(--sunken); }
-  .written { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; background:var(--sunken); border-radius:6px; padding:4px 8px; margin:4px 0 8px; }
-  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin:6px 0; }
-  .row label { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:2px; }
-  .row input, .row select { border:1px solid var(--line); border-radius:6px; padding:4px 6px; background:#fff; }
-  .row input[type=number] { width:64px; }
-  .flags { margin:6px 0 0; padding:0; list-style:none; } .flags li { font-size:12px; color:var(--warn); }
-  .flags li::before { content:"⚠ "; }
-  .suggest { font-size:12px; background:var(--info-bg); color:var(--info); border-radius:6px; padding:3px 8px; display:inline-flex; gap:8px; align-items:center; }
-  .check { display:flex; align-items:center; gap:8px; font-weight:600; margin-top:8px; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-  .btn { border:1px solid var(--line); background:var(--surface); border-radius:8px; padding:7px 14px; cursor:pointer; }
-  .btn.primary { background:var(--brand); color:#fff; border-color:var(--brand); font-weight:600; }
-  .btn.danger { color:var(--bad); border-color:var(--bad); }
+  button { cursor:pointer; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+  /* ---------- top bar */
+  .top { display:flex; align-items:center; gap:16px; padding:10px 18px; background:var(--surface); border-bottom:1px solid var(--line); min-height:64px; min-width:0; }
+  .who { min-width:0; flex:1; }
+  .who .t1 { font-size:16px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .who .t1 .id { color:var(--muted); font-weight:500; margin-left:6px; }
+  .who .t2 { color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .who .t2 b { color:var(--ink); font-weight:600; }
+  .cond { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:2px; }
+  .cond select { border:1px solid var(--line); border-radius:8px; padding:5px 8px; background:#fff; font-size:13px; }
+  .summary { font-size:13px; color:var(--muted); white-space:nowrap; }
+  .summary .red { color:var(--bad); font-weight:700; }
+  .summary .green { color:var(--ok); font-weight:700; }
+  .actions { display:flex; gap:8px; align-items:center; }
+  .btn { border:1px solid var(--line); background:var(--surface); border-radius:10px; padding:8px 14px; font-weight:600; }
+  .btn:hover { background:var(--sunken); }
+  .btn.primary { background:var(--brand); border-color:var(--brand); color:#fff; padding:10px 20px; font-size:15px; box-shadow:var(--shadow); }
+  .btn.primary:hover { background:var(--brand-strong); }
+  .btn.danger { color:var(--bad); }
   .btn:disabled { opacity:.45; cursor:not-allowed; }
-  .fu { display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-top:1px solid var(--line); padding:8px 0; }
-  .fu:first-of-type { border-top:0; }
-  details summary { cursor:pointer; color:var(--muted); font-size:12px; }
-  .events { font-size:12px; color:var(--muted); margin:6px 0 0; padding-left:16px; }
-  dialog { border:0; border-radius:12px; padding:0; max-width:min(560px, 94vw); width:100%; }
-  dialog.big { max-width:96vw; } dialog.big img { max-width:94vw; max-height:90vh; display:block; }
-  dialog::backdrop { background:rgba(0,0,0,.4); }
-  .dlg { padding:16px; display:flex; flex-direction:column; gap:10px; }
-  .dlg input, .dlg textarea { border:1px solid var(--line); border-radius:8px; padding:8px; }
-  .empty { color:var(--muted); text-align:center; padding:40px 10px; }
+  kbd { font:11px ui-monospace,Menlo,monospace; border:1px solid rgba(255,255,255,.5); border-radius:4px; padding:0 4px; margin-left:8px; opacity:.85; }
+  .btn:not(.primary) kbd { border-color:var(--line); }
+  .me { font-size:12px; color:var(--muted); white-space:nowrap; }
+  .linkbtn { background:none; border:0; color:var(--brand); text-decoration:underline; padding:0; font-size:12px; }
+
+  /* ---------- stage: photo left, readings right */
+  .stage { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(400px,46%); min-height:0; }
+  .photo-pane { position:relative; min-height:0; background:var(--photo-bg); display:flex; align-items:center; justify-content:center; padding:14px; }
+  .photo-wrap { position:relative; max-width:100%; max-height:100%; display:flex; }
+  .photo-wrap img { display:block; max-width:100%; max-height:calc(100vh - 64px - 96px - 28px); border-radius:6px;
+                    box-shadow:0 2px 10px rgba(0,0,0,.18); background:#fff; cursor:zoom-in; }
+  .marks { position:absolute; inset:0; pointer-events:none; }
+  .mark { position:absolute; border:2px solid rgba(15,107,92,.55); border-radius:6px; background:rgba(15,107,92,.06); transition:all .15s; }
+  .mark.low { border-color:rgba(179,38,30,.75); background:rgba(179,38,30,.07); }
+  .mark.fu { border-style:dashed; border-color:rgba(47,93,159,.6); background:rgba(47,93,159,.05); }
+  .mark.hot { border-width:3px; background:rgba(15,107,92,.14); }
+  .mark.low.hot { background:rgba(179,38,30,.16); }
+  .mark .num { position:absolute; left:-12px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%;
+               background:var(--brand); color:#fff; font-size:12px; font-weight:700; display:grid; place-items:center; box-shadow:var(--shadow); }
+  .mark.low .num { background:var(--bad); } .mark.fu .num { background:var(--info); }
+  .photo-tools { position:absolute; top:12px; left:12px; display:flex; gap:6px; z-index:3; }
+  .seg { display:flex; background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:9px; padding:2px; box-shadow:var(--shadow); }
+  .seg button { border:0; background:none; padding:5px 10px; border-radius:7px; font-size:12px; font-weight:600; color:var(--muted); }
+  .seg button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  .tool { border:1px solid var(--line); background:rgba(255,255,255,.92); border-radius:9px; padding:5px 10px; font-size:12px; font-weight:600; box-shadow:var(--shadow); }
+  .tool.danger { color:var(--bad); }
+  .photo-empty { color:var(--muted); }
+
+  .notes-pane { position:relative; min-height:0; overflow-y:auto; overflow-x:hidden; background:var(--bg); border-left:1px solid var(--line); }
+  .notes { position:relative; min-height:100%; padding:0 18px 18px 26px; display:flow-root; }   /* flow-root: no margin collapse (the spacer above the add-line box pushed the whole column down when no banner was shown) */
+  .connectors { position:absolute; inset:0; pointer-events:none; z-index:2; overflow:visible; }
+  .connectors path { fill:none; stroke:#9fb3ad; stroke-width:1.5; }
+  .connectors path.low { stroke:#d99a95; } .connectors path.fu { stroke:#9fb4d4; }
+  .connectors path.hot { stroke:var(--brand); stroke-width:2.5; } .connectors path.low.hot { stroke:var(--bad); }
+
+  /* ---------- reading cards */
+  .card { position:absolute; left:26px; right:18px; background:var(--surface); border:1px solid var(--line); border-radius:12px;
+          padding:10px 12px 10px 14px; box-shadow:var(--shadow); transition:box-shadow .15s, border-color .15s; }
+  .card.flow { position:relative; left:auto; right:auto; margin-top:10px; }
+  .card.hot { border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-weak), var(--shadow); }
+  .card.low { border-left:5px solid var(--bad); }
+  .card.low.hot { border-color:var(--bad); box-shadow:0 0 0 3px var(--bad-bg), var(--shadow); }
+  .card.muted { opacity:.6; }
+  .card.fu { border-left:5px solid var(--info); }
+  .c-head { display:flex; align-items:center; gap:8px; }
+  .n { width:22px; height:22px; flex:none; border-radius:50%; background:var(--brand); color:#fff; font-size:12px; font-weight:700; display:grid; place-items:center; }
+  .card.low .n { background:var(--bad); } .card.fu .n { background:var(--info); }
+  .conf { font-size:11px; font-weight:700; border-radius:999px; padding:2px 8px; white-space:nowrap; flex:none; }
+  .conf.high { background:var(--ok-bg); color:var(--ok); } .conf.mid { background:var(--warn-bg); color:var(--warn); }
+  .conf.low { background:var(--bad-bg); color:var(--bad); } .conf.typed { background:#eceff3; color:var(--muted); }
+  .name { flex:1; min-width:0; font-size:17px; font-weight:700; border:1px solid transparent; border-radius:7px; padding:2px 6px; background:transparent; }
+  .name:hover { border-color:var(--line); } .name:focus { border-color:var(--brand); background:#fff; outline:none; box-shadow:0 0 0 3px var(--brand-weak); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 0 30px; }
+  .chip { font-size:13px; background:var(--sunken); border:1px solid var(--line); border-radius:999px; padding:1px 10px; }
+  .chip.tag { color:var(--muted); background:#eceff3; }
+  .hint { margin:6px 0 0 30px; font-size:12.5px; font-weight:700; color:var(--bad); }
+  .pick { margin:8px 0 0 30px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12.5px; color:var(--warn); }
+  .pick button { border:1px solid var(--warn); color:var(--warn); background:var(--warn-bg); border-radius:999px; padding:3px 11px; font-size:12.5px; font-weight:600; }
+  .note { font-size:12px; color:var(--muted); }
+  .written { margin:6px 0 0 30px; font:12px ui-monospace,Menlo,monospace; color:var(--muted); }
+  .editbox { display:none; margin:6px 0 0 30px; padding-top:6px; border-top:1px dashed var(--line); }
+  .card.editing .editbox { display:block; }
+  .edit-toggle { margin-left:4px; align-self:center; }
+  .card.editing .edit-toggle { font-weight:700; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin:8px 0 0; }
+  .row label { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:2px; }
+  .row input, .row select { border:1px solid var(--line); border-radius:7px; padding:4px 6px; background:#fff; }
+  .row input[type=number] { width:62px; }
+
+  .banner { margin:14px 0 4px; border-radius:12px; padding:12px 14px; font-size:13.5px; }
+  .banner.bad { background:var(--bad-bg); color:var(--bad); } .banner.warn { background:var(--warn-bg); color:var(--warn); }
+  .banner.ok { background:var(--ok-bg); color:var(--ok); } .banner.info { background:var(--info-bg); color:var(--info); }
+  .section { margin:18px 0 0; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
+  .addline { margin-top:12px; display:flex; gap:8px; }
+  .addline input { flex:1; border:1px solid var(--line); border-radius:9px; padding:7px 10px; background:#fff; }
+  .addline select { border:1px solid var(--line); border-radius:9px; padding:7px 8px; background:#fff; }
+  .steps { display:flex; gap:6px; margin:10px 0 0; flex-wrap:wrap; }
+  .steps span { font-size:12px; padding:3px 10px; border-radius:999px; background:#eceff3; color:var(--faint); }
+  .steps span.done { background:var(--ok-bg); color:var(--ok); } .steps span.now { background:var(--info-bg); color:var(--info); font-weight:700; }
   .spin { display:inline-block; width:12px; height:12px; border:2px solid var(--info-bg); border-top-color:var(--info); border-radius:50%;
           animation:spin .8s linear infinite; vertical-align:-2px; margin-right:6px; }
-  .spin.big { width:18px; height:18px; border-width:3px; vertical-align:-4px; }
   @keyframes spin { to { transform:rotate(360deg); } }
-  @media (prefers-reduced-motion: reduce) { .spin { animation-duration:2.4s; } }
-  .qitem.busy { background:var(--sunken); border-style:dashed; }
-  .qitem .step { color:var(--info); font-size:12px; font-weight:600; }
-  .steps { display:flex; gap:6px; margin:10px 0 2px; flex-wrap:wrap; }
-  .steps span { font-size:12px; padding:3px 10px; border-radius:999px; background:var(--grey-bg); color:var(--faint); }
-  .steps span.done { background:var(--ok-bg); color:var(--ok); } .steps span.now { background:var(--info-bg); color:var(--info); font-weight:600; }
-  .b-failed { background:var(--bad-bg); color:var(--bad); }
-  /* quick review (2026-12-21): one row per medicine, only what the card says, confidence, one Approve */
-  .qline { display:grid; grid-template-columns:auto 1fr; gap:4px 10px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:8px; background:var(--surface); }
-  .qline.low { border-left:4px solid var(--bad); background:#fffafa; } .qline.mid { border-left:4px solid var(--warn); }
-  .qline.grey { opacity:.6; background:var(--sunken); }
-  .conf { font-size:11px; font-weight:700; border-radius:999px; padding:2px 8px; white-space:nowrap; }
-  .conf.high { background:var(--ok-bg); color:var(--ok); } .conf.mid { background:var(--warn-bg); color:var(--warn); } .conf.low { background:var(--bad-bg); color:var(--bad); }
-  .conf.typed { background:var(--grey-bg); color:var(--muted); }
-  .qname { font-size:16px; font-weight:600; border:1px solid transparent; border-radius:6px; padding:2px 6px; background:transparent; width:100%; min-width:0; }
-  .qname:hover, .qname:focus { border-color:var(--line); background:#fff; }
-  .chips { grid-column:2; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
-  .chip { font-size:12px; background:var(--sunken); border:1px solid var(--line); border-radius:999px; padding:1px 9px; }
-  .chip.tag { background:var(--grey-bg); color:var(--muted); }
-  .hint { grid-column:2; font-size:12px; color:var(--bad); font-weight:600; }
-  .pick { grid-column:2; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; }
-  .pick button { border:1px solid var(--warn); color:var(--warn); background:var(--warn-bg); border-radius:999px; padding:2px 10px; cursor:pointer; font-size:12px; }
-  .qline details { grid-column:2; } .qline details .row { margin-top:4px; }
-  .approve { display:flex; flex-wrap:wrap; gap:10px; align-items:center; position:sticky; bottom:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-top:12px; box-shadow:0 -2px 10px rgba(0,0,0,.04); }
-  .approve .btn.primary { font-size:15px; padding:9px 22px; }
-  @media (max-width: 980px) { .wrap { grid-template-columns:1fr; } .detail { grid-template-columns:1fr; } .photo { position:static; } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration:2.4s; } .mark, .card { transition:none; } }
+  .empty { display:grid; place-items:center; height:100%; color:var(--muted); text-align:center; padding:30px; }
+
+  /* ---------- queue strip */
+  .queue { display:flex; align-items:stretch; gap:10px; padding:10px 14px; background:var(--surface); border-top:1px solid var(--line); min-height:96px; min-width:0; }
+  .qfilter { display:flex; flex-direction:column; gap:4px; flex:none; }
+  .qfilter button { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:2px 10px; font-size:12px; text-align:left; }
+  .qfilter button[aria-pressed="true"] { background:var(--brand-weak); border-color:var(--brand); color:var(--brand-strong); font-weight:700; }
+  .qlist { display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; scroll-behavior:smooth; flex:1; min-width:0; }
+  .qi { flex:none; width:178px; text-align:left; border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:8px 10px; }
+  .qi:hover { border-color:#c4ced8; }
+  .qi[aria-current="true"] { border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-weak); }
+  .qi.busy { border-style:dashed; background:var(--sunken); }
+  .qi b { display:block; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .qi .s { font-size:11.5px; color:var(--muted); }
+  .qi .r { font-size:11.5px; margin-top:3px; }
+  .qi .r .red { color:var(--bad); font-weight:700; }
+  .badge { display:inline-block; border-radius:999px; font-size:10.5px; padding:0 7px; font-weight:700; background:#eceff3; color:var(--muted); }
+  .b-awaiting_verification { background:var(--warn-bg); color:var(--warn); } .b-not_sent { background:var(--bad-bg); color:var(--bad); }
+  .b-verified { background:var(--ok-bg); color:var(--ok); } .b-masking, .b-reading, .b-uploaded { background:var(--info-bg); color:var(--info); }
+  .b-failed, .b-rejected { background:var(--bad-bg); color:var(--bad); }
+
+  dialog { border:0; border-radius:14px; padding:0; max-width:min(560px,94vw); width:100%; }
+  dialog::backdrop { background:rgba(10,15,25,.45); }
+  dialog.big { max-width:98vw; width:auto; background:#111; } dialog.big img { max-width:96vw; max-height:94vh; display:block; }
+  .dlg { padding:18px; display:flex; flex-direction:column; gap:10px; }
+  .dlg input, .dlg textarea { border:1px solid var(--line); border-radius:9px; padding:8px; }
+  .events { font-size:12px; color:var(--muted); margin:0; padding-left:16px; max-height:50vh; overflow:auto; }
+
+  /* ---------- phones and narrow screens: photo first, readings below in order, page scrolls */
+  @media (max-width: 900px) {
+    body { display:block; overflow:auto; }
+    .top { flex-wrap:wrap; position:sticky; top:0; z-index:5; }
+    .top .actions { width:100%; } .top .actions .btn.primary { flex:1; }
+    .stage { display:block; }
+    .photo-pane { padding:10px; }
+    .photo-wrap img { max-height:none; width:100%; }
+    .notes-pane { overflow:visible; border-left:0; }
+    .notes { padding:0 12px 12px; }
+    .card { position:relative !important; left:auto; right:auto; top:auto !important; margin-top:10px; }
+    .connectors { display:none; }
+    .queue { position:sticky; bottom:0; }
+    .qfilter { display:none; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Prescription verification <span class="note">ANM / MO · POC</span></h1>
-  <span class="me">Signed in as <b id="me"></b> · <button class="linkbtn" id="change">change</button></span>
+<header class="top" id="top">
+  <div class="who" id="who"><div class="t1">Prescription review</div><div class="t2">Choose a prescription below</div></div>
+  <div id="cond-slot"></div>
+  <div class="summary" id="summary"></div>
+  <div class="actions" id="actions"></div>
+  <div class="me">Signed in as <b id="me"></b> · <button class="linkbtn" id="change">change</button></div>
 </header>
-<div class="wrap">
-  <aside class="queue card">
-    <h2>Prescriptions</h2>
-    <div class="filters" id="filters"></div>
-    <div id="list"></div>
-  </aside>
-  <main id="detail"><div class="card empty">Choose a prescription from the list.</div></main>
-</div>
+
+<main class="stage" id="stage">
+  <section class="photo-pane" id="photo-pane"><div class="photo-empty">No prescription open.</div></section>
+  <section class="notes-pane" id="notes-pane"><div class="notes" id="notes"></div></section>
+  <svg class="connectors" id="connectors" aria-hidden="true"></svg>
+</main>
+
+<nav class="queue" aria-label="Prescriptions">
+  <div class="qfilter" id="filters"></div>
+  <div class="qlist" id="list"></div>
+</nav>
 
 <dialog id="signin"><form class="dlg" method="dialog" id="si-form">
   <h2 style="margin:0">Sign in</h2>
@@ -115,11 +192,13 @@
   <label id="si-tokbox">Admin password (POC)<br><input id="si-tok" type="password" style="width:100%"></label>
   <button class="btn primary">Continue</button>
 </form></dialog>
-<dialog id="ask"><form class="dlg" method="dialog" id="ask-form">
+<dialog id="ask"><form class="dlg" method="dialog">
   <h2 style="margin:0" id="ask-title"></h2><div class="note" id="ask-text"></div>
   <textarea id="ask-note" rows="3" maxlength="500"></textarea>
-  <div class="actions"><button class="btn primary" value="ok" id="ask-ok">Send</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div>
+  <div style="display:flex;gap:8px"><button class="btn primary" value="ok" id="ask-ok">Send</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div>
 </form></dialog>
+<dialog id="history"><div class="dlg"><h2 style="margin:0">History</h2><ul class="events" id="history-list"></ul>
+  <form method="dialog"><button class="btn">Close</button></form></div></dialog>
 <dialog id="zoom" class="big"><img id="zoom-img" alt="Prescription photo, full size"></dialog>
 
 <script>
@@ -127,7 +206,8 @@ const $ = (id) => document.getElementById(id);
 const store = { get(k, s = sessionStorage) { try { return s.getItem(k); } catch { return null; } },
                 set(k, v, s = sessionStorage) { try { s.setItem(k, v); } catch {} } };
 let token = store.get("admin_token") || "", me = store.get("admin_name", localStorage) || "";
-let filter = "awaiting_verification,uploaded,masking,reading,failed", current = null, rx = null, view = "original", listTimer = null;
+let filter = "awaiting_verification,uploaded,masking,reading,failed", current = null, rx = null, view = "original", listTimer = null, rows = [];
+let hot = null;                                   // index of the hovered line (photo mark <-> card)
 const STATUS = { uploaded:"Uploaded", masking:"Masking", reading:"Reading", awaiting_verification:"To verify",
   not_sent:"Type in by hand", verified:"Verified", rejected:"Rejected", clearer_photo_requested:"Clearer photo asked", failed:"Failed" };
 const BUSY = ["uploaded", "masking", "reading"];
@@ -136,8 +216,11 @@ const FILTERS = [["awaiting_verification,uploaded,masking,reading,failed","To ve
 const KIND = { home:"Reminder (home medicine)", as_needed:"Only when needed (SOS): no reminder", history:"Already taking (history): no reminder",
   clinic:"Given at the clinic: no reminder", anm_sets:"Decide: needs your choice", crossed_out:"Crossed out: not shown to patient",
   removed:"Not a medicine / remove" };
+const TAG = { as_needed:"When needed (SOS) · no reminder", history:"Already taking · no reminder", clinic:"Given at the clinic",
+  crossed_out:"Crossed out", removed:"Removed" };
 const COND = [["", "— choose —"],["htn","Hypertension"],["dm","Diabetes"],["both","Both"],["neither","Neither"],["not_known","Not known"]];
 const FOOD = [["","—"],["before","Before food"],["before_breakfast","Before breakfast"],["after","After food"]];
+const SLOT = { morning:"Morning", afternoon:"Afternoon", night:"Night", any:"Once a day" };
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -148,6 +231,7 @@ function el(tag, attrs = {}, ...kids) {
   for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
   return e;
 }
+const svg = (tag, attrs) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
 async function api(path, opts = {}) {
   opts.headers = { ...(opts.headers || {}), "X-Admin-Token": token };
   const r = await fetch(path, opts);
@@ -176,7 +260,6 @@ $("si-form").onsubmit = () => { me = $("si-name").value.trim(); store.set("admin
   if ($("si-tok").value) { token = $("si-tok").value; store.set("admin_token", token); } $("me").textContent = me; loadList(); };
 $("signin").addEventListener("cancel", (e) => { if (!me) e.preventDefault(); });
 $("change").onclick = () => signin(false);
-
 function ask(title, text, okLabel) {
   return new Promise((resolve) => {
     $("ask-title").textContent = title; $("ask-text").textContent = text; $("ask-note").value = ""; $("ask-ok").textContent = okLabel;
@@ -185,224 +268,306 @@ function ask(title, text, okLabel) {
   });
 }
 
-// ------------------------------------------------------------ queue
+// ------------------------------------------------------------------ queue strip
 function renderFilters() {
   $("filters").replaceChildren(...FILTERS.map(([v, l]) =>
     el("button", { "aria-pressed": String(filter === v), onclick: () => { filter = v; renderFilters(); loadList(); } }, l)));
 }
 async function loadList() {
   clearTimeout(listTimer);
-  let rows = [];
   try { rows = await api(`/admin/api/rx?status=${encodeURIComponent(filter)}`); }
   catch (e) { $("list").replaceChildren(el("div", { class:"note" }, e.message)); listTimer = setTimeout(loadList, 15000); return; }
   const busy = rows.filter((r) => BUSY.includes(r.status));
-  rows = [...busy, ...rows.filter((r) => !BUSY.includes(r.status))];     // photos still being processed first
-  listTimer = setTimeout(loadList, busy.length ? 4000 : 15000);          // refresh often while something is processing
-  if (!rows.length) { $("list").replaceChildren(el("div", { class:"note" }, "Nothing here.")); return; }
+  rows = [...rows.filter((r) => r.status === "awaiting_verification"), ...busy,
+          ...rows.filter((r) => r.status !== "awaiting_verification" && !BUSY.includes(r.status))];
+  listTimer = setTimeout(loadList, busy.length ? 4000 : 15000);
+  if (!rows.length) { $("list").replaceChildren(el("div", { class:"note", style:"align-self:center" }, "Nothing here.")); return; }
   $("list").replaceChildren(...rows.map((r) => {
     const isBusy = BUSY.includes(r.status);
-    return el("button", { class:`qitem${isBusy ? " busy" : ""}`, "aria-current": String(r.id === current), "aria-busy": String(isBusy),
-                          onclick: () => open(r.id) },
-      el("b", {}, `Patient ${r.patient_id}`),
-      el("div", { class:"small" }, `#${r.id} · ${fmt(r.uploaded_at)}`),
-      isBusy ? el("div", { class:"step", role:"status" }, el("span", { class:"spin", "aria-hidden":"true" }), STEP[r.status])
-             : el("div", { class:"small" }, badge(r.status), r.lines ? ` ${r.lines} medicine${r.lines === 1 ? "" : "s"}` : "",
-                 r.masking_reports ? ` · masking reported` : ""));
+    return el("button", { class:`qi${isBusy ? " busy" : ""}`, "aria-current": String(r.id === current), onclick: () => open(r.id), id:`q-${r.id}` },
+      el("b", {}, r.patient_id),
+      el("div", { class:"s" }, `#${r.id} · ${fmt(r.uploaded_at)}`),
+      isBusy ? el("div", { class:"r", style:"color:var(--info)" }, el("span", { class:"spin", "aria-hidden":"true" }), STEP[r.status])
+             : el("div", { class:"r" }, badge(r.status), r.lines ? ` ${r.lines} med.` : "",
+                 r.low ? el("span", { class:"red" }, ` · ${r.low} to check`) : ""));
   }));
+  const cur = $(`q-${current}`); if (cur) cur.scrollIntoView({ block:"nearest", inline:"nearest" });
+  if (current == null) { const first = rows.find((r) => r.status === "awaiting_verification"); if (first) open(first.id); }
 }
 
-// ------------------------------------------------------------ one prescription
-async function open(id) { current = id; view = "original"; await reload(); loadList(); }
+// ------------------------------------------------------------------ one prescription
+async function open(id) { current = id; view = "original"; hot = null; await reload(); loadList(); }
 async function reload() {
-  try { rx = await api(`/admin/api/rx/${current}`); } catch (e) { $("detail").replaceChildren(el("div", { class:"card" }, e.message)); return; }
+  try { rx = await api(`/admin/api/rx/${current}`); } catch (e) { $("notes").replaceChildren(el("div", { class:"banner bad" }, e.message)); return; }
   render();
 }
-const editable = () => ["awaiting_verification", "not_sent"].includes(rx.status);
-
+const editable = () => rx && ["awaiting_verification", "not_sent"].includes(rx.status);
 async function saveLine(l, changes) {
   try { await post(`/admin/api/rx/${current}/lines/${l.id}`, { by: me, ...changes }); await reload(); }
   catch (e) { alert(e.message); }
 }
-
-function photoPanel() {
-  const tabs = [["original", "Original photo"]];
-  if (rx.has_masked) tabs.push(["masked", "What the AI saw"]);
-  const img = el("img", { alt: view === "masked" ? "The masked copy sent to the AI" : "The original prescription photo",
-                          onclick: () => { $("zoom-img").src = img.src; $("zoom").showModal(); } });
-  photoBlobUrl(current, view).then((u) => { img.src = u; }).catch(() => { img.alt = "Photo not available"; });
-  return el("section", { class:"photo card" },
-    el("div", { class:"tabs" }, tabs.map(([v, l]) => el("button", { "aria-pressed": String(view === v), onclick: () => { view = v; render(); } }, l))),
-    img,
-    el("div", { class:"note" }, "Click the photo to enlarge it. ", view === "masked" ? "This is the only copy the AI received." : ""),
-    rx.has_masked ? el("div", { class:"actions" },
-      el("button", { class:"btn danger", onclick: async () => {
-        const note = await ask("Report masking problem", "Something on the masked copy should have been hidden, or medicines/diagnosis were covered. Say what (no names, please).", "Report");
-        if (note === null) return;
-        try { await post(`/admin/api/rx/${current}/masking-problem`, { by: me, note }); await reload(); } catch (e) { alert(e.message); }
-      } }, "Report masking problem"),
-      rx.masking_reports.length ? el("span", { class:"note" }, `${rx.masking_reports.length} report(s) so far`) : null) : null);
-}
-
-// Confidence of the NAME (server: read.confidence; each value = share right on the Kaggle answer key)
 function confClass(l) {
   if (l.source === "anm") return "typed";
   if (l.score == null) return l.confidence === "flagged" ? "mid" : "high";
   return l.score >= 90 ? "high" : l.score >= 70 ? "mid" : "low";
 }
 const CONF_LABEL = { high:"High", mid:"Medium", low:"Low", typed:"Typed" };
-const SLOT_LABEL = { morning:"Morning", afternoon:"Afternoon", night:"Night", any:"Once a day" };
-function howOften(l) {
-  const s = l.slots || {}, parts = Object.entries(s).map(([k, v]) => `${SLOT_LABEL[k] || k} ${v}`);
-  return parts.length ? parts.join(" · ") : null;
-}
-const TAG = { as_needed:"When needed (SOS): no reminder", history:"Already taking: no reminder", clinic:"Given at the clinic",
-  crossed_out:"Crossed out", removed:"Removed" };
-
-function guessCondition(d) {                // same rule as the server's guess_condition
+function howOften(l) { const s = l.slots || {}; const p = ["morning", "afternoon", "night", "any"].filter((k) => s[k]).map((k) => `${SLOT[k]} ${s[k]}`); return p.length ? p.join(" · ") : null; }
+function guessCondition(d) {
   const t = (d || "").toLowerCase();
   const htn = /\bhtn\b|hypertens|\bbp\b|high blood pressure/.test(t), dm = /\bt2?\s?dm\b|\bdm\b|diabet|\bsugar\b/.test(t);
   return htn && dm ? "both" : htn ? "htn" : dm ? "dm" : "not_known";
 }
+const needsChoice = (l) => editable() && (l.kind === "anm_sets" || (l.kind === "home" && !Object.keys(l.slots || {}).length));
 
-function lineCard(l) {
-  const dis = !editable(), c = confClass(l), ar = l.as_read || {};
+// Items placed beside the photo: medicine lines, then visit / test notes (deduplicated by text).
+function items() {
+  const out = (rx.lines || []).map((l) => ({ type:"line", l, box: (l.as_read || {}).box || null }));
+  const seen = new Set();
+  for (const f of rx.followups || []) {
+    if (seen.has(f.text)) { out.find((o) => o.type === "fu" && o.text === f.text).fus.push(f); continue; }
+    seen.add(f.text); out.push({ type:"fu", text: f.text, fus:[f], box: f.box || null });
+  }
+  out.forEach((o, i) => { o.i = i; o.n = i + 1; o.cls = o.type === "fu" ? "fu" : confClass(o.l) === "low" ? "low" : ""; });
+  return out;
+}
+
+function lineCard(it) {
+  const l = it.l, dis = !editable(), c = confClass(l), ar = l.as_read || {};
   const grey = ["crossed_out", "removed", "history"].includes(l.kind);
   const chips = [];
-  // only what the card says: a field the AI found empty on the card is not shown and not asked
-  if (l.strength && (ar.strength || !l.as_read)) chips.push(l.strength);
+  if (l.strength && (ar.strength || ar.amount || !("strength" in ar))) chips.push(l.strength);   // older readings: no as_read fields
+  if (ar.amount && ar.amount !== l.strength) chips.push(ar.amount);
   if (l.kind === "home") {
-    const h = howOften(l); if (h && (ar.pattern || ar.frequency || ar.timing || !l.as_read)) chips.push(h);
+    const h = howOften(l); if (h) chips.push(h);
     if (l.days) chips.push(`${l.days} days`);
     if (l.food) chips.push(FOOD.find(([k]) => k === l.food)?.[1] || l.food);
   }
-  const needsChoice = editable() && (l.kind === "anm_sets" || (l.kind === "home" && !Object.keys(l.slots || {}).length));
-  const choose = (slots, kind = "home") => saveLine(l, { kind, slots });
   const slots = l.slots || {};
   const slotInput = (s, label) => el("label", {}, label, el("input", { type:"number", min:"0", step:"0.5", value: slots[s] ?? "", disabled: dis || l.kind !== "home",
     onchange: (e) => { const v = { ...slots }; const n = parseFloat(e.target.value); if (n > 0) v[s] = n; else delete v[s]; saveLine(l, { slots: v }); } }));
-  return el("div", { class: `qline ${c === "low" ? "low" : c === "mid" ? "mid" : ""} ${grey ? "grey" : ""}` },
-    el("span", { class:`conf ${c}`, title: l.score != null ? `Confidence in the name: ${l.score}% (share of such names read right in testing)` : "" },
-      l.score != null ? `${CONF_LABEL[c]} ${l.score}%` : CONF_LABEL[c]),
-    el("input", { class:"qname", value: l.name || l.written, disabled: dis, "aria-label": `Medicine ${l.n} name`,
-      title: "Medicine name as written on the card. Change it only if it is wrong.",
-      onchange: (e) => { const v = e.target.value.trim(); if (v) saveLine(l, { name: v }); else e.target.value = l.name || ""; } }),
-    c === "low" && editable() ? el("div", { class:"hint" }, "Check the name on the photo") : null,
-    el("div", { class:"chips" }, chips.map((x) => el("span", { class:"chip" }, x)),
-      TAG[l.kind] ? el("span", { class:"chip tag" }, TAG[l.kind]) : null,
-      l.name_corrected_by ? el("span", { class:"note" }, `corrected by ${l.name_corrected_by} (AI read "${l.ai_name}")`) : null),
-    needsChoice ? el("div", { class:"pick" }, el("span", {}, "The card does not say how often:"),
+  const choose = (s, kind = "home") => saveLine(l, { kind, slots: s });
+  return el("article", { class:`card ${c === "low" ? "low" : ""} ${grey ? "muted" : ""}`, "data-i": it.i },
+    el("div", { class:"c-head" },
+      el("span", { class:"n" }, it.n),
+      el("span", { class:`conf ${c}`, title: l.score != null ? `Confidence in the name: ${l.score}% (share of such names read right in testing)` : "" },
+        l.score != null ? `${CONF_LABEL[c]} ${l.score}%` : CONF_LABEL[c]),
+      el("input", { class:"name", value: l.name || l.written, disabled: dis, "aria-label": `Medicine ${it.n} name`,
+        title: "Medicine name as written. Type over it only if it is wrong.",
+        onchange: (e) => { const v = e.target.value.trim(); if (v) saveLine(l, { name: v }); else e.target.value = l.name || ""; } })),
+    c === "low" && editable() ? el("div", { class:"hint" }, "Check this name on the photo") : null,
+    el("div", { class:"chips" }, chips.map((x) => el("span", { class:"chip" }, x)), TAG[l.kind] ? el("span", { class:"chip tag" }, TAG[l.kind]) : null,
+      editable() ? el("button", { class:"linkbtn edit-toggle", onclick: (e) => { e.target.closest(".card").classList.toggle("editing"); requestAnimationFrame(layout); } }, "Edit") : null),
+    l.name_corrected_by ? el("div", { class:"written" }, `corrected by ${l.name_corrected_by} · AI read "${l.ai_name}"`) : null,
+    needsChoice(l) ? el("div", { class:"pick" }, el("span", {}, "Card does not say how often:"),
       el("button", { onclick: () => choose({ any: 1 }) }, "Once a day"),
       el("button", { onclick: () => choose({ morning: 1, night: 1 }) }, "Twice"),
       el("button", { onclick: () => choose({ morning: 1, afternoon: 1, night: 1 }) }, "Three times"),
       el("button", { onclick: () => choose({}, "as_needed") }, "No reminder")) : null,
-    editable() ? el("details", {}, el("summary", {}, "Edit"),
-      el("div", { class:"written", title:"The whole line as the AI read it from the card" }, l.written),
+    editable() ? el("div", { class:"editbox" },
+      el("div", { class:"written" }, l.written),
       el("div", { class:"row" },
-        el("label", {}, "Strength", el("input", { value: l.strength || "", disabled: dis, size: 8, onchange: (e) => saveLine(l, { strength: e.target.value.trim() }) })),
-        el("label", {}, "Name shown to the patient", el("input", { value: l.display_name || "", placeholder: "(as written)", disabled: dis, size: 16,
+        el("label", {}, "Strength", el("input", { value: l.strength || "", size: 8, onchange: (e) => saveLine(l, { strength: e.target.value.trim() }) })),
+        el("label", {}, "Name shown to patient", el("input", { value: l.display_name || "", placeholder:"(as written)", size: 14,
           onchange: (e) => saveLine(l, { display_name: e.target.value.trim() || "" }) })),
-        el("label", {}, "Reminder", el("select", { disabled: dis, onchange: (e) => saveLine(l, { kind: e.target.value }) },
+        el("label", {}, "Reminder", el("select", { onchange: (e) => saveLine(l, { kind: e.target.value }) },
           Object.entries(KIND).map(([k, v]) => el("option", { value: k, selected: l.kind === k }, v))))),
       el("div", { class:"row" },
         slotInput("morning", "Morning"), slotInput("afternoon", "Afternoon"), slotInput("night", "Night"), slotInput("any", "Once a day"),
-        el("label", {}, "Days", el("input", { type:"number", min:"1", value: l.days ?? "", disabled: dis || l.kind !== "home",
+        el("label", {}, "Days", el("input", { type:"number", min:"1", value: l.days ?? "", disabled: l.kind !== "home",
           onchange: (e) => { const n = parseInt(e.target.value, 10); saveLine(l, n > 0 ? { days: n } : { clear_days: true }); } })),
-        el("label", {}, "Food", el("select", { disabled: dis || l.kind !== "home", onchange: (e) => saveLine(l, { food: e.target.value }) },
+        el("label", {}, "Food", el("select", { disabled: l.kind !== "home", onchange: (e) => saveLine(l, { food: e.target.value }) },
           FOOD.map(([k, v]) => el("option", { value: k, selected: (l.food || "") === k }, v))))),
-      el("div", { class:"note" }, l.days ? "" : "No duration on the card: reminders run until the next prescription.")) : null);
+      el("div", { class:"note", style:"margin-top:6px" }, l.days ? "" : "No duration on the card: reminders run until the next prescription.")) : null);
 }
 
-function followups() {
+function fuCard(it) {
   const dis = !editable();
-  if (!rx.followups.length) return null;           // shown only when the card has a visit or a test
-  return el("section", { class:"card", style:"margin-top:12px" },
-    el("h2", {}, "Visit and test reminders"),
-    el("div", { class:"note" }, "From the card. A visit with a date gets reminders 2 days before, on the day, and \"Did you go?\" the day after; tests about 5 days before the visit."),
-    rx.followups.length ? rx.followups.map((f) => el("div", { class:"fu" },
-      el("span", { class:"badge" }, f.kind === "visit" ? "Visit" : "Tests"), el("span", {}, f.text),
-      f.days == null ? el("span", { class:"note" }, "· no date on the card: no reminder")
-      : el("label", { class:"note" }, " in ", el("input", { type:"number", min:"1", value: f.days ?? "", disabled: dis, style:"width:64px",
-        onchange: async (e) => { try { await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, days: parseInt(e.target.value, 10) || null }); await reload(); } catch (err) { alert(err.message); } } }), " days"),
-      f.due_date ? el("span", { class:"note" }, `due ${f.due_date}`) : null,
-      editable() ? el("button", { class:"linkbtn", onclick: async () => { await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, remove: true }); reload(); } }, "remove") : null))
-      : null);
+  const f0 = it.fus[0];
+  return el("article", { class:"card fu", "data-i": it.i },
+    el("div", { class:"c-head" }, el("span", { class:"n" }, it.n),
+      el("span", { class:"conf typed" }, it.fus.map((f) => f.kind === "visit" ? "Visit" : "Tests").join(" + ")),
+      el("span", { style:"font-weight:700;font-size:15px;flex:1" }, it.text)),
+    el("div", { class:"chips" },
+      f0.days == null ? el("span", { class:"chip tag" }, "No date on the card · no reminder")
+        : el("span", { class:"chip" }, `In ${f0.days} days`, f0.due_date ? ` · ${f0.due_date}` : ""),
+      editable() && f0.days != null ? el("button", { class:"linkbtn edit-toggle", onclick: (e) => { e.target.closest(".card").classList.toggle("editing"); requestAnimationFrame(layout); } }, "Edit") : null,
+      editable() ? el("button", { class:"linkbtn", style:"margin-left:4px", onclick: async () => {
+        for (const f of it.fus) await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, remove: true }); reload(); } }, "remove") : null),
+    editable() && f0.days != null ? el("div", { class:"editbox" },
+      el("div", { class:"row" }, el("label", {}, "Days from today", el("input", { type:"number", min:"1", value: f0.days, disabled: dis,
+        onchange: async (e) => { for (const f of it.fus) await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, days: parseInt(e.target.value, 10) || null }); reload(); } })))) : null);
 }
 
-function progress(status) {               // uploaded -> hiding details -> AI reading -> ready to check
+function progress(status) {
   const order = ["uploaded", "masking", "reading", "ready"], at = order.indexOf(status);
   const label = { uploaded:"Uploaded", masking:"Hiding details", reading:"AI reading", ready:"Ready to check" };
-  return el("div", { class:"steps" }, order.map((k, i) => el("span", { class: i < at ? "done" : i === at ? "now" : "" },
-    i < at ? `✓ ${label[k]}` : label[k])));
+  return el("div", { class:"steps" }, order.map((k, i) => el("span", { class: i < at ? "done" : i === at ? "now" : "" }, i < at ? `✓ ${label[k]}` : label[k])));
 }
 
+let IT = [];
 function render() {
-  const r = rx, lines = r.lines || [];
-  const reading0 = r.reading || {};
-  const condNow = r.condition || guessCondition(reading0.diagnosis);
-  const cond = el("select", { id:"cond", disabled: !editable() }, COND.map(([k, v]) => el("option", { value: k, selected: condNow === k }, v)));
-  const pending = lines.filter((l) => editable() && (l.kind === "anm_sets" || (l.kind === "home" && !Object.keys(l.slots || {}).length)));
-  const low = lines.filter((l) => confClass(l) === "low").length;
-  const verifyBtn = el("button", { class:"btn primary", disabled: !editable() || !lines.length || pending.length > 0, onclick: async () => {
-    try { const res = await post(`/admin/api/rx/${current}/approve`, { by: me, condition: cond.value || "not_known" });
-          if (res.warning) alert(res.warning); await reload(); loadList(); } catch (e) { alert(e.message); } } },
-    `Approve ${lines.length} medicine${lines.length === 1 ? "" : "s"}`);
+  const r = rx, lines = r.lines || [], reading = r.reading || {};
+  IT = items();
+  // --- top bar
+  $("who").replaceChildren(
+    el("div", { class:"t1" }, `Patient ${r.patient_id}`, el("span", { class:"id" }, `#${r.id} · ${fmt(r.uploaded_at)}`)),
+    el("div", { class:"t2" }, reading.diagnosis ? ["Diagnosis: ", el("b", {}, reading.diagnosis)] : "Diagnosis not read", reading.date_on_card ? ` · card date ${reading.date_on_card}` : ""));
+  const cond = el("select", { id:"cond", disabled: !editable(), "aria-label":"Condition" },
+    COND.map(([k, v]) => el("option", { value: k, selected: (r.condition || guessCondition(reading.diagnosis)) === k }, v)));
+  $("cond-slot").replaceChildren(BUSY.includes(r.status) ? "" : el("label", { class:"cond" }, "Condition", cond));
+  const low = lines.filter((l) => ["low", "mid"].includes(confClass(l))).length, pending = lines.filter(needsChoice);
+  $("summary").replaceChildren(...(lines.length ? [`${lines.length} medicine${lines.length === 1 ? "" : "s"} · `,
+    low ? el("span", { class:"red" }, `${low} to check`) : el("span", { class:"green" }, "all sure")] : []));
   const decide = (path, title, text, label) => async () => {
     const note = await ask(title, text, label); if (note === null) return;
-    try { await post(`/admin/api/rx/${current}/${path}`, { by: me, note }); await reload(); loadList(); } catch (e) { alert(e.message); } };
-  const reading = r.reading || {};
-  const statusMsg = {
-    not_sent: ["bad", "The privacy check was not sure this photo was masked safely, so it was NOT sent to the AI. Type the medicine lines below from the original photo."],
-    masking: ["info", "Hiding the patient's details… You can already look at the original photo."],
-    reading: ["info", "The AI is reading the masked copy (this can take a minute or two)…"],
-    uploaded: ["info", "Photo uploaded, waiting to be processed…"], failed: ["bad", "Processing failed: " + (r.error || "")],
-    verified: ["ok", `Verified by ${r.decided_by} on ${fmt(r.decided_at)}${r.active ? " · this is the patient's current plan" : " · not the current plan (a newer one exists)"}`],
+    try { await post(`/admin/api/rx/${current}/${path}`, { by: me, note }); await reload(); next(); } catch (e) { alert(e.message); } };
+  $("actions").replaceChildren(...(editable() ? [
+    el("button", { class:"btn danger", onclick: decide("reject", "Reject this prescription", "Why? (e.g. not a prescription, not this patient)", "Reject") }, "Reject"),
+    el("button", { class:"btn", onclick: decide("clearer-photo", "Ask for a clearer photo", "This message is shown to the patient.", "Ask") }, "Clearer photo"),
+    el("button", { class:"btn primary", id:"approve", disabled: !lines.length || pending.length > 0,
+      title: pending.length ? `Choose how often for ${pending.length} medicine(s) first` : "Approve all medicines and start reminders (key A)",
+      onclick: approve }, lines.length ? `Approve ${lines.length}` : "Approve", el("kbd", {}, "A")),
+  ] : [el("button", { class:"btn", onclick: () => { $("history-list").replaceChildren(...r.events.map((e) => el("li", {}, `${fmt(e.at)} · ${e.actor} · ${e.action.replaceAll("_", " ")}`))); $("history").showModal(); } }, `History (${r.events.length})`)]));
+
+  // --- photo
+  const tools = el("div", { class:"photo-tools" },
+    r.has_masked ? el("div", { class:"seg", role:"group", "aria-label":"Photo" },
+      el("button", { "aria-pressed": String(view === "original"), onclick: () => { view = "original"; render(); } }, "Original"),
+      el("button", { "aria-pressed": String(view === "masked"), onclick: () => { view = "masked"; render(); } }, "What the AI saw")) : null,
+    el("button", { class:"tool", onclick: zoom, title:"Full size (key Z)" }, "Zoom"),
+    r.has_masked && view === "masked" ? el("button", { class:"tool danger", onclick: async () => {
+      const note = await ask("Report masking problem", "Something on the masked copy should have been hidden, or medicines were covered. Say what (no names, please).", "Report");
+      if (note === null) return;
+      try { await post(`/admin/api/rx/${current}/masking-problem`, { by: me, note }); await reload(); } catch (e) { alert(e.message); } } }, "Report masking problem") : null);
+  const img = el("img", { id:"photo", alt: view === "masked" ? "The masked copy sent to the AI" : "The prescription photo", onclick: zoom });
+  const marks = el("div", { class:"marks", id:"marks" });
+  $("photo-pane").replaceChildren(tools, el("div", { class:"photo-wrap" }, img, marks));
+  img.onload = () => layout();
+  photoBlobUrl(current, view).then((u) => { img.src = u; }).catch(() => { img.alt = "Photo not available"; });
+
+  // --- readings
+  const notes = $("notes");
+  const msg = {
+    not_sent: ["bad", "Not sent to the AI: the privacy check was not sure this photo was masked safely. Type each medicine below, from the photo."],
+    failed: ["bad", "Processing failed: " + (r.error || "")],
+    verified: ["ok", `Approved by ${r.decided_by} on ${fmt(r.decided_at)}${r.active ? " · current plan" : " · a newer plan exists"}`],
     rejected: ["bad", `Rejected by ${r.decided_by}: ${r.decision_note || ""}`],
     clearer_photo_requested: ["warn", `Clearer photo asked by ${r.decided_by}: ${r.decision_note || ""}`] }[r.status];
-  const addLine = editable() ? el("form", { class:"row", onsubmit: async (e) => { e.preventDefault();
-      const w = e.target.w.value.trim(); if (!w) return;
-      try { await post(`/admin/api/rx/${current}/lines`, { by: me, written: w, form: e.target.f.value }); await reload(); } catch (err) { alert(err.message); } } },
-    el("label", { style:"flex:1" }, r.status === "not_sent" ? "Type each medicine line exactly as written on the photo" : "Add a line the AI missed (type it exactly as written)", el("input", { name:"w", placeholder:"e.g. T. Metformin 500mg BD x 1 month" })),
-    el("label", {}, "Form", el("select", { name:"f" }, ["tablet","capsule","syrup","inhaler","gel","drops","injection"].map((f) => el("option", { value:f }, f)))),
-    el("button", { class:"btn" }, "Add")) : null;
-
-  $("detail").replaceChildren(el("div", { class:"detail" },
-    photoPanel(),
-    el("div", {},
-      statusMsg ? el("div", { class:`alert ${statusMsg[0]}`, role: BUSY.includes(r.status) ? "status" : null },
-        BUSY.includes(r.status) ? el("span", { class:"spin big", "aria-hidden":"true" }) : null, statusMsg[1],
-        BUSY.includes(r.status) ? progress(r.status) : null) : null,
-      r.current_plan && editable() ? el("div", { class:"alert info" }, `This patient already has a verified plan (#${r.current_plan.id}). Verifying this newer prescription replaces it.`) : null,
-      BUSY.includes(r.status) ? el("section", { class:"card" },
-        el("h2", {}, `Patient ${r.patient_id} · prescription #${r.id}`),
-        el("div", { class:"note" }, `Uploaded ${fmt(r.uploaded_at)}`),
-        el("p", { class:"note" }, "The medicine lines, condition and reminders appear here when the AI has finished reading. This page updates by itself.")) : null,
-      BUSY.includes(r.status) ? null : el("section", { class:"card" },
-        el("h2", {}, `Patient ${r.patient_id} · prescription #${r.id}`),
-        el("div", { class:"note" }, `Uploaded ${fmt(r.uploaded_at)}`, reading._meta ? ` · read by ${reading._meta.model} in ${Math.round(reading._meta.seconds)} s` : "",
-           r.mask ? ` · masking: ${r.mask.method}` : ""),
-        reading.date_on_card ? el("div", {}, "Date on card: ", reading.date_on_card) : null,
-        el("div", {}, "Diagnosis as written: ", el("b", {}, reading.diagnosis || "—")),
-        el("div", { class:"row" }, el("label", {}, "Condition (filled in from the diagnosis)", cond))),
-      BUSY.includes(r.status) ? null : el("section", { class:"card", style:"margin-top:12px" },
-        el("h2", {}, `Medicines (${lines.length})`),
-        el("div", { class:"note", style:"margin-bottom:8px" }, low ? `${low} name${low === 1 ? "" : "s"} with low confidence: compare with the photo. ` : "",
-          "Only what is written on the card is shown. Change a name only if it is wrong."),
-        lines.length ? lines.map(lineCard) : el("div", { class:"note" }, "No lines yet."),
-        addLine),
-      BUSY.includes(r.status) ? null : followups(),
-      editable() && lines.length ? el("div", { class:"approve" }, verifyBtn,
-        pending.length ? el("span", { class:"note" }, `Choose how often for ${pending.length} medicine${pending.length === 1 ? "" : "s"} first.`) : null,
-        el("button", { class:"btn", onclick: decide("clearer-photo", "Ask for a clearer photo", "This message is shown to the patient.", "Ask") }, "Clearer photo"),
-        el("button", { class:"btn danger", onclick: decide("reject", "Reject this prescription", "Why? (e.g. not a prescription, not this patient)", "Reject") }, "Reject")) : null,
-      el("section", { class:"card", style:"margin-top:12px" }, el("details", {}, el("summary", {}, `History (${r.events.length})`),
-        el("ul", { class:"events" }, r.events.map((e) => el("li", {}, `${fmt(e.at)} · ${e.actor} · ${e.action.replaceAll("_", " ")}`))))))));
+  const kids = [];
+  if (BUSY.includes(r.status)) kids.push(el("div", { class:"banner info", role:"status" }, el("span", { class:"spin" }), STEP[r.status], progress(r.status),
+    el("div", { class:"note", style:"margin-top:8px" }, "The medicines appear here when the AI has finished. This page updates by itself.")));
+  if (msg) kids.push(el("div", { class:`banner ${msg[0]}` }, msg[1]));
+  if (r.current_plan && editable()) kids.push(el("div", { class:"banner info" }, `This patient already has an approved plan (#${r.current_plan.id}); approving replaces it.`));
+  const placed = IT.filter((it) => it.box), flowing = IT.filter((it) => !it.box);
+  const cards = IT.map((it) => it.type === "fu" ? fuCard(it) : lineCard(it));
+  cards.forEach((c, k) => { if (!IT[k].box) c.classList.add("flow"); hookHover(c, IT[k].i); });
+  const top = el("div", { id:"notes-top" }, kids);
+  const flowBox = el("div", { id:"flow" },
+    flowing.length && placed.length ? el("div", { class:"section" }, "Not matched to a line on the photo") : null,
+    cards.filter((c, k) => !IT[k].box),
+    editable() ? el("form", { class:"addline", onsubmit: async (e) => { e.preventDefault();
+        const w = e.target.w.value.trim(); if (!w) return;
+        try { await post(`/admin/api/rx/${current}/lines`, { by: me, written: w, form: e.target.f.value }); await reload(); } catch (err) { alert(err.message); } } },
+      el("input", { name:"w", placeholder: r.status === "not_sent" ? "Type a medicine line, e.g. T. Metformin 500mg BD x 1 month" : "+ Add a line the AI missed" }),
+      el("select", { name:"f", "aria-label":"Form" }, ["tablet","capsule","syrup","inhaler","gel","drops","injection"].map((f) => el("option", { value:f }, f))),
+      el("button", { class:"btn" }, "Add")) : null);
+  notes.replaceChildren(top, ...cards.filter((c, k) => IT[k].box), flowBox);
+  requestAnimationFrame(layout);
   if (BUSY.includes(r.status)) setTimeout(async () => { if (current === r.id) { await reload(); if (!BUSY.includes(rx.status)) loadList(); } }, 3000);
 }
+
+function hookHover(node, i) {
+  node.onmouseenter = () => setHot(i); node.onmouseleave = () => setHot(null);
+  node.addEventListener("focusin", () => setHot(i)); node.addEventListener("focusout", () => setHot(null));
+}
+function setHot(i) {
+  hot = i;
+  document.querySelectorAll("[data-i]").forEach((n) => n.classList.toggle("hot", Number(n.dataset.i) === i));
+  document.querySelectorAll(".connectors path").forEach((p) => p.classList.toggle("hot", Number(p.dataset.i) === i));
+}
+
+// Place each card beside its line on the photo, push down to avoid overlap, draw marks and connectors.
+function layout() {
+  const img = $("photo"), marks = $("marks"), notes = $("notes"), pane = $("notes-pane"), svgEl = $("connectors"), stage = $("stage");
+  if (!img || !rx) return;
+  const narrow = matchMedia("(max-width: 900px)").matches;
+  marks.replaceChildren(); svgEl.replaceChildren();
+  // boxes are on the ORIGINAL photo; the masked copy has the same size only when fields were blacked out in place
+  const sameSize = rx.mask && ["labels", "body_start", "body_start_names"].includes(rx.mask.method) && !rx.mask.crop_top;
+  const showMarks = view === "original" || sameSize;
+  const ir = img.getBoundingClientRect();
+  if (!ir.height) return;
+  if (showMarks) for (const it of IT) {
+    if (!it.box) continue;
+    const [y0, x0, y1, x1] = it.box;
+    const m = el("div", { class:`mark ${it.cls}${hot === it.i ? " hot" : ""}`, "data-i": it.i,
+      style:`top:${y0 * 100}%;left:${x0 * 100}%;height:${(y1 - y0) * 100}%;width:${(x1 - x0) * 100}%` }, el("span", { class:"num" }, it.n));
+    marks.append(m);
+  }
+  if (narrow) return;
+  const pr = pane.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+  const topBlock = $("notes-top"), startY = (topBlock ? topBlock.offsetHeight : 0) + 14;
+  const cards = [...notes.querySelectorAll(".card:not(.flow)")];
+  const want = cards.map((c) => {
+    const it = IT[Number(c.dataset.i)], [y0, , y1] = it.box;
+    const cy = ir.top + ((y0 + y1) / 2) * ir.height;                      // line centre, on screen
+    // position in the pane's CONTENT (not on screen): the photo does not scroll, so adding scrollTop here made the
+    // cards follow the scroll and the last one could never be reached
+    return { c, it, cy, top: cy - pr.top - c.offsetHeight / 2 };
+  }).sort((a, b) => a.top - b.top);
+  // 1) keep the cards inside the visible pane when they fit: push them up from the bottom ...
+  let bottom = pane.clientHeight - 12;
+  for (let k = want.length - 1; k >= 0; k--) { const w = want[k]; w.top = Math.min(w.top, bottom - w.c.offsetHeight); bottom = w.top - 10; }
+  // 2) ... then no card above the top block and none overlapping (if they do not fit, the pane scrolls)
+  let y = startY;
+  for (const w of want) { w.top = Math.max(w.top, y); w.c.style.top = `${w.top}px`; y = w.top + w.c.offsetHeight + 10; }
+  $("flow").style.marginTop = `${Math.max(0, y - (topBlock ? topBlock.offsetHeight : 0))}px`;   // below the last placed card
+  if (!showMarks) return;
+  svgEl.setAttribute("width", sr.width); svgEl.setAttribute("height", sr.height);
+  for (const w of want) {
+    const [, , , x1] = w.it.box;
+    const ax = ir.left + x1 * ir.width - sr.left + 2, ay = w.cy - sr.top;
+    const bx = pr.left - sr.left + 26, by = w.top - pane.scrollTop + pr.top - sr.top + Math.min(22, w.c.offsetHeight / 2);
+    if (by < pr.top - sr.top - 4 || by > pr.bottom - sr.top + 4) continue;             // card scrolled out of view
+    const mx = (ax + bx) / 2;
+    svgEl.append(svg("path", { d:`M${ax},${ay} C${mx},${ay} ${mx},${by} ${bx},${by}`, class:`${w.it.cls}${hot === w.it.i ? " hot" : ""}`, "data-i": w.it.i }));
+  }
+}
+addEventListener("resize", () => requestAnimationFrame(layout));
+$("notes-pane").addEventListener("scroll", () => requestAnimationFrame(layout));
+
+function zoom() { const i = $("photo"); if (!i || !i.src) return; $("zoom-img").src = i.src; $("zoom").showModal(); }
+$("zoom").onclick = () => $("zoom").close();
+
+async function approve() {
+  const b = $("approve"); if (!b || b.disabled) return;
+  b.disabled = true;
+  try { const res = await post(`/admin/api/rx/${current}/approve`, { by: me, condition: ($("cond") || {}).value || "not_known" });
+        if (res.warning) alert(res.warning); await loadList(); next(); }
+  catch (e) { alert(e.message); b.disabled = false; }
+}
+function next() {                                            // the next prescription still to verify, else stay
+  const todo = rows.filter((r) => r.status === "awaiting_verification" && r.id !== current);
+  if (todo.length) open(todo[0].id); else { reload(); loadList(); }
+}
+function step(d) {
+  if (!rows.length) return;
+  const k = rows.findIndex((r) => r.id === current);
+  const n = rows[Math.min(rows.length - 1, Math.max(0, (k < 0 ? 0 : k + d)))]; if (n && n.id !== current) open(n.id);
+}
+addEventListener("keydown", (e) => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "") || document.querySelector("dialog[open]");
+  if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "a" || e.key === "A") { e.preventDefault(); approve(); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  else if (e.key === "z" || e.key === "Z") { e.preventDefault(); zoom(); }
+});
 
 renderFilters();
 $("me").textContent = me;
 if (!me) signin(!token); else loadList();
-// loadList schedules its own next refresh (4 s while a photo is processing, else 15 s)
 </script>
 </body>
 </html>

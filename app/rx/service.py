@@ -105,11 +105,13 @@ def process(rx_id: int) -> None:
                               ai=None if ai_lines is None else next((x for x in ai_lines if x.get("n") == i), {}))
             as_read = {f: m.get(f) for f in ("strength", "pattern", "frequency", "timing", "duration", "food", "as_needed")}
             as_read["check"] = m.get("check")
+            as_read["box"] = photo_box(m.get("box_2d"), res["report"])
             as_read["in_medicine_list"] = (m.get("catalogue") or {}).get("found")
             _insert_line(conn, rx_id, i, "ai", m.get("name"), names.get(i), m.get("strength"), m.get("status"), line,
                          score=m.get("score"), as_read=as_read)
         for o in reading.get("other") or []:
-            add_followup_from_text(conn, rx_id, o.get("type"), o.get("text") or "")
+            add_followup_from_text(conn, rx_id, o.get("type"), o.get("text") or "",
+                                   box=photo_box(o.get("box_2d"), res["report"]))
         keep = {k: reading.get(k) for k in ("date_on_card", "diagnosis", "other", "_meta")}
         conn.execute("UPDATE prescriptions SET status = 'awaiting_verification', reading = %s WHERE id = %s",
                      (Jsonb(keep), rx_id))
@@ -161,14 +163,26 @@ TEST_HINT = re.compile(r"report|hba1c|fbg|ppbg|rbs|sugar|kft|rft|lft|cbc|lipid|p
                        r"urine|ecg|x-?ray|test|investigation", re.I)
 
 
-def add_followup_from_text(conn, rx_id: int, kind: str | None, text: str) -> None:
+def photo_box(box, mask_report: dict) -> list | None:
+    """The reader's box_2d [ymin, xmin, ymax, xmax] (0-1000, on the masked copy) -> the same box on the original photo,
+    as fractions 0-1. A copy cropped below Rx starts lower on the photo (mask report "crop_top")."""
+    if not (isinstance(box, list) and len(box) == 4 and all(isinstance(v, (int, float)) for v in box)):
+        return None
+    y0, x0, y1, x1 = (max(0.0, min(1000.0, float(v))) / 1000 for v in box)
+    if y1 <= y0 or x1 <= x0:
+        return None
+    top = float((mask_report or {}).get("crop_top") or 0)
+    return [round(top + y0 * (1 - top), 4), round(x0, 4), round(top + y1 * (1 - top), 4), round(x1, 4)]
+
+
+def add_followup_from_text(conn, rx_id: int, kind: str | None, text: str, box: list | None = None) -> None:
     """A follow-up becomes a visit reminder (backlog 15a); a review "with reports" also gets a test reminder,
     about 5 days before the visit. Tests without a follow-up get no reminder of their own."""
     if kind != "follow_up" or not text.strip():
         return
     days = rules.follow_up(text)
-    conn.execute("INSERT INTO rx_followups (prescription_id, kind, text, days) VALUES (%s, 'visit', %s, %s)",
-                 (rx_id, text, days))
+    conn.execute("INSERT INTO rx_followups (prescription_id, kind, text, days, box) VALUES (%s, 'visit', %s, %s, %s)",
+                 (rx_id, text, days, Jsonb(box) if box else None))
     if TEST_HINT.search(text):
-        conn.execute("INSERT INTO rx_followups (prescription_id, kind, text, days) VALUES (%s, 'test', %s, %s)",
-                     (rx_id, text, max(days - 5, 1) if days else None))
+        conn.execute("INSERT INTO rx_followups (prescription_id, kind, text, days, box) VALUES (%s, 'test', %s, %s, %s)",
+                     (rx_id, text, max(days - 5, 1) if days else None, Jsonb(box) if box else None))

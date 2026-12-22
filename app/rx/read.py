@@ -113,9 +113,17 @@ Return JSON only:
    "status": "new | already_on | crossed_out", "unclear": ["field names that are hard to read"]}],
  "other": [{"type": "test | follow_up | advice | referral", "text": "..."}]}"""
 
+# The CHECK reading also says where each line is written (box_2d), used only to place the reading beside the line on
+# the review screen. Not asked in the MAIN reading (2026-12-22): with the box request in the main prompt, AIIMS set 1
+# names went from 64/64 to 63/64 in two runs (one-letter slips: Bevon -> Becon, Salbutamol -> Salbutomol).
+BOX_REQUEST = """
+Also give, for every medicine and every "other" item, "box_2d": [ymin, xmin, ymax, xmax] = where that line is written
+on the photo, normalised 0-1000 (y from the top, x from the left), covering the whole written line including its dose
+and duration (used only to show the reading next to the line)."""
 
 # Which prompt the reader uses (2026-12-22): v2 separates amount / quantity, teaches dose notations, has examples.
 READ_PROMPT = READ_PROMPT_V2 if config.RX_READ_PROMPT == "v2" else READ_PROMPT_V1
+CHECK_PROMPT = READ_PROMPT + BOX_REQUEST
 
 SUGGEST_PROMPT = """Below are medicine lines from an Indian OPD prescription, exactly as written by the doctor.
 For each line, if the medicine name is a short form, a brand name or misspelt (e.g. "Amlo", "PCM", "Bevon",
@@ -189,14 +197,18 @@ def read(masked_jpeg: bytes) -> dict:
     (3.6 Flash, no thinking). Each medicine of the main reading gets "check" (does the check reading have the same
     name and fields?), "catalogue" (is the name in the official medicine lists?) and "score" (confidence()).
     A Pro third reading on Low medicines was tried on 2026-12-22 and removed (user): red 26% -> 17% on other clinics
-    for about Rs 13 per prescription it ran on."""
+    for about Rs 13 per prescription it ran on.
+    Line positions (box_2d) come from the CHECK reading (CHECK_PROMPT) and are copied onto the main reading's medicines
+    and "other" items in annotate(); asking for them in the main reading cost one name per run on AIIMS set 1. If the
+    check reading fails there are no positions and the review screen shows the plain list."""
     from concurrent.futures import ThreadPoolExecutor
-    parts = [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(masked_jpeg).decode()}},
-             {"text": READ_PROMPT}]
+    image = {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(masked_jpeg).decode()}}
+    parts = [image, {"text": READ_PROMPT}]
+    check_parts = [image, {"text": CHECK_PROMPT}]
     t = time.time()
     with ThreadPoolExecutor(2) as ex:
         main_f = ex.submit(_read_once, parts, config.RX_READ_MODEL, config.RX_READ_THINKING, 180)
-        check_f = ex.submit(_read_once, parts, config.RX_READ_MODEL, config.RX_CHECK_THINKING, 120)
+        check_f = ex.submit(_read_once, check_parts, config.RX_READ_MODEL, config.RX_CHECK_THINKING, 120)
         try:
             data, model, thinking = main_f.result(), config.RX_READ_MODEL, config.RX_READ_THINKING
         except LLMError:
@@ -233,9 +245,51 @@ def _same(a, b) -> bool:
     return n(a) == n(b)
 
 
+def _box(v):
+    """A usable box_2d [ymin, xmin, ymax, xmax] in 0-1000, else None."""
+    try:
+        y0, x0, y1, x1 = (float(n) for n in v)
+    except (TypeError, ValueError):
+        return None
+    return [y0, x0, y1, x1] if 0 <= y0 < y1 <= 1000 and 0 <= x0 < x1 <= 1000 else None
+
+
+def _copy_boxes(data: dict, check: dict | None) -> None:
+    """Line positions from the check reading onto the main reading (see read()). A medicine takes the box of its check
+    twin (same name); without a twin, the check medicine at the same place in the list, but only when both readings
+    found the same number of medicines. An "other" item takes the box of the check item with the most similar text
+    (same type preferred), else the one at the same place when the counts match. Anything else gets no box."""
+    import difflib
+    if check is None:
+        return
+    meds, cmeds = data.get("medicines") or [], check.get("medicines") or []
+    for i, m in enumerate(meds):
+        if _box(m.get("box_2d")):
+            continue
+        twin = next((o for o in cmeds if o.get("name") and _same_name(m.get("name"), o.get("name"))), None)
+        if twin is None and len(cmeds) == len(meds):
+            twin = cmeds[i]
+        m["box_2d"] = _box((twin or {}).get("box_2d"))
+    oth, coth = data.get("other") or [], check.get("other") or []
+    for i, o in enumerate(oth):
+        if _box(o.get("box_2d")):
+            continue
+        best, best_r = None, 0.0
+        for c in coth:
+            r = difflib.SequenceMatcher(None, str(o.get("text") or "").lower(), str(c.get("text") or "").lower()).ratio()
+            r += 0.1 if c.get("type") == o.get("type") else 0
+            if r > best_r:
+                best, best_r = c, r
+        if best_r < 0.6:
+            best = coth[i] if len(coth) == len(oth) else None
+        o["box_2d"] = _box((best or {}).get("box_2d"))
+
+
 def annotate(data: dict, check: dict | None) -> dict:
-    """Per medicine: check agreement, medicine-list match and the confidence score."""
+    """Per medicine: check agreement, medicine-list match and the confidence score; line positions from the check
+    reading (_copy_boxes)."""
     from . import catalogue
+    _copy_boxes(data, check)
     others = [m for m in ((check or {}).get("medicines") or []) if m.get("name")]
     for m in data.get("medicines") or []:
         c = catalogue.match(m.get("name") or "")

@@ -51,9 +51,10 @@ def _lines(conn, rx_id: int) -> list[dict]:
 
 
 def _followups(conn, rx_id: int) -> list[dict]:
-    rows = conn.execute("SELECT id, kind, text, days, due_date, visited FROM rx_followups WHERE prescription_id = %s ORDER BY id",
+    rows = conn.execute("SELECT id, kind, text, days, due_date, visited, box FROM rx_followups WHERE prescription_id = %s ORDER BY id",
                         (rx_id,)).fetchall()
-    return [{"id": a, "kind": b, "text": c, "days": d, "due_date": _iso(e), "visited": f} for a, b, c, d, e, f in rows]
+    return [{"id": a, "kind": b, "text": c, "days": d, "due_date": _iso(e), "visited": f, "box": g}
+            for a, b, c, d, e, f, g in rows]
 
 
 # ================================================================== patient
@@ -223,12 +224,13 @@ def staff_list(status: str = Query(""), x_admin_token: str | None = Header(None)
         rows = conn.execute(
             """SELECT p.id, p.patient_id, p.uploaded_at, p.status, p.mask->>'decision', p.decided_by, p.decided_at,
                       count(l.id), count(l.id) FILTER (WHERE l.confidence = 'flagged'), count(l.id) FILTER (WHERE l.checked),
+                      count(l.id) FILTER (WHERE l.score < 70),
                       (SELECT count(*) FROM masking_reports m WHERE m.prescription_id = p.id)
                  FROM prescriptions p LEFT JOIN rx_lines l ON l.prescription_id = p.id
                 WHERE (%s = '' OR p.status = ANY(%s)) GROUP BY p.id ORDER BY p.uploaded_at DESC LIMIT 200""",
             (status, [s for s in status.split(",") if s])).fetchall()   # several statuses: "a,b,c"
     keys = ("id", "patient_id", "uploaded_at", "status", "masking", "decided_by", "decided_at", "lines", "flagged",
-            "checked", "masking_reports")
+            "checked", "low", "masking_reports")
     return [{k: _iso(v) for k, v in zip(keys, r)} for r in rows]
 
 
