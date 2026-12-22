@@ -1,0 +1,45 @@
+# DRAFT - needs Dr. Garima's sign-off (prepared 2026-12-22). Not a source of truth until she approves it.
+# Short forms of GENERIC names that doctors write on OPD cards, each mapped to the full generic name.
+# Used only to recognise a medicine name in the confidence check; the name is always kept as written.
+# Format: short<TAB>full generic name. Seen on the AIIMS Ballabgarh cards (sets 1 and 2): marked "# seen".
+# Brand names are NOT listed here (no official brand source).
+PCM	Paracetamol	# seen
+Amlo	Amlodipine	# seen
+IFA	Iron and Folic Acid	# seen
+Amoxyclav	Amoxicillin and Clavulanic Acid	# seen
+Diclo	Diclofenac	# seen
+LCZ	Levocetirizine	# seen
+Cal + Vit D3	Calcium and Vitamin D3	# seen
+Ca + Vit D3	Calcium and Vitamin D3	# seen
+Vit B complex	Vitamin B Complex	# seen
+NaCl	Sodium Chloride	# seen
+NS	Normal Saline (Sodium Chloride 0.9%)	# seen
+ATT	Anti-tubercular treatment (Isoniazid, Rifampicin, Pyrazinamide, Ethambutol)	# seen
+HRZE	Isoniazid, Rifampicin, Pyrazinamide and Ethambutol	# seen
+Pantop	Pantoprazole	# seen
+Metf	Metformin
+Glim	Glimepiride
+Telmi	Telmisartan
+Losar	Losartan
+Atorva	Atorvastatin
+Rosuva	Rosuvastatin
+ASA	Aspirin (Acetylsalicylic Acid)
+CTZ	Cetirizine
+Azithro	Azithromycin
+Amoxy	Amoxicillin
+Cipro	Ciprofloxacin
+Oflox	Ofloxacin
+Metro	Metronidazole
+Panto	Pantoprazole
+Ondan	Ondansetron
+Dom	Domperidone
+FA	Folic Acid
+Vit D3	Vitamin D3 (Cholecalciferol)
+Vit C	Vitamin C (Ascorbic Acid)
+ORS	Oral Rehydration Salts
+Salb	Salbutamol
+RL	Ringer Lactate
+KCl	Potassium Chloride
+HCQ	Hydroxychloroquine
+INH	Isoniazid
+MVT	Multivitamin

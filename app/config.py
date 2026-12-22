@@ -36,10 +36,13 @@ LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "600"))
 LLM_RETRIES = int(os.getenv("LLM_RETRIES", "2"))
 
 # Prescriptions: reading the masked photo, fallback, and the checking calls.
-# Reader (user's decision 2026-12-21): 3.6 Flash without thinking: 95% of set 1 lines in ~4 s, vs 3.1 Pro 97% in ~20 s
-# with waits of 4-5 minutes; the ANM/MO checks every line. Pro is the fallback. To re-check on 46 cards when set 2 is reviewed.
+# Reader (2026-12-21, product version): two readings at the same time with 3.6 Flash: the main one with high thinking
+# (Kaggle modern Indian prescriptions: names 89% right vs 79% without thinking; median 10 s) and a check reading
+# without thinking (~4 s). Agreement + the medicine list give the confidence score (read.confidence). Pro is the fallback.
 RX_READ_MODEL = os.getenv("RX_READ_MODEL", "gemini-3.6-flash")
-RX_READ_THINKING = os.getenv("RX_READ_THINKING", "minimal")     # Gemini thinkingLevel; "minimal" = no thinking on Flash; "" = model default
+RX_READ_THINKING = os.getenv("RX_READ_THINKING", "high")        # main reading (2026-12-21: high = 89% names on Kaggle vs 79%)
+RX_CHECK_THINKING = os.getenv("RX_CHECK_THINKING", "minimal")
+RX_READ_PROMPT = os.getenv("RX_READ_PROMPT", "v2")          # v2 (default since 2026-12-22): amount / quantity / notations + examples; v1 = December prompt
 RX_FALLBACK_MODEL = os.getenv("RX_FALLBACK_MODEL", "gemini-3.1-pro-preview")
 RX_CHECK_MODEL = os.getenv("RX_CHECK_MODEL", "gemini-3.5-flash-lite")
 RX_DIR = DATA_DIR / "rx"              # per prescription: original.jpg (never sent) and masked.jpg

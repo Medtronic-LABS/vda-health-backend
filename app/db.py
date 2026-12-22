@@ -209,6 +209,11 @@ def init() -> None:
         conn.execute("""ALTER TABLE rx_lines ADD COLUMN IF NOT EXISTS ai_name TEXT,
                                              ADD COLUMN IF NOT EXISTS name_corrected_by TEXT,
                                              ADD COLUMN IF NOT EXISTS name_corrected_at TIMESTAMPTZ""")
+        # Quick review (2026-12-21): confidence of the name (0-100, read.confidence) and the fields as read
+        # ({"strength", "pattern", "frequency", "duration", "food", "check": {...}}): null = not written on the card,
+        # so the review screen shows only what the card has.
+        conn.execute("""ALTER TABLE rx_lines ADD COLUMN IF NOT EXISTS score INT,
+                                             ADD COLUMN IF NOT EXISTS as_read JSONB""")
     pool = ConnectionPool(config.DATABASE_URL, min_size=1, max_size=8, configure=_configure, open=True)
 
 

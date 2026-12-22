@@ -103,7 +103,11 @@ def process(rx_id: int) -> None:
         for i, m in enumerate(meds, 1):
             line = build_line(m.get("written") or "", m.get("form") or "tablet", m.get("status"),
                               ai=None if ai_lines is None else next((x for x in ai_lines if x.get("n") == i), {}))
-            _insert_line(conn, rx_id, i, "ai", m.get("name"), names.get(i), m.get("strength"), m.get("status"), line)
+            as_read = {f: m.get(f) for f in ("strength", "pattern", "frequency", "timing", "duration", "food", "as_needed")}
+            as_read["check"] = m.get("check")
+            as_read["in_medicine_list"] = (m.get("catalogue") or {}).get("found")
+            _insert_line(conn, rx_id, i, "ai", m.get("name"), names.get(i), m.get("strength"), m.get("status"), line,
+                         score=m.get("score"), as_read=as_read)
         for o in reading.get("other") or []:
             add_followup_from_text(conn, rx_id, o.get("type"), o.get("text") or "")
         keep = {k: reading.get(k) for k in ("date_on_card", "diagnosis", "other", "_meta")}
@@ -133,14 +137,15 @@ def build_line(written: str, form: str, line_status: str | None, ai: dict | None
             "confidence": "flagged" if flags else "confident", "written": written}
 
 
-def _insert_line(conn, rx_id, n, source, name, suggested, strength, line_status, ln) -> int:
+def _insert_line(conn, rx_id, n, source, name, suggested, strength, line_status, ln, score=None, as_read=None) -> int:
     return conn.execute(
         """INSERT INTO rx_lines (prescription_id, n, source, written, name, suggested_name, form, strength, line_status,
-                                 kind, slots, dose_unit, days, food, notes, flags, ai, confidence)
-           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
+                                 kind, slots, dose_unit, days, food, notes, flags, ai, confidence, score, as_read)
+           VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) RETURNING id""",
         (rx_id, n, source, ln["written"], name, suggested if suggested and suggested != name else None, ln["form"], strength,
          line_status, ln["kind"], Jsonb(ln["slots"]), ln["dose_unit"], ln["days"], ln["food"], Jsonb(ln["notes"]),
-         Jsonb(ln["flags"]), Jsonb(ln["ai"]) if ln["ai"] else None, ln["confidence"])).fetchone()[0]
+         Jsonb(ln["flags"]), Jsonb(ln["ai"]) if ln["ai"] else None, ln["confidence"], score,
+         Jsonb(as_read) if as_read is not None else None)).fetchone()[0]
 
 
 def add_line(conn, rx_id: int, written: str, form: str, by: str) -> int:

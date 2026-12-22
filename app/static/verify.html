@@ -74,6 +74,24 @@
   .steps span { font-size:12px; padding:3px 10px; border-radius:999px; background:var(--grey-bg); color:var(--faint); }
   .steps span.done { background:var(--ok-bg); color:var(--ok); } .steps span.now { background:var(--info-bg); color:var(--info); font-weight:600; }
   .b-failed { background:var(--bad-bg); color:var(--bad); }
+  /* quick review (2026-12-21): one row per medicine, only what the card says, confidence, one Approve */
+  .qline { display:grid; grid-template-columns:auto 1fr; gap:4px 10px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:8px 10px; margin-bottom:8px; background:var(--surface); }
+  .qline.low { border-left:4px solid var(--bad); background:#fffafa; } .qline.mid { border-left:4px solid var(--warn); }
+  .qline.grey { opacity:.6; background:var(--sunken); }
+  .conf { font-size:11px; font-weight:700; border-radius:999px; padding:2px 8px; white-space:nowrap; }
+  .conf.high { background:var(--ok-bg); color:var(--ok); } .conf.mid { background:var(--warn-bg); color:var(--warn); } .conf.low { background:var(--bad-bg); color:var(--bad); }
+  .conf.typed { background:var(--grey-bg); color:var(--muted); }
+  .qname { font-size:16px; font-weight:600; border:1px solid transparent; border-radius:6px; padding:2px 6px; background:transparent; width:100%; min-width:0; }
+  .qname:hover, .qname:focus { border-color:var(--line); background:#fff; }
+  .chips { grid-column:2; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .chip { font-size:12px; background:var(--sunken); border:1px solid var(--line); border-radius:999px; padding:1px 9px; }
+  .chip.tag { background:var(--grey-bg); color:var(--muted); }
+  .hint { grid-column:2; font-size:12px; color:var(--bad); font-weight:600; }
+  .pick { grid-column:2; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; }
+  .pick button { border:1px solid var(--warn); color:var(--warn); background:var(--warn-bg); border-radius:999px; padding:2px 10px; cursor:pointer; font-size:12px; }
+  .qline details { grid-column:2; } .qline details .row { margin-top:4px; }
+  .approve { display:flex; flex-wrap:wrap; gap:10px; align-items:center; position:sticky; bottom:0; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-top:12px; box-shadow:0 -2px 10px rgba(0,0,0,.04); }
+  .approve .btn.primary { font-size:15px; padding:9px 22px; }
   @media (max-width: 980px) { .wrap { grid-template-columns:1fr; } .detail { grid-template-columns:1fr; } .photo { position:static; } }
 </style>
 </head>
@@ -188,8 +206,8 @@ async function loadList() {
       el("b", {}, `Patient ${r.patient_id}`),
       el("div", { class:"small" }, `#${r.id} · ${fmt(r.uploaded_at)}`),
       isBusy ? el("div", { class:"step", role:"status" }, el("span", { class:"spin", "aria-hidden":"true" }), STEP[r.status])
-             : el("div", { class:"small" }, badge(r.status), r.lines ? ` ${r.checked}/${r.lines} checked` : "",
-                 r.flagged ? ` · ${r.flagged} to look at` : "", r.masking_reports ? ` · masking reported` : ""));
+             : el("div", { class:"small" }, badge(r.status), r.lines ? ` ${r.lines} medicine${r.lines === 1 ? "" : "s"}` : "",
+                 r.masking_reports ? ` · masking reported` : ""));
   }));
 }
 
@@ -225,56 +243,89 @@ function photoPanel() {
       rx.masking_reports.length ? el("span", { class:"note" }, `${rx.masking_reports.length} report(s) so far`) : null) : null);
 }
 
+// Confidence of the NAME (server: read.confidence; each value = share right on the Kaggle answer key)
+function confClass(l) {
+  if (l.source === "anm") return "typed";
+  if (l.score == null) return l.confidence === "flagged" ? "mid" : "high";
+  return l.score >= 90 ? "high" : l.score >= 70 ? "mid" : "low";
+}
+const CONF_LABEL = { high:"High", mid:"Medium", low:"Low", typed:"Typed" };
+const SLOT_LABEL = { morning:"Morning", afternoon:"Afternoon", night:"Night", any:"Once a day" };
+function howOften(l) {
+  const s = l.slots || {}, parts = Object.entries(s).map(([k, v]) => `${SLOT_LABEL[k] || k} ${v}`);
+  return parts.length ? parts.join(" · ") : null;
+}
+const TAG = { as_needed:"When needed (SOS): no reminder", history:"Already taking: no reminder", clinic:"Given at the clinic",
+  crossed_out:"Crossed out", removed:"Removed" };
+
+function guessCondition(d) {                // same rule as the server's guess_condition
+  const t = (d || "").toLowerCase();
+  const htn = /\bhtn\b|hypertens|\bbp\b|high blood pressure/.test(t), dm = /\bt2?\s?dm\b|\bdm\b|diabet|\bsugar\b/.test(t);
+  return htn && dm ? "both" : htn ? "htn" : dm ? "dm" : "not_known";
+}
+
 function lineCard(l) {
+  const dis = !editable(), c = confClass(l), ar = l.as_read || {};
   const grey = ["crossed_out", "removed", "history"].includes(l.kind);
-  const dis = !editable();
+  const chips = [];
+  // only what the card says: a field the AI found empty on the card is not shown and not asked
+  if (l.strength && (ar.strength || !l.as_read)) chips.push(l.strength);
+  if (l.kind === "home") {
+    const h = howOften(l); if (h && (ar.pattern || ar.frequency || ar.timing || !l.as_read)) chips.push(h);
+    if (l.days) chips.push(`${l.days} days`);
+    if (l.food) chips.push(FOOD.find(([k]) => k === l.food)?.[1] || l.food);
+  }
+  const needsChoice = editable() && (l.kind === "anm_sets" || (l.kind === "home" && !Object.keys(l.slots || {}).length));
+  const choose = (slots, kind = "home") => saveLine(l, { kind, slots });
   const slots = l.slots || {};
   const slotInput = (s, label) => el("label", {}, label, el("input", { type:"number", min:"0", step:"0.5", value: slots[s] ?? "", disabled: dis || l.kind !== "home",
     onchange: (e) => { const v = { ...slots }; const n = parseFloat(e.target.value); if (n > 0) v[s] = n; else delete v[s]; saveLine(l, { slots: v }); } }));
-  return el("div", { class: `line ${l.checked ? "checked" : l.confidence === "flagged" ? "flagged" : ""} ${grey ? "grey" : ""}` },
-    el("div", { class:"note" }, `Line ${l.n}${l.source === "anm" ? " · typed by ANM/MO" : ""}`),
-    el("div", { class:"written", title:"The whole line as the AI read it from the card" }, l.written),
-    l.name_corrected_by ? el("div", { class:"note" }, `Name corrected by ${l.name_corrected_by} · the AI read: "${l.ai_name}"`) : null,
-    el("div", { class:"row" },
-      el("label", { title:"What the AI read on the card. If it is wrong, type what the card actually says; the AI's reading is kept." },
-        l.name_corrected_by ? "Name on the card (corrected)" : "Name on the card (as the AI read it)", el("input", { value: l.name || "", disabled: dis, size: 14,
-        onchange: (e) => { const v = e.target.value.trim(); if (v) saveLine(l, { name: v }); else e.target.value = l.name || ""; } })),
-      el("label", {}, "Full name shown to the patient", el("input", { value: l.display_name || "", placeholder: "(as written)", disabled: dis, size: 16,
-        onchange: (e) => saveLine(l, { display_name: e.target.value.trim() || "" }) })),
-      el("label", {}, "Strength", el("input", { value: l.strength || "", disabled: dis, size: 8, onchange: (e) => saveLine(l, { strength: e.target.value.trim() }) }))),
-    l.suggested_name && !l.display_name && editable() ? el("div", { class:"suggest" }, `AI suggests: ${l.suggested_name}?`,
-      el("button", { class:"linkbtn", onclick: () => saveLine(l, { display_name: l.suggested_name }) }, "Accept"),
-      el("span", { class:"note" }, "or type another name above, or leave it")) : null,
-    el("div", { class:"row" },
-      el("label", {}, "Reminder", el("select", { disabled: dis, onchange: (e) => saveLine(l, { kind: e.target.value }) },
-        Object.entries(KIND).map(([k, v]) => el("option", { value: k, selected: l.kind === k }, v)))),
-      slotInput("morning", "Morning"), slotInput("afternoon", "Afternoon"), slotInput("night", "Night"), slotInput("any", "Once a day (any time)"),
-      el("label", {}, "Unit", el("input", { value: l.dose_unit || "", size: 7, disabled: dis || l.kind !== "home", onchange: (e) => saveLine(l, { dose_unit: e.target.value.trim() }) })),
-      el("label", {}, "Days", el("input", { type:"number", min:"1", value: l.days ?? "", disabled: dis || l.kind !== "home",
-        onchange: (e) => { const n = parseInt(e.target.value, 10); saveLine(l, n > 0 ? { days: n } : { clear_days: true }); } })),
-      el("label", {}, "Food", el("select", { disabled: dis || l.kind !== "home", onchange: (e) => saveLine(l, { food: e.target.value }) },
-        FOOD.map(([k, v]) => el("option", { value: k, selected: (l.food || "") === k }, v))))),
-    (l.notes || []).length ? el("div", { class:"note" }, "Note: ", l.notes.join("; ")) : null,
-    (l.flags || []).length ? el("ul", { class:"flags" }, l.flags.map((f) => el("li", {}, f))) : null,
-    el("label", { class:"check" }, el("input", { type:"checkbox", checked: l.checked, disabled: dis, onchange: (e) => saveLine(l, { checked: e.target.checked }) }),
-      l.checked ? `Checked by ${l.checked_by || ""}` : "I have checked this line against the photo"));
+  return el("div", { class: `qline ${c === "low" ? "low" : c === "mid" ? "mid" : ""} ${grey ? "grey" : ""}` },
+    el("span", { class:`conf ${c}`, title: l.score != null ? `Confidence in the name: ${l.score}% (share of such names read right in testing)` : "" },
+      l.score != null ? `${CONF_LABEL[c]} ${l.score}%` : CONF_LABEL[c]),
+    el("input", { class:"qname", value: l.name || l.written, disabled: dis, "aria-label": `Medicine ${l.n} name`,
+      title: "Medicine name as written on the card. Change it only if it is wrong.",
+      onchange: (e) => { const v = e.target.value.trim(); if (v) saveLine(l, { name: v }); else e.target.value = l.name || ""; } }),
+    c === "low" && editable() ? el("div", { class:"hint" }, "Check the name on the photo") : null,
+    el("div", { class:"chips" }, chips.map((x) => el("span", { class:"chip" }, x)),
+      TAG[l.kind] ? el("span", { class:"chip tag" }, TAG[l.kind]) : null,
+      l.name_corrected_by ? el("span", { class:"note" }, `corrected by ${l.name_corrected_by} (AI read "${l.ai_name}")`) : null),
+    needsChoice ? el("div", { class:"pick" }, el("span", {}, "The card does not say how often:"),
+      el("button", { onclick: () => choose({ any: 1 }) }, "Once a day"),
+      el("button", { onclick: () => choose({ morning: 1, night: 1 }) }, "Twice"),
+      el("button", { onclick: () => choose({ morning: 1, afternoon: 1, night: 1 }) }, "Three times"),
+      el("button", { onclick: () => choose({}, "as_needed") }, "No reminder")) : null,
+    editable() ? el("details", {}, el("summary", {}, "Edit"),
+      el("div", { class:"written", title:"The whole line as the AI read it from the card" }, l.written),
+      el("div", { class:"row" },
+        el("label", {}, "Strength", el("input", { value: l.strength || "", disabled: dis, size: 8, onchange: (e) => saveLine(l, { strength: e.target.value.trim() }) })),
+        el("label", {}, "Name shown to the patient", el("input", { value: l.display_name || "", placeholder: "(as written)", disabled: dis, size: 16,
+          onchange: (e) => saveLine(l, { display_name: e.target.value.trim() || "" }) })),
+        el("label", {}, "Reminder", el("select", { disabled: dis, onchange: (e) => saveLine(l, { kind: e.target.value }) },
+          Object.entries(KIND).map(([k, v]) => el("option", { value: k, selected: l.kind === k }, v))))),
+      el("div", { class:"row" },
+        slotInput("morning", "Morning"), slotInput("afternoon", "Afternoon"), slotInput("night", "Night"), slotInput("any", "Once a day"),
+        el("label", {}, "Days", el("input", { type:"number", min:"1", value: l.days ?? "", disabled: dis || l.kind !== "home",
+          onchange: (e) => { const n = parseInt(e.target.value, 10); saveLine(l, n > 0 ? { days: n } : { clear_days: true }); } })),
+        el("label", {}, "Food", el("select", { disabled: dis || l.kind !== "home", onchange: (e) => saveLine(l, { food: e.target.value }) },
+          FOOD.map(([k, v]) => el("option", { value: k, selected: (l.food || "") === k }, v))))),
+      el("div", { class:"note" }, l.days ? "" : "No duration on the card: reminders run until the next prescription.")) : null);
 }
 
 function followups() {
   const dis = !editable();
+  if (!rx.followups.length) return null;           // shown only when the card has a visit or a test
   return el("section", { class:"card", style:"margin-top:12px" },
     el("h2", {}, "Visit and test reminders"),
-    el("div", { class:"note" }, "Visit: reminder 2 days before, on the day, and \"Did you go?\" the day after. Test: about 5 days before the visit. Days count from today's verification."),
+    el("div", { class:"note" }, "From the card. A visit with a date gets reminders 2 days before, on the day, and \"Did you go?\" the day after; tests about 5 days before the visit."),
     rx.followups.length ? rx.followups.map((f) => el("div", { class:"fu" },
       el("span", { class:"badge" }, f.kind === "visit" ? "Visit" : "Tests"), el("span", {}, f.text),
-      el("label", { class:"note" }, " in ", el("input", { type:"number", min:"1", value: f.days ?? "", disabled: dis, style:"width:64px",
+      f.days == null ? el("span", { class:"note" }, "· no date on the card: no reminder")
+      : el("label", { class:"note" }, " in ", el("input", { type:"number", min:"1", value: f.days ?? "", disabled: dis, style:"width:64px",
         onchange: async (e) => { try { await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, days: parseInt(e.target.value, 10) || null }); await reload(); } catch (err) { alert(err.message); } } }), " days"),
       f.due_date ? el("span", { class:"note" }, `due ${f.due_date}`) : null,
       editable() ? el("button", { class:"linkbtn", onclick: async () => { await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, remove: true }); reload(); } }, "remove") : null))
-      : el("div", { class:"note" }, "None on this card."),
-    editable() ? el("div", { class:"actions" },
-      el("button", { class:"btn", onclick: async () => { await post(`/admin/api/rx/${current}/followups`, { by: me, kind: "visit", text: "Follow-up visit (set by the ANM/MO)" }); reload(); } }, "+ Visit reminder"),
-      el("button", { class:"btn", onclick: async () => { await post(`/admin/api/rx/${current}/followups`, { by: me, kind: "test", text: "Tests before the visit (set by the ANM/MO)" }); reload(); } }, "+ Test reminder")) : null);
+      : null);
 }
 
 function progress(status) {               // uploaded -> hiding details -> AI reading -> ready to check
@@ -286,12 +337,15 @@ function progress(status) {               // uploaded -> hiding details -> AI re
 
 function render() {
   const r = rx, lines = r.lines || [];
-  const allChecked = lines.length && lines.every((l) => l.checked);
-  const cond = el("select", { id:"cond", disabled: !editable() }, COND.map(([k, v]) => el("option", { value: k, selected: (r.condition || "") === k }, v)));
-  const verifyBtn = el("button", { class:"btn primary", disabled: !editable() || !allChecked, onclick: async () => {
-    if (!cond.value) { alert("Please confirm the condition first."); return; }
-    try { const res = await post(`/admin/api/rx/${current}/verify`, { by: me, condition: cond.value });
-          if (res.warning) alert(res.warning); await reload(); loadList(); } catch (e) { alert(e.message); } } }, "Verify: start reminders");
+  const reading0 = r.reading || {};
+  const condNow = r.condition || guessCondition(reading0.diagnosis);
+  const cond = el("select", { id:"cond", disabled: !editable() }, COND.map(([k, v]) => el("option", { value: k, selected: condNow === k }, v)));
+  const pending = lines.filter((l) => editable() && (l.kind === "anm_sets" || (l.kind === "home" && !Object.keys(l.slots || {}).length)));
+  const low = lines.filter((l) => confClass(l) === "low").length;
+  const verifyBtn = el("button", { class:"btn primary", disabled: !editable() || !lines.length || pending.length > 0, onclick: async () => {
+    try { const res = await post(`/admin/api/rx/${current}/approve`, { by: me, condition: cond.value || "not_known" });
+          if (res.warning) alert(res.warning); await reload(); loadList(); } catch (e) { alert(e.message); } } },
+    `Approve ${lines.length} medicine${lines.length === 1 ? "" : "s"}`);
   const decide = (path, title, text, label) => async () => {
     const note = await ask(title, text, label); if (note === null) return;
     try { await post(`/admin/api/rx/${current}/${path}`, { by: me, note }); await reload(); loadList(); } catch (e) { alert(e.message); } };
@@ -328,17 +382,18 @@ function render() {
            r.mask ? ` · masking: ${r.mask.method}` : ""),
         reading.date_on_card ? el("div", {}, "Date on card: ", reading.date_on_card) : null,
         el("div", {}, "Diagnosis as written: ", el("b", {}, reading.diagnosis || "—")),
-        el("div", { class:"row" }, el("label", {}, "Condition (confirm from the card)", cond))),
+        el("div", { class:"row" }, el("label", {}, "Condition (filled in from the diagnosis)", cond))),
       BUSY.includes(r.status) ? null : el("section", { class:"card", style:"margin-top:12px" },
-        el("h2", {}, `Medicine lines (${lines.filter((l) => l.checked).length} of ${lines.length} checked)`),
-        el("div", { class:"note", style:"margin-bottom:8px" }, "Check every line against the photo. Orange lines need a closer look; nothing is approved automatically."),
+        el("h2", {}, `Medicines (${lines.length})`),
+        el("div", { class:"note", style:"margin-bottom:8px" }, low ? `${low} name${low === 1 ? "" : "s"} with low confidence: compare with the photo. ` : "",
+          "Only what is written on the card is shown. Change a name only if it is wrong."),
         lines.length ? lines.map(lineCard) : el("div", { class:"note" }, "No lines yet."),
         addLine),
       BUSY.includes(r.status) ? null : followups(),
-      editable() ? el("div", { class:"actions" }, verifyBtn,
-        el("button", { class:"btn", onclick: decide("clearer-photo", "Ask for a clearer photo", "This message is shown to the patient.", "Ask") }, "Ask for a clearer photo"),
-        el("button", { class:"btn danger", onclick: decide("reject", "Reject this prescription", "Why? (e.g. not a prescription, not this patient)", "Reject") }, "Reject"),
-        !allChecked ? el("span", { class:"note" }, "Verify is possible once every line is checked.") : null) : null,
+      editable() && lines.length ? el("div", { class:"approve" }, verifyBtn,
+        pending.length ? el("span", { class:"note" }, `Choose how often for ${pending.length} medicine${pending.length === 1 ? "" : "s"} first.`) : null,
+        el("button", { class:"btn", onclick: decide("clearer-photo", "Ask for a clearer photo", "This message is shown to the patient.", "Ask") }, "Clearer photo"),
+        el("button", { class:"btn danger", onclick: decide("reject", "Reject this prescription", "Why? (e.g. not a prescription, not this patient)", "Reject") }, "Reject")) : null,
       el("section", { class:"card", style:"margin-top:12px" }, el("details", {}, el("summary", {}, `History (${r.events.length})`),
         el("ul", { class:"events" }, r.events.map((e) => el("li", {}, `${fmt(e.at)} · ${e.actor} · ${e.action.replaceAll("_", " ")}`))))))));
   if (BUSY.includes(r.status)) setTimeout(async () => { if (current === r.id) { await reload(); if (!BUSY.includes(rx.status)) loadList(); } }, 3000);

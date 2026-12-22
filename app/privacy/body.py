@@ -26,6 +26,7 @@ import cv2
 import numpy as np
 
 from .photo import ID_HINT, PHONE, RX, _norm, _ocr
+from .names import has_name
 from .strips import CLINICAL, FORM, UNIT, _lines, _mentions
 
 MED = re.compile(f"{FORM}|{UNIT}", re.I)
@@ -37,18 +38,26 @@ UPPER = 0.6          # an identity line in the upper 60% of the photo is never l
 PAD = 0.3            # extra height around a blacked-out line, in line heights
 
 
-def _ident(text: str, known) -> bool:
+def _ident(text: str, known, names=False) -> bool:
     flat = re.sub(r"[\s-]", "", text)
     return bool(ID_HINT.search(text) or PHONE.search(flat) or TITLE.search(text) or AGE_SEX.search(text)
-                or _mentions(text, known))
+                or _mentions(text, known) or (names and has_name(text)))
 
 
-def _mark(lines, known):
+def _listed_medicine(text: str) -> bool:
+    """A word of 5+ letters that is a medicine name in the Indian medicine list (and not a person's name)."""
+    from ..rx.catalogue import _index
+    from .names import names as _names
+    known_meds = _index()[0]
+    return any(w in known_meds and w not in _names() for w in re.findall(r"[a-z]{5,}", text.lower()))
+
+
+def _mark(lines, known, names=False):
     for ln in lines:
         t = ln["text"]
-        ln["identity"] = _ident(t, known)
+        ln["identity"] = _ident(t, known, names)
         ln["rx_only"] = bool(RX.match(_norm(t)))
-        ln["medicine"] = bool(MED.search(t)) and not ln["identity"]
+        ln["medicine"] = (bool(MED.search(t)) or (names and _listed_medicine(t))) and not ln["identity"]
         ln["clinical"] = (bool(CLINICAL.search(t)) or ln["rx_only"]) and not ln["identity"]
     return lines
 
@@ -76,22 +85,30 @@ def _start(lines, H):
     return None
 
 
-def _x0(ln, known=()):
+def _x0(ln, known=(), names=False):
     """Where to start blacking out an identity line: at its first word that looks like identity (a printed
     "Consultant ... Regn No" line read together with medicines on its left, k124), else at the line's start."""
-    xs = [i["x0"] for i in ln["items"] if _ident(i["text"], known)]
+    xs = [i["x0"] for i in ln["items"] if _ident(i["text"], known, names)]
     return int(max(0, (min(xs) if xs else min(i["x0"] for i in ln["items"])) - ln["h"]))
 
 
-def mask_body(img, known=(), boxes_en=None):
+def mask_body(img, known=(), boxes_en=None, names=False):
+    """names=True: a word from the Indian names list also marks a line as identity (other clinics' cards)."""
     H, W = img.shape[:2]
     boxes_en = boxes_en if boxes_en is not None else _ocr(img, "en")
-    lines = _mark(_lines(boxes_en), known)
-    hi = _mark(_lines(_ocr(img, "hi")), known)     # Hindi labels and names; used only to find identity lines
+    lines = _mark(_lines(boxes_en), known, names)
+    hi = _mark(_lines(_ocr(img, "hi")), known, names)     # Hindi labels and names; used only to find identity lines
     report = {"method": "body_start", "lines": len(lines), "identity_lines": sum(l["identity"] for l in lines),
               "identity_lines_hi": sum(l["identity"] for l in hi), "reasons": []}
     upper = [l for l in lines + hi if l["identity"] and l["cy"] < H * UPPER]
-    if upper:                                      # anchor 1: below the lowest identity line (printed labels read well)
+    if names:                                      # other clinics' cards (rule 12): ONLY from the first medicine line.
+        # Stopping below the last identity label left handwritten names, IDs and addresses under it on 18 of 63
+        # Kaggle photos; starting at the first medicine line (below every identity line) left none on 8 (2026-12-21).
+        st = _start(lines, H)
+        if st is not None and upper and st[1] < max(l["bot"] for l in upper):
+            st = None
+        report["anchor"] = "first_medicine_only"
+    elif upper:                                      # anchor 1: below the lowest identity line (printed labels read well)
         low = max(upper, key=lambda l: l["bot"])
         st = (None, low["bot"] + PAD * low["h"])
         report["anchor"] = "below_identity"
@@ -122,17 +139,17 @@ def mask_body(img, known=(), boxes_en=None):
     for ln in lines + hi:                          # identity lines inside the body
         if ln["identity"] and ln["bot"] > y0:
             a, b = int(max(y0, ln["top"] - PAD * ln["h"])), int(min(H, ln["bot"] + PAD * ln["h"]))
-            out[a:b, _x0(ln, known):] = 0                 # from where the line starts to the right edge: a value follows its
+            out[a:b, _x0(ln, known, names):] = 0                 # from where the line starts to the right edge: a value follows its
                                                    # label; medicines on the left of the same rows stay (k124)
             hidden += 1
     report["identity_lines_in_body"] = hidden
     for _round in range(3):                        # read again; black out anything identity-like found; at most twice
-        after = _mark(_lines(_ocr(out, "en")), known) + _mark(_lines(_ocr(out, "hi")), known)
+        after = _mark(_lines(_ocr(out, "en")), known, names) + _mark(_lines(_ocr(out, "hi")), known, names)
         flagged = [l for l in after if l["identity"]]
         if not flagged or _round == 2:
             break
         for ln in flagged:
-            out[int(max(0, ln["top"] - PAD * ln["h"])):int(min(H, ln["bot"] + PAD * ln["h"])), _x0(ln, known):] = 0
+            out[int(max(0, ln["top"] - PAD * ln["h"])):int(min(H, ln["bot"] + PAD * ln["h"])), _x0(ln, known, names):] = 0
         report["extra_rounds"] = _round + 1
     if flagged:
         report["reasons"].append("identity_text_after")

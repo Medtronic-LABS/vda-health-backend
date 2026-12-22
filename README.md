@@ -193,6 +193,23 @@ from other clinics: 20 sent (cropped below "Rx"), none showing patient details; 
 The admin Metrics tab has a "Prescriptions" group: uploads, share sent to the AI, median reading time, names
 corrected, masking problems reported.
 
+### Changes on 22 December 2026
+
+* **Reader:** two readings at once (3.6 Flash with reasoning = the result; without reasoning = the check) with prompt v2
+  (`RX_READ_PROMPT=v2`: dose amount and pack quantity kept apart, dose notations taught, worked examples).
+* **Confidence per medicine** (`rx_lines.score`, `rx_lines.as_read`): 95 = both readings agree and the name is in the
+  official medicine lists, 91 = they agree but the name is not in the lists, 60 = they differ or the name is unclear.
+  Calibrated on test prescriptions (each value is at or below the measured share of names read correctly).
+* **Medicine lists:** `app/rx/catalogue.py` loads `config/medicine_names_official.txt` (NLEM 2022, Jan Aushadhi,
+  NPPA, CDSCO; built by `tools/build_official_names.py`) and `config/medicine_short_forms.txt` (draft, needs clinical
+  sign-off).
+* **Quick review screen** (`/verify`): only what the card says, a confidence badge, the name editable in place, one
+  Approve button (`POST /admin/api/rx/{id}/approve`); the condition is guessed from the diagnosis.
+* **Privacy checks:** whole OCR lines are checked; the printed doctor label ("Name of the Doctor") is not patient
+  identity; a names-list word right after a number ("x 7 dey") is a duration. `app/privacy/names.py` (Indian first
+  names and surnames, `config/names/`, BSD-3) is used by the layout-free method. Tested only, not switched on: a local
+  vision model that keeps only the medicine lines (`tools/vlm_keep.py`).
+
 ## Test set
 
 ```bash

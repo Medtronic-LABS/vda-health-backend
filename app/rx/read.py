@@ -7,6 +7,7 @@ Only the privacy gateway's masked copy is ever passed in here (app/rx/service.py
 """
 import base64
 import json
+import re
 import time
 
 import httpx
@@ -16,7 +17,7 @@ from ..rag.llm import LLMError, parse_json
 from ..util import log
 from .rules import INTERPRET_PROMPT
 
-READ_PROMPT = """You read a photo of a doctor's OPD card (an Indian outpatient prescription, handwritten in English).
+READ_PROMPT_V1 = """You read a photo of a doctor's OPD card (an Indian outpatient prescription, handwritten in English).
 Extract the text EXACTLY as written. Do not correct, complete or "improve" anything: no changing a medicine name,
 strength, dose, frequency or duration based on medical knowledge. If a part cannot be read with confidence, give
 your best reading and list that field in "unclear".
@@ -44,8 +45,77 @@ Return JSON only:
  "medicines": [{"written": "...", "name": "medicine name exactly as written, never expand abbreviations (Amlo stays Amlo)",
    "form": "...", "strength": "... or null", "pattern": "... or null", "frequency": "... or null",
    "timing": "HS or null", "duration": "... or null", "as_needed": false,
+   "food": "before | after | null (only if written: AC / PC, before / after food or meals, khali pet)",
    "status": "new | already_on | crossed_out", "unclear": ["field names that are hard to read"]}],
  "other": [{"type": "test | follow_up | advice | referral", "text": "..."}]}"""
+
+READ_PROMPT_V2 = """You read a photo of a doctor's prescription (an Indian outpatient prescription, handwritten in English, sometimes
+with Hindi or Bengali words or digits). Extract the text EXACTLY as written. Do not correct, complete or "improve"
+anything from medical knowledge. If a part cannot be read with confidence, give your best reading and list that field
+in "unclear".
+
+Rules:
+- One entry per medicine line in the prescription / advice list (Rx, Adv, Advice).
+- Lines that say the patient is ALREADY taking a medicine ("on T. Amlo 5mg", "Patient already on ...") get status
+  "already_on". Crossed-out text is not part of the prescription; a whole crossed-out line gets status "crossed_out".
+- A bracket or brace next to several lines with one duration ("} 1 month", "} 3 days") applies that duration to every
+  line it covers. The duration may be written sideways beside a tall bracket.
+- What is written on the line BELOW a medicine name (dose amount, pattern, timing, duration) belongs to that medicine.
+- A medicine given first at one dose and then at another ("Inj X 200 mg stat, then 100 mg OD x 4 days", "Day 1 ...
+  followed by ... Day 2-5") is TWO entries with the same name, each with its own strength, frequency and duration.
+- Keep these apart:
+  strength  = strength of the product as written: "40 mg", "500mg", "0.125 mg", "5ml/100mg" (null if not written)
+  amount    = how much per dose as written: "4 ml", "1 tsp", "1/2 tab", "1 tab", "2 puffs", "1 drop", "0.4 ml"
+  duration  = ONLY a length of time written, with the unit as a word: "5 days", "1 month", "2 weeks" (for "x 5d",
+              "1 mth", "2 wks", "2/52"), or "Day 2 - Day 5" as written
+  quantity  = how much to dispense: "#10", "10 tabs", "1 bottle", "1 strip", or a circled number WITHOUT "x" beside
+              the medicine ("— (30)")
+  "x" followed by a number is a duration in days: "x 30", "x (30)", "} x 30" = "30 days". A pack or tablet count is
+  never a duration.
+  Puffs, drops, units of insulin and "tab"/"tsp" counts always go in amount, never in strength ("MDI Foracort 2 puffs
+  BD" -> strength null, amount "2 puffs"). For IV fluids, the volume to give ("500 ml") is the amount and the
+  concentration ("0.9%", "5%") is the strength.
+- frequency = as written (OD, BD, TDS, QID, HS, SOS, "twice daily", "4 hrly", "stat", "2 बार").
+  pattern = the doses for morning-afternoon-night as numbers, worked out from what is written:
+    "1-0-1", "1 — 1" or "1 ____ 1" (two marks joined by a line) = "1-0-1"; "1—1—1", three ticks "|——|——|" = "1-1-1";
+    "0—0—1", "o—x" style: 0, o, x or a dash in a slot = none; "½" = half; OD = "1-0-0" (or "0-0-1" if HS/night);
+    BD = "1-0-1"; TDS / TID = "1-1-1"; HS = "0-0-1"; SOS / PRN / stat = null.
+    Hindi/Bengali digits: १ २ ३ / ১ ২ ৩ = 1 2 3; "बार" = times, "रात" = night, "सुबह" = morning, "दिन" = days.
+    If it cannot be worked out, null.
+- timing: "HS" if bedtime; "BBF" if before breakfast. food: "before" (AC, before food/meals, BBF, khali pet) or
+  "after" (PC, after food/meals) only if written, else null.
+- form: tablet | capsule | syrup | drops | inhaler | gel | cream | injection | nebulisation | iv_fluid | other.
+- as_needed is true for SOS / PRN / when needed.
+- Tests, follow-up, advice (diet, exercise) and referrals are NOT medicines: put them in "other".
+- Ignore printed form text, vital signs and the signature. Black or white boxes hide personal details on purpose.
+
+Examples (written -> entry):
+"Syp Crocin DS 4 ml  SOS (4 hrly)" -> {"name": "Crocin DS", "form": "syrup", "strength": null, "amount": "4 ml",
+  "frequency": "SOS (4 hrly)", "pattern": null, "duration": null, "quantity": null, "as_needed": true}
+"T. Pan 40mg   1 —— 0 —— 0   x 7 days" -> {"name": "Pan", "form": "tablet", "strength": "40mg", "amount": null,
+  "frequency": null, "pattern": "1-0-0", "duration": "7 days", "quantity": null, "as_needed": false}
+"T. Amlo 10mg ODHS x (30)" -> {"name": "Amlo", "form": "tablet", "strength": "10mg", "amount": null,
+  "frequency": "OD", "pattern": "0-0-1", "timing": "HS", "duration": "30 days", "quantity": null, "as_needed": false}
+"Cap Neurokind plus — (30)" with "0 ——— 1" on the next line -> {"name": "Neurokind plus", "form": "capsule",
+  "strength": null, "amount": null, "frequency": null, "pattern": "0-0-1", "duration": null, "quantity": "30",
+  "as_needed": false}
+"T. Rantac 1 tab OD BBF" -> {"name": "Rantac", "form": "tablet", "strength": null, "amount": "1 tab",
+  "frequency": "OD", "pattern": "1-0-0", "timing": "BBF", "food": "before", "duration": null, "quantity": null,
+  "as_needed": false}
+
+Return JSON only:
+{"date_on_card": "as written or null",
+ "diagnosis": "short, as written",
+ "medicines": [{"written": "the whole line as written", "name": "medicine name exactly as written (Amlo stays Amlo)",
+   "form": "...", "strength": "... or null", "amount": "... or null", "frequency": "... or null",
+   "pattern": "... or null", "timing": "HS | BBF | null", "food": "before | after | null",
+   "duration": "... or null", "quantity": "... or null", "as_needed": false,
+   "status": "new | already_on | crossed_out", "unclear": ["field names that are hard to read"]}],
+ "other": [{"type": "test | follow_up | advice | referral", "text": "..."}]}"""
+
+
+# Which prompt the reader uses (2026-12-22): v2 separates amount / quantity, teaches dose notations, has examples.
+READ_PROMPT = READ_PROMPT_V2 if config.RX_READ_PROMPT == "v2" else READ_PROMPT_V1
 
 SUGGEST_PROMPT = """Below are medicine lines from an Indian OPD prescription, exactly as written by the doctor.
 For each line, if the medicine name is a short form, a brand name or misspelt (e.g. "Amlo", "PCM", "Bevon",
@@ -107,24 +177,137 @@ def _json(text: str) -> dict:
     return data
 
 
+def _read_once(parts, model, thinking, timeout):
+    data = _gemini(model, parts, timeout, thinking)
+    if "medicines" not in data and "lines" in data:      # a bare list came back: it is the medicine list
+        data["medicines"] = data.pop("lines")
+    return data
+
+
 def read(masked_jpeg: bytes) -> dict:
+    """Two readings at the same time (2026-12-21): the main one (3.6 Flash, high thinking) and a check reading
+    (3.6 Flash, no thinking). Each medicine of the main reading gets "check" (does the check reading have the same
+    name and fields?), "catalogue" (is the name in the official medicine lists?) and "score" (confidence()).
+    A Pro third reading on Low medicines was tried on 2026-12-22 and removed (user): red 26% -> 17% on other clinics
+    for about Rs 13 per prescription it ran on."""
+    from concurrent.futures import ThreadPoolExecutor
     parts = [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(masked_jpeg).decode()}},
              {"text": READ_PROMPT}]
     t = time.time()
-    try:
-        data = _gemini(config.RX_READ_MODEL, parts, 120, config.RX_READ_THINKING)
-        model = config.RX_READ_MODEL
-        if "medicines" not in data and "lines" in data:      # a bare list came back: it is the medicine list
-            data["medicines"] = data.pop("lines")
-    except LLMError:
-        log.warning("reading with %s failed; trying %s", config.RX_READ_MODEL, config.RX_FALLBACK_MODEL)
-        data = _gemini(config.RX_FALLBACK_MODEL, parts, 420)          # Pro: can take minutes
-        model = config.RX_FALLBACK_MODEL
-        if "medicines" not in data and "lines" in data:
-            data["medicines"] = data.pop("lines")
-    data["_meta"] = {"model": model, "thinking": config.RX_READ_THINKING if model == config.RX_READ_MODEL else "default",
-                     "seconds": round(time.time() - t, 1), "usage": data.pop("_usage", {})}
+    with ThreadPoolExecutor(2) as ex:
+        main_f = ex.submit(_read_once, parts, config.RX_READ_MODEL, config.RX_READ_THINKING, 180)
+        check_f = ex.submit(_read_once, parts, config.RX_READ_MODEL, config.RX_CHECK_THINKING, 120)
+        try:
+            data, model, thinking = main_f.result(), config.RX_READ_MODEL, config.RX_READ_THINKING
+        except LLMError:
+            log.warning("reading with %s failed; trying %s", config.RX_READ_MODEL, config.RX_FALLBACK_MODEL)
+            data, model, thinking = _read_once(parts, config.RX_FALLBACK_MODEL, "", 420), config.RX_FALLBACK_MODEL, "default"
+        try:
+            check = check_f.result()
+        except LLMError:
+            check = None
+    usage = data.pop("_usage", {})
+    if check is not None:
+        check.pop("_usage", None)
+    annotate(data, check)
+    data["_meta"] = {"model": model, "thinking": thinking, "check": None if check is None else config.RX_CHECK_THINKING,
+                     "seconds": round(time.time() - t, 1), "usage": usage}
     return data
+
+
+def _same_name(a: str, b: str) -> bool:
+    from .catalogue import key
+    a, b = key(a or ""), key(b or "")
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 5 or abs(len(a) - len(b)) > 1:
+        return False
+    import difflib
+    return difflib.SequenceMatcher(None, a, b).ratio() >= 0.88      # about one letter in a name of 8+
+
+
+def _same(a, b) -> bool:
+    n = lambda v: re.sub(r"\W", "", str(v or "").lower())
+    return n(a) == n(b)
+
+
+def annotate(data: dict, check: dict | None) -> dict:
+    """Per medicine: check agreement, medicine-list match and the confidence score."""
+    from . import catalogue
+    others = [m for m in ((check or {}).get("medicines") or []) if m.get("name")]
+    for m in data.get("medicines") or []:
+        c = catalogue.match(m.get("name") or "")
+        m["catalogue"] = {"found": c["found"], "best": c["best"], "score": c["score"]}
+        twin = next((o for o in others if _same_name(m.get("name"), o.get("name"))), None)
+        if check is None:
+            m["check"] = None
+        else:
+            m["check"] = {"name": twin is not None,
+                          **{f: (twin is not None and _same(m.get(f), twin.get(f)))
+                             for f in ("strength", "pattern", "frequency", "duration", "food")}}
+        m["score"] = confidence(m)
+    return data
+
+
+SECOND_LOOK_PROMPT = """Look again at this prescription photo. For each line below you read the medicine name shown,
+but that name is not in the list of medicines sold in India. The closest names in the list are given. Look at the
+handwriting of that line again and give the name EXACTLY as the doctor wrote it: one of the list names if the
+handwriting fits it, else your own reading (corrected if you now read it differently). Never pick a list name only
+because it is similar: the letters on the photo decide.
+
+Lines:
+{lines}
+
+Return JSON only: {"lines": [{"n": 1, "name": "...", "fits_list_name": true or false}]}"""
+
+
+def second_look(jpeg: bytes, data: dict) -> dict:
+    """Names not found in the medicine list get a second look with the closest list names (2026-12-21).
+    Adds per medicine: "catalogue" (found / best / score) and, when the name changed, "first_reading"."""
+    from . import catalogue
+    meds = data.get("medicines") or []
+    ask = []
+    for i, m in enumerate(meds):
+        c = catalogue.match(m.get("name") or "")
+        m["catalogue"] = {"found": c["found"], "best": c["best"], "score": c["score"]}
+        if not c["found"] and c["candidates"] and (m.get("status") or "new") != "crossed_out":
+            ask.append((i, m.get("name"), c["candidates"]))
+    if not ask:
+        return data
+    lines = "\n".join(f'{n}. you read "{name}"; closest list names: {", ".join(cands)}'
+                       for n, (_i, name, cands) in enumerate(ask, 1))
+    parts = [{"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpeg).decode()}},
+             {"text": SECOND_LOOK_PROMPT.replace("{lines}", lines)}]
+    try:
+        out = _gemini(config.RX_READ_MODEL, parts, 60, config.RX_READ_THINKING).get("lines", [])
+    except LLMError:
+        return data
+    for n, (i, name, _c) in enumerate(ask, 1):
+        new = next((x.get("name") for x in out if x.get("n") == n and x.get("name")), None)
+        m = meds[i]
+        m["second_look"] = True
+        if new and new.strip() != (name or "").strip():
+            m["first_reading"], m["name"] = name, new.strip()
+            c = catalogue.match(new)
+            m["catalogue"] = {"found": c["found"], "best": c["best"], "score": c["score"]}
+    return data
+
+
+def confidence(m: dict) -> int:
+    """Confidence that the medicine NAME is right, 0-100. Each value is the share of names read correctly in that group
+    (rounded down), measured on stored readings with the official medicine lists (2026-12-22): 46 modern Indian Kaggle
+    prescriptions (161 medicines, answer key by AI) and AIIMS set 1 (64 medicines, checked by Dr. Garima):
+      both readings agree, name in the official lists              95   other clinics 100% (17%)  AIIMS 98% (89%)
+      both agree, name not in the lists (brand, local name)        91   other clinics 95% (57%)   AIIMS 100% (11%)
+      readings differ / name unclear                               60   other clinics 60% (26%)   AIIMS none
+    No check reading (it failed): 75."""
+    if m.get("check") is None:
+        return 75
+    if not m["check"].get("name") or "name" in (m.get("unclear") or []):
+        return 60
+    return 95 if (m.get("catalogue") or {}).get("found") else 91
 
 
 def _numbered(lines: list[str]) -> str:

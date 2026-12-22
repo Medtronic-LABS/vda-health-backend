@@ -1,4 +1,5 @@
 """Prescription API: the patient's side (/api/rx...) and the ANM/MO verification side (/admin/api/rx...)."""
+import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 
@@ -17,7 +18,7 @@ CONDITIONS = ("htn", "dm", "both", "neither", "not_known")
 IST = timezone(timedelta(hours=5, minutes=30))
 LINE_COLS = ("id", "n", "source", "written", "name", "suggested_name", "display_name", "form", "strength", "line_status",
              "kind", "slots", "dose_unit", "days", "food", "notes", "flags", "ai", "confidence", "checked", "checked_by",
-             "checked_at", "ai_name", "name_corrected_by", "name_corrected_at")
+             "checked_at", "ai_name", "name_corrected_by", "name_corrected_at", "score", "as_read")
 RX_COLS = ("id", "patient_id", "uploaded_at", "status", "quality", "mask", "reading", "error", "condition", "decided_by",
            "decided_at", "decision_note", "active")
 
@@ -372,7 +373,9 @@ class Decision(BaseModel):
 
 @router.post("/admin/api/rx/{rx_id}/verify")
 def verify(rx_id: int, body: Decision, x_admin_token: str | None = Header(None)):
-    """Every line must be checked; no reminder without a duration; the newest verified prescription becomes the plan."""
+    """Every line must be checked; a home medicine needs its times of day; the newest verified prescription becomes the
+    plan. No duration on the card = reminders until the next prescription (quick review, 2026-12-21: the reviewer is
+    not asked for what the card does not say; needs Dr. Garima's sign-off, it replaces "the ANM/MO sets it")."""
     _staff(x_admin_token)
     if body.condition not in CONDITIONS:
         raise HTTPException(400, "Confirm the condition (HTN, diabetes, both, neither or not known)")
@@ -386,11 +389,9 @@ def verify(rx_id: int, body: Decision, x_admin_token: str | None = Header(None))
         undecided = [l["n"] for l in lines if l["kind"] == "anm_sets"]
         if undecided:
             raise HTTPException(400, f"Lines {undecided}: decide the reminders (home medicine with times, or no reminder)")
-        missing = [l["n"] for l in lines if l["kind"] == "home" and (not l["days"] or not l["slots"])]
+        missing = [l["n"] for l in lines if l["kind"] == "home" and not l["slots"]]
         if missing:
-            raise HTTPException(400, f"Lines {missing}: a home medicine needs times of day and a duration")
-        if any(f["kind"] == "visit" and not f["days"] for f in _followups(conn, rx_id)):
-            raise HTTPException(400, "Set the date of every visit reminder, or remove it")
+            raise HTTPException(400, f"Lines {missing}: choose how often (the card does not say)")
         today = datetime.now(IST).date()
         conn.execute("UPDATE rx_followups SET due_date = %s::date + days WHERE prescription_id = %s AND days IS NOT NULL",
                      (today, rx_id))
@@ -405,6 +406,28 @@ def verify(rx_id: int, body: Decision, x_admin_token: str | None = Header(None))
                  {"condition": body.condition, "active": activate, "lines": len(lines)})
     return {"ok": True, "active": activate,
             "warning": None if activate else "A newer prescription is already the patient's plan; this one was not activated"}
+
+
+def guess_condition(diagnosis: str | None) -> str:
+    """Pre-fill the condition from the diagnosis as read (the reviewer can change it)."""
+    t = (diagnosis or "").lower()
+    htn = bool(re.search(r"\bhtn\b|hypertens|\bbp\b|high blood pressure", t))
+    dm = bool(re.search(r"\bt2?\s?dm\b|\bdm\b|diabet|\bsugar\b", t))
+    return "both" if htn and dm else "htn" if htn else "dm" if dm else "not_known"
+
+
+@router.post("/admin/api/rx/{rx_id}/approve")
+def approve(rx_id: int, body: Decision, x_admin_token: str | None = Header(None)):
+    """Quick review (2026-12-21): one click approves every line as shown (each recorded as checked by the reviewer)
+    and verifies the prescription. The condition defaults to the one guessed from the diagnosis."""
+    _staff(x_admin_token)
+    with db.connect() as conn:
+        rx = _open(conn, rx_id)
+        n = conn.execute("""UPDATE rx_lines SET checked = true, checked_by = %s, checked_at = now()
+                             WHERE prescription_id = %s AND NOT checked""", (body.by, rx_id)).rowcount
+        db.event(conn, body.by, "prescription", rx_id, "approved_all", {"lines": n})
+        cond = body.condition or guess_condition((rx.get("reading") or {}).get("diagnosis"))
+    return verify(rx_id, Decision(by=body.by, note=body.note, condition=cond), x_admin_token)
 
 
 @router.post("/admin/api/rx/{rx_id}/reject")

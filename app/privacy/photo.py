@@ -273,6 +273,9 @@ LAYOUTS = {"aiims_ballabgarh": ("comprehensiveruralhealth", "ballabgarh", "centr
                                 "opdcard")}
 
 
+OTHER_LAYOUT_BODY = False    # rule 12 OFF: first-medicine masking leaked handwritten names on 2 of 25 Kaggle photos (2026-12-21)
+
+
 def _layout(boxes, H) -> str:
     top = "".join(_norm(t) for b, t in boxes if b[:, 1].mean() < H * 0.35)
     for name, marks in LAYOUTS.items():
@@ -286,6 +289,24 @@ ID_HINT = re.compile(r"\b(name|patient|pt\.?\s?name|s/o|d/o|w/o|husband|father|a
                      r"contact|uhid|regn|reg\.?\s?no|mrd|mr\.?\s?no|cr\.?\s?no|ip\.?\s?no|age\s*/\s*sex)\b|नाम|पता|मोबाइल|पिता|पति",
                      re.I)
 PHONE = re.compile(r"(?<!\d)[6-9]\d{9}(?!\d)")
+DOCTOR_LABEL = re.compile(r"\b(name|signature|sign|regn?\.?\s*no\.?|registration\s*no\.?)\s*(of\s*)?(the\s*)?"
+                          r"(doct\w*|dr|physician|consultant)\b\.?", re.I)          # "doct\w*": OCR slips like "Docton"
+
+
+def is_identity_text(t: str) -> bool:
+    """Identity words or a mobile number. Only the exact printed DOCTOR label ("Name of the Doctor", "Signature of the
+    Doctor", "Regn. No. of the Doctor") is removed before the check: it is about the doctor, not the patient (Kaggle
+    card 60, 2026-12-22). Anything else on the same line is still checked."""
+    if PHONE.search(re.sub(r"[\s-]", "", t)):
+        return True
+    return bool(ID_HINT.search(DOCTOR_LABEL.sub(" ", t)))
+
+
+def identity_in(boxes) -> bool:
+    """Check whole text lines (OCR pieces on the same row joined), so a label split into pieces ("Name" | "of the
+    Doctor") is read as one phrase; each line is checked with is_identity_text."""
+    from .strips import _lines
+    return any(is_identity_text(ln["text"]) for ln in _lines(boxes))
 
 
 def _crop_below_rx(img, boxes):
@@ -304,10 +325,8 @@ def _crop_below_rx(img, boxes):
 def _check_crop(crop) -> list:
     """Nothing that looks like identity may be left in a crop: identity words, or a mobile number."""
     reasons = []
-    for _b, t in _ocr(crop):
-        if ID_HINT.search(t) or PHONE.search(re.sub(r"[\s-]", "", t)):
-            reasons.append("identity_text_in_crop")
-            break
+    if identity_in(_ocr(crop)):
+        reasons.append("identity_text_in_crop")
     return reasons
 
 
@@ -361,6 +380,15 @@ def mask(data: bytes, known=()) -> dict:
         else:
             report["method"] = "none"
             report["reasons"].append("identity_rows_not_found")
+    if out is None and layout == "unknown" and OTHER_LAYOUT_BODY:   # rule 12: layout-free method + names list
+        from .body import mask_body
+        res, rep = mask_body(img, known, boxes_en=before_en, names=True)
+        report["fallback"] = {"method": rep["method"], "anchor": rep.get("anchor"), "start_at": rep.get("start_at"),
+                              "reasons": rep["reasons"], "crop_method": report["method"],
+                              "crop_reasons": report["reasons"]}
+        if res is not None:
+            out = res
+            report["method"], report["reasons"] = "body_start_names", []
     report["seconds"] = round(time.time() - started, 2)
     decision = "send" if out is not None else "do_not_send"
     report["decision"] = decision
