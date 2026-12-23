@@ -28,4 +28,4 @@ RUN pip install "onnxruntime==1.32.0"  && python -c "import numpy as np, cv2; fr
 COPY app/ app/
 COPY config/ config/
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "app.asgi:app", "--host", "0.0.0.0", "--port", "8000"]

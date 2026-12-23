@@ -1,6 +1,5 @@
 """FastAPI app: patient screen (/), admin screen (/admin) and their APIs."""
 import hashlib
-import hmac
 import importlib.util
 import json
 import logging
@@ -16,7 +15,8 @@ from fastapi import FastAPI, File, Form, Header, HTTPException, Query, UploadFil
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from . import config, db, metrics, worker
+from . import common, config, db, metrics, worker
+from .auth import PATIENT_ID_RE, check_admin
 from .embeddings import embed_query
 from .pipeline import parse
 from .rag import answering, llm
@@ -28,7 +28,6 @@ log = logging.getLogger("sehat")
 
 AUDIENCES = ("asha", "anm", "cho", "mo", "programme", "facility")
 TOPICS = ("health_education", "schemes", "facilities")  # labels only: search always covers all live documents
-PATIENT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{3,40}$")
 DOC_CODE_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
 
 
@@ -47,7 +46,7 @@ async def lifespan(_app: FastAPI):
     rx_service.stop()
 
 
-app = FastAPI(title="Sehat Saathi RAG POC", lifespan=lifespan)
+app = common.make_app("Sehat Saathi RAG POC", lifespan)     # FEATURES=all (documents + chat + prescriptions)
 app.include_router(rx_routes.router)
 
 
@@ -124,9 +123,7 @@ def source(chunk_id: str):
 
 
 # ------------------------------------------------------------------ admin API
-def _admin(token: str | None) -> None:
-    if config.ADMIN_TOKEN and not hmac.compare_digest(token or "", config.ADMIN_TOKEN):
-        raise HTTPException(401, "Admin token required")
+_admin = check_admin            # shared with the prescription routes (app/auth.py)
 
 
 DOC_COLS = ("id", "doc_code", "version", "title", "audience", "topic", "year", "language", "file_name", "page_count",

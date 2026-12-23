@@ -9,6 +9,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
 from .. import config, db
+from ..auth import check_admin, check_patient_id
 from . import service
 
 router = APIRouter()
@@ -24,14 +25,11 @@ RX_COLS = ("id", "patient_id", "uploaded_at", "status", "quality", "mask", "read
 
 
 def _patient(pid: str) -> None:
-    from ..main import PATIENT_ID_RE
-    if not PATIENT_ID_RE.match(pid or ""):
-        raise HTTPException(400, "Invalid patient id")
+    check_patient_id(pid)
 
 
 def _staff(token: str | None) -> None:
-    from ..main import _admin
-    _admin(token)
+    check_admin(token)
 
 
 def _iso(v):

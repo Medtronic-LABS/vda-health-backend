@@ -1,0 +1,10 @@
+# Never send these into an image build
+.git
+.github
+.env
+.env.*
+deploy/.env
+data/
+eval/results/
+**/__pycache__
+*.pyc

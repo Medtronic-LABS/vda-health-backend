@@ -57,3 +57,25 @@ FOLLOWUP_WINDOW_MIN = int(os.getenv("FOLLOWUP_WINDOW_MIN", "30"))  # earlier tur
 FOLLOWUP_TURNS = 3
 
 STATIC_DIR = Path(__file__).parent / "static"
+
+# Deployment (2026-12-23). FEATURES=rx runs the prescription product only (pilot): no document pipeline, chat or
+# BGE-M3 model is imported (app/main_rx.py); FEATURES=all is the full POC (app/main.py). app/asgi.py picks one.
+FEATURES = os.getenv("FEATURES", "all").lower()
+RAG_ENABLED = FEATURES != "rx"
+APP_ENV = os.getenv("APP_ENV", "dev").lower()              # "production": API docs off, required settings checked
+PRODUCTION = APP_ENV == "production"
+MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "15"))      # photos are 0.2-5 MB; Caddy has the same limit
+
+
+def check_production() -> None:
+    """Refuse to start in production without the settings that have no safe default."""
+    if not PRODUCTION:
+        return
+    missing = [k for k, v in (("ADMIN_TOKEN", ADMIN_TOKEN), ("GEMINI_API_KEY", GEMINI_API_KEY),
+                              ("DATABASE_URL", os.getenv("DATABASE_URL", ""))) if not v]
+    if "devpassword" in DATABASE_URL:
+        missing.append("POSTGRES_PASSWORD (the development default is set)")
+    if len(ADMIN_TOKEN) < 24 and "ADMIN_TOKEN" not in missing:
+        missing.append("ADMIN_TOKEN (use at least 24 random characters)")
+    if missing:
+        raise SystemExit("Production settings missing: " + ", ".join(missing))

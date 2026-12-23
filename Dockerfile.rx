@@ -1,0 +1,39 @@
+# Prescriptions-only image (FEATURES=rx): the pilot product. No torch / Docling / BGE-M3, so it is small and runs on a
+# small server. Builds for linux/amd64 and linux/arm64 (docker buildx build --platform linux/amd64,linux/arm64 -f Dockerfile.rx .).
+# The full POC (documents + chat) keeps using ./Dockerfile.
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app \
+    DATA_DIR=/app/data \
+    CONFIG_DIR=/app/config \
+    FEATURES=rx
+
+# libglib2.0-0: OpenCV (headless) needs it; nothing else from the OS.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends libglib2.0-0 \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY requirements-rx.txt requirements.lock ./
+RUN pip install -r requirements-rx.txt -c requirements.lock
+
+# Privacy gateway: download both OCR models (English and Devanagari) once at build time, so masking never needs the
+# internet at run time; the last line checks the Devanagari model file is there.
+RUN python -c "import numpy as np, cv2; from rapidocr import RapidOCR, LangRec, OCRVersion, ModelType; img = np.full((120, 600, 3), 255, np.uint8); cv2.putText(img, 'Name Address 2026', (10, 80), cv2.FONT_HERSHEY_SIMPLEX, 1.6, (0, 0, 0), 3); RapidOCR()(img); RapidOCR(params={'Rec.lang_type': LangRec.DEVANAGARI, 'Rec.ocr_version': OCRVersion.PPOCRV5, 'Rec.model_type': ModelType.MOBILE})(img)" \
+ && ls /usr/local/lib/python3.11/site-packages/rapidocr/models/ | grep -q devanagari_PP-OCRv5_rec_mobile.onnx
+
+COPY app/ app/
+COPY config/ config/
+
+# Run as a normal user; /app/data (photos) is the only place the app writes.
+RUN useradd --create-home --uid 10001 app && mkdir -p /app/data && chown -R app:app /app/data
+USER app
+
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=4).status == 200 else 1)"
+
+CMD ["uvicorn", "app.asgi:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
