@@ -57,7 +57,7 @@ MAX_SAID = 300  # what a health worker said about the gate's surroundings
 
 @lru_cache(maxsize=1)
 def get_agent() -> DirectionsAgent:
-    """The data is read once per process (about 1.2 MB)."""
+    """The data is read once per process (about 0.4 s and about 140 MB of memory)."""
     return DirectionsAgent(DirectionsAnswers(DirectionsService()))
 
 
