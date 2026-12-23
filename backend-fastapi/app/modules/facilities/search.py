@@ -52,7 +52,7 @@ class FacilitySearch:
     limit: float | None = None
 
 
-_HP = re.compile(r"^himachal(\s+|-|_)*(pradesh|pardesh|prdesh)?$", re.IGNORECASE)
+_HP = re.compile(r"^himachal[\s_-]*(pradesh|pardesh|prdesh)?$", re.IGNORECASE)
 _DISTRICTS = {
     "mandi": "Mandi",
     "kangra": "Kangra",

@@ -3,14 +3,18 @@
 GET /api/v1              src/app.controller.ts getHello() -> "Hello World!" (text/html, as Express sends strings)
 GET /api/v1/health       src/app.controller.ts getHealth()           (registered first in Nest, so this one wins)
 GET /api/v1/health/liveness, /readiness   src/health/health-diagnostics.*
+GET /api/v1/health/version   deployment check, not in the NestJS backend (temporary; see version())
 """
 
 from __future__ import annotations
 
+import os
+import platform
 import time
 from datetime import UTC, datetime
 from typing import Any
 
+import fastapi
 from fastapi import APIRouter
 from sqlalchemy import text
 from starlette.responses import HTMLResponse
@@ -83,3 +87,26 @@ async def readiness() -> JSONResponseJS:
         }
         _readiness_cache.update(value=cached, at=now_ms)
     return JSONResponseJS(cached, status_code=503 if cached["status"] == "unhealthy" else 200)
+
+
+@router.get("/health/version", include_in_schema=False)
+async def version() -> JSONResponseJS:
+    """Which backend is running, for checking a deployment. The NestJS backend has no such route (it answers 404),
+    so a 200 here means the FastAPI backend is live. Temporary: remove once the migration is settled. Kept out of the
+    API description so /api/v1/docs-json stays the same as the NestJS one."""
+    migration: str | None = None
+    try:
+        async with engine().connect() as conn:
+            migration = (await conn.execute(text("SELECT version_num FROM alembic_version LIMIT 1"))).scalar()
+    except Exception:
+        migration = None  # table missing (migration not run yet) or database down
+    return JSONResponseJS(
+        {
+            "backend": "fastapi",
+            "python": platform.python_version(),
+            "fastapi": fastapi.__version__,
+            "commit": os.environ.get("GIT_COMMIT") or "unknown",
+            "databaseMigration": migration,
+            "startedAt": js_iso(datetime.fromtimestamp(_START, UTC)),
+        }
+    )

@@ -41,6 +41,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        # Optional: GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --no-deps --build app
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
     container_name: vda_backend_dev
     restart: unless-stopped
     depends_on:

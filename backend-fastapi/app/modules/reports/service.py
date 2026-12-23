@@ -166,7 +166,7 @@ UNITS = (
     r"|cells\s*/\s*(?:uL|µL|hpf)|/\s*(?:uL|µL|hpf)|x?10\^?[0-9]\s*/\s*(?:uL|µL)|fL|pg|%|mm\s*/\s*hr)"
 )
 NUMERIC_TAIL = re.compile(
-    rf"^\s*({UNITS})?\s*((?:very\s+)?high|low|normal|H|L)?\s*([0-9]+(?:\.[0-9]+)?\s*[-–]\s*[0-9]+(?:\.[0-9]+)?)?\s*({UNITS})?\s*$",
+    rf"^\s*+({UNITS})?\s*+((?:very\s+)?high|low|normal|H|L)?\s*+([0-9]+(?:\.[0-9]+)?\s*[-–]\s*[0-9]+(?:\.[0-9]+)?)?\s*+({UNITS})?\s*+$",
     I,
 )
 BLOCKED_LABEL = re.compile(
@@ -174,10 +174,10 @@ BLOCKED_LABEL = re.compile(
     r"|comments?|notes?|probable\s+causes?|hexokinase|enzymatic|photometric)\b",
     I | A,
 )
-_CANDIDATE = re.compile(rf"^({L}(?:[^\W_]|[ ,()./+\-]){{1,78}}?)\s*[:\t ]+\s*(-?[0-9]+(?:\.[0-9]+)?)(.*)$")
+_CANDIDATE = re.compile(rf"^({L}(?:[^\W_]|[ ,()./+\-]){{1,78}}?)(?>\s*[:\t ]+\s*)(-?[0-9]+(?:\.[0-9]+)?)(.*)$")
 _QUAL = r"(non[- ]reactive|positive|negative|reactive|trace|present|absent)"
 _QUALITATIVE = re.compile(
-    rf"^({L}(?:[^\W_]|[ ,()./+\-]){{1,78}}?)\s*[:\t ]+\s*{_QUAL}(?:\s+(?:reference\s*[:=]?\s*)?{_QUAL})?\s*$", I
+    rf"^({L}(?:[^\W_]|[ ,()./+\-]){{1,78}}?)(?>\s*[:\t ]+\s*){_QUAL}(?:\s+(?:reference\s*[:=]?\s*)?{_QUAL})?\s*$", I
 )
 _NAME_PATTERN = (
     r"(?:glucose,?\s*fasting|fasting\s+(?:blood\s+)?(?:glucose|sugar)|random\s+(?:blood\s+)?(?:glucose|sugar)|rbs"

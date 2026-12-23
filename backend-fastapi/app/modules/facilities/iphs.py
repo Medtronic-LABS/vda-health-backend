@@ -8,12 +8,15 @@ from typing import Any
 
 IPHS_SOURCE = "IPHS 2022"
 IPHS_OVERLAY_STATES = ("HARYANA", "HIMACHAL_PRADESH")
+_HYPHEN_RUN = re.compile(r"[\s-]+")
 
 
 def _normalize(value: str | None) -> str:
     s = (value or "").strip().upper()
     s = re.sub(r"[._/]+", " ", s)
-    s = re.sub(r"\s*-\s*", "-", s)
+    # Same result as re.sub(r"\s*-\s*", "-", s): in each run of whitespace and hyphens that has a hyphen, drop the
+    # whitespace. Written this way so a long run of whitespace cannot make the regex backtrack.
+    s = _HYPHEN_RUN.sub(lambda m: "-" * m.group().count("-") if "-" in m.group() else m.group(), s)
     return re.sub(r"\s+", " ", s)
 
 

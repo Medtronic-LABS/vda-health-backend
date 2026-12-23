@@ -30,6 +30,9 @@ COPY backend-fastapi/alembic ./alembic
 COPY backend-fastapi/alembic.ini ./
 
 RUN useradd --system --uid 10001 vda && chown -R vda /srv
+# Commit shown by GET /api/v1/health/version; passed by docker-compose.yml from the GIT_COMMIT variable.
+ARG GIT_COMMIT=unknown
+ENV GIT_COMMIT=$GIT_COMMIT
 USER vda
 
 EXPOSE 3000

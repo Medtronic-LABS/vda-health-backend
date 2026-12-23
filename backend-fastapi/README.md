@@ -186,9 +186,15 @@ git fetch origin
 git checkout feature/sehat-saathi-fastapi        # or the branch it is merged into
 git pull
 docker compose run --rm --no-deps app alembic upgrade head   # migrations; on the NestJS-migrated database: no changes
-docker compose up -d --no-deps --build app                   # rebuilds and restarts only the API
+GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --no-deps --build app   # rebuilds and restarts only the API
 curl -s https://vda-api.mdtlabs.org/api/v1/health            # expect "status":"ok", database and redis "healthy"
+curl -s https://vda-api.mdtlabs.org/api/v1/health/version    # confirms the FastAPI backend is live (see below)
 ```
+
+`/api/v1/health/version` is a temporary deployment check that the NestJS backend does not have. It returns
+`"backend":"fastapi"`, the deployed `commit` (from `GIT_COMMIT`; `unknown` if that was not set) and
+`"databaseMigration":"0001_baseline"` once the migration has run. The NestJS backend answers it with a not-found error.
+It is left out of the API description, so `/api/v1/docs-json` is unchanged.
 
 - **Database:** on a database NestJS already migrated, Alembic changes no tables or data. It only adds its one-row
   `alembic_version` table.
