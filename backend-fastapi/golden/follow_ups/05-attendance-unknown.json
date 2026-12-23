@@ -1,0 +1,41 @@
+{
+  "scenario": "follow_ups",
+  "today": "2026-12-07",
+  "step": "attendance-unknown",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/46f5d106-8ef4-4c87-ab4f-484f49916cd6/follow-ups/00000000-0000-0000-0000-000000000001/attendance",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": {
+      "attended": true
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-68706aff-3b47-43f7-a592-11c2e31f4898",
+        "detail": {
+          "message": "FOLLOW_UP_ATTENDANCE_NOT_ELIGIBLE",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

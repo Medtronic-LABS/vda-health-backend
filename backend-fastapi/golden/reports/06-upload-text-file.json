@@ -1,0 +1,47 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "upload-text-file",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": {
+      "report_consent": "true"
+    },
+    "files": {
+      "file": {
+        "filename": "notes.txt",
+        "bytes": 12,
+        "content_type": "text/plain"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-1b69dde4-be54-4500-bebb-8da00e2a4f4e",
+        "detail": {
+          "message": "UNSUPPORTED_REPORT_FILE",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,27 @@
+{
+  "scenario": "sessions",
+  "today": "2026-12-07",
+  "step": "close-session",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/449bed25-f1a8-450e-867e-97f2accfdb4b/close",
+    "auth": "{tok_b}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 204,
+    "content_type": "",
+    "body": {
+      "__binary__": true,
+      "bytes": 0,
+      "content_type": ""
+    }
+  },
+  "error": null
+}

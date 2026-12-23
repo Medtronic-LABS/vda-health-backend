@@ -1,0 +1,39 @@
+{
+  "scenario": "schemes",
+  "today": "2026-12-07",
+  "step": "patient-eligibility-unknown",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/patient/schemes/NOPE/eligibility",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "vda-21809150-f26e-4818-b387-7dbeaab93a51",
+        "detail": {
+          "message": "SCHEME_NOT_FOUND",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}

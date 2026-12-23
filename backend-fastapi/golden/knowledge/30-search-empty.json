@@ -1,0 +1,33 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "search-empty",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/knowledge/search",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "query": ""
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "matchedChunks": [],
+      "sources": [],
+      "formattedKnowledgePrompt": "",
+      "retrievedCount": 0,
+      "intent": "GENERAL_HEALTH_QUERY",
+      "providerType": "postgres_pgvector_error",
+      "latencyMs": 3
+    }
+  },
+  "error": null
+}

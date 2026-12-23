@@ -1,0 +1,29 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "source",
+  "tags": [
+    "binary"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports/13399c63-0d5f-41a3-a49a-ba3082948e83/source",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "image/png",
+    "body": {
+      "__binary__": true,
+      "bytes": 14041,
+      "content_type": "image/png"
+    }
+  },
+  "error": null
+}

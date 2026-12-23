@@ -1,0 +1,85 @@
+{
+ "allergy_empty": {
+  "hi": "मुझे आपके रिकॉर्ड में किसी एलर्जन (Allergy) की जानकारी नहीं मिली।",
+  "en": "No active allergy records were found in your available health records.",
+  "allergies": []
+ },
+ "allergy_list_hi": [
+  "आपकी दर्ज एलर्जी: ",
+  ""
+ ],
+ "allergy_list_en": [
+  "Your recorded allergies: ",
+  ""
+ ],
+ "diagnosis_empty": {
+  "hi": "मुझे आपके स्वास्थ्य रिकॉर्ड में किसी निदान की जानकारी नहीं मिली।",
+  "en": "No active diagnosis records were found in your available health records.",
+  "diagnoses": []
+ },
+ "diagnosis_list_hi": [
+  "आपके रिकॉर्ड के अनुसार स्थिति: ",
+  ""
+ ],
+ "diagnosis_list_en": [
+  "Diagnosed conditions in your records: ",
+  ""
+ ],
+ "lab_empty": {
+  "hi": "मुझे आपके स्वास्थ्य रिकॉर्ड में हाल की लैब रिपोर्ट नहीं मिली।",
+  "en": "No recent laboratory reports were found in your available health records.",
+  "labResults": []
+ },
+ "lab_list_hi": [
+  "आपकी लैब रिपोर्ट: ",
+  ":  "
+ ],
+ "lab_list_en": [
+  "Your lab report results: ",
+  ":  "
+ ],
+ "medication_empty": {
+  "hi": "दवाइयों की जानकारी के लिए कृपया अपनी डॉक्टर की पर्ची (Prescription) अपलोड करें। VDA केवल आपकी पर्ची के आधार पर दवाइयों को सरल भाषा में समझाएगा और सही समय अनुसार रिमाइंडर सेट करेगा।",
+  "en": "To guide you safely on medicines, VDA relies strictly on your uploaded prescription. Please upload your doctor prescription document so I can explain your medicines in simple terms and set reminders based on the prescribed timings.",
+  "medications": []
+ },
+ "medication_list_hi": [
+  "आपकी अपलोड की गई पर्ची के अनुसार दवाएं: ",
+  "। कृपया पर्ची में दिए गए समय अनुसार दवा लें।"
+ ],
+ "medication_list_en": [
+  "Based on your uploaded prescription: ",
+  ". Please take your medicines as scheduled on your prescription."
+ ],
+ "general": {
+  "hi": "मैं आपकी स्वास्थ्य संबंधी जानकारी में मदद कर सकती हूँ। क्या आप अपनी दवाओं, लैब रिपोर्ट या निदान के बारे में पूछना चाहते हैं?",
+  "en": "Conversation processing is available in the prototype."
+ },
+ "greeting": {
+  "hi": "नमस्ते! मैं VDA हूँ। आज मैं आपकी क्या मदद कर सकती हूँ?",
+  "en": "Conversation processing is available in the prototype."
+ },
+ "adherence_hi": "मैं आपकी दवा नियमित लेने और फॉलो-अप की योजना समझने में मदद कर सकती हूं। दवा की खुराक या समय में बदलाव के लिए अपने चिकित्सक से बात करें.",
+ "adherence_en": "I can help you plan regular medication use and follow-up. Please speak with your clinician before changing a dose or schedule.",
+ "scheme_hi": "मुझे इस योजना के लिए अनुमोदित जानकारी तैयार करने में समस्या हो रही है। कृपया थोड़ी देर बाद फिर प्रयास करें।",
+ "scheme_en": "I cannot prepare an approved response for this scheme right now. Please try again shortly.",
+ "facility_hi": {
+  "hi": "इस स्थान के लिए अनुमोदित सुविधा ज्ञान उपलब्ध नहीं है। मैं अस्पताल या क्लिनिक का नाम नहीं बना सकता।",
+  "en": "Approved facility knowledge is not available for this location. I cannot invent a hospital or clinic."
+ },
+ "facility_en": "Approved facility knowledge is not available for this location. I cannot invent a hospital or clinic.",
+ "referral_hi": {
+  "hi": "इस समय अनुमोदित रेफरल ज्ञान उपलब्ध नहीं है। लक्षण गंभीर या आपातकालीन हों तो स्थानीय आपातकालीन सेवा से संपर्क करें।",
+  "en": "Approved referral knowledge is not available right now. Contact local emergency services for severe or emergency symptoms."
+ },
+ "referral_en": "Approved referral knowledge is not available right now. Contact local emergency services for severe or emergency symptoms.",
+ "tele_url": "https://esanjeevani.mohfw.gov.in/",
+ "tele_hi": [
+  "VDA के भीतर कोई लाइव टेलीकंसल्टेशन या डॉक्टर बुकिंग उपलब्ध नहीं है। आप आधिकारिक eSanjeevani सेवा पर जा सकते हैं: ",
+  ""
+ ],
+ "tele_en": [
+  "No live teleconsultation or doctor booking is available within VDA. You can use the official eSanjeevani service: ",
+  ""
+ ]
+}

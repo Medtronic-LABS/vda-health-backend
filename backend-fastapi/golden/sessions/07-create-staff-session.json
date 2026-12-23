@@ -1,0 +1,43 @@
+{
+  "scenario": "sessions",
+  "today": "2026-12-07",
+  "step": "create-staff-session",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions",
+    "auth": "dev",
+    "headers": {
+      "Idempotency-Key": "parity-session-4"
+    },
+    "params": null,
+    "json": {
+      "speaker": "self"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-b4ba08ae-13c2-4e70-9309-517e470cf60e",
+        "detail": {
+          "message": "INVALID_SESSION_SUBJECT",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,57 @@
+{
+  "scenario": "patient_auth",
+  "today": "2026-12-07",
+  "step": "signup-missing-fields",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "phone": "9800000002"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-b82e7b6b-d1bc-4133-9d54-58de0b0d8a38",
+        "detail": {
+          "message": [
+            "fullName must be shorter than or equal to 120 characters",
+            "fullName must be longer than or equal to 2 characters",
+            "fullName must be a string",
+            "pin must match /^\\d{4}$/ regular expression",
+            "pin must be a string",
+            "age must not be greater than 120",
+            "age must not be less than 1",
+            "age must be an integer number",
+            "gender must be one of the following values: male, female, other",
+            "state must be shorter than or equal to 100 characters",
+            "state must be longer than or equal to 2 characters",
+            "state must be a string",
+            "district must be shorter than or equal to 100 characters",
+            "district must be longer than or equal to 1 characters",
+            "district must be a string"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

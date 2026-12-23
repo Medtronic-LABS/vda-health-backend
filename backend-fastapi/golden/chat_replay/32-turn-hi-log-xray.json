@@ -1,0 +1,176 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-hi-log-xray",
+  "tags": [
+    "ai"
+  ],
+  "note": "facility",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/53e09da7-aa8b-42b2-a098-f772823fa206/turns",
+    "auth": "{tok_hi}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-hi-log-xray"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Xray scan",
+      "speaker": "self",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 30,
+      "session_id": "53e09da7-aa8b-42b2-a098-f772823fa206",
+      "response_type": "text",
+      "content": {
+        "summary": "सरकारी मानकों के अनुसार, Faridabad के इन अस्पतालों में एक्स-रे की सुविधा मिल सकती है। कृपया जाने से पहले सुविधा उपलब्ध होने की पुष्टि कर लें।",
+        "hi": "सरकारी मानकों के अनुसार, Faridabad के इन अस्पतालों में एक्स-रे की सुविधा मिल सकती है। कृपया जाने से पहले सुविधा उपलब्ध होने की पुष्टि कर लें।\n\nCHC KHERI KALAN: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\nएक्स-रे के लिए सही स्तर\nफ़ोन: 8814094202\n\nchc tigaon: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\nएक्स-रे के लिए सही स्तर\nफ़ोन: 8130106018\n\nCommunity Health Center, Kurali: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\nएक्स-रे के लिए सही स्तर\nफ़ोन: 9953515333",
+        "cards": [
+          {
+            "title": "CHC KHERI KALAN",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल\nएक्स-रे के लिए सही स्तर\nफ़ोन: 8814094202"
+          },
+          {
+            "title": "chc tigaon",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल\nएक्स-रे के लिए सही स्तर\nफ़ोन: 8130106018"
+          },
+          {
+            "title": "Community Health Center, Kurali",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल\nएक्स-रे के लिए सही स्तर\nफ़ोन: 9953515333"
+          }
+        ],
+        "facility_results": [
+          {
+            "name": "CHC KHERI KALAN",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "hospitalType": "Government",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [],
+            "contactNumber": "8814094202",
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "CHC",
+            "iphsClassification": "CHC_NOT_SUBCLASSIFIED",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "SECONDARY",
+            "iphsSource": "NHA PM-JAY HEM listing supplied by user",
+            "iphsVerified": false,
+            "source": "1.0.0",
+            "matchedSourceServices": [],
+            "demoCapabilityProvenance": []
+          },
+          {
+            "name": "chc tigaon",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "hospitalType": "Government",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [],
+            "contactNumber": "8130106018",
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "CHC",
+            "iphsClassification": "CHC_NOT_SUBCLASSIFIED",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "SECONDARY",
+            "iphsSource": "NHA PM-JAY HEM listing supplied by user",
+            "iphsVerified": false,
+            "source": "1.0.0",
+            "matchedSourceServices": [],
+            "demoCapabilityProvenance": []
+          },
+          {
+            "name": "Community Health Center, Kurali",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "hospitalType": "Government",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [],
+            "contactNumber": "9953515333",
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "CHC",
+            "iphsClassification": "CHC_NOT_SUBCLASSIFIED",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "SECONDARY",
+            "iphsSource": "NHA PM-JAY HEM listing supplied by user",
+            "iphsVerified": false,
+            "source": "1.0.0",
+            "matchedSourceServices": [],
+            "demoCapabilityProvenance": []
+          },
+          {
+            "name": "Community Health Centre Pali",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "hospitalType": "Government",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [],
+            "contactNumber": "7015531843",
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "CHC",
+            "iphsClassification": "CHC_NOT_SUBCLASSIFIED",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "SECONDARY",
+            "iphsSource": "NHA PM-JAY HEM listing supplied by user",
+            "iphsVerified": false,
+            "source": "1.0.0",
+            "matchedSourceServices": [],
+            "demoCapabilityProvenance": []
+          }
+        ],
+        "requestedService": "X-ray",
+        "serviceAvailability": "NOT_VERIFIED",
+        "appropriateIphsLevels": [
+          "CHC"
+        ],
+        "iphsEvidenceStatus": "VERIFIED",
+        "patient_text": "सरकारी मानकों के अनुसार, Faridabad के इन अस्पतालों में एक्स-रे की सुविधा मिल सकती है। कृपया जाने से पहले सुविधा उपलब्ध होने की पुष्टि कर लें।\n\nCHC KHERI KALAN: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\nएक्स-रे के लिए सही स्तर\nफ़ोन: 8814094202\n\nchc tigaon: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\nएक्स-रे के लिए सही स्तर\nफ़ोन: 8130106018\n\nCommunity Health Center, Kurali: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\nएक्स-रे के लिए सही स्तर\nफ़ोन: 9953515333",
+        "spoken_summary": "सरकारी मानकों के अनुसार, Faridabad के इन अस्पतालों में एक्स-रे की सुविधा मिल सकती है। कृपया जाने से पहले सुविधा उपलब्ध होने की पुष्टि कर लें। CHC KHERI KALAN, Faridabad, Haryana. chc tigaon, Faridabad, Haryana. Community Health Center, Kurali, Faridabad, Haryana."
+      },
+      "correlation_id": "vda-3cf45d0c-249c-4b1a-8a8a-05056f393f22",
+      "safety_status": "SAFE",
+      "intent": "FACILITY_QUERY",
+      "selected_agent": "facility-agent",
+      "latency": 8071,
+      "created_at": "2026-12-07T11:55:56.411Z"
+    }
+  },
+  "error": null
+}

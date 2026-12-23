@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-log-prevent",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-log-prevent"
+    },
+    "params": null,
+    "json": {
+      "input_text": "डायबिटीज से बचाव के लिए क्या करना चाहिए?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 28,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "To prevent diabetes, keep your weight under control.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "To prevent diabetes, keep your weight under control.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Exercise for 30 minutes on at least 5 days a week.\n• Eat balanced meals, eat less sugar and salt, and avoid fried foods.\n• Do not use bidi, cigarettes, gutkha, tobacco or alcohol.\n• Get your sugar checked every year.",
+        "sections": [
+          {
+            "bullets": [
+              "Exercise for 30 minutes on at least 5 days a week.",
+              "Eat balanced meals, eat less sugar and salt, and avoid fried foods.",
+              "Do not use bidi, cigarettes, gutkha, tobacco or alcohol.",
+              "Get your sugar checked every year."
+            ]
+          }
+        ],
+        "patient_text": "To prevent diabetes, keep your weight under control.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Exercise for 30 minutes on at least 5 days a week.\n• Eat balanced meals, eat less sugar and salt, and avoid fried foods.\n• Do not use bidi, cigarettes, gutkha, tobacco or alcohol.\n• Get your sugar checked every year.",
+        "spoken_summary": "To prevent diabetes, keep your weight under control. You can change the language to Hindi in your Profile to get answers in Hindi. Exercise for 30 minutes on at least 5 days a week. Eat balanced meals, eat less sugar and salt, and avoid fried foods. Do not use bidi, cigarettes, gutkha, tobacco or alcohol. Get your sugar checked every year."
+      },
+      "correlation_id": "vda-82ad7b3e-7e58-449c-85ca-f5fdef136759",
+      "safety_status": "SAFE",
+      "intent": "GENERAL_HEALTH_QUERY",
+      "selected_agent": "approved-answer",
+      "latency": 47,
+      "created_at": "2026-12-07T11:59:21.791Z"
+    }
+  },
+  "error": null
+}

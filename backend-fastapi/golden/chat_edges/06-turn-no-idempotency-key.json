@@ -1,0 +1,44 @@
+{
+  "scenario": "chat_edges",
+  "today": "2026-12-07",
+  "step": "turn-no-idempotency-key",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/0e7c11f8-22db-434e-95d5-a44dfce61f3d/turns",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": {
+      "input_text": "Hello",
+      "speaker": "self"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-246a6479-8c98-491c-a0d1-8d17be6b1b86",
+        "detail": {
+          "message": "INVALID_REQUEST",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

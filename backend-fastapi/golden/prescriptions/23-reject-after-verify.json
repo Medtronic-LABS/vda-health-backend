@@ -1,0 +1,41 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "reject-after-verify",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/prescriptions/109f2e52-ad43-4824-8b51-63a12c7b3dd4/reject",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": {
+      "reason": "Not legible"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 409,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "IDEMPOTENCY_CONFLICT",
+        "message": "An operations conflict occurred due to duplicate request parameters.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "An operations conflict occurred due to duplicate request parameters.",
+          "hi": "समान अनुरोध मापदंडों के कारण परिचालन संघर्ष हुआ।"
+        },
+        "correlation_id": "vda-b32bc9c8-0d2c-44ff-b9a6-0f3eec6cad51",
+        "detail": {
+          "message": "PRESCRIPTION_ALREADY_DECIDED",
+          "error": "Conflict",
+          "statusCode": 409
+        }
+      }
+    }
+  },
+  "error": null
+}

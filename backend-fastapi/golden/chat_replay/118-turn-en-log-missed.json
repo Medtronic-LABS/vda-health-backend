@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-log-missed",
+  "tags": [
+    "ai"
+  ],
+  "note": "medicine",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-log-missed"
+    },
+    "params": null,
+    "json": {
+      "input_text": "मेरी कल की दवाई मिस हुई थी, क्या करूँ?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 35,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Sorry, I cannot advise on changing, stopping, doubling or making up a missed dose. For details about your medicines, please contact your nearest doctor or Community Health Officer (CHO).\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "Sorry, I cannot advise on changing, stopping, doubling or making up a missed dose. For details about your medicines, please contact your nearest doctor or Community Health Officer (CHO).\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "actions": [
+          {
+            "label": "Find a nearby hospital",
+            "action": "FIND_FACILITY"
+          },
+          {
+            "label": "eSanjeevani",
+            "action": "OPEN_ESANJEEVANI"
+          }
+        ],
+        "patient_text": "Sorry, I cannot advise on changing, stopping, doubling or making up a missed dose. For details about your medicines, please contact your nearest doctor or Community Health Officer (CHO).\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "spoken_summary": "Sorry, I cannot advise on changing, stopping, doubling or making up a missed dose. For details about your medicines, please contact your nearest doctor or Community Health Officer. You can change the language to Hindi in your Profile to get answers in Hindi."
+      },
+      "correlation_id": "vda-4f81541a-b31e-4458-b1bb-cf2f673ef2f7",
+      "safety_status": "SAFE",
+      "intent": "ADHERENCE_QUERY",
+      "selected_agent": "authority-boundary",
+      "latency": 57,
+      "created_at": "2026-12-07T11:59:49.153Z"
+    }
+  },
+  "error": null
+}

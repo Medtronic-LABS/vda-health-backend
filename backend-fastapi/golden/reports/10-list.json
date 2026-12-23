@@ -1,0 +1,118 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "list",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": [
+      {
+        "id": "d1b5bac9-ba11-4097-a887-062fd839eb52",
+        "filename": "text.pdf",
+        "mimeType": "application/pdf",
+        "facts": {
+          "tests": [
+            {
+              "name": "Fasting Blood Glucose",
+              "unit": "mg/dL",
+              "value": "110",
+              "evidence": "Fasting Blood Glucose 110 mg/dL 70-99 mg/dL",
+              "referenceRange": "70-99 mg/dL"
+            },
+            {
+              "name": "HbA1c",
+              "unit": "%",
+              "value": "6.2",
+              "evidence": "HbA1c 6.2 % 4.0-5.6 %",
+              "referenceRange": "4.0-5.6 %"
+            }
+          ],
+          "reportDate": null,
+          "reportName": null,
+          "verification": "PDF_TEXT_LAYER_V1",
+          "partialReading": false
+        },
+        "reportType": "GLUCOSE_HBA1C",
+        "explanation": "रिपोर्ट में 2 नतीजे पढ़े गए। 2 लैब की छपी सीमा से बाहर हैं।\n\nFasting Blood Glucose: यह खाली पेट खून में शुगर की मात्रा बताती है। रिपोर्ट में 110 mg/dL लिखा है। इस लैब की छपी सीमा 70–99 mg/dL है। आपका नतीजा इससे ज्यादा है।\n\nHbA1c: यह पिछले लगभग 3 महीनों की औसत शुगर का संकेत देती है। रिपोर्ट में 6.2% लिखा है। इस लैब की छपी सीमा 4.0–5.6 % है। आपका नतीजा इससे ज्यादा है।\n\nसीमा से बाहर नतीजों पर डॉक्टर से बात करें। दवा या खुराक डॉक्टर की सलाह के बिना न बदलें। असली रिपोर्ट से मिलाएँ।\n\nकुछ नतीजे छूट सकते हैं।",
+        "extractionStatus": "EXTRACTED",
+        "readingCompleteness": "UNCONFIRMED",
+        "createdAt": "2026-12-07T11:54:34.808Z",
+        "category": "GLUCOSE_HBA1C",
+        "isCurrent": true,
+        "replacementOf": null
+      },
+      {
+        "id": "ddb8470e-c5e9-4f96-a45e-8d138c88ccd7",
+        "filename": "blank.png",
+        "mimeType": "image/png",
+        "facts": {
+          "reportName": null,
+          "reportDate": null,
+          "tests": []
+        },
+        "reportType": null,
+        "explanation": "इस रिपोर्ट से नतीजे भरोसे से नहीं पढ़े जा सकते। असली रिपोर्ट देखें और डॉक्टर से बात करें।",
+        "extractionStatus": "UNREADABLE",
+        "readingCompleteness": "NOT_VERIFIED",
+        "createdAt": "2026-12-07T11:54:34.770Z",
+        "category": null,
+        "isCurrent": true,
+        "replacementOf": null
+      },
+      {
+        "id": "13399c63-0d5f-41a3-a49a-ba3082948e83",
+        "filename": "hba1c-photo.png",
+        "mimeType": "image/png",
+        "facts": {
+          "tests": [
+            {
+              "name": "HbA1c",
+              "unit": "%",
+              "value": "6.2",
+              "source": {
+                "bbox": {
+                  "x0": 84,
+                  "x1": 577,
+                  "y0": 139,
+                  "y1": 174
+                },
+                "page": 1,
+                "confidence": 89,
+                "rotationDegrees": 0
+              },
+              "evidence": "HbA1c 6.2 % 4.0-5.6 %",
+              "referenceRange": "4.0-5.6 %"
+            }
+          ],
+          "reportDate": null,
+          "reportName": null,
+          "verification": "INDEPENDENT_OCR_V1",
+          "partialReading": false
+        },
+        "reportType": "HBA1C",
+        "explanation": "HbA1c: यह पिछले लगभग 3 महीनों की औसत शुगर का संकेत देती है। रिपोर्ट में 6.2% लिखा है। इस लैब की छपी सीमा 4.0–5.6 % है। आपका नतीजा इससे ज्यादा है।\n\nसीमा से बाहर नतीजों पर डॉक्टर से बात करें। दवा या खुराक डॉक्टर की सलाह के बिना न बदलें। असली रिपोर्ट से मिलाएँ।\n\nकुछ नतीजे छूट सकते हैं।",
+        "extractionStatus": "EXTRACTED",
+        "readingCompleteness": "UNCONFIRMED",
+        "createdAt": "2026-12-07T11:54:34.378Z",
+        "category": "HBA1C",
+        "isCurrent": true,
+        "replacementOf": null
+      }
+    ]
+  },
+  "error": null
+}

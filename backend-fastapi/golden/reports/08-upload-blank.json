@@ -1,0 +1,50 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "upload-blank",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": {
+      "report_consent": "true"
+    },
+    "files": {
+      "file": {
+        "filename": "blank.png",
+        "bytes": 5181,
+        "content_type": "image/png"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "id": "ddb8470e-c5e9-4f96-a45e-8d138c88ccd7",
+      "filename": "blank.png",
+      "mimeType": "image/png",
+      "facts": {
+        "reportName": null,
+        "reportDate": null,
+        "tests": []
+      },
+      "reportType": null,
+      "explanation": "इस रिपोर्ट से नतीजे भरोसे से नहीं पढ़े जा सकते। असली रिपोर्ट देखें और डॉक्टर से बात करें।",
+      "extractionStatus": "UNREADABLE",
+      "readingCompleteness": "NOT_VERIFIED",
+      "createdAt": "2026-12-07T11:54:34.770Z",
+      "category": null,
+      "isCurrent": true,
+      "replacementOf": null
+    }
+  },
+  "error": null
+}

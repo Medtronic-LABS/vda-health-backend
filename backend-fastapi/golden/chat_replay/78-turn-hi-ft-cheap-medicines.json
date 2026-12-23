@@ -1,0 +1,112 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-hi-ft-cheap-medicines",
+  "tags": [
+    "ai"
+  ],
+  "note": "facility",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/53e09da7-aa8b-42b2-a098-f772823fa206/turns",
+    "auth": "{tok_hi}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-hi-ft-cheap-medicines"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Sasti dawai kahan milegi?",
+      "speaker": "self",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 76,
+      "session_id": "53e09da7-aa8b-42b2-a098-f772823fa206",
+      "response_type": "text",
+      "content": {
+        "summary": "सभी सरकारी अस्पतालों और स्वास्थ्य केंद्रों में दवाइयाँ मुफ़्त मिलती हैं।",
+        "hi": "सभी सरकारी अस्पतालों और स्वास्थ्य केंद्रों में दवाइयाँ मुफ़्त मिलती हैं।\n\n• जन औषधि केंद्रों पर जेनेरिक दवाइयाँ सस्ते दाम पर मिलती हैं।\n\nपास का जन औषधि केंद्र इस वेबसाइट पर खोजें:\nhttps://janaushadhi.gov.in/near-by-kendra\n\nFaridabad के पास के सरकारी अस्पताल और स्वास्थ्य केंद्र:\n\nB K Civil Hospital: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nCHC KHERI KALAN: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nchc tigaon: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nCommunity Health Center, Kurali: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nCommunity Health Centre Pali: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nESI HOSPITAL SECTOR 8 FARIDABAD: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nFRU1: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nFRU2: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nParity Civil Hospital: Faridabad, Haryana: सरकारी अस्पताल\nफ़ोन: 9876500001\n\nParity Rural Centre: Faridabad, Haryana: सरकारी अस्पताल\nफ़ोन: 9876500003",
+        "sections": [
+          {
+            "bullets": [
+              "जन औषधि केंद्रों पर जेनेरिक दवाइयाँ सस्ते दाम पर मिलती हैं।"
+            ]
+          },
+          {
+            "body": "पास का जन औषधि केंद्र इस वेबसाइट पर खोजें:\nhttps://janaushadhi.gov.in/near-by-kendra"
+          },
+          {
+            "body": "Faridabad के पास के सरकारी अस्पताल और स्वास्थ्य केंद्र:"
+          }
+        ],
+        "cards": [
+          {
+            "title": "B K Civil Hospital",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल"
+          },
+          {
+            "title": "CHC KHERI KALAN",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल"
+          },
+          {
+            "title": "chc tigaon",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल"
+          },
+          {
+            "title": "Community Health Center, Kurali",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल"
+          },
+          {
+            "title": "Community Health Centre Pali",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल"
+          },
+          {
+            "title": "ESI HOSPITAL SECTOR 8 FARIDABAD",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल"
+          },
+          {
+            "title": "FRU1",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल"
+          },
+          {
+            "title": "FRU2",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nआयुष्मान योजना में शामिल"
+          },
+          {
+            "title": "Parity Civil Hospital",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nफ़ोन: 9876500001"
+          },
+          {
+            "title": "Parity Rural Centre",
+            "value": "Faridabad, Haryana",
+            "subtitle": "सरकारी अस्पताल\nफ़ोन: 9876500003"
+          }
+        ],
+        "patient_text": "सभी सरकारी अस्पतालों और स्वास्थ्य केंद्रों में दवाइयाँ मुफ़्त मिलती हैं।\n\n• जन औषधि केंद्रों पर जेनेरिक दवाइयाँ सस्ते दाम पर मिलती हैं।\n\nपास का जन औषधि केंद्र इस वेबसाइट पर खोजें:\nhttps://janaushadhi.gov.in/near-by-kendra\n\nFaridabad के पास के सरकारी अस्पताल और स्वास्थ्य केंद्र:\n\nB K Civil Hospital: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nCHC KHERI KALAN: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nchc tigaon: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nCommunity Health Center, Kurali: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nCommunity Health Centre Pali: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nESI HOSPITAL SECTOR 8 FARIDABAD: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nFRU1: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nFRU2: Faridabad, Haryana: सरकारी अस्पताल\nआयुष्मान योजना में शामिल\n\nParity Civil Hospital: Faridabad, Haryana: सरकारी अस्पताल\nफ़ोन: 9876500001\n\nParity Rural Centre: Faridabad, Haryana: सरकारी अस्पताल\nफ़ोन: 9876500003",
+        "spoken_summary": "सभी सरकारी अस्पतालों और स्वास्थ्य केंद्रों में दवाइयाँ मुफ़्त मिलती हैं। जन औषधि केंद्रों पर जेनेरिक दवाइयाँ सस्ते दाम पर मिलती हैं। पास का जन औषधि केंद्र इस वेबसाइट पर खोजें: Faridabad के पास के सरकारी अस्पताल और स्वास्थ्य केंद्र: B K Civil Hospital, Faridabad, Haryana. CHC KHERI KALAN, Faridabad, Haryana. chc tigaon, Faridabad, Haryana. Community Health Center, Kurali, Faridabad, Haryana. Community Health Centre Pali, Faridabad, Haryana. ESI HOSPITAL SECTOR 8 FARIDABAD, Faridabad, Haryana. FRU1, Faridabad, Haryana. FRU2, Faridabad, Haryana. Parity Civil Hospital, Faridabad, Haryana. Parity Rural Centre, Faridabad, Haryana."
+      },
+      "correlation_id": "vda-e73dc4bc-7541-492e-b092-18dd89acb8fb",
+      "safety_status": "SAFE",
+      "intent": "GOVERNMENT_SCHEME_QUERY",
+      "selected_agent": "approved-answer",
+      "latency": 64,
+      "created_at": "2026-12-07T11:57:57.591Z"
+    }
+  },
+  "error": null
+}

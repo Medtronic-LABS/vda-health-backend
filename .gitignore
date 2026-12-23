@@ -1,10 +1,6 @@
-node_modules
 .env
-dist
-build
-.venv
-*.sql
-*.zip
-/vda_ec2_deployment
+.venv/
+__pycache__/
+*.pyc
 *.log
-backend-live.*
+.DS_Store

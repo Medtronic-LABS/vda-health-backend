@@ -1,0 +1,51 @@
+{
+  "scenario": "push_devices",
+  "today": "2026-12-07",
+  "step": "signup",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "fullName": "Parity Push",
+      "phone": "9800000020",
+      "pin": "1234",
+      "age": 30,
+      "gender": "male",
+      "state": "Haryana",
+      "district": "Faridabad"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJiZTkwOTVmOC05Y2MwLTRkZmItOTk2Mi01N2U3YTdkOWU2NmUiLCJ0eXAiOiJtb2JpbGUiLCJ0ZW5hbnQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDAiLCJzaWQiOiJlN2VkMmU4My03ZmY0LTQ0ZWItYTY2Yi0xMjc2ZmJlZWM1ZTciLCJpYXQiOjE3OTY2NDQ0NTgsImV4cCI6MTc5NjY4NzY1OH0.a-ghPoF7EfsMOTby6M1MspNjkqNm5Vtk3lM5Gpw5TpY",
+      "tokenType": "Bearer",
+      "expiresAt": "2026-12-07T23:54:18.502Z",
+      "expiresInSeconds": 43200,
+      "refreshToken": "_f9OWxRMZNVdYQdgcEQ1s93QMIgYrvQpm1MLv6kd6eM",
+      "refreshExpiresAt": "2027-01-06T11:54:18.497Z",
+      "user": {
+        "id": "be9095f8-9cc0-4dfb-9962-57e7a7d9e66e",
+        "fullName": "Parity Push",
+        "phone": "9800000020",
+        "age": 30,
+        "gender": "male",
+        "state": "Haryana",
+        "district": "Faridabad",
+        "language": "hi",
+        "preferredLanguage": "hi",
+        "createdAt": "2026-12-07T11:54:18.487Z",
+        "updatedAt": "2026-12-07T11:54:18.487Z"
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,39 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "teleconsultation",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/a53632ed-87b5-47b6-9576-ac8df5b6345d/clinical-review/teleconsultation",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-7f07af6c-4411-4a2f-b849-63167d1c7c88",
+        "detail": {
+          "message": "TELECONSULTATION_FALLBACK_NOT_AVAILABLE",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

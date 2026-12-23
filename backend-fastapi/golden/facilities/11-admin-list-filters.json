@@ -1,0 +1,29 @@
+{
+  "scenario": "facilities",
+  "today": "2026-12-07",
+  "step": "admin-list-filters",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/facilities",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "state": "Haryana",
+      "district": "Faridabad",
+      "hospitalType": "PUBLIC",
+      "pmjay": "true",
+      "limit": "5"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": []
+  },
+  "error": null
+}

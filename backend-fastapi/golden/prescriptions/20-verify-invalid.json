@@ -1,0 +1,45 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "verify-invalid",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/prescriptions/109f2e52-ad43-4824-8b51-63a12c7b3dd4/verify",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": {
+      "medications": "x"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-858e6c48-ab58-4d86-9313-0420d2b4e0ee",
+        "detail": {
+          "message": [
+            "medications must be an array",
+            "each value in nested property medications must be either object or array",
+            "investigations must be an array"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

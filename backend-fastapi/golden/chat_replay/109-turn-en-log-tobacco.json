@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-log-tobacco",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-log-tobacco"
+    },
+    "params": null,
+    "json": {
+      "input_text": "टोबैको और स्मोकिंग से क्या नुकसान होता है?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 26,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Tobacco and smoking cause many harms.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "Tobacco and smoking cause many harms.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• In the short term they can cause asthma and disease of the teeth and gums.\n• In the long term they can cause cataract and cancer of the mouth, throat and lungs.\n• They raise the risk of TB, heart attack, BP, sugar and kidney disease, and can cause breathing problems.\n• In men they can cause impotence and lower fertility.",
+        "sections": [
+          {
+            "bullets": [
+              "In the short term they can cause asthma and disease of the teeth and gums.",
+              "In the long term they can cause cataract and cancer of the mouth, throat and lungs.",
+              "They raise the risk of TB, heart attack, BP, sugar and kidney disease, and can cause breathing problems.",
+              "In men they can cause impotence and lower fertility."
+            ]
+          }
+        ],
+        "patient_text": "Tobacco and smoking cause many harms.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• In the short term they can cause asthma and disease of the teeth and gums.\n• In the long term they can cause cataract and cancer of the mouth, throat and lungs.\n• They raise the risk of TB, heart attack, BP, sugar and kidney disease, and can cause breathing problems.\n• In men they can cause impotence and lower fertility.",
+        "spoken_summary": "Tobacco and smoking cause many harms. You can change the language to Hindi in your Profile to get answers in Hindi. In the short term they can cause asthma and disease of the teeth and gums. In the long term they can cause cataract and cancer of the mouth, throat and lungs. They raise the risk of TB, heart attack, BP, sugar and kidney disease, and can cause breathing problems. In men they can cause impotence and lower fertility."
+      },
+      "correlation_id": "vda-81ddbf69-7b06-41d2-87b2-9cf2d7dceaa0",
+      "safety_status": "SAFE",
+      "intent": "GENERAL_HEALTH_QUERY",
+      "selected_agent": "approved-answer",
+      "latency": 26,
+      "created_at": "2026-12-07T11:59:21.669Z"
+    }
+  },
+  "error": null
+}

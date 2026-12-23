@@ -1,0 +1,25 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "open-count",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/escalations/open-count",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "open": 1
+    }
+  },
+  "error": null
+}

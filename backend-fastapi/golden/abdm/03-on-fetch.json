@@ -1,0 +1,30 @@
+{
+  "scenario": "abdm",
+  "today": "2026-12-07",
+  "step": "on-fetch",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/api/v3/hiu/consent/on-fetch",
+    "auth": null,
+    "headers": {
+      "request-id": "parity-req-3"
+    },
+    "params": null,
+    "json": {
+      "consent": {}
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 202,
+    "content_type": "application/json",
+    "body": {
+      "status": "ACCEPTED",
+      "requestId": "parity-req-3"
+    }
+  },
+  "error": null
+}

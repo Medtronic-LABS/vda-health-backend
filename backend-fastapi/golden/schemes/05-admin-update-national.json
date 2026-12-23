@@ -1,0 +1,64 @@
+{
+  "scenario": "schemes",
+  "today": "2026-12-07",
+  "step": "admin-update-national",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/schemes",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "schemeId": "PARITY-NATIONAL",
+      "name": "Parity National Scheme",
+      "description": "Test scheme",
+      "geographyScope": "NATIONAL",
+      "eligibilityCriteria": "All citizens",
+      "benefitsDescription": "Free care",
+      "coverageInformation": "Up to 5 lakh",
+      "requiredDocuments": [
+        "Aadhaar",
+        "Ration card"
+      ],
+      "applicationProcess": "Visit hospital",
+      "officialUrl": "https://example.org/national",
+      "helpline": "1800",
+      "sourceDocumentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+      "sourceVersion": "2022",
+      "active": true
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "id": "386c3256-4b2d-47b4-a560-8ebe554f572f",
+      "tenantId": "00000000-0000-0000-0000-000000000000",
+      "schemeId": "PARITY-NATIONAL",
+      "name": "Parity National Scheme",
+      "description": "Test scheme",
+      "geographyScope": "NATIONAL",
+      "state": null,
+      "eligibilityCriteria": "All citizens",
+      "benefitsDescription": "Free care",
+      "coverageInformation": "Up to 5 lakh",
+      "requiredDocuments": [
+        "Aadhaar",
+        "Ration card"
+      ],
+      "applicationProcess": "Visit hospital",
+      "officialUrl": "https://example.org/national",
+      "helpline": "1800",
+      "sourceDocumentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+      "sourceVersion": "2022",
+      "active": true,
+      "createdAt": "2026-12-07T11:54:17.380Z",
+      "updatedAt": "2026-12-07T11:54:17.465Z"
+    }
+  },
+  "error": null
+}

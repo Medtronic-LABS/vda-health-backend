@@ -1,0 +1,42 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "verify-again",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/prescriptions/109f2e52-ad43-4824-8b51-63a12c7b3dd4/verify",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": {
+      "medications": [],
+      "investigations": []
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-88de318e-e657-4621-9795-dd1a1bd3cc3d",
+        "detail": {
+          "message": "VERIFIED_MEDICATION_REQUIRED",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

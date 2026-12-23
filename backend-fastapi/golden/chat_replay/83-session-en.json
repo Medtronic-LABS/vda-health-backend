@@ -1,0 +1,41 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "session-en",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-chat-session-en"
+    },
+    "params": null,
+    "json": {
+      "speaker": "self",
+      "device_class": "android-pilot",
+      "locale_hint": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "subject_abha_ref": "mobile-user:7a50671c-5aa8-4676-9034-9d551afd5fbb",
+      "speaker": "self",
+      "context_loaded": true,
+      "context_completeness": "COMPLETE",
+      "expires_at": "2026-12-07T15:58:07.019Z",
+      "capabilities": {
+        "voice": true,
+        "text": true,
+        "streaming": false
+      }
+    }
+  },
+  "error": null
+}

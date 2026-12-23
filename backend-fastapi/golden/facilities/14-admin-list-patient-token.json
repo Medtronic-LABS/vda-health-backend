@@ -1,0 +1,39 @@
+{
+  "scenario": "facilities",
+  "today": "2026-12-07",
+  "step": "admin-list-patient-token",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/facilities",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 403,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-41f34564-d226-4f52-826c-1e7c2d8a0f09",
+        "detail": {
+          "message": "WORKER_ROLE_REQUIRED",
+          "error": "Forbidden",
+          "statusCode": 403
+        }
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,33 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "clinical-review-after",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/a53632ed-87b5-47b6-9576-ac8df5b6345d/clinical-review",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "reviewRequested": false,
+      "teleconsultationOffered": false,
+      "teleconsultationConfigured": false,
+      "clinicalChatState": "ENDED",
+      "clinicianResponseDeadline": null,
+      "firstClinicianResponseAt": null,
+      "fallbackShownAt": null,
+      "nearbyFacilities": [],
+      "messages": []
+    }
+  },
+  "error": null
+}

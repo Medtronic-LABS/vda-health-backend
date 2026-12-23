@@ -1,0 +1,30 @@
+{
+  "scenario": "follow_ups",
+  "today": "2026-12-07",
+  "step": "list-follow-ups",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/46f5d106-8ef4-4c87-ab4f-484f49916cd6/follow-ups",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "asOfDate": "2026-12-07",
+      "timezone": "Asia/Kolkata",
+      "followUps": [],
+      "progress": {
+        "completedFollowUpCount": 0
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,38 @@
+{
+  "scenario": "patient_auth",
+  "today": "2026-12-07",
+  "step": "login-after-lockout",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "phone": "9800000001",
+      "pin": "1234"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 429,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TOO_MANY_REQUESTS",
+        "message": "Too many requests. Please slow down and try again later.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Too many requests. Please slow down and try again later.",
+          "hi": "बहुत अधिक अनुरोध। कृपया गति धीमी करें और बाद में पुनः प्रयास करें।"
+        },
+        "correlation_id": "vda-e7bdfe25-8567-4502-ac5a-67e7c6d80990",
+        "detail": {}
+      }
+    }
+  },
+  "error": null
+}

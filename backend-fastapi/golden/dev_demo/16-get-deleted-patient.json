@@ -1,0 +1,39 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "get-deleted-patient",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/patients/60baf6d7-a0d6-4ef5-801d-9ca84a5cf1b6",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "vda-431ecae1-f515-4c61-afa8-cc8c9c7b1d90",
+        "detail": {
+          "message": "SYNTHETIC_PATIENT_NOT_FOUND",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}

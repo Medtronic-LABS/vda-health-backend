@@ -1,0 +1,29 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "session",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients/7fdf37e1-a99a-47c3-a0e5-ff729ff0ec5d/session",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "6d05199d-4ebe-40a3-b5e1-621eeada1fee",
+      "synthetic_patient_id": "7fdf37e1-a99a-47c3-a0e5-ff729ff0ec5d",
+      "patient_name": "Parity Follow-up",
+      "locale": "hi",
+      "development_demo": true
+    }
+  },
+  "error": null
+}

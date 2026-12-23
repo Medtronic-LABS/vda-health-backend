@@ -1,0 +1,58 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-03-hl",
+  "tags": [
+    "ai"
+  ],
+  "note": "scheme",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-03-hl"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Ayushman card kaise banwayein?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 8,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Approved information for this scheme is not available here, so I cannot confirm its benefits or eligibility.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "Approved information for this scheme is not available here, so I cannot confirm its benefits or eligibility.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Check eligibility and available care with an official scheme help desk.\n\nApply online\nYou can also apply from home on the Ayushman App or this website:\nhttps://beneficiary.nha.gov.in",
+        "sections": [
+          {
+            "bullets": [
+              "Check eligibility and available care with an official scheme help desk."
+            ]
+          },
+          {
+            "title": "Apply online",
+            "body": "You can also apply from home on the Ayushman App or this website:\nhttps://beneficiary.nha.gov.in"
+          }
+        ],
+        "patient_text": "Approved information for this scheme is not available here, so I cannot confirm its benefits or eligibility.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Check eligibility and available care with an official scheme help desk.\n\nApply online\nYou can also apply from home on the Ayushman App or this website:\nhttps://beneficiary.nha.gov.in",
+        "spoken_summary": "Approved information for this scheme is not available here, so I cannot confirm its benefits or eligibility. You can change the language to Hindi in your Profile to get answers in Hindi. Check eligibility and available care with an official scheme help desk. You can also apply from home on the Ayushman App or this website:"
+      },
+      "correlation_id": "vda-33fd7678-05a9-4b44-82b7-3e2ce7f6b952",
+      "safety_status": "SAFE",
+      "intent": "GOVERNMENT_SCHEME_QUERY",
+      "selected_agent": "scheme-agent",
+      "latency": 5566,
+      "created_at": "2026-12-07T11:58:12.068Z"
+    }
+  },
+  "error": null
+}

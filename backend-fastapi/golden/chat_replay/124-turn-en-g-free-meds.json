@@ -1,0 +1,112 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-g-free-meds",
+  "tags": [
+    "ai"
+  ],
+  "note": "scheme",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-g-free-meds"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Where can I get free medicines or medicines at low cost?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 41,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Medicines are free at all government hospitals and health centres.",
+        "en": "Medicines are free at all government hospitals and health centres.\n\n• Generic medicines are sold at low prices at Jan Aushadhi Kendras.\n\nFind a Jan Aushadhi Kendra near you on this website:\nhttps://janaushadhi.gov.in/near-by-kendra\n\nGovernment hospitals and health centres near you in Faridabad:\n\nB K Civil Hospital: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCHC KHERI KALAN: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nchc tigaon: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Center, Kurali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Centre Pali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nESI HOSPITAL SECTOR 8 FARIDABAD: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU1: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU2: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nParity Civil Hospital: Faridabad, Haryana: Government hospital\nPhone: 9876500001\n\nParity Rural Centre: Faridabad, Haryana: Government hospital\nPhone: 9876500003",
+        "sections": [
+          {
+            "bullets": [
+              "Generic medicines are sold at low prices at Jan Aushadhi Kendras."
+            ]
+          },
+          {
+            "body": "Find a Jan Aushadhi Kendra near you on this website:\nhttps://janaushadhi.gov.in/near-by-kendra"
+          },
+          {
+            "body": "Government hospitals and health centres near you in Faridabad:"
+          }
+        ],
+        "cards": [
+          {
+            "title": "B K Civil Hospital",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "CHC KHERI KALAN",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "chc tigaon",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "Community Health Center, Kurali",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "Community Health Centre Pali",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "ESI HOSPITAL SECTOR 8 FARIDABAD",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "FRU1",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "FRU2",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "Parity Civil Hospital",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPhone: 9876500001"
+          },
+          {
+            "title": "Parity Rural Centre",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPhone: 9876500003"
+          }
+        ],
+        "patient_text": "Medicines are free at all government hospitals and health centres.\n\n• Generic medicines are sold at low prices at Jan Aushadhi Kendras.\n\nFind a Jan Aushadhi Kendra near you on this website:\nhttps://janaushadhi.gov.in/near-by-kendra\n\nGovernment hospitals and health centres near you in Faridabad:\n\nB K Civil Hospital: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCHC KHERI KALAN: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nchc tigaon: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Center, Kurali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Centre Pali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nESI HOSPITAL SECTOR 8 FARIDABAD: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU1: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU2: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nParity Civil Hospital: Faridabad, Haryana: Government hospital\nPhone: 9876500001\n\nParity Rural Centre: Faridabad, Haryana: Government hospital\nPhone: 9876500003",
+        "spoken_summary": "Medicines are free at all government hospitals and health centres. Generic medicines are sold at low prices at Jan Aushadhi Kendras. Find a Jan Aushadhi Kendra near you on this website: Government hospitals and health centres near you in Faridabad: B K Civil Hospital, Faridabad, Haryana. CHC KHERI KALAN, Faridabad, Haryana. chc tigaon, Faridabad, Haryana. Community Health Center, Kurali, Faridabad, Haryana. Community Health Centre Pali, Faridabad, Haryana. ESI HOSPITAL SECTOR 8 FARIDABAD, Faridabad, Haryana. FRU1, Faridabad, Haryana. FRU2, Faridabad, Haryana. Parity Civil Hospital, Faridabad, Haryana. Parity Rural Centre, Faridabad, Haryana."
+      },
+      "correlation_id": "vda-cf41aad9-249e-4597-9e79-1c68e7a6a305",
+      "safety_status": "SAFE",
+      "intent": "GOVERNMENT_SCHEME_QUERY",
+      "selected_agent": "approved-answer",
+      "latency": 62,
+      "created_at": "2026-12-07T12:00:04.602Z"
+    }
+  },
+  "error": null
+}

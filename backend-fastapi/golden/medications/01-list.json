@@ -1,0 +1,72 @@
+{
+  "scenario": "medications",
+  "today": "2026-12-07",
+  "step": "list",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/patients/11111111-0000-0000-0000-000000000001/medications",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": [
+      {
+        "id": "22222222-0000-0000-0000-000000000002",
+        "tenantId": "00000000-0000-0000-0000-000000000000",
+        "patientRef": "synthetic:parity-patient-001",
+        "sourcePrescriptionId": "parity-rx-1",
+        "name": "Amlodipine",
+        "normalizedName": "amlodipine",
+        "strength": "5 mg",
+        "dosage": "1 tablet",
+        "dosageForm": "TABLET",
+        "frequency": "OD",
+        "route": "ORAL",
+        "timing": "morning",
+        "duration": "30 days",
+        "startDate": null,
+        "endDate": null,
+        "instructions": null,
+        "status": "ACTIVE",
+        "verificationStatus": "CONFIRMED",
+        "sourceType": "PRESCRIPTION",
+        "sourceReference": "parity-rx-1",
+        "createdAt": "2026-12-07T11:54:12.882Z",
+        "updatedAt": "2026-12-07T11:54:12.882Z"
+      },
+      {
+        "id": "22222222-0000-0000-0000-000000000001",
+        "tenantId": "00000000-0000-0000-0000-000000000000",
+        "patientRef": "synthetic:parity-patient-001",
+        "sourcePrescriptionId": "parity-rx-1",
+        "name": "Metformin",
+        "normalizedName": "metformin",
+        "strength": "500 mg",
+        "dosage": "1 tablet",
+        "dosageForm": "TABLET",
+        "frequency": "BD",
+        "route": "ORAL",
+        "timing": "after food",
+        "duration": "30 days",
+        "startDate": null,
+        "endDate": null,
+        "instructions": "Take after breakfast and dinner",
+        "status": "INACTIVE",
+        "verificationStatus": "VALIDATION_REQUIRED",
+        "sourceType": "PRESCRIPTION",
+        "sourceReference": "parity-rx-1",
+        "createdAt": "2026-12-07T11:54:12.882Z",
+        "updatedAt": "2026-12-07T11:54:12.882Z"
+      }
+    ]
+  },
+  "error": null
+}

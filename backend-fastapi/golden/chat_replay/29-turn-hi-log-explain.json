@@ -1,0 +1,47 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-hi-log-explain",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/53e09da7-aa8b-42b2-a098-f772823fa206/turns",
+    "auth": "{tok_hi}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-hi-log-explain"
+    },
+    "params": null,
+    "json": {
+      "input_text": "मुझे डायबिटीज के बारे में सिंपल हिंदी में समझाओ",
+      "speaker": "self",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 27,
+      "session_id": "53e09da7-aa8b-42b2-a098-f772823fa206",
+      "response_type": "text",
+      "content": {
+        "summary": "माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है। कृपया अपने क्षेत्र की आशा स्वास्थ्य कर्मी या नज़दीकी स्वास्थ्य केंद्र से संपर्क करें।",
+        "hi": "माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है। कृपया अपने क्षेत्र की आशा स्वास्थ्य कर्मी या नज़दीकी स्वास्थ्य केंद्र से संपर्क करें।",
+        "patient_text": "माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है। कृपया अपने क्षेत्र की आशा स्वास्थ्य कर्मी या नज़दीकी स्वास्थ्य केंद्र से संपर्क करें।",
+        "spoken_summary": "माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है। कृपया अपने क्षेत्र की आशा स्वास्थ्य कर्मी या नज़दीकी स्वास्थ्य केंद्र से संपर्क करें।"
+      },
+      "correlation_id": "vda-f0305033-7cc6-4a28-b51e-6b1fb5437d2c",
+      "safety_status": "SAFE",
+      "intent": "ASHA_EDUCATION",
+      "selected_agent": "asha-education",
+      "latency": 35,
+      "created_at": "2026-12-07T11:55:56.205Z"
+    }
+  },
+  "error": null
+}

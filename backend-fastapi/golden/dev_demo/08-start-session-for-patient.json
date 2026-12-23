@@ -1,0 +1,29 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "start-session-for-patient",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients/60baf6d7-a0d6-4ef5-801d-9ca84a5cf1b6/session",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "efecc112-a84d-463f-8198-1bc0d9dc694f",
+      "synthetic_patient_id": "60baf6d7-a0d6-4ef5-801d-9ca84a5cf1b6",
+      "patient_name": "Parity Synthetic",
+      "locale": "hi",
+      "development_demo": true
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,54 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-hi-04-en",
+  "tags": [
+    "ai"
+  ],
+  "note": "scheme",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/53e09da7-aa8b-42b2-a098-f772823fa206/turns",
+    "auth": "{tok_hi}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-hi-04-en"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Does an Ayushman card cover treatment at every hospital?",
+      "speaker": "self",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 12,
+      "session_id": "53e09da7-aa8b-42b2-a098-f772823fa206",
+      "response_type": "text",
+      "content": {
+        "summary": "इस योजना की पक्की जानकारी अभी मेरे पास नहीं है, इसलिए मैं इसके फ़ायदे या पात्रता नहीं बता सकती।\n\nआप चाहें तो प्रोफ़ाइल में भाषा बदलकर अंग्रेज़ी में जवाब पा सकते हैं।",
+        "hi": "इस योजना की पक्की जानकारी अभी मेरे पास नहीं है, इसलिए मैं इसके फ़ायदे या पात्रता नहीं बता सकती।\n\nआप चाहें तो प्रोफ़ाइल में भाषा बदलकर अंग्रेज़ी में जवाब पा सकते हैं।\n\n• पात्रता और इलाज की सुविधा सरकारी योजना हेल्पडेस्क से जाँचें।",
+        "sections": [
+          {
+            "bullets": [
+              "पात्रता और इलाज की सुविधा सरकारी योजना हेल्पडेस्क से जाँचें।"
+            ]
+          }
+        ],
+        "patient_text": "इस योजना की पक्की जानकारी अभी मेरे पास नहीं है, इसलिए मैं इसके फ़ायदे या पात्रता नहीं बता सकती।\n\nआप चाहें तो प्रोफ़ाइल में भाषा बदलकर अंग्रेज़ी में जवाब पा सकते हैं।\n\n• पात्रता और इलाज की सुविधा सरकारी योजना हेल्पडेस्क से जाँचें।",
+        "spoken_summary": "इस योजना की पक्की जानकारी अभी मेरे पास नहीं है, इसलिए मैं इसके फ़ायदे या पात्रता नहीं बता सकती। आप चाहें तो प्रोफ़ाइल में भाषा बदलकर अंग्रेज़ी में जवाब पा सकते हैं। पात्रता और इलाज की सुविधा सरकारी योजना हेल्पडेस्क से जाँचें।"
+      },
+      "correlation_id": "vda-698870d9-b3cc-4b9a-a677-4ba801b3fb5c",
+      "safety_status": "SAFE",
+      "intent": "GOVERNMENT_SCHEME_QUERY",
+      "selected_agent": "scheme-agent",
+      "latency": 4947,
+      "created_at": "2026-12-07T11:55:08.335Z"
+    }
+  },
+  "error": null
+}

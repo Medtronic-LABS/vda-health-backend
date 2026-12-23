@@ -1,0 +1,52 @@
+{
+  "scenario": "chat_edges",
+  "today": "2026-12-07",
+  "step": "signup",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "fullName": "Parity Chat Edge",
+      "phone": "9800000042",
+      "pin": "4321",
+      "age": 40,
+      "gender": "male",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1MzBmYmY5OC02ODU4LTRlZTAtOTY5Yi1jMTJhOTliMjIyMTYiLCJ0eXAiOiJtb2JpbGUiLCJ0ZW5hbnQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDAiLCJzaWQiOiI5MDZkZGY2NS1jOTFjLTQyMzgtYWVkOC01ZWRjZTVlOWU3NzYiLCJpYXQiOjE3OTY2NDQ0NzcsImV4cCI6MTc5NjY4NzY3N30.FaL3SrlxsZ7Dro_A3eyRbvPxx4gTA6-PHrgEHdYjXvQ",
+      "tokenType": "Bearer",
+      "expiresAt": "2026-12-07T23:54:37.214Z",
+      "expiresInSeconds": 43200,
+      "refreshToken": "MANnfVPE5TwJWEeeJ35j4YFveMhGZXzuEgT-Nkp3LzE",
+      "refreshExpiresAt": "2027-01-06T11:54:37.208Z",
+      "user": {
+        "id": "530fbf98-6858-4ee0-969b-c12a99b22216",
+        "fullName": "Parity Chat Edge",
+        "phone": "9800000042",
+        "age": 40,
+        "gender": "male",
+        "state": "Haryana",
+        "district": "Faridabad",
+        "language": "en",
+        "preferredLanguage": "en",
+        "createdAt": "2026-12-07T11:54:37.199Z",
+        "updatedAt": "2026-12-07T11:54:37.199Z"
+      }
+    }
+  },
+  "error": null
+}

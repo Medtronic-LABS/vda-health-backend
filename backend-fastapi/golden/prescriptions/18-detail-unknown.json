@@ -1,0 +1,39 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "detail-unknown",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/prescriptions/00000000-0000-0000-0000-000000000001",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "vda-9c17592a-3ab9-4869-b7df-f8faea949db4",
+        "detail": {
+          "message": "PRESCRIPTION_NOT_FOUND",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,25 @@
+{
+  "scenario": "staff_auth",
+  "today": "2026-12-07",
+  "step": "dev-token",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/auth/token",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "token": "dev-token"
+    }
+  },
+  "error": null
+}

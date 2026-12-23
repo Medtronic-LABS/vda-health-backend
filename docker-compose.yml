@@ -35,7 +35,8 @@ services:
       timeout: 5s
       retries: 5
 
-  # Backend App Service (for local containerized execution)
+  # Backend App Service (FastAPI; for local and EC2 containerized execution)
+  # Tables: `docker compose run --rm app alembic upgrade head` (safe on a database the NestJS backend already migrated).
   app:
     build:
       context: .
@@ -52,8 +53,11 @@ services:
     env_file:
       - .env
     environment:
+      # Inside the Docker network; .env's DB_HOST/DB_PORT/REDIS_HOST/REDIS_PORT are for running outside Docker.
       DB_HOST: postgres
+      DB_PORT: '5432'
       REDIS_HOST: redis
+      REDIS_PORT: '6379'
 
 volumes:
   postgres_data:

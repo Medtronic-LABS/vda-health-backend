@@ -1,0 +1,31 @@
+{
+  "scenario": "facilities",
+  "today": "2026-12-07",
+  "step": "patient-list-other-state",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/patient/facilities",
+    "auth": "{tok_k}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "scope": {
+        "state": "Kerala",
+        "district": "Ernakulam",
+        "matchType": "AREA"
+      },
+      "facilities": [],
+      "notice": "Facilities are matched to your registered area. Current services and availability must be confirmed with the facility."
+    }
+  },
+  "error": null
+}

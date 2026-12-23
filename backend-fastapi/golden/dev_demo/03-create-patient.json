@@ -1,0 +1,56 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "create-patient",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "name": "Parity Synthetic",
+      "age": 52,
+      "gender": "male",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi",
+      "conditions": [
+        "Hypertension"
+      ],
+      "clinicalProfile": {
+        "bp": "150/95"
+      }
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "tenantId": "00000000-0000-0000-0000-000000000000",
+      "syntheticPatientId": "dev-f563eb22-5e0b-49fd-aa5f-b42384ac2690",
+      "name": "Parity Synthetic",
+      "age": 52,
+      "gender": "male",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi",
+      "phoneNumber": null,
+      "clinicalProfile": {
+        "bp": "150/95"
+      },
+      "dateOfBirth": null,
+      "city": null,
+      "locality": null,
+      "id": "60baf6d7-a0d6-4ef5-801d-9ca84a5cf1b6",
+      "timezone": "Asia/Kolkata",
+      "createdAt": "2026-12-07T11:54:15.537Z",
+      "updatedAt": "2026-12-07T11:54:15.537Z"
+    }
+  },
+  "error": null
+}

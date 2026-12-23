@@ -1,0 +1,47 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-oos-loan",
+  "tags": [
+    "ai"
+  ],
+  "note": "outofscope",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-oos-loan"
+    },
+    "params": null,
+    "json": {
+      "input_text": "मुझे बैंक से लोन कैसे मिलेगा?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 48,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Sorry, I cannot give a correct answer to this question. I can help with blood pressure, sugar, your medicines, health services and government health schemes. For other health questions, please ask the ASHA worker in your area or your nearest health centre.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "Sorry, I cannot give a correct answer to this question. I can help with blood pressure, sugar, your medicines, health services and government health schemes. For other health questions, please ask the ASHA worker in your area or your nearest health centre.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "patient_text": "Sorry, I cannot give a correct answer to this question. I can help with blood pressure, sugar, your medicines, health services and government health schemes. For other health questions, please ask the ASHA worker in your area or your nearest health centre.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "spoken_summary": "Sorry, I cannot give a correct answer to this question. I can help with blood pressure, sugar, your medicines, health services and government health schemes. For other health questions, please ask the ASHA worker in your area or your nearest health centre. You can change the language to Hindi in your Profile to get answers in Hindi."
+      },
+      "correlation_id": "vda-da2b5102-a0e0-49d5-a60e-42aa435c4916",
+      "safety_status": "SAFE",
+      "intent": "UNKNOWN",
+      "selected_agent": "authority-boundary",
+      "latency": 3233,
+      "created_at": "2026-12-07T12:00:11.340Z"
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.sarvam.ai/speech-to-text",
+    "body": "[[\"file\",\"file:recording.wav:audio/wav:sha256=ba584a378b11d9e9c98736fd8c256fe1453a84ee4139416d24b07acff424f0fb\"],[\"model\",\"saaras:v3\"],[\"mode\",\"transcribe\"],[\"language_code\",\"hi-IN\"]]"
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "{\"error\":{\"message\":\"Audio duration is 0, please check the audio.\",\"code\":\"invalid_request_error\",\"request_id\":\"20261207_37173b16-5265-4a60-b0cb-0bbd2d97c531\"}}"
+  }
+}

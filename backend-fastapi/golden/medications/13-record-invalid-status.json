@@ -1,0 +1,38 @@
+{
+  "scenario": "medications",
+  "today": "2026-12-07",
+  "step": "record-invalid-status",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients/11111111-0000-0000-0000-000000000001/medications/22222222-0000-0000-0000-000000000002/adherence",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "scheduledDate": "2026-12-03",
+      "status": "SOMETIMES"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "tenantId": "00000000-0000-0000-0000-000000000000",
+      "medicationId": "22222222-0000-0000-0000-000000000002",
+      "patientRef": "synthetic:parity-patient-001",
+      "scheduledDate": "2026-12-03",
+      "scheduleSlot": null,
+      "status": "SOMETIMES",
+      "confirmedAt": "2026-12-07T11:54:18.201Z",
+      "source": "PATIENT",
+      "notes": null,
+      "id": "02c24b7d-8839-4e1d-98ea-a9f663d53162",
+      "createdAt": "2026-12-07T11:54:18.200Z"
+    }
+  },
+  "error": null
+}

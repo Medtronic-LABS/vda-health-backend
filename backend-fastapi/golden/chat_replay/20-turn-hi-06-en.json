@@ -1,0 +1,47 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-hi-06-en",
+  "tags": [
+    "ai"
+  ],
+  "note": "medicine",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/53e09da7-aa8b-42b2-a098-f772823fa206/turns",
+    "auth": "{tok_hi}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-hi-06-en"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Can you tell me the names of my medicines?",
+      "speaker": "self",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 18,
+      "session_id": "53e09da7-aa8b-42b2-a098-f772823fa206",
+      "response_type": "text",
+      "content": {
+        "summary": "अभी आपकी कोई मंज़ूर दवा नहीं है।\n\nआप चाहें तो प्रोफ़ाइल में भाषा बदलकर अंग्रेज़ी में जवाब पा सकते हैं।",
+        "hi": "अभी आपकी कोई मंज़ूर दवा नहीं है।\n\nआप चाहें तो प्रोफ़ाइल में भाषा बदलकर अंग्रेज़ी में जवाब पा सकते हैं।",
+        "patient_text": "अभी आपकी कोई मंज़ूर दवा नहीं है।\n\nआप चाहें तो प्रोफ़ाइल में भाषा बदलकर अंग्रेज़ी में जवाब पा सकते हैं।",
+        "spoken_summary": "अभी आपकी कोई मंज़ूर दवा नहीं है। आप चाहें तो प्रोफ़ाइल में भाषा बदलकर अंग्रेज़ी में जवाब पा सकते हैं।"
+      },
+      "correlation_id": "vda-d701764e-a654-4c6c-81e3-5fad6f1a4784",
+      "safety_status": "SAFE",
+      "intent": "MEDICATION_QUERY",
+      "selected_agent": "medication-agent",
+      "latency": 71,
+      "created_at": "2026-12-07T11:55:38.199Z"
+    }
+  },
+  "error": null
+}

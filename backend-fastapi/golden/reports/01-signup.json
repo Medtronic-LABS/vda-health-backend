@@ -1,0 +1,52 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "signup",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "fullName": "Parity Documents",
+      "phone": "9800000031",
+      "pin": "1234",
+      "age": 50,
+      "gender": "female",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlOTMxYjJiZi00NzY4LTQxMTctYmM1Yi1jYTdhN2I5M2RkNDQiLCJ0eXAiOiJtb2JpbGUiLCJ0ZW5hbnQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDAiLCJzaWQiOiIzOWIyZWE2Yi1mNDkyLTRlZWItODU3OS02ZTk4MmI3MThmMGEiLCJpYXQiOjE3OTY2NDQ0NzMsImV4cCI6MTc5NjY4NzY3M30.c3ADlmi4QUAoh3XSSI2lp_1cn36ZiCz_PTjF3sgVG_o",
+      "tokenType": "Bearer",
+      "expiresAt": "2026-12-07T23:54:33.978Z",
+      "expiresInSeconds": 43200,
+      "refreshToken": "ifYL2YrhrZ1r00DcpfmwtkLQEuYEVtFimwqAzkPwSFY",
+      "refreshExpiresAt": "2027-01-06T11:54:33.974Z",
+      "user": {
+        "id": "e931b2bf-4768-4117-bc5b-ca7a7b93dd44",
+        "fullName": "Parity Documents",
+        "phone": "9800000031",
+        "age": 50,
+        "gender": "female",
+        "state": "Haryana",
+        "district": "Faridabad",
+        "language": "hi",
+        "preferredLanguage": "hi",
+        "createdAt": "2026-12-07T11:54:33.966Z",
+        "updatedAt": "2026-12-07T11:54:33.966Z"
+      }
+    }
+  },
+  "error": null
+}

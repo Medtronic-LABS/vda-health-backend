@@ -1,0 +1,41 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "demo-approve",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients/11111111-0000-0000-0000-000000000001/prescriptions/5432199b-d980-47df-886b-b8f6cb55abe0/approve",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-09d0f51d-a6fa-4665-a6b4-daca53d6eeb2",
+        "detail": {
+          "message": "LEGACY_PRESCRIPTION_APPROVAL_DISABLED",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

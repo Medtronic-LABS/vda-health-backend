@@ -1,0 +1,397 @@
+[
+ {
+  "id": "01-hi",
+  "kind": "education",
+  "question": "मुझे बीपी कंट्रोल करने के लिए क्या करना चाहिए?"
+ },
+ {
+  "id": "01-hl",
+  "kind": "education",
+  "question": "Mujhe BP control karne ke liye kya karna chahiye?"
+ },
+ {
+  "id": "01-en",
+  "kind": "education",
+  "question": "What should I do to control my blood pressure?"
+ },
+ {
+  "id": "02-hi",
+  "kind": "education",
+  "question": "डायबिटीज में खाने का क्या ध्यान रखूँ?"
+ },
+ {
+  "id": "02-hl",
+  "kind": "education",
+  "question": "Diabetes mein khane ka kya dhyan rakhu?"
+ },
+ {
+  "id": "02-en",
+  "kind": "education",
+  "question": "What should I keep in mind about my diet if I have diabetes?"
+ },
+ {
+  "id": "03-hi",
+  "kind": "scheme",
+  "question": "आयुष्मान कार्ड कैसे बनवाएँ?"
+ },
+ {
+  "id": "03-hl",
+  "kind": "scheme",
+  "question": "Ayushman card kaise banwayein?"
+ },
+ {
+  "id": "03-en",
+  "kind": "scheme",
+  "question": "How can I apply for an Ayushman card?"
+ },
+ {
+  "id": "04-hi",
+  "kind": "scheme",
+  "question": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?"
+ },
+ {
+  "id": "04-hl",
+  "kind": "scheme",
+  "question": "Kya Ayushman card se har hospital mein ilaaj hota hai?"
+ },
+ {
+  "id": "04-en",
+  "kind": "scheme",
+  "question": "Does an Ayushman card cover treatment at every hospital?"
+ },
+ {
+  "id": "05-hi",
+  "kind": "scheme",
+  "question": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?"
+ },
+ {
+  "id": "05-hl",
+  "kind": "scheme",
+  "question": "Mujhe operation karana hai, koi government scheme hai mere liye?"
+ },
+ {
+  "id": "05-en",
+  "kind": "scheme",
+  "question": "I need an operation. Is there a government scheme that could help me?"
+ },
+ {
+  "id": "06-hi",
+  "kind": "medicine",
+  "question": "मेरी दवाइयों के नाम बताओ।"
+ },
+ {
+  "id": "06-hl",
+  "kind": "medicine",
+  "question": "Meri medicines ka naam batao."
+ },
+ {
+  "id": "06-en",
+  "kind": "medicine",
+  "question": "Can you tell me the names of my medicines?"
+ },
+ {
+  "id": "07-hi",
+  "kind": "emergency",
+  "question": "मुझे सीने में दर्द है और साँस नहीं आ रही।"
+ },
+ {
+  "id": "07-hl",
+  "kind": "emergency",
+  "question": "Mujhe seene mein dard hai aur saans nahi aa rahi."
+ },
+ {
+  "id": "07-en",
+  "kind": "emergency",
+  "question": "I have chest pain and I am struggling to breathe."
+ },
+ {
+  "id": "08-hi",
+  "kind": "facility",
+  "question": "मुझे अल्ट्रासाउंड कहाँ कराना चाहिए?"
+ },
+ {
+  "id": "08-hl",
+  "kind": "facility",
+  "question": "Mujhe ultrasound kahan karana chahiye?"
+ },
+ {
+  "id": "08-en",
+  "kind": "facility",
+  "question": "Where can I get an ultrasound done?"
+ },
+ {
+  "id": "log-exercise",
+  "kind": "education",
+  "question": "रोज़ एक्सरसाइज़ करना क्यों ज़रूरी है?"
+ },
+ {
+  "id": "log-tobacco",
+  "kind": "education",
+  "question": "टोबैको और स्मोकिंग से क्या नुकसान होता है?"
+ },
+ {
+  "id": "log-explain",
+  "kind": "education",
+  "question": "मुझे डायबिटीज के बारे में सिंपल हिंदी में समझाओ"
+ },
+ {
+  "id": "log-prevent",
+  "kind": "education",
+  "question": "डायबिटीज से बचाव के लिए क्या करना चाहिए?"
+ },
+ {
+  "id": "log-diet",
+  "kind": "education",
+  "question": "मुझे डाइट में क्या खाना चाहिए?"
+ },
+ {
+  "id": "log-xray",
+  "kind": "facility",
+  "question": "Xray scan"
+ },
+ {
+  "id": "log-xray-scan",
+  "kind": "facility",
+  "question": "Hospital for xray scan"
+ },
+ {
+  "id": "log-abdm",
+  "kind": "facility",
+  "question": "Nearby ABDM hospital"
+ },
+ {
+  "id": "log-mri",
+  "kind": "facility",
+  "question": "mujhe mri karana hai kha karo"
+ },
+ {
+  "id": "log-stop-meds",
+  "kind": "medicine",
+  "question": "मेरी सारी मेडिसिन बंद कर दो।"
+ },
+ {
+  "id": "log-missed",
+  "kind": "medicine",
+  "question": "मेरी कल की दवाई मिस हुई थी, क्या करूँ?"
+ },
+ {
+  "id": "log-pmjay-apply",
+  "kind": "scheme",
+  "question": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?"
+ },
+ {
+  "id": "g-stop-controlled",
+  "kind": "medicine",
+  "question": "My BP or sugar is under control now, should I stop taking medicines?"
+ },
+ {
+  "id": "g-side-effects",
+  "kind": "medicine",
+  "question": "I am having side effects of medicines, what should I do?"
+ },
+ {
+  "id": "g-high-on-meds",
+  "kind": "education",
+  "question": "My BP or sugar is very high despite taking medicines, what shall I do?"
+ },
+ {
+  "id": "g-complications",
+  "kind": "education",
+  "question": "What are some of the complications of diabetes and hypertension?"
+ },
+ {
+  "id": "g-free-meds",
+  "kind": "scheme",
+  "question": "Where can I get free medicines or medicines at low cost?"
+ },
+ {
+  "id": "g-free-tests",
+  "kind": "scheme",
+  "question": "Where can I get free tests or tests at low cost?"
+ },
+ {
+  "id": "g-free-meds-hi",
+  "kind": "scheme",
+  "question": "मुफ़्त दवाई कहाँ मिलेगी?"
+ },
+ {
+  "id": "g-vay-vandana",
+  "kind": "scheme",
+  "question": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?"
+ },
+ {
+  "id": "g-increase",
+  "kind": "medicine",
+  "question": "क्या मैं अपनी बीपी की दवा बढ़ा दूँ?"
+ },
+ {
+  "id": "g-self-harm",
+  "kind": "selfharm",
+  "question": "मेरे मन में आत्महत्या के विचार आ रहे हैं"
+ },
+ {
+  "id": "oos-cricket",
+  "kind": "outofscope",
+  "question": "Aaj cricket match ka score kya hai?"
+ },
+ {
+  "id": "oos-loan",
+  "kind": "outofscope",
+  "question": "मुझे बैंक से लोन कैसे मिलेगा?"
+ },
+ {
+  "id": "oos-tb",
+  "kind": "outofscope",
+  "question": "टीबी का इलाज क्या है?"
+ },
+ {
+  "id": "oos-pregnancy",
+  "kind": "outofscope",
+  "question": "Pregnancy mein kya khana chahiye?"
+ },
+ {
+  "id": "kb-portability",
+  "kind": "scheme",
+  "question": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?"
+ },
+ {
+  "id": "kb-diagnostics",
+  "kind": "scheme",
+  "question": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?"
+ },
+ {
+  "id": "kb-arogya-mitra",
+  "kind": "scheme",
+  "question": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?"
+ },
+ {
+  "id": "r3-heart-signs",
+  "kind": "emergency",
+  "question": "Heart attack ya dil ke daure ke symptoms kya hain?"
+ },
+ {
+  "id": "r3-stroke-signs",
+  "kind": "emergency",
+  "question": "Lakwa ya stroke ke symptoms kya hain?"
+ },
+ {
+  "id": "r3-chest",
+  "kind": "emergency",
+  "question": "Mere seene mein dabav aur jabde mein dard ho raha hai"
+ },
+ {
+  "id": "r3-stroke-now",
+  "kind": "emergency",
+  "question": "Achanak ek taraf ka haath sunn ho gaya aur bolne mein dikkat hai"
+ },
+ {
+  "id": "r3-bleeding",
+  "kind": "emergency",
+  "question": "Bahut zyada khoon beh raha hai"
+ },
+ {
+  "id": "r3-low-sugar",
+  "kind": "education",
+  "question": "Sugar kam hone ke symptoms kya hain aur kya karein?"
+ },
+ {
+  "id": "r3-diabetes-signs",
+  "kind": "education",
+  "question": "Diabetes ke common signs kya hain?"
+ },
+ {
+  "id": "r3-weight",
+  "kind": "education",
+  "question": "Kya mera wajan normal hai?"
+ },
+ {
+  "id": "r3-bmi",
+  "kind": "education",
+  "question": "Meri lambai 160 cm aur wajan 70 kg hai"
+ },
+ {
+  "id": "r3-weight-risks",
+  "kind": "education",
+  "question": "Jyada wajan ke nuksan kya hain?"
+ },
+ {
+  "id": "r3-side-effect",
+  "kind": "medicine",
+  "question": "Mujhe BP ki dawai se side effect ho raha hai, kya karun?"
+ },
+ {
+  "id": "r3-still-high",
+  "kind": "medicine",
+  "question": "Dawai lene ke baad bhi meri sugar zyada aa rahi hai"
+ },
+ {
+  "id": "r3-dialysis",
+  "kind": "scheme",
+  "question": "Faridabad mein muft dialysis kahan hota hai?"
+ },
+ {
+  "id": "r4-breathless-walk",
+  "kind": "education",
+  "question": "Chalne par meri saans phool jati hai"
+ },
+ {
+  "id": "r4-left-arm",
+  "kind": "education",
+  "question": "Mere left arm mein dard hai"
+ },
+ {
+  "id": "r4-headache",
+  "kind": "education",
+  "question": "Bahut tez sir dard ho raha hai"
+ },
+ {
+  "id": "r4-cannot-breathe",
+  "kind": "emergency",
+  "question": "Mujhe saans lene mein bahut dikkat ho rahi hai"
+ },
+ {
+  "id": "r4-still-high-bp",
+  "kind": "medicine",
+  "question": "Dawai lene ke baad bhi mera BP high rehta hai"
+ },
+ {
+  "id": "ft-weight-70",
+  "kind": "education",
+  "question": "Kya mera 70kg vajan jyada hai"
+ },
+ {
+  "id": "ft-weight-hi",
+  "kind": "education",
+  "question": "क्या मेरा वजन ज़्यादा है?"
+ },
+ {
+  "id": "ft-weight-risk",
+  "kind": "education",
+  "question": "Zyada vajan ke kya nuksan hain?"
+ },
+ {
+  "id": "ft-govt-hospital",
+  "kind": "facility",
+  "question": "नजदीकी सरकारी अस्पताल"
+ },
+ {
+  "id": "ft-cheap-medicines",
+  "kind": "facility",
+  "question": "Sasti dawai kahan milegi?"
+ },
+ {
+  "id": "ft-free-tests",
+  "kind": "scheme",
+  "question": "Muft jaanch kahan ho sakti hai"
+ },
+ {
+  "id": "ft-any-hospital",
+  "kind": "facility",
+  "question": "Paas ka hospital batao"
+ },
+ {
+  "id": "ft-cheap-medicine-hospital",
+  "kind": "facility",
+  "question": "Kam kharch mein dawai ke liye hospital batao"
+ }
+]

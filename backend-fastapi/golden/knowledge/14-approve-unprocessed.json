@@ -1,0 +1,47 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "approve-unprocessed",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/knowledge/documents/0c0caa32-4660-4ffa-a1a4-eb650b1ad59a/approve",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "id": "0c0caa32-4660-4ffa-a1a4-eb650b1ad59a",
+      "tenantId": "00000000-0000-0000-0000-000000000000",
+      "title": "Parity text only",
+      "description": "Plain description used as content",
+      "source": "Admin Upload",
+      "sourceUrl": null,
+      "version": "unspecified",
+      "language": "hi",
+      "domain": "clinical",
+      "category": "general_education",
+      "role": null,
+      "state": null,
+      "district": null,
+      "status": "APPROVED",
+      "effectiveDate": null,
+      "reviewDate": null,
+      "checksum": null,
+      "metadata": {
+        "rawContent": "Plain description used as content",
+        "contentSnippet": "Plain description used as content"
+      },
+      "createdAt": "2026-12-07T06:24:36.060Z",
+      "updatedAt": "2026-12-07T06:24:36.332Z"
+    }
+  },
+  "error": null
+}

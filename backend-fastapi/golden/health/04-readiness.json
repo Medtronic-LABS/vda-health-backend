@@ -1,0 +1,31 @@
+{
+  "scenario": "health",
+  "today": "2026-12-07",
+  "step": "readiness",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/health/readiness",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "status": "ok",
+      "services": {
+        "database": "healthy",
+        "redis": "healthy",
+        "abdm_provider": "development_fixture"
+      },
+      "timestamp": "2026-12-07T11:54:13.208Z"
+    }
+  },
+  "error": null
+}

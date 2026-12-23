@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_edges",
+  "today": "2026-12-07",
+  "step": "turn-ok",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/0e7c11f8-22db-434e-95d5-a44dfce61f3d/turns",
+    "auth": "{tok}",
+    "headers": {
+      "Idempotency-Key": "parity-edge-3"
+    },
+    "params": null,
+    "json": {
+      "input_text": "What is a normal blood sugar level?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 1,
+      "session_id": "0e7c11f8-22db-434e-95d5-a44dfce61f3d",
+      "response_type": "text",
+      "content": {
+        "summary": "Sorry, I cannot advise on diagnosing or treating an illness. Please contact your nearest doctor or Community Health Officer (CHO).",
+        "en": "Sorry, I cannot advise on diagnosing or treating an illness. Please contact your nearest doctor or Community Health Officer (CHO).",
+        "actions": [
+          {
+            "label": "Find a nearby hospital",
+            "action": "FIND_FACILITY"
+          },
+          {
+            "label": "eSanjeevani",
+            "action": "OPEN_ESANJEEVANI"
+          }
+        ],
+        "patient_text": "Sorry, I cannot advise on diagnosing or treating an illness. Please contact your nearest doctor or Community Health Officer (CHO).",
+        "spoken_summary": "Sorry, I cannot advise on diagnosing or treating an illness. Please contact your nearest doctor or Community Health Officer."
+      },
+      "correlation_id": "vda-ccafb799-f78b-4438-ac55-ab359b3f6d23",
+      "safety_status": "SAFE",
+      "intent": "LAB_RESULT_QUERY",
+      "selected_agent": "authority-boundary",
+      "latency": 5078,
+      "created_at": "2026-12-07T11:54:37.518Z"
+    }
+  },
+  "error": null
+}

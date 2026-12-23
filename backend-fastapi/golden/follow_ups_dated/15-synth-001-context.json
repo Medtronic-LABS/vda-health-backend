@@ -1,0 +1,58 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "synth-001-context",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/sessions/d158cad8-8c4c-4144-be7b-9972c136b98f/patient-context",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "development_demo": true,
+      "patient": {
+        "name": "Vijay Chauhan",
+        "age": 61,
+        "gender": "male",
+        "language": "hi",
+        "dataSource": "synthetic",
+        "conditions": [
+          "Type 2 diabetes mellitus",
+          "Essential hypertension"
+        ],
+        "medications": [
+          {
+            "name": "Metformin 500mg tablet",
+            "dosage": "1 tablet twice daily after meals"
+          },
+          {
+            "name": "Telmisartan 40mg tablet",
+            "dosage": "1 tablet once daily in the morning"
+          }
+        ],
+        "labs": [
+          {
+            "name": "HbA1c",
+            "value": "7.8",
+            "unit": "%"
+          },
+          {
+            "name": "Blood Pressure",
+            "value": "142/88",
+            "unit": "mmHg"
+          }
+        ]
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,16 @@
+{
+  "scenario": "follow_ups",
+  "today": "2026-12-07",
+  "step": "attendance-ok",
+  "tags": [],
+  "note": "",
+  "request": {
+    "path": "/api/v1/sessions/{sid}/follow-ups/{fu}/attendance"
+  },
+  "response": {
+    "status": 0,
+    "content_type": "",
+    "body": null
+  },
+  "error": "skipped: 'placeholder {fu} has no captured value yet'"
+}
