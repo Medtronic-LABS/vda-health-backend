@@ -1,0 +1,47 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "list-patients",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/patients",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": [
+      {
+        "id": "11111111-0000-0000-0000-000000000001",
+        "tenantId": "00000000-0000-0000-0000-000000000000",
+        "syntheticPatientId": "parity-patient-001",
+        "name": "Parity Medication Patient",
+        "age": 58,
+        "dateOfBirth": null,
+        "gender": "female",
+        "state": "Haryana",
+        "district": "Faridabad",
+        "city": null,
+        "locality": null,
+        "language": "hi",
+        "timezone": "Asia/Kolkata",
+        "phoneNumber": null,
+        "clinicalProfile": {
+          "conditions": [
+            "Type 2 diabetes"
+          ]
+        },
+        "createdAt": "2026-12-07T11:54:12.879Z",
+        "updatedAt": "2026-12-07T11:54:12.879Z"
+      }
+    ]
+  },
+  "error": null
+}

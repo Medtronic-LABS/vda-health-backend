@@ -1,0 +1,43 @@
+{
+  "scenario": "escalations",
+  "today": "2026-12-07",
+  "step": "review-invalid",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/admin/escalations/33333333-0000-0000-0000-000000000001/review",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": {
+      "outcome": "MAYBE"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-29a7a8c8-35c9-4e99-9e50-3342c3220176",
+        "detail": {
+          "message": [
+            "outcome must be one of the following values: TRUE_POSITIVE, FALSE_POSITIVE, ANNOTATED"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

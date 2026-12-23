@@ -1,0 +1,68 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "upload-pdf",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": {
+      "report_consent": "true",
+      "language": "hi"
+    },
+    "files": {
+      "file": {
+        "filename": "text.pdf",
+        "bytes": 1416,
+        "content_type": "application/pdf"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "id": "d1b5bac9-ba11-4097-a887-062fd839eb52",
+      "filename": "text.pdf",
+      "mimeType": "application/pdf",
+      "facts": {
+        "tests": [
+          {
+            "name": "Fasting Blood Glucose",
+            "unit": "mg/dL",
+            "value": "110",
+            "evidence": "Fasting Blood Glucose 110 mg/dL 70-99 mg/dL",
+            "referenceRange": "70-99 mg/dL"
+          },
+          {
+            "name": "HbA1c",
+            "unit": "%",
+            "value": "6.2",
+            "evidence": "HbA1c 6.2 % 4.0-5.6 %",
+            "referenceRange": "4.0-5.6 %"
+          }
+        ],
+        "reportDate": null,
+        "reportName": null,
+        "verification": "PDF_TEXT_LAYER_V1",
+        "partialReading": false
+      },
+      "reportType": "GLUCOSE_HBA1C",
+      "explanation": "रिपोर्ट में 2 नतीजे पढ़े गए। 2 लैब की छपी सीमा से बाहर हैं।\n\nFasting Blood Glucose: यह खाली पेट खून में शुगर की मात्रा बताती है। रिपोर्ट में 110 mg/dL लिखा है। इस लैब की छपी सीमा 70–99 mg/dL है। आपका नतीजा इससे ज्यादा है।\n\nHbA1c: यह पिछले लगभग 3 महीनों की औसत शुगर का संकेत देती है। रिपोर्ट में 6.2% लिखा है। इस लैब की छपी सीमा 4.0–5.6 % है। आपका नतीजा इससे ज्यादा है।\n\nसीमा से बाहर नतीजों पर डॉक्टर से बात करें। दवा या खुराक डॉक्टर की सलाह के बिना न बदलें। असली रिपोर्ट से मिलाएँ।\n\nकुछ नतीजे छूट सकते हैं।",
+      "extractionStatus": "EXTRACTED",
+      "readingCompleteness": "UNCONFIRMED",
+      "createdAt": "2026-12-07T11:54:34.808Z",
+      "category": "GLUCOSE_HBA1C",
+      "isCurrent": true,
+      "replacementOf": null
+    }
+  },
+  "error": null
+}

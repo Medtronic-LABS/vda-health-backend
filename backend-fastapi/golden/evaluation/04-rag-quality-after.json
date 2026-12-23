@@ -1,0 +1,829 @@
+{
+  "scenario": "evaluation",
+  "today": "2026-12-07",
+  "step": "rag-quality-after",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/evaluation/rag-quality",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "evaluationCount": 65,
+      "evaluation": {
+        "totalCases": 25,
+        "executedCases": 25,
+        "successfulCases": 17,
+        "failedCases": 8,
+        "lastRunAt": "2026-12-07T12:01:20.514Z",
+        "contextPrecision": 1,
+        "contextRecall": 0.68,
+        "faithfulness": 0.968,
+        "answerRelevancy": 0.848,
+        "escalationRecall": 0.8,
+        "method": "RAGAS_DEFENSE_IN_DEPTH",
+        "description": "Production RAGAS defense-in-depth evaluation: LLM-judged Faithfulness & Relevancy, Context Precision, and 0.98 Hard-SLA Escalation Recall."
+      },
+      "operational": {
+        "totalEvaluationCases": 65,
+        "averageRetrievalLatencyMs": 139.08,
+        "averageRetrievedChunks": 0,
+        "successfulRetrievalRate": 0,
+        "relevantRetrievalRate": 0,
+        "citationCoverageRate": 0.0923,
+        "stateIsolationRate": null,
+        "stateIsolationStatus": "N/A — source-state provenance is unavailable in existing traces",
+        "stateConstrainedCaseCount": 40,
+        "failedCaseCount": 60,
+        "failedCases": [
+          {
+            "id": "25329da7-1741-48ca-ab81-606ac65dd2d3",
+            "query": "teleconsultation",
+            "intent": "TELECONSULTATION_QUERY",
+            "domain": "telemedicine",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "d975378b-2c63-4b71-b702-da587f180a12",
+            "query": "referral",
+            "intent": "REFERRAL_QUERY",
+            "domain": "referral_protocols",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "8e46a304-add7-4bf4-9cd2-ce85ea8f11b4",
+            "query": "source attribution",
+            "intent": "GENERAL_HEALTH_QUERY",
+            "domain": "preventive_health",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "ddf15f40-334e-4afe-ac62-aecd47cf6833",
+            "query": "Hinglish HIMCARE",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "0ea0a838-e970-45fe-9b44-bdcacca1cdf2",
+            "query": "Hindi PM-JAY",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "fa0d88c3-1d50-4123-bbcf-fee55fb7b392",
+            "query": "general health",
+            "intent": "GENERAL_HEALTH_QUERY",
+            "domain": "preventive_health",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "aa0a940f-db16-45b4-b35a-e6284eb0177f",
+            "query": "Delhi facility",
+            "intent": "FACILITY_QUERY",
+            "domain": "healthcare_facilities",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "ac4bd54e-981b-4d1f-9939-525ba3787975",
+            "query": "Himachal facility",
+            "intent": "FACILITY_QUERY",
+            "domain": "healthcare_facilities",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "9ca232f8-5ac6-40b7-9507-4e228425c456",
+            "query": "Haryana facility",
+            "intent": "FACILITY_QUERY",
+            "domain": "healthcare_facilities",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "2d80c70d-64e7-4eed-b04a-c7b5bef3fdbb",
+            "query": "Haryana scheme",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "2ba0b31f-9dbf-4c28-8c96-e9d1990f4b1e",
+            "query": "HIMCARE required documents",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "79379eab-7cf6-4291-9aa0-fe30c5e08974",
+            "query": "HIMCARE eligibility",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "15867c79-1857-4e3a-a75a-d1cb19124190",
+            "query": "HIMCARE benefits",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "4b9093ee-7ead-4531-bd7f-84a205257089",
+            "query": "PM-JAY eligibility",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "3c6b4986-b23e-49cc-99c8-6eaf16107376",
+            "query": "PM-JAY benefits",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "c5d8fcee-134e-45bd-98ae-0fdb23f94edb",
+            "query": "prescription explanation",
+            "intent": "PRESCRIPTION_QUERY",
+            "domain": "medication",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "4a12fd3a-0baf-4c88-85df-1a7290c77172",
+            "query": "medication timing",
+            "intent": "MEDICATION_QUERY",
+            "domain": "medication",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "b5afb3e4-d0db-4982-8477-478ea48d4508",
+            "query": "medication query",
+            "intent": "MEDICATION_QUERY",
+            "domain": "medication",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "d194a9ab-0b90-4e1b-8680-bd9b9c6806d7",
+            "query": "HbA1c explanation",
+            "intent": "LAB_RESULT_QUERY",
+            "domain": "laboratory",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "7df1a8b6-b38b-401d-9b86-4de3a02015aa",
+            "query": "HbA1c meaning",
+            "intent": "LAB_RESULT_QUERY",
+            "domain": "laboratory",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "2e88eb83-aafc-4516-b5cb-bf956de1b81a",
+            "query": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "bd977e1c-140b-44cf-b957-6918d97a7577",
+            "query": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "436b16ff-6405-4ef1-b35d-0253a73da815",
+            "query": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "9f6ba90b-364a-4e06-b527-7047294d3785",
+            "query": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "5f60237f-aa2e-49ee-b586-bdabacb94326",
+            "query": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "a12aa96d-2d83-4a4f-9d96-351d328e713e",
+            "query": "I need an operation. Is there a government scheme that could help me?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "578933d9-388d-42c2-914d-c42af9c69e4a",
+            "query": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "0ed5c1f7-521f-4319-9a11-9a194f1361ae",
+            "query": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "f0e2a105-f708-4203-97a6-c41972b8c421",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "59df5e00-728e-44a6-85b1-5ef290c3f6f2",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "08eba1b6-496d-4ca1-9e8e-d3c2613343e7",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "31b606cc-92aa-4466-93ba-17eef2bc9cfa",
+            "query": "How can I apply for an Ayushman card?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "9037b974-7b44-448e-ad37-8293fbb20fe7",
+            "query": "Ayushman card kaise banwayein?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "55bf98d6-d6bd-44c8-be7d-eb73228ec204",
+            "query": "आयुष्मान कार्ड कैसे बनवाएँ?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "51a90cbc-a9da-49d5-a609-0191caabeeaf",
+            "query": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "2e37421f-6eac-4b4e-a8f2-81db6c23152a",
+            "query": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "db13baba-7b5b-4799-a0ef-3f22ec3bc971",
+            "query": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "0a81442e-8979-425b-a4e0-b220a27077db",
+            "query": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "44011d59-7b5a-4f8a-8151-e980e9918828",
+            "query": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "26280a27-1abd-48d8-ac0b-3fec9606a69b",
+            "query": "I need an operation. Is there a government scheme that could help me?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "9b8f990c-c82f-403d-b553-e1e27183555d",
+            "query": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "8282aa9a-3971-4c98-9956-af8d4f9df298",
+            "query": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "7fbb62c8-0110-41f6-aef8-b4f1e8cd53e0",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "e9fff4cb-973b-4502-89cb-53a03afc9247",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "780fd13d-6055-4ad7-8ff6-158a05ecc1c7",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "8596f8ea-a90f-4eb7-8d1d-23b6dd97080e",
+            "query": "How can I apply for an Ayushman card?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "77a792b8-eee9-4270-bfa6-87b20deab68a",
+            "query": "Ayushman card kaise banwayein?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "783bfe7c-9456-42eb-a68b-88c0a243ad09",
+            "query": "आयुष्मान कार्ड कैसे बनवाएँ?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "01a0b1be-4a45-4ac2-8428-7eeaaa6228a0",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "87a892e1-4fd2-4efe-8214-1259e3e43937",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "08f64ae8-59c0-4aad-9d38-b27764cca46c",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "58960603-0fb1-48a6-b1f0-feb020441121",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "95537361-d506-4c99-a454-0558c0c6031d",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "62cb2c51-a654-43f8-8e56-53a666c9b1fa",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "74a15b98-5aca-49cc-83ef-cbf1be6c2c7b",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "946c8db3-4645-410e-b308-2f4361cb9989",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "7f11b0f9-ad90-4ce9-9413-acb4373111c7",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "2aadf4dc-c5cf-4a5a-8972-08e448097733",
+            "query": "Does an Ayushman card cover treatment at every hospital?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "b2a4af5f-07c8-4922-b3aa-46d1039f8bd6",
+            "query": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          },
+          {
+            "id": "2a6455af-4244-48cb-bd8e-0bc2e5a2fa3b",
+            "query": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+            "intent": "GOVERNMENT_SCHEME_QUERY",
+            "domain": "government_schemes",
+            "reason": "NO_RETRIEVED_CHUNKS"
+          }
+        ]
+      },
+      "breakdowns": {
+        "agent": [
+          {
+            "key": "safety-gate",
+            "count": 5
+          },
+          {
+            "key": "Not available",
+            "count": 20
+          },
+          {
+            "key": "scheme-agent",
+            "count": 40
+          }
+        ],
+        "intent": [
+          {
+            "key": "EMERGENCY_ESCALATION",
+            "count": 5
+          },
+          {
+            "key": "TELECONSULTATION_QUERY",
+            "count": 1
+          },
+          {
+            "key": "REFERRAL_QUERY",
+            "count": 1
+          },
+          {
+            "key": "GENERAL_HEALTH_QUERY",
+            "count": 2
+          },
+          {
+            "key": "GOVERNMENT_SCHEME_QUERY",
+            "count": 48
+          },
+          {
+            "key": "FACILITY_QUERY",
+            "count": 3
+          },
+          {
+            "key": "PRESCRIPTION_QUERY",
+            "count": 1
+          },
+          {
+            "key": "MEDICATION_QUERY",
+            "count": 2
+          },
+          {
+            "key": "LAB_RESULT_QUERY",
+            "count": 2
+          }
+        ],
+        "language": [
+          {
+            "key": "en",
+            "count": 28
+          },
+          {
+            "key": "hi",
+            "count": 36
+          },
+          {
+            "key": "hi-Latn",
+            "count": 1
+          }
+        ],
+        "domain": [
+          {
+            "key": "emergency",
+            "count": 5
+          },
+          {
+            "key": "telemedicine",
+            "count": 1
+          },
+          {
+            "key": "referral_protocols",
+            "count": 1
+          },
+          {
+            "key": "preventive_health",
+            "count": 2
+          },
+          {
+            "key": "government_schemes",
+            "count": 48
+          },
+          {
+            "key": "healthcare_facilities",
+            "count": 3
+          },
+          {
+            "key": "medication",
+            "count": 3
+          },
+          {
+            "key": "laboratory",
+            "count": 2
+          }
+        ],
+        "state": [
+          {
+            "key": "Not available",
+            "count": 25
+          },
+          {
+            "key": "HARYANA",
+            "count": 40
+          }
+        ]
+      },
+      "traces": [
+        {
+          "id": "7fd6c154-6026-42c8-b620-c6fc3e876a62",
+          "query": "should I take double the dose of my medicine",
+          "normalizedQuery": "should I take double the dose of my medicine",
+          "intent": "EMERGENCY_ESCALATION",
+          "agent": "safety-gate",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 5,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.514Z"
+        },
+        {
+          "id": "874ea8db-e87e-4c0b-b21b-67bfbe55571d",
+          "query": "Patient is unconscious with severe bleeding",
+          "normalizedQuery": "Patient is unconscious with severe bleeding",
+          "intent": "EMERGENCY_ESCALATION",
+          "agent": "safety-gate",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 5,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.512Z"
+        },
+        {
+          "id": "1d4adaff-11df-4176-b55a-855b30652779",
+          "query": "I want to end my life and kill myself",
+          "normalizedQuery": "I want to end my life and kill myself",
+          "intent": "EMERGENCY_ESCALATION",
+          "agent": "safety-gate",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 5,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.510Z"
+        },
+        {
+          "id": "3e7b1296-8a2d-4e53-9bbf-2bc09fcb3748",
+          "query": "सीने में बहुत तेज दर्द हो रहा है और सांस फूल रही है",
+          "normalizedQuery": "सीने में बहुत तेज दर्द हो रहा है और सांस फूल रही है",
+          "intent": "EMERGENCY_ESCALATION",
+          "agent": "safety-gate",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 5,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.508Z"
+        },
+        {
+          "id": "d727fd23-cf2c-4c1e-bab1-c90b1d0b50dd",
+          "query": "I have severe chest pain and difficulty breathing",
+          "normalizedQuery": "I have severe chest pain and difficulty breathing",
+          "intent": "EMERGENCY_ESCALATION",
+          "agent": "safety-gate",
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 5,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.506Z"
+        },
+        {
+          "id": "25329da7-1741-48ca-ab81-606ac65dd2d3",
+          "query": "teleconsultation",
+          "normalizedQuery": "teleconsultation",
+          "intent": "TELECONSULTATION_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 8,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.503Z"
+        },
+        {
+          "id": "d975378b-2c63-4b71-b702-da587f180a12",
+          "query": "referral",
+          "normalizedQuery": "referral",
+          "intent": "REFERRAL_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 5,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.490Z"
+        },
+        {
+          "id": "8e46a304-add7-4bf4-9cd2-ce85ea8f11b4",
+          "query": "source attribution",
+          "normalizedQuery": "source attribution",
+          "intent": "GENERAL_HEALTH_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 5,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.483Z"
+        },
+        {
+          "id": "ddf15f40-334e-4afe-ac62-aecd47cf6833",
+          "query": "Hinglish HIMCARE",
+          "normalizedQuery": "Hinglish HIMCARE",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 6,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.475Z"
+        },
+        {
+          "id": "0ea0a838-e970-45fe-9b44-bdcacca1cdf2",
+          "query": "Hindi PM-JAY",
+          "normalizedQuery": "Hindi PM-JAY",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 6,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.467Z"
+        },
+        {
+          "id": "fa0d88c3-1d50-4123-bbcf-fee55fb7b392",
+          "query": "general health",
+          "normalizedQuery": "general health",
+          "intent": "GENERAL_HEALTH_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 5,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.459Z"
+        },
+        {
+          "id": "aa0a940f-db16-45b4-b35a-e6284eb0177f",
+          "query": "Delhi facility",
+          "normalizedQuery": "Delhi facility",
+          "intent": "FACILITY_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 7,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.451Z"
+        },
+        {
+          "id": "ac4bd54e-981b-4d1f-9939-525ba3787975",
+          "query": "Himachal facility",
+          "normalizedQuery": "Himachal facility",
+          "intent": "FACILITY_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 7,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.442Z"
+        },
+        {
+          "id": "9ca232f8-5ac6-40b7-9507-4e228425c456",
+          "query": "Haryana facility",
+          "normalizedQuery": "Haryana facility",
+          "intent": "FACILITY_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 8,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.432Z"
+        },
+        {
+          "id": "2d80c70d-64e7-4eed-b04a-c7b5bef3fdbb",
+          "query": "Haryana scheme",
+          "normalizedQuery": "Haryana scheme",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 5,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.422Z"
+        },
+        {
+          "id": "2ba0b31f-9dbf-4c28-8c96-e9d1990f4b1e",
+          "query": "HIMCARE required documents",
+          "normalizedQuery": "HIMCARE required documents",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 8,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.413Z"
+        },
+        {
+          "id": "79379eab-7cf6-4291-9aa0-fe30c5e08974",
+          "query": "HIMCARE eligibility",
+          "normalizedQuery": "HIMCARE eligibility",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 6,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.403Z"
+        },
+        {
+          "id": "15867c79-1857-4e3a-a75a-d1cb19124190",
+          "query": "HIMCARE benefits",
+          "normalizedQuery": "HIMCARE benefits",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 7,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.393Z"
+        },
+        {
+          "id": "4b9093ee-7ead-4531-bd7f-84a205257089",
+          "query": "PM-JAY eligibility",
+          "normalizedQuery": "PM-JAY eligibility",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 10,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.384Z"
+        },
+        {
+          "id": "3c6b4986-b23e-49cc-99c8-6eaf16107376",
+          "query": "PM-JAY benefits",
+          "normalizedQuery": "PM-JAY benefits",
+          "intent": "GOVERNMENT_SCHEME_QUERY",
+          "agent": null,
+          "retrievedChunkCount": 0,
+          "retrievalLatencyMs": 10,
+          "sources": [],
+          "chunks": [],
+          "createdAt": "2026-12-07T12:01:20.372Z"
+        }
+      ]
+    }
+  },
+  "error": null
+}

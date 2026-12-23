@@ -1,0 +1,35 @@
+{
+  "scenario": "abdm",
+  "today": "2026-12-07",
+  "step": "on-init",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/api/v3/hiu/consent/request/on-init",
+    "auth": null,
+    "headers": {
+      "request-id": "parity-req-1"
+    },
+    "params": null,
+    "json": {
+      "consentRequest": {
+        "id": "parity-consent-1"
+      },
+      "response": {
+        "requestId": "parity-req-0"
+      }
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 202,
+    "content_type": "application/json",
+    "body": {
+      "status": "ACCEPTED",
+      "requestId": "parity-req-1"
+    }
+  },
+  "error": null
+}

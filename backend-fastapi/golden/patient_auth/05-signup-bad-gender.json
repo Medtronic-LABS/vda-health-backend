@@ -1,0 +1,50 @@
+{
+  "scenario": "patient_auth",
+  "today": "2026-12-07",
+  "step": "signup-bad-gender",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "fullName": "Parity Patient A",
+      "phone": "9800000002",
+      "pin": "1234",
+      "age": 45,
+      "gender": "x",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-83a8c592-66b9-4922-8a57-57a1353fc1b7",
+        "detail": {
+          "message": [
+            "gender must be one of the following values: male, female, other"
+          ],
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

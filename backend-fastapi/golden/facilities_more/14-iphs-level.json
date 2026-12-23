@@ -1,0 +1,25 @@
+{
+  "scenario": "facilities_more",
+  "today": "2026-12-07",
+  "step": "iphs-level",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/facilities",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "iphsLevel": "HWC_PHC"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": []
+  },
+  "error": null
+}

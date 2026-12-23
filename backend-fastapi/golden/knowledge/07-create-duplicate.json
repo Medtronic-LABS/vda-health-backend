@@ -1,0 +1,54 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "create-duplicate",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/knowledge/documents",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": {
+      "title": "Parity Hypertension Note",
+      "source": "Parity",
+      "version": "1",
+      "language": "en",
+      "domain": "clinical",
+      "category": "general_education",
+      "state": "Haryana",
+      "metadata": "{\"owner\":\"parity\"}"
+    },
+    "files": {
+      "file": {
+        "filename": "note.txt",
+        "bytes": 219,
+        "content_type": "text/plain"
+      }
+    }
+  },
+  "response": {
+    "status": 409,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "IDEMPOTENCY_CONFLICT",
+        "message": "An operations conflict occurred due to duplicate request parameters.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "An operations conflict occurred due to duplicate request parameters.",
+          "hi": "समान अनुरोध मापदंडों के कारण परिचालन संघर्ष हुआ।"
+        },
+        "correlation_id": "vda-4f131f45-353b-4373-b7bc-bbb526353083",
+        "detail": {
+          "message": "An identical knowledge document already exists.",
+          "error": "Conflict",
+          "statusCode": 409
+        }
+      }
+    }
+  },
+  "error": null
+}

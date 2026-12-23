@@ -1,0 +1,29 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "session-derived",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients/d004c108-3c00-409c-ac48-120a367298ef/session",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "846dfb41-f539-41d3-a5b1-3cf44bb058b9",
+      "synthetic_patient_id": "d004c108-3c00-409c-ac48-120a367298ef",
+      "patient_name": "Parity Derived Review",
+      "locale": "hi",
+      "development_demo": true
+    }
+  },
+  "error": null
+}

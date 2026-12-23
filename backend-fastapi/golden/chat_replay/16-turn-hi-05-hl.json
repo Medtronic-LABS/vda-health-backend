@@ -1,0 +1,58 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-hi-05-hl",
+  "tags": [
+    "ai"
+  ],
+  "note": "scheme",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/53e09da7-aa8b-42b2-a098-f772823fa206/turns",
+    "auth": "{tok_hi}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-hi-05-hl"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+      "speaker": "self",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 14,
+      "session_id": "53e09da7-aa8b-42b2-a098-f772823fa206",
+      "response_type": "text",
+      "content": {
+        "summary": "सरकारी योजना की मदद केवल पात्र लोगों को मिलती है। अस्पताल में भर्ती होने पर इलाज का खर्च बच सकता है।",
+        "sections": [
+          {
+            "title": "जरूरी बातें",
+            "bullets": [
+              "योजना से जुड़े अस्पताल में ही सुविधा मिलती है।",
+              "अस्पताल में आरोग्य मित्र से पात्रता की जाँच कराएं।",
+              "अपने सभी पर्चे और कागजात साथ लेकर जाएं।"
+            ]
+          }
+        ],
+        "patient_text": "सरकारी योजना की मदद केवल पात्र लोगों को मिलती है। अस्पताल में भर्ती होने पर इलाज का खर्च बच सकता है।\n\nजरूरी बातें\n• योजना से जुड़े अस्पताल में ही सुविधा मिलती है।\n• अस्पताल में आरोग्य मित्र से पात्रता की जाँच कराएं।\n• अपने सभी पर्चे और कागजात साथ लेकर जाएं।",
+        "hi": "सरकारी योजना की मदद केवल पात्र लोगों को मिलती है। अस्पताल में भर्ती होने पर इलाज का खर्च बच सकता है।\n\nजरूरी बातें\n• योजना से जुड़े अस्पताल में ही सुविधा मिलती है।\n• अस्पताल में आरोग्य मित्र से पात्रता की जाँच कराएं।\n• अपने सभी पर्चे और कागजात साथ लेकर जाएं।",
+        "provenance": "KNOWLEDGE",
+        "spoken_summary": "सरकारी योजना की मदद केवल पात्र लोगों को मिलती है। अस्पताल में भर्ती होने पर इलाज का खर्च बच सकता है। योजना से जुड़े अस्पताल में ही सुविधा मिलती है। अस्पताल में आरोग्य मित्र से पात्रता की जाँच कराएं। अपने सभी पर्चे और कागजात साथ लेकर जाएं।"
+      },
+      "correlation_id": "vda-3778e557-dcc6-4c54-8e1b-882bf14ca54c",
+      "safety_status": "SAFE",
+      "intent": "GOVERNMENT_SCHEME_QUERY",
+      "selected_agent": "scheme-agent",
+      "latency": 9012,
+      "created_at": "2026-12-07T11:55:19.743Z"
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,41 @@
+{
+  "scenario": "push_devices",
+  "today": "2026-12-07",
+  "step": "register-staff-token",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/mobile/push/devices",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "token": "parity-fcm-token-2"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 401,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-5c65520a-5cc1-4908-933a-ff91ccf19d48",
+        "detail": {
+          "message": "Mobile authentication is required.",
+          "error": "Unauthorized",
+          "statusCode": 401
+        }
+      }
+    }
+  },
+  "error": null
+}

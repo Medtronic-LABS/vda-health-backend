@@ -1,0 +1,52 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "signup-hi",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/signup",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "fullName": "Replay hi",
+      "phone": "9800000040",
+      "pin": "4321",
+      "age": 52,
+      "gender": "female",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkM2UyZDQ4ZS1iZTc2LTRmMWQtODRiZS1mNWEzZDBlOGZiN2IiLCJ0eXAiOiJtb2JpbGUiLCJ0ZW5hbnQiOiIwMDAwMDAwMC0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDAiLCJzaWQiOiI0OGYzNmMwZi05YWYzLTQ0NGMtODYyZS00ZTU4NGJiN2E2ZDkiLCJpYXQiOjE3OTY2NDQ0ODMsImV4cCI6MTc5NjY4NzY4M30.Bjwiup9MAKYKAGxUTiiNcOjCKEdzBH9VL4Mhdumz8m0",
+      "tokenType": "Bearer",
+      "expiresAt": "2026-12-07T23:54:43.024Z",
+      "expiresInSeconds": 43200,
+      "refreshToken": "Wy_DP70XX4qIw0JJ5TSuRRrqfHOVUbVvZFAN0OXdnws",
+      "refreshExpiresAt": "2027-01-06T11:54:43.018Z",
+      "user": {
+        "id": "d3e2d48e-be76-4f1d-84be-f5a3d0e8fb7b",
+        "fullName": "Replay hi",
+        "phone": "9800000040",
+        "age": 52,
+        "gender": "female",
+        "state": "Haryana",
+        "district": "Faridabad",
+        "language": "hi",
+        "preferredLanguage": "hi",
+        "createdAt": "2026-12-07T11:54:43.008Z",
+        "updatedAt": "2026-12-07T11:54:43.008Z"
+      }
+    }
+  },
+  "error": null
+}

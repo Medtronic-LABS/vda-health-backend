@@ -1,0 +1,39 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "context-after-verify",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/00cb9b3b-048c-4fd6-b802-5badc80431e4/prescription-context",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": {
+      "prescription_id": "109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+      "plan_revision": 1,
+      "reminders": [
+        {
+          "medicine_name": "Metformin",
+          "reminder_times": [
+            "08:00",
+            "20:00"
+          ]
+        }
+      ]
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 204,
+    "content_type": "",
+    "body": {
+      "__binary__": true,
+      "bytes": 0,
+      "content_type": ""
+    }
+  },
+  "error": null
+}

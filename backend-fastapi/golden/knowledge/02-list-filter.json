@@ -1,0 +1,26 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "list-filter",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/knowledge/documents",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "domain": "clinical",
+      "status": "ACTIVE"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": []
+  },
+  "error": null
+}

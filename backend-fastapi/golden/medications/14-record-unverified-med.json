@@ -1,0 +1,42 @@
+{
+  "scenario": "medications",
+  "today": "2026-12-07",
+  "step": "record-unverified-med",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients/11111111-0000-0000-0000-000000000001/medications/22222222-0000-0000-0000-000000000003/adherence",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "scheduledDate": "2026-12-03",
+      "status": "TAKEN"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-6760c14d-d1be-412c-ab24-0a34a8b59889",
+        "detail": {
+          "message": "ADHERENCE_REQUIRES_CONFIRMED_ACTIVE_MEDICATION",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

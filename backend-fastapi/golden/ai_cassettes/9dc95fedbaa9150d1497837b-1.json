@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.sarvam.ai/speech-to-text",
+    "body": "[[\"file\",\"file:recording.mp3:audio/mpeg:sha256=afcd1da08f4ff7874859e30ee962d734f51f7bfa62605e57c0d1e0eba480fa7d\"],[\"model\",\"saaras:v3\"],[\"mode\",\"transcribe\"],[\"language_code\",\"hi-IN\"]]"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": "{\"request_id\":\"20261207_685da127-ec36-4418-b152-cec70290db60\",\"transcript\":\"नमस्ते।\",\"language_code\":\"hi-IN\"}"
+  }
+}

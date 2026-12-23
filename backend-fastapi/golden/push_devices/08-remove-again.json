@@ -1,0 +1,25 @@
+{
+  "scenario": "push_devices",
+  "today": "2026-12-07",
+  "step": "remove-again",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "DELETE",
+    "path": "/api/v1/mobile/push/devices",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "unregistered": true
+    }
+  },
+  "error": null
+}

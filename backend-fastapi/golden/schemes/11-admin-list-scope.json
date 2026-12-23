@@ -1,0 +1,51 @@
+{
+  "scenario": "schemes",
+  "today": "2026-12-07",
+  "step": "admin-list-scope",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/schemes",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "scope": "STATE",
+      "query": "haryana"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": [
+      {
+        "id": "7aa7cbaa-a90f-455b-a54d-5f789f910ca2",
+        "tenantId": "00000000-0000-0000-0000-000000000000",
+        "schemeId": "PARITY-HARYANA",
+        "name": "Parity Haryana Scheme",
+        "description": "Test scheme",
+        "geographyScope": "STATE",
+        "state": "Haryana",
+        "eligibilityCriteria": "All citizens",
+        "benefitsDescription": "Free care",
+        "coverageInformation": "Up to 5 lakh",
+        "requiredDocuments": [
+          "Aadhaar",
+          "Ration card"
+        ],
+        "applicationProcess": "Visit hospital",
+        "officialUrl": "https://example.org/haryana",
+        "helpline": "14555",
+        "sourceDocumentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+        "sourceVersion": "2022",
+        "active": true,
+        "createdAt": "2026-12-07T11:54:17.445Z",
+        "updatedAt": "2026-12-07T11:54:17.445Z"
+      }
+    ]
+  },
+  "error": null
+}

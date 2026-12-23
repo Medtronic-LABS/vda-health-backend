@@ -1,0 +1,100 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "worklist-admin-token",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/prescriptions",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": [
+      {
+        "id": "109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+        "prescriptionCode": "RX-109F2E",
+        "patientRef": "mobile-user:8b7b4333-f6d6-4f6d-805f-f3e25932b7e1",
+        "patient": {
+          "patientRef": "mobile-user:8b7b4333-f6d6-4f6d-805f-f3e25932b7e1",
+          "patientType": "MOBILE_USER",
+          "patientCode": "PT-8B7B43",
+          "fullName": "Parity Documents",
+          "age": 50,
+          "gender": "female",
+          "phone": "9800000030",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "preferredLanguage": "hi",
+          "abhaNumber": null
+        },
+        "patientStats": {
+          "totalSubmissions": 2,
+          "pendingCount": 2,
+          "verifiedCount": 0,
+          "activePrescriptionId": null
+        },
+        "prescriberName": null,
+        "prescriptionDate": null,
+        "medicationCount": 0,
+        "medicationPreview": [],
+        "investigationCount": 1,
+        "filename": "hba1c-photo.png",
+        "sourceMimeType": "image/png",
+        "extractionStatus": "REVIEW_REQUIRED",
+        "verificationStatus": "UNVERIFIED",
+        "planRevision": 1,
+        "activePlan": false,
+        "reviewRequired": true,
+        "createdAt": "2026-12-07T11:54:21.719Z",
+        "updatedAt": "2026-12-07T11:54:21.719Z"
+      },
+      {
+        "id": "fd47ff0b-8338-4312-9323-298f3160dfc1",
+        "prescriptionCode": "RX-FD47FF",
+        "patientRef": "mobile-user:8b7b4333-f6d6-4f6d-805f-f3e25932b7e1",
+        "patient": {
+          "patientRef": "mobile-user:8b7b4333-f6d6-4f6d-805f-f3e25932b7e1",
+          "patientType": "MOBILE_USER",
+          "patientCode": "PT-8B7B43",
+          "fullName": "Parity Documents",
+          "age": 50,
+          "gender": "female",
+          "phone": "9800000030",
+          "district": "Faridabad",
+          "state": "Haryana",
+          "preferredLanguage": "hi",
+          "abhaNumber": null
+        },
+        "patientStats": {
+          "totalSubmissions": 2,
+          "pendingCount": 2,
+          "verifiedCount": 0,
+          "activePrescriptionId": null
+        },
+        "prescriberName": null,
+        "prescriptionDate": null,
+        "medicationCount": 0,
+        "medicationPreview": [],
+        "investigationCount": 0,
+        "filename": "notes.txt",
+        "sourceMimeType": "text/plain",
+        "extractionStatus": "REVIEW_REQUIRED",
+        "verificationStatus": "UNVERIFIED",
+        "planRevision": 1,
+        "activePlan": false,
+        "reviewRequired": true,
+        "createdAt": "2026-12-07T11:54:18.865Z",
+        "updatedAt": "2026-12-07T11:54:18.865Z"
+      }
+    ]
+  },
+  "error": null
+}

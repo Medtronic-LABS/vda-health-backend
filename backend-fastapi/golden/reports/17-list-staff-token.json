@@ -1,0 +1,39 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "list-staff-token",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 403,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-fba4416a-8294-443a-8e09-66099da93dc6",
+        "detail": {
+          "message": "MOBILE_PATIENT_REQUIRED",
+          "error": "Forbidden",
+          "statusCode": 403
+        }
+      }
+    }
+  },
+  "error": null
+}

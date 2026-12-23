@@ -1,0 +1,35 @@
+{
+  "scenario": "patient_auth",
+  "today": "2026-12-07",
+  "step": "profile-get",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/auth/profile",
+    "auth": "{tok_a}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "id": "d93aa503-421f-4a3d-8bcc-c5036f1c3f2b",
+      "fullName": "Parity Patient A",
+      "phone": "9800000001",
+      "age": 45,
+      "gender": "female",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "language": "hi",
+      "preferredLanguage": "hi",
+      "createdAt": "2026-12-07T11:54:13.468Z",
+      "updatedAt": "2026-12-07T11:54:13.468Z"
+    }
+  },
+  "error": null
+}

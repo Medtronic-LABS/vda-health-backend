@@ -1,0 +1,29 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "source",
+  "tags": [
+    "binary"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/prescriptions/109f2e52-ad43-4824-8b51-63a12c7b3dd4/source",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "image/png",
+    "body": {
+      "__binary__": true,
+      "bytes": 14041,
+      "content_type": "image/png"
+    }
+  },
+  "error": null
+}

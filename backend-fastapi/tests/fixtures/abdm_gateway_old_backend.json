@@ -1,0 +1,4273 @@
+{
+ "generator": "gen_gateway_fixture.js",
+ "node": "v22.22.0",
+ "base": {
+  "abdmBaseUrl": "{gateway}/",
+  "abdmClientId": "SBX_CLIENT_123",
+  "abdmClientSecret": "SECRET_456",
+  "abdmHiuId": "HIU-1",
+  "abdmXCmId": "sbx",
+  "abdmCallbackUrl": "https://vda.example.org//",
+  "abdmTimeoutMs": 300,
+  "abdmMaxRetries": 2
+ },
+ "fhir": {
+  "bundle": {
+   "resourceType": "Bundle",
+   "entry": [
+    {
+     "resource": {
+      "resourceType": "MedicationRequest",
+      "status": "active",
+      "medicationCodeableConcept": {
+       "text": "Amlodipine 5mg"
+      },
+      "dosageInstruction": [
+       {
+        "text": "Once daily"
+       }
+      ],
+      "authoredOn": "2026-11-02T09:00:00.000Z"
+     }
+    },
+    {
+     "resource": {
+      "resourceType": "MedicationStatement",
+      "medicationCodeableConcept": {
+       "text": "Metformin 500mg"
+      },
+      "effectiveDateTime": "2026-10-01T00:00:00.000Z"
+     }
+    }
+   ]
+  },
+  "single": {
+   "resourceType": "MedicationRequest",
+   "medicationCodeableConcept": {
+    "text": "Paracetamol"
+   },
+   "authoredOn": "2026-09-09T00:00:00.000Z"
+  }
+ },
+ "scenarios": [
+  {
+   "name": "auth success",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "result": "tok-1",
+     "elapsedMs": 30
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "22a73927-494f-4299-9922-aa86653e86a4",
+      "timestamp": "2026-12-10T05:36:36.701Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.731Z"
+  },
+  {
+   "name": "auth 401",
+   "responses": {
+    "sessions": [
+     {
+      "status": 401,
+      "body": "Unauthorized client"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "ABDM Gateway Auth failed status=401: Unauthorized client",
+     "errorName": "Error",
+     "elapsedMs": 5
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "40969603-2e33-48d0-8d5a-a06b9b09ee82",
+      "timestamp": "2026-12-10T05:36:36.731Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.736Z"
+  },
+  {
+   "name": "auth 500 unicode body",
+   "responses": {
+    "sessions": [
+     {
+      "status": 500,
+      "body": "{\"error\":\"सर्वर त्रुटि\"}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "ABDM Gateway Auth failed status=500: {\"error\":\"सर्वर त्रुटि\"}",
+     "errorName": "Error",
+     "elapsedMs": 4
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "e0b80282-af88-4a11-ad12-3d910cea1a60",
+      "timestamp": "2026-12-10T05:36:36.736Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.740Z"
+  },
+  {
+   "name": "auth missing accessToken",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"expiresIn\":5}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "ABDM Gateway Auth response missing accessToken",
+     "errorName": "Error",
+     "elapsedMs": 4
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "00eaa4ad-43a2-4d19-9ae5-975df0e02996",
+      "timestamp": "2026-12-10T05:36:36.740Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.744Z"
+  },
+  {
+   "name": "auth empty accessToken",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"\"}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "ABDM Gateway Auth response missing accessToken",
+     "errorName": "Error",
+     "elapsedMs": 3
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "a88ef70c-6bae-4345-8897-b9fb7248c741",
+      "timestamp": "2026-12-10T05:36:36.744Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.747Z"
+  },
+  {
+   "name": "auth not json",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "not json"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "Unexpected token 'o', \"not json\" is not valid JSON",
+     "errorName": "SyntaxError",
+     "elapsedMs": 4
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "1f895e53-5cd6-49ed-be6f-45330f87783e",
+      "timestamp": "2026-12-10T05:36:36.747Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.751Z"
+  },
+  {
+   "name": "auth empty body",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "Unexpected end of JSON input",
+     "errorName": "SyntaxError",
+     "elapsedMs": 3
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "4c12806a-deaf-411e-908a-8c4288e29421",
+      "timestamp": "2026-12-10T05:36:36.751Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.754Z"
+  },
+  {
+   "name": "auth null body",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "null"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "Cannot read properties of null (reading 'accessToken')",
+     "errorName": "TypeError",
+     "elapsedMs": 2
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "c56fe362-d353-431b-8bfa-93af77b1c9d8",
+      "timestamp": "2026-12-10T05:36:36.755Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.757Z"
+  },
+  {
+   "name": "auth array body",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "[1]"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "ABDM Gateway Auth response missing accessToken",
+     "errorName": "Error",
+     "elapsedMs": 5
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "9d633361-168e-4e28-ba65-5d01dabb6dff",
+      "timestamp": "2026-12-10T05:36:36.757Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.762Z"
+  },
+  {
+   "name": "auth trailing data",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"t\"} x"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "Unexpected non-whitespace character after JSON at position 20 (line 1 column 21)",
+     "errorName": "SyntaxError",
+     "elapsedMs": 4
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "1335ff02-9f50-4767-8b54-c102e1410264",
+      "timestamp": "2026-12-10T05:36:36.762Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.766Z"
+  },
+  {
+   "name": "auth html page",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "<html><body>Bad Gateway</body></html>"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "Unexpected token '<', \"<html><bod\"... is not valid JSON",
+     "errorName": "SyntaxError",
+     "elapsedMs": 2
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "b6712da4-7778-42d8-9600-da96b4704459",
+      "timestamp": "2026-12-10T05:36:36.766Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.768Z"
+  },
+  {
+   "name": "auth bom json",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "﻿{\"accessToken\":\"bom-tok\"}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "result": "bom-tok",
+     "elapsedMs": 2
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "761c9541-7a87-44b7-9f59-c9db4d1b3261",
+      "timestamp": "2026-12-10T05:36:36.768Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.770Z"
+  },
+  {
+   "name": "auth 204",
+   "responses": {
+    "sessions": [
+     {
+      "status": 204,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "Unexpected end of JSON input",
+     "errorName": "SyntaxError",
+     "elapsedMs": 2
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "4dcd62bb-fb22-4d76-b513-406f2b5f6b99",
+      "timestamp": "2026-12-10T05:36:36.770Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.772Z"
+  },
+  {
+   "name": "auth 302",
+   "responses": {
+    "sessions": [
+     {
+      "status": 302,
+      "body": "moved",
+      "headers": {
+       "location": "/elsewhere"
+      }
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "ABDM Gateway Auth failed status=599: no scripted response",
+     "errorName": "Error",
+     "elapsedMs": 4
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "bd2945b4-5ae7-46fd-bfef-b7ce519f241d",
+      "timestamp": "2026-12-10T05:36:36.772Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/elsewhere",
+     "method": "GET",
+     "headers": {
+      "request-id": "bd2945b4-5ae7-46fd-bfef-b7ce519f241d",
+      "timestamp": "2026-12-10T05:36:36.772Z",
+      "x-cm-id": "sbx"
+     },
+     "body": ""
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.776Z"
+  },
+  {
+   "name": "auth 307 keeps POST",
+   "responses": {
+    "sessions": [
+     {
+      "status": 307,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "result": "tok-1",
+     "elapsedMs": 5
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "96ef8fc1-eca9-4418-969a-6db36c847df9",
+      "timestamp": "2026-12-10T05:36:36.776Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "96ef8fc1-eca9-4418-969a-6db36c847df9",
+      "timestamp": "2026-12-10T05:36:36.776Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.781Z"
+  },
+  {
+   "name": "data request 303 to other path",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 303,
+      "body": "",
+      "headers": {
+       "location": "/moved"
+      }
+     },
+     {
+      "status": 303,
+      "body": "",
+      "headers": {
+       "location": "/moved"
+      }
+     }
+    ],
+    "other": [
+     {
+      "status": 202,
+      "body": ""
+     },
+     {
+      "status": 404,
+      "body": "gone"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 7
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "527dd769-061f-4adc-bf41-d4f08b8ca9f2",
+      "timestamp": "2026-12-10T05:36:36.781Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "22aa9288-20e4-411f-98ec-2b2491967190",
+      "timestamp": "2026-12-10T05:36:36.784Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:36.784Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAOnVwryncQUTd1YGqycNbzCYtvNhQVigt2JZ49etAkEs=\"},\"nonce\":\"jB5uq2oReViZpbQJvuawlbEF0XWRnrAXCzeJPoAaPes=\"}}}"
+    },
+    {
+     "path": "/moved",
+     "method": "GET",
+     "headers": {
+      "request-id": "22aa9288-20e4-411f-98ec-2b2491967190",
+      "timestamp": "2026-12-10T05:36:36.784Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": ""
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.788Z"
+  },
+  {
+   "name": "data request 307 cross-origin drops Authorization",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 307,
+      "body": "",
+      "headers": {
+       "location": "{alt}/cross"
+      }
+     }
+    ],
+    "other": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 9
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "55419c56-380c-4dc4-988b-60970d27043c",
+      "timestamp": "2026-12-10T05:36:36.788Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "b091a607-bc49-494e-a8f2-97e79677bc44",
+      "timestamp": "2026-12-10T05:36:36.792Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:36.792Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEARix7g2DpKpuKWz2yoF0kWMrSRyN6QE8xVIp4kE5bo3M=\"},\"nonce\":\"KZdVfNAxmbZDNaajxD7Y7wnhC9Wr4dY8d/1n3mib36s=\"}}}"
+    },
+    {
+     "path": "/cross",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "b091a607-bc49-494e-a8f2-97e79677bc44",
+      "timestamp": "2026-12-10T05:36:36.792Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:36.792Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEARix7g2DpKpuKWz2yoF0kWMrSRyN6QE8xVIp4kE5bo3M=\"},\"nonce\":\"KZdVfNAxmbZDNaajxD7Y7wnhC9Wr4dY8d/1n3mib36s=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.797Z"
+  },
+  {
+   "name": "auth redirect loop",
+   "responses": {
+    "sessions": [
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     },
+     {
+      "status": 308,
+      "body": "",
+      "headers": {
+       "location": "/api/hiecm/gateway/v3/sessions"
+      }
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "fetch failed",
+     "errorName": "TypeError",
+     "elapsedMs": 39
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "150c3c9c-cc23-4008-a398-1f0b845d7afc",
+      "timestamp": "2026-12-10T05:36:36.797Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:36.836Z"
+  },
+  {
+   "name": "auth timeout",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}",
+      "delayHeadersMs": 900
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "This operation was aborted",
+     "errorName": "AbortError",
+     "elapsedMs": 307
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "78dd6ddc-f5c8-4d09-9d3f-bc2d4e9810e6",
+      "timestamp": "2026-12-10T05:36:36.836Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.143Z"
+  },
+  {
+   "name": "auth slow body after headers",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}",
+      "delayBodyMs": 700
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "result": "tok-1",
+     "elapsedMs": 707
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "dd097047-4732-4827-bde7-a8cb80a41f40",
+      "timestamp": "2026-12-10T05:36:37.144Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.851Z"
+  },
+  {
+   "name": "auth refused",
+   "config": {
+    "abdmBaseUrl": "{refused}"
+   },
+   "responses": {},
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "fetch failed",
+     "errorName": "TypeError",
+     "elapsedMs": 1
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:37.852Z"
+  },
+  {
+   "name": "auth url without scheme",
+   "config": {
+    "abdmBaseUrl": "gateway.test"
+   },
+   "responses": {},
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "Failed to parse URL from gateway.test/api/hiecm/gateway/v3/sessions",
+     "errorName": "TypeError",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:37.852Z"
+  },
+  {
+   "name": "auth missing secret",
+   "config": {
+    "abdmClientSecret": ""
+   },
+   "responses": {},
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "throws": "ABDM gateway authentication parameters (base URL, client ID, client secret) missing",
+     "errorName": "Error",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:37.852Z"
+  },
+  {
+   "name": "auth missing base url",
+   "config": {
+    "abdmBaseUrl": null
+   },
+   "responses": {},
+   "actions": [
+    {
+     "op": "getAccessToken"
+    }
+   ],
+   "results": [
+    {
+     "op": "getAccessToken",
+     "throws": "ABDM gateway authentication parameters (base URL, client ID, client secret) missing",
+     "errorName": "Error",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:37.852Z"
+  },
+  {
+   "name": "auth trailing slashes and timeout default",
+   "config": {
+    "abdmBaseUrl": "{gateway}///",
+    "abdmTimeoutMs": 0
+   },
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "authenticate"
+    }
+   ],
+   "results": [
+    {
+     "op": "authenticate",
+     "result": "tok-1",
+     "elapsedMs": 4
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "513bb8f5-0af9-44f9-8f01-a0734862be33",
+      "timestamp": "2026-12-10T05:36:37.852Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.856Z"
+  },
+  {
+   "name": "token cached",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     },
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-2\"}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "getAccessToken"
+    },
+    {
+     "op": "getAccessToken"
+    },
+    {
+     "op": "clearCache"
+    },
+    {
+     "op": "getAccessToken"
+    }
+   ],
+   "results": [
+    {
+     "op": "getAccessToken",
+     "result": "tok-1",
+     "elapsedMs": 5
+    },
+    {
+     "op": "getAccessToken",
+     "result": "tok-1",
+     "elapsedMs": 0
+    },
+    {
+     "op": "clearCache",
+     "result": null,
+     "elapsedMs": 0
+    },
+    {
+     "op": "getAccessToken",
+     "result": "tok-2",
+     "elapsedMs": 5
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "1b4d4f52-1d36-411e-ad1f-17bb8053b8c2",
+      "timestamp": "2026-12-10T05:36:37.856Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "b5d6983c-3df2-42e0-9a96-63216c30a43b",
+      "timestamp": "2026-12-10T05:36:37.861Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.866Z"
+  },
+  {
+   "name": "token within 60s margin not cached",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"a\",\"expiresIn\":60}"
+     },
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"b\",\"expiresIn\":61}"
+     },
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"c\"}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "getAccessToken"
+    },
+    {
+     "op": "getAccessToken"
+    },
+    {
+     "op": "getAccessToken"
+    }
+   ],
+   "results": [
+    {
+     "op": "getAccessToken",
+     "result": "a",
+     "elapsedMs": 3
+    },
+    {
+     "op": "getAccessToken",
+     "result": "b",
+     "elapsedMs": 4
+    },
+    {
+     "op": "getAccessToken",
+     "result": "b",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "9fbdee92-b52e-47ac-b76a-1a7d2eb7c01b",
+      "timestamp": "2026-12-10T05:36:37.866Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "1e925a32-1045-47cc-820c-da842a0b1f95",
+      "timestamp": "2026-12-10T05:36:37.869Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.873Z"
+  },
+  {
+   "name": "token expiresIn missing (1200)",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"a\"}"
+     },
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"b\"}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "getAccessToken"
+    },
+    {
+     "op": "advanceClockMs",
+     "ms": 1139000
+    },
+    {
+     "op": "getAccessToken"
+    },
+    {
+     "op": "advanceClockMs",
+     "ms": 2000
+    },
+    {
+     "op": "getAccessToken"
+    }
+   ],
+   "results": [
+    {
+     "op": "getAccessToken",
+     "result": "a",
+     "elapsedMs": 3
+    },
+    {
+     "op": "advanceClockMs",
+     "result": null,
+     "elapsedMs": 0
+    },
+    {
+     "op": "getAccessToken",
+     "result": "a",
+     "elapsedMs": 0
+    },
+    {
+     "op": "advanceClockMs",
+     "result": null,
+     "elapsedMs": 0
+    },
+    {
+     "op": "getAccessToken",
+     "result": "b",
+     "elapsedMs": 4
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "cb597af2-d2af-42fe-9458-b4e9832c6a4d",
+      "timestamp": "2026-12-10T05:36:37.873Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "095dc088-a472-4750-bc3d-6941403d5bb4",
+      "timestamp": "2026-12-10T05:36:37.876Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.880Z"
+  },
+  {
+   "name": "token expiresIn as string",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"a\",\"expiresIn\":\"120\"}"
+     },
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"b\"}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "getAccessToken"
+    },
+    {
+     "op": "getAccessToken"
+    }
+   ],
+   "results": [
+    {
+     "op": "getAccessToken",
+     "result": "a",
+     "elapsedMs": 3
+    },
+    {
+     "op": "getAccessToken",
+     "result": "a",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "59b88bfb-da48-432f-81ea-93d7daf15a66",
+      "timestamp": "2026-12-10T05:36:37.880Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.883Z"
+  },
+  {
+   "name": "token expiresIn not a number",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"a\",\"expiresIn\":\"soon\"}"
+     },
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"b\"}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "getAccessToken"
+    },
+    {
+     "op": "getAccessToken"
+    }
+   ],
+   "results": [
+    {
+     "op": "getAccessToken",
+     "result": "a",
+     "elapsedMs": 3
+    },
+    {
+     "op": "getAccessToken",
+     "result": "b",
+     "elapsedMs": 4
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "f7e0b69d-1586-44e3-96a9-743e11106013",
+      "timestamp": "2026-12-10T05:36:37.883Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "e6f3f3b1-121f-464a-948d-69501b79458e",
+      "timestamp": "2026-12-10T05:36:37.886Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.890Z"
+  },
+  {
+   "name": "token numeric accessToken",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":12345}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 7
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "fbe77835-7f7f-4611-bf9e-25f5893304ca",
+      "timestamp": "2026-12-10T05:36:37.890Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "ee39859d-9e84-47de-912b-548c0eb3360a",
+      "timestamp": "2026-12-10T05:36:37.894Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer 12345"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:37.894Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAvgNSDnwGrw36Hl9wF50LG08vt+FIatDxhPT0NQwbfAY=\"},\"nonce\":\"isN9NlHGa9akrWF62YO7idCrr7mOBqUbKmmi/3qWxWg=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.897Z"
+  },
+  {
+   "name": "authenticate bypasses cache",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     },
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-2\"}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "getAccessToken"
+    },
+    {
+     "op": "authenticate"
+    },
+    {
+     "op": "getAccessToken"
+    }
+   ],
+   "results": [
+    {
+     "op": "getAccessToken",
+     "result": "tok-1",
+     "elapsedMs": 3
+    },
+    {
+     "op": "authenticate",
+     "result": "tok-2",
+     "elapsedMs": 4
+    },
+    {
+     "op": "getAccessToken",
+     "result": "tok-2",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "bedd5b2e-70c9-4c9c-83eb-289e708d2628",
+      "timestamp": "2026-12-10T05:36:37.897Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "650b6b1a-574d-45d1-bb68-f29638db334a",
+      "timestamp": "2026-12-10T05:36:37.900Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.904Z"
+  },
+  {
+   "name": "fetch success",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    },
+    {
+     "op": "transactionState"
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 8
+    },
+    {
+     "op": "transactionState",
+     "result": {
+      "keyPair": {
+       "privateKeyBase64": "MC4CAQAwBQYDK2VuBCIEIKidgq8AtQkaX4nRH9Thv0SFTmCM2eFTBNVFfyC8MtJE",
+       "publicKeyBase64": "MCowBQYDK2VuAyEA17l+mFsEAsFT9h/18Q2TYUdsVLvvIFlSgCoZVj4pNx8=",
+       "nonceBase64": "ZRJ4V55cFYC1LyaTWk58NAQ5KoMkZiZq4YaHDh6SX24=",
+       "keyMaterial": {
+        "cryptoAlg": "ECDH",
+        "curve": "Curve25519",
+        "dhPublicKey": {
+         "expiry": "2026-12-11T05:36:37.908Z",
+         "parameters": "Curve25519/32byte random key",
+         "keyValue": "MCowBQYDK2VuAyEA17l+mFsEAsFT9h/18Q2TYUdsVLvvIFlSgCoZVj4pNx8="
+        },
+        "nonce": "ZRJ4V55cFYC1LyaTWk58NAQ5KoMkZiZq4YaHDh6SX24="
+       }
+      },
+      "consentId": "consent-77",
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "bundles": [],
+      "completed": false,
+      "createdAt": "2026-12-10T05:36:37.912Z"
+     },
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "f24785bd-58ee-4587-b0d6-6c5779eb8f4e",
+      "timestamp": "2026-12-10T05:36:37.904Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "54c7225c-7bef-464a-9303-315a49f17069",
+      "timestamp": "2026-12-10T05:36:37.908Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:37.908Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEA17l+mFsEAsFT9h/18Q2TYUdsVLvvIFlSgCoZVj4pNx8=\"},\"nonce\":\"ZRJ4V55cFYC1LyaTWk58NAQ5KoMkZiZq4YaHDh6SX24=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.912Z"
+  },
+  {
+   "name": "fetch default date range and consent",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 200,
+      "body": "{}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ]
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 6
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "c60bf03e-1825-4b66-88c7-d2029ed7fca4",
+      "timestamp": "2026-12-10T05:36:37.912Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "167fee88-0c4f-41e4-a2f9-3ce83e5cb7df",
+      "timestamp": "2026-12-10T05:36:37.916Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"dev-consent-artifact-001\"},\"dateRange\":{\"from\":\"2025-12-10T05:36:37.916Z\",\"to\":\"2026-12-10T05:36:37.916Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:37.916Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEADC5g5GlUzvJaB7ffELIpbGkjL79hCcPehHPGElXk0Xc=\"},\"nonce\":\"NBTZs/bpBx9R5XQsCWyHK7cAyKxuQHRRXK8Q7Gr2iII=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:37.918Z"
+  },
+  {
+   "name": "fetch invalid start date",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "invalid",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "providerErrorCodes": [
+       "Invalid time value"
+      ]
+     },
+     "elapsedMs": 405
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "bd28da57-afb4-4dcb-aa1e-81e0032d983a",
+      "timestamp": "2026-12-10T05:36:37.918Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:38.323Z"
+  },
+  {
+   "name": "fetch data request 500 twice",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 500,
+      "body": "boom"
+     },
+     {
+      "status": 500,
+      "body": "boom again"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    },
+    {
+     "op": "transactionState"
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "providerErrorCodes": [
+       "ABDM Data Request failed status=500: boom again"
+      ]
+     },
+     "elapsedMs": 420
+    },
+    {
+     "op": "transactionState",
+     "result": null,
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "b744e09e-e422-4b59-bc67-c06190e4911b",
+      "timestamp": "2026-12-10T05:36:38.324Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "e433d1b2-55bd-48cb-bd6c-fa78d9878035",
+      "timestamp": "2026-12-10T05:36:38.330Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:38.330Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEATGNb58qFVg1tkYbsoIO2wUC+J0CpftS+oLAw5HIigj4=\"},\"nonce\":\"A9/iUlQAZ5mfycv+DyBNfInDrGEqQ82rRpbOWE/KTms=\"}}}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "178977fd-c19c-4a36-b19a-2de993d5125a",
+      "timestamp": "2026-12-10T05:36:38.737Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:38.737Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEA1ySAL5vjJRTdIst7LyiRXErEkdkXviEv6CtwTSlXqmw=\"},\"nonce\":\"0sL5k/iXXCopdYeFCY2LEqsu0pm1XEHqHWraoE7294A=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:38.744Z"
+  },
+  {
+   "name": "fetch second attempt succeeds",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 503,
+      "body": "busy"
+     },
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 416
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "5f813a41-8188-4dfb-b0e1-e14045bd94d0",
+      "timestamp": "2026-12-10T05:36:38.744Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "603985cb-31b2-4ea0-b204-e4aeaa550283",
+      "timestamp": "2026-12-10T05:36:38.750Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:38.750Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAtHTucwMEWT5mRezU+InYy3p+rGQzPghm1TQG3ljzBWY=\"},\"nonce\":\"faEewDyd3+OoBmwAZiI56qvY+k/zbMuwsypr4UW3/tw=\"}}}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "bc599b10-9460-473d-ab6b-3cabfddd1d60",
+      "timestamp": "2026-12-10T05:36:39.156Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:39.156Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAMKA2OtLOhx6LIU415tCHwJFXJTHBd3QdG7BbkzarYhI=\"},\"nonce\":\"GPVjB7yFzAy3Fuwmh3KDkL3H4t8PZbH072CRMbACFpU=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:39.160Z"
+  },
+  {
+   "name": "fetch auth fails every attempt",
+   "responses": {
+    "sessions": [
+     {
+      "status": 401,
+      "body": "nope"
+     },
+     {
+      "status": 403,
+      "body": "still nope"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "providerErrorCodes": [
+       "ABDM Gateway Auth failed status=403: still nope"
+      ]
+     },
+     "elapsedMs": 409
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "749e4bb2-1f18-4752-8579-c3eba344476b",
+      "timestamp": "2026-12-10T05:36:39.161Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "e9b7838d-afb4-4d35-9e61-b4c6d50e125d",
+      "timestamp": "2026-12-10T05:36:39.567Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:39.570Z"
+  },
+  {
+   "name": "fetch data request timeout, 3 retries",
+   "config": {
+    "abdmMaxRetries": 3
+   },
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": "",
+      "delayHeadersMs": 900
+     },
+     {
+      "status": 202,
+      "body": "",
+      "delayHeadersMs": 900
+     },
+     {
+      "status": 202,
+      "body": "",
+      "delayHeadersMs": 900
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "providerErrorCodes": [
+       "This operation was aborted"
+      ]
+     },
+     "elapsedMs": 2108
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "2363dfd7-313e-4843-bc90-7fecd7005260",
+      "timestamp": "2026-12-10T05:36:39.570Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "b2088392-2bfe-478f-966c-219da004705b",
+      "timestamp": "2026-12-10T05:36:39.574Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:39.574Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAaCYU3Yxjl0+qriNm+enIlbdLyp7zIZzXrLBagSK+hws=\"},\"nonce\":\"kKJa42IC5T/0ro6t99cajSVpYCQ8lcdqobcHIAHKTGk=\"}}}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "1d3af505-6dc1-4de3-b2f4-f5282d52b947",
+      "timestamp": "2026-12-10T05:36:40.273Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:40.273Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAINfMjPbRI80ZvR1pIFIdm+S/afI74utAHvi2Unw7Q2Y=\"},\"nonce\":\"j4b6uMFQ1t06vsHZ1bba0NNlo8sUvORMayjwJ4WSbxw=\"}}}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "89a53201-fe85-433b-8c9f-37e2ed005ccc",
+      "timestamp": "2026-12-10T05:36:41.376Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:41.376Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAeUCv5t0jABfO0x6ecagdmxZhz3zJMOKVrTCVNEzXrUg=\"},\"nonce\":\"PmJeIwK5MWRIBvYJbjL3S5ZW2AtY0vjGPqyARGdzb+c=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:41.678Z"
+  },
+  {
+   "name": "fetch error body slower than the signal",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 400,
+      "body": "bad",
+      "delayBodyMs": 900
+     },
+     {
+      "status": 400,
+      "body": "bad",
+      "delayBodyMs": 900
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "providerErrorCodes": [
+       "This operation was aborted"
+      ]
+     },
+     "elapsedMs": 1007
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "216c3cc3-854f-4ad4-a2a1-de79cbe30c74",
+      "timestamp": "2026-12-10T05:36:41.678Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "45f0d251-ce6a-4579-ade6-d61275d62a9a",
+      "timestamp": "2026-12-10T05:36:41.685Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:41.685Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAmQ7IfPXhNglXCuSY4mNNJpsrSV7pEaF2xOireB0XBxI=\"},\"nonce\":\"oWSFSLuKD1hyeuS3Us7NMktlH9FWGP41TcF7kjyaaAQ=\"}}}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "33e1b9df-c716-4587-a84d-2cc096f92eee",
+      "timestamp": "2026-12-10T05:36:42.383Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:42.383Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEA3YATldffgGAbWifiGpKhzPPFZV7/TRODjSF2x1gAI2Y=\"},\"nonce\":\"hi7qljyfJPv3hwhsiGDPmEenQCgwbDzb0QwNWJIqWcI=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:42.685Z"
+  },
+  {
+   "name": "fetch success body slower than the signal",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": "x",
+      "delayBodyMs": 900
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 7
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "ec581ee5-c6e7-4475-96e8-7b2356719904",
+      "timestamp": "2026-12-10T05:36:42.685Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "b2c4812e-f4ab-4ee3-a37c-1876fd05d2e5",
+      "timestamp": "2026-12-10T05:36:42.689Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:42.689Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAlq1GdwOMU5cfjCFNsjEsEm90qSZa53Ep4RibBzVp4y4=\"},\"nonce\":\"pGylb286q3R86u4iaihOzitoSVC2sh+1JnX6DPpW/o4=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:42.692Z"
+  },
+  {
+   "name": "fetch unconfigured",
+   "config": {
+    "abdmHiuId": ""
+   },
+   "responses": {},
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "providerErrorCodes": [
+       "ABDM_CONFIGURATION_INCOMPLETE"
+      ]
+     },
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:42.692Z"
+  },
+  {
+   "name": "fetch maxRetries 0 means 2",
+   "config": {
+    "abdmMaxRetries": 0
+   },
+   "responses": {
+    "sessions": [
+     {
+      "status": 500,
+      "body": "x"
+     },
+     {
+      "status": 500,
+      "body": "y"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "providerErrorCodes": [
+       "ABDM Gateway Auth failed status=500: y"
+      ]
+     },
+     "elapsedMs": 411
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "f761ec3c-03d6-475c-bdd8-9a727ed5c661",
+      "timestamp": "2026-12-10T05:36:42.692Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "4496be99-53b2-4496-909d-f618a19f0cc5",
+      "timestamp": "2026-12-10T05:36:43.097Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.103Z"
+  },
+  {
+   "name": "push decrypts for a known transaction",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ],
+    "notify": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    },
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "$last",
+      "pageNumber": 1,
+      "pageCount": 2,
+      "entries": [
+       {
+        "content": {
+         "$encrypt": {
+          "resourceType": "Bundle",
+          "entry": [
+           {
+            "resource": {
+             "resourceType": "MedicationRequest",
+             "status": "active",
+             "medicationCodeableConcept": {
+              "text": "Amlodipine 5mg"
+             },
+             "dosageInstruction": [
+              {
+               "text": "Once daily"
+              }
+             ],
+             "authoredOn": "2026-11-02T09:00:00.000Z"
+            }
+           },
+           {
+            "resource": {
+             "resourceType": "MedicationStatement",
+             "medicationCodeableConcept": {
+              "text": "Metformin 500mg"
+             },
+             "effectiveDateTime": "2026-10-01T00:00:00.000Z"
+            }
+           }
+          ]
+         }
+        },
+        "media": "application/fhir+json",
+        "checksum": "x",
+        "careContextReference": "CC-9"
+       },
+       {
+        "content": {
+         "$encrypt": {
+          "resourceType": "MedicationRequest",
+          "medicationCodeableConcept": {
+           "text": "Paracetamol"
+          },
+          "authoredOn": "2026-09-09T00:00:00.000Z"
+         }
+        },
+        "media": "application/fhir+json"
+       }
+      ],
+      "keyMaterial": "$sender"
+     }
+    },
+    {
+     "op": "transactionState"
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 9
+    },
+    {
+     "op": "push",
+     "result": {
+      "status": "RECEIVED"
+     },
+     "elapsedMs": 11
+    },
+    {
+     "op": "transactionState",
+     "result": {
+      "keyPair": {
+       "privateKeyBase64": "MC4CAQAwBQYDK2VuBCIEIEjMmiUyYjK5V+Bgqa5H4vQPAa4WT6xFcyfflyAq2FZ0",
+       "publicKeyBase64": "MCowBQYDK2VuAyEA/1jVGavuSx3YgQZalFE4AVA2tbyscNKrVDAOcbnadUQ=",
+       "nonceBase64": "w2R77W5Rb/Jo1CeNAvtCdEbXmCxlGWa7y1uSCiVketY=",
+       "keyMaterial": {
+        "cryptoAlg": "ECDH",
+        "curve": "Curve25519",
+        "dhPublicKey": {
+         "expiry": "2026-12-11T05:36:43.109Z",
+         "parameters": "Curve25519/32byte random key",
+         "keyValue": "MCowBQYDK2VuAyEA/1jVGavuSx3YgQZalFE4AVA2tbyscNKrVDAOcbnadUQ="
+        },
+        "nonce": "w2R77W5Rb/Jo1CeNAvtCdEbXmCxlGWa7y1uSCiVketY="
+       }
+      },
+      "consentId": "consent-77",
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "bundles": [
+       {
+        "category": "MEDICATION",
+        "records": [
+         {
+          "category": "MEDICATION",
+          "sourceRef": "CC-9",
+          "fetchedAt": "2026-12-10T05:36:43.118Z",
+          "payload": {
+           "medicationName": "Amlodipine 5mg",
+           "dosage": "Once daily",
+           "frequency": "Daily",
+           "instructions": "Take with water",
+           "status": "active",
+           "date": "2026-11-02T09:00:00.000Z"
+          }
+         },
+         {
+          "category": "MEDICATION",
+          "sourceRef": "CC-9",
+          "fetchedAt": "2026-12-10T05:36:43.118Z",
+          "payload": {
+           "medicationName": "Metformin 500mg",
+           "dosage": "As directed",
+           "frequency": "Daily",
+           "instructions": "Take with water",
+           "status": "active",
+           "date": "2026-12-10T05:36:43.118Z"
+          }
+         }
+        ],
+        "partialResult": false,
+        "fetchedAt": "2026-12-10T05:36:43.118Z"
+       },
+       {
+        "category": "MEDICATION",
+        "records": [
+         {
+          "category": "MEDICATION",
+          "sourceRef": "ABDM-HIP",
+          "fetchedAt": "2026-12-10T05:36:43.119Z",
+          "payload": {
+           "medicationName": "Paracetamol",
+           "dosage": "As directed",
+           "frequency": "Daily",
+           "instructions": "Take with water",
+           "status": "active",
+           "date": "2026-09-09T00:00:00.000Z"
+          }
+         }
+        ],
+        "partialResult": false,
+        "fetchedAt": "2026-12-10T05:36:43.119Z"
+       }
+      ],
+      "completed": true,
+      "createdAt": "2026-12-10T05:36:43.112Z"
+     },
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "6d9c3bd6-4141-4589-82fc-607733a78af0",
+      "timestamp": "2026-12-10T05:36:43.103Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "a6ad2ccb-88e4-4ba8-9658-fcd13febfdaa",
+      "timestamp": "2026-12-10T05:36:43.109Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:43.109Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEA/1jVGavuSx3YgQZalFE4AVA2tbyscNKrVDAOcbnadUQ=\"},\"nonce\":\"w2R77W5Rb/Jo1CeNAvtCdEbXmCxlGWa7y1uSCiVketY=\"}}}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/notify",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "f0e441d5-acf1-4752-b9f7-1b1a256c4823",
+      "timestamp": "2026-12-10T05:36:43.119Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"notification\":{\"consentId\":\"consent-77\",\"transactionId\":\"a6ad2ccb-88e4-4ba8-9658-fcd13febfdaa\",\"doneAt\":\"2026-12-10T05:36:43.119Z\",\"notifier\":{\"type\":\"HIU\",\"id\":\"HIU-1\"},\"statusNotification\":{\"sessionStatus\":\"TRANSFERRED\",\"hipId\":\"ABDM_HIP\",\"statusResponses\":[{\"careContextReference\":\"CC-001\",\"hiStatus\":\"OK\",\"description\":\"Care Management\"}]}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.123Z"
+  },
+  {
+   "name": "push known transaction without keyMaterial (plain)",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ],
+    "notify": [
+     {
+      "status": 500,
+      "body": "ignored"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    },
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "$last",
+      "entries": [
+       {
+        "content": {
+         "$plain": {
+          "resourceType": "MedicationRequest",
+          "medicationCodeableConcept": {
+           "text": "Paracetamol"
+          },
+          "authoredOn": "2026-09-09T00:00:00.000Z"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "op": "transactionState"
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 7
+    },
+    {
+     "op": "push",
+     "result": {
+      "status": "RECEIVED"
+     },
+     "elapsedMs": 3
+    },
+    {
+     "op": "transactionState",
+     "result": {
+      "keyPair": {
+       "privateKeyBase64": "MC4CAQAwBQYDK2VuBCIEIIikb78rbkeXMIOz8Bs6KxWusftFJXn5yoareC27zRZ3",
+       "publicKeyBase64": "MCowBQYDK2VuAyEAlAUd4rZLPQfgK30NNc+rtq0FuVHtGG8CEQXmoQWhmV0=",
+       "nonceBase64": "BbQUlFzXxzMdiv183Ml0PHiZRbSREF8mTOEWEvfndw8=",
+       "keyMaterial": {
+        "cryptoAlg": "ECDH",
+        "curve": "Curve25519",
+        "dhPublicKey": {
+         "expiry": "2026-12-11T05:36:43.128Z",
+         "parameters": "Curve25519/32byte random key",
+         "keyValue": "MCowBQYDK2VuAyEAlAUd4rZLPQfgK30NNc+rtq0FuVHtGG8CEQXmoQWhmV0="
+        },
+        "nonce": "BbQUlFzXxzMdiv183Ml0PHiZRbSREF8mTOEWEvfndw8="
+       }
+      },
+      "consentId": "consent-77",
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "bundles": [
+       {
+        "category": "MEDICATION",
+        "records": [
+         {
+          "category": "MEDICATION",
+          "sourceRef": "ABDM-HIP",
+          "fetchedAt": "2026-12-10T05:36:43.130Z",
+          "payload": {
+           "medicationName": "Paracetamol",
+           "dosage": "As directed",
+           "frequency": "Daily",
+           "instructions": "Take with water",
+           "status": "active",
+           "date": "2026-09-09T00:00:00.000Z"
+          }
+         }
+        ],
+        "partialResult": false,
+        "fetchedAt": "2026-12-10T05:36:43.130Z"
+       }
+      ],
+      "completed": true,
+      "createdAt": "2026-12-10T05:36:43.130Z"
+     },
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "4244caa0-c11e-450a-970c-665caed1ab48",
+      "timestamp": "2026-12-10T05:36:43.123Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "288f3fa1-a1a9-4f97-9067-e1424625803b",
+      "timestamp": "2026-12-10T05:36:43.128Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:43.128Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAlAUd4rZLPQfgK30NNc+rtq0FuVHtGG8CEQXmoQWhmV0=\"},\"nonce\":\"BbQUlFzXxzMdiv183Ml0PHiZRbSREF8mTOEWEvfndw8=\"}}}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/notify",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "a2a8c150-7b34-4c9a-b8d2-a805018fedb4",
+      "timestamp": "2026-12-10T05:36:43.130Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"notification\":{\"consentId\":\"consent-77\",\"transactionId\":\"288f3fa1-a1a9-4f97-9067-e1424625803b\",\"doneAt\":\"2026-12-10T05:36:43.130Z\",\"notifier\":{\"type\":\"HIU\",\"id\":\"HIU-1\"},\"statusNotification\":{\"sessionStatus\":\"TRANSFERRED\",\"hipId\":\"ABDM_HIP\",\"statusResponses\":[{\"careContextReference\":\"CC-001\",\"hiStatus\":\"OK\",\"description\":\"Care Management\"}]}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.133Z"
+  },
+  {
+   "name": "push known transaction, ciphertext for another key",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ],
+    "notify": [
+     {
+      "status": 200,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    },
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "$last",
+      "entries": [
+       {
+        "content": {
+         "$plain": {
+          "resourceType": "Bundle",
+          "entry": [
+           {
+            "resource": {
+             "resourceType": "MedicationRequest",
+             "status": "active",
+             "medicationCodeableConcept": {
+              "text": "Amlodipine 5mg"
+             },
+             "dosageInstruction": [
+              {
+               "text": "Once daily"
+              }
+             ],
+             "authoredOn": "2026-11-02T09:00:00.000Z"
+            }
+           },
+           {
+            "resource": {
+             "resourceType": "MedicationStatement",
+             "medicationCodeableConcept": {
+              "text": "Metformin 500mg"
+             },
+             "effectiveDateTime": "2026-10-01T00:00:00.000Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      ],
+      "keyMaterial": "$sender"
+     }
+    },
+    {
+     "op": "transactionState"
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 6
+    },
+    {
+     "op": "push",
+     "result": {
+      "status": "RECEIVED"
+     },
+     "elapsedMs": 2
+    },
+    {
+     "op": "transactionState",
+     "result": {
+      "keyPair": {
+       "privateKeyBase64": "MC4CAQAwBQYDK2VuBCIEIIhSlxKTRFM9S71d923w2KBAq/4xpAHgNnZXjIZFMD9Y",
+       "publicKeyBase64": "MCowBQYDK2VuAyEAhRRPB4KjOBv4TeyjhdvV/tqvJXKryaWtr3hcavAf5Qk=",
+       "nonceBase64": "FMBqzfHswlnrIki/A72Li0tCiPp7M/MZoQKSkLPuWY8=",
+       "keyMaterial": {
+        "cryptoAlg": "ECDH",
+        "curve": "Curve25519",
+        "dhPublicKey": {
+         "expiry": "2026-12-11T05:36:43.137Z",
+         "parameters": "Curve25519/32byte random key",
+         "keyValue": "MCowBQYDK2VuAyEAhRRPB4KjOBv4TeyjhdvV/tqvJXKryaWtr3hcavAf5Qk="
+        },
+        "nonce": "FMBqzfHswlnrIki/A72Li0tCiPp7M/MZoQKSkLPuWY8="
+       }
+      },
+      "consentId": "consent-77",
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "bundles": [
+       {
+        "category": "MEDICATION",
+        "records": [
+         {
+          "category": "MEDICATION",
+          "sourceRef": "ABDM-HIP",
+          "fetchedAt": "2026-12-10T05:36:43.140Z",
+          "payload": {
+           "medicationName": "Amlodipine 5mg",
+           "dosage": "Once daily",
+           "frequency": "Daily",
+           "instructions": "Take with water",
+           "status": "active",
+           "date": "2026-11-02T09:00:00.000Z"
+          }
+         },
+         {
+          "category": "MEDICATION",
+          "sourceRef": "ABDM-HIP",
+          "fetchedAt": "2026-12-10T05:36:43.140Z",
+          "payload": {
+           "medicationName": "Metformin 500mg",
+           "dosage": "As directed",
+           "frequency": "Daily",
+           "instructions": "Take with water",
+           "status": "active",
+           "date": "2026-12-10T05:36:43.140Z"
+          }
+         }
+        ],
+        "partialResult": false,
+        "fetchedAt": "2026-12-10T05:36:43.140Z"
+       }
+      ],
+      "completed": true,
+      "createdAt": "2026-12-10T05:36:43.139Z"
+     },
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "5214f7b8-9f0b-481f-a44b-8635d334e2f1",
+      "timestamp": "2026-12-10T05:36:43.133Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "04e68481-f4f5-4de3-aa00-567c060743ef",
+      "timestamp": "2026-12-10T05:36:43.137Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:43.137Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAhRRPB4KjOBv4TeyjhdvV/tqvJXKryaWtr3hcavAf5Qk=\"},\"nonce\":\"FMBqzfHswlnrIki/A72Li0tCiPp7M/MZoQKSkLPuWY8=\"}}}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/notify",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "aaa77bd3-2dd9-49fe-8bf7-59faa6a63971",
+      "timestamp": "2026-12-10T05:36:43.140Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"notification\":{\"consentId\":\"consent-77\",\"transactionId\":\"04e68481-f4f5-4de3-aa00-567c060743ef\",\"doneAt\":\"2026-12-10T05:36:43.140Z\",\"notifier\":{\"type\":\"HIU\",\"id\":\"HIU-1\"},\"statusNotification\":{\"sessionStatus\":\"TRANSFERRED\",\"hipId\":\"ABDM_HIP\",\"statusResponses\":[{\"careContextReference\":\"CC-001\",\"hiStatus\":\"OK\",\"description\":\"Care Management\"}]}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.141Z"
+  },
+  {
+   "name": "push unknown transaction",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "notify": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "txn-unknown",
+      "entries": [
+       {
+        "content": {
+         "$plain": {
+          "resourceType": "Bundle",
+          "entry": [
+           {
+            "resource": {
+             "resourceType": "MedicationRequest",
+             "status": "active",
+             "medicationCodeableConcept": {
+              "text": "Amlodipine 5mg"
+             },
+             "dosageInstruction": [
+              {
+               "text": "Once daily"
+              }
+             ],
+             "authoredOn": "2026-11-02T09:00:00.000Z"
+            }
+           },
+           {
+            "resource": {
+             "resourceType": "MedicationStatement",
+             "medicationCodeableConcept": {
+              "text": "Metformin 500mg"
+             },
+             "effectiveDateTime": "2026-10-01T00:00:00.000Z"
+            }
+           }
+          ]
+         }
+        }
+       }
+      ],
+      "keyMaterial": "$sender"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "result": {
+      "status": "RECEIVED"
+     },
+     "elapsedMs": 6
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "90f9442a-e262-4701-bf42-a86ad9cd1ffa",
+      "timestamp": "2026-12-10T05:36:43.141Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/notify",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "bdc6ecb8-36ee-4f12-93ec-e523b0c4fbbd",
+      "timestamp": "2026-12-10T05:36:43.145Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"notification\":{\"consentId\":\"\",\"transactionId\":\"txn-unknown\",\"doneAt\":\"2026-12-10T05:36:43.145Z\",\"notifier\":{\"type\":\"HIU\",\"id\":\"HIU-1\"},\"statusNotification\":{\"sessionStatus\":\"TRANSFERRED\",\"hipId\":\"ABDM_HIP\",\"statusResponses\":[{\"careContextReference\":\"CC-001\",\"hiStatus\":\"OK\",\"description\":\"Care Management\"}]}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.147Z"
+  },
+  {
+   "name": "push notify skipped without HIU id",
+   "config": {
+    "abdmHiuId": null
+   },
+   "responses": {},
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "txn-x",
+      "entries": []
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "result": {
+      "status": "RECEIVED"
+     },
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:43.147Z"
+  },
+  {
+   "name": "push notify auth fails softly",
+   "responses": {
+    "sessions": [
+     {
+      "status": 401,
+      "body": "nope"
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "txn-x",
+      "entries": [
+       {
+        "content": "e30="
+       }
+      ]
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "result": {
+      "status": "RECEIVED"
+     },
+     "elapsedMs": 4
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "5757383d-4913-4116-a786-d8706231fb9f",
+      "timestamp": "2026-12-10T05:36:43.147Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.151Z"
+  },
+  {
+   "name": "push notify refused softly",
+   "config": {
+    "abdmBaseUrl": "{refused}"
+   },
+   "responses": {},
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": 7,
+      "entries": []
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "result": {
+      "status": "RECEIVED"
+     },
+     "elapsedMs": 1
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:43.152Z"
+  },
+  {
+   "name": "push null entry throws",
+   "responses": {},
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "txn-x",
+      "entries": [
+       null
+      ]
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "throws": "Cannot read properties of null (reading 'content')",
+     "errorName": "TypeError",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:43.152Z"
+  },
+  {
+   "name": "push numeric content throws",
+   "responses": {},
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "txn-x",
+      "entries": [
+       {
+        "content": 5
+       }
+      ]
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "throws": "The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received type number (5)",
+     "errorName": "TypeError",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:43.152Z"
+  },
+  {
+   "name": "push string entries throw",
+   "responses": {},
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "txn-x",
+      "entries": "ab"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "throws": "The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined",
+     "errorName": "TypeError",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:43.152Z"
+  },
+  {
+   "name": "push object entries throw",
+   "responses": {},
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "txn-x",
+      "entries": {
+       "length": 1
+      }
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "throws": "entries is not iterable",
+     "errorName": "TypeError",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:43.153Z"
+  },
+  {
+   "name": "push known transaction, keyMaterial without dhPublicKey throws",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    },
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "$last",
+      "entries": [
+       {
+        "content": "e30="
+       }
+      ],
+      "keyMaterial": {
+       "nonce": "AAAA"
+      }
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 4
+    },
+    {
+     "op": "push",
+     "throws": "Cannot read properties of undefined (reading 'keyValue')",
+     "errorName": "TypeError",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "62cace15-aa02-462a-b4dd-38f182ad5f2e",
+      "timestamp": "2026-12-10T05:36:43.153Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "ec38e5e4-f560-4b84-8e76-4523c68ac502",
+      "timestamp": "2026-12-10T05:36:43.155Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:43.155Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAooJ9Z6L8E38sWyH2624SLX/D/5HGViDnPCgH8KgKN3o=\"},\"nonce\":\"I6moMVzaVRm88xBfu7hd8d+9pA40yuNDckTNxuusXsk=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.157Z"
+  },
+  {
+   "name": "push known transaction, keyMaterial string throws",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    },
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "$last",
+      "entries": [
+       {
+        "content": "e30="
+       }
+      ],
+      "keyMaterial": "x"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 5
+    },
+    {
+     "op": "push",
+     "throws": "Cannot read properties of undefined (reading 'keyValue')",
+     "errorName": "TypeError",
+     "elapsedMs": 1
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "85e0a318-8a84-49ba-82d3-a05118cbade2",
+      "timestamp": "2026-12-10T05:36:43.157Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "8837a4a8-0bc8-4adf-95bc-bd01dbf22104",
+      "timestamp": "2026-12-10T05:36:43.160Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:43.160Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAuj0wkgpP5DykBm/8Cg5pL5nRJnVCGDf9zgJws7yFaUk=\"},\"nonce\":\"RNUW0K6Xuymkv1iDWWTIfqnc71IT2I9rdcVJ7ImgPXY=\"}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.163Z"
+  },
+  {
+   "name": "push unknown transaction ignores keyMaterial",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "notify": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "txn-x",
+      "entries": [
+       {
+        "content": "e30="
+       }
+      ],
+      "keyMaterial": "x"
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "result": {
+      "status": "RECEIVED"
+     },
+     "elapsedMs": 5
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "ea4c84b1-a487-4d61-a1d9-5cc1bf54dcee",
+      "timestamp": "2026-12-10T05:36:43.163Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/notify",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "5d07c484-26b2-40a9-b6b8-436824e7ed42",
+      "timestamp": "2026-12-10T05:36:43.166Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"notification\":{\"consentId\":\"\",\"transactionId\":\"txn-x\",\"doneAt\":\"2026-12-10T05:36:43.166Z\",\"notifier\":{\"type\":\"HIU\",\"id\":\"HIU-1\"},\"statusNotification\":{\"sessionStatus\":\"TRANSFERRED\",\"hipId\":\"ABDM_HIP\",\"statusResponses\":[{\"careContextReference\":\"CC-001\",\"hiStatus\":\"OK\",\"description\":\"Care Management\"}]}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.168Z"
+  },
+  {
+   "name": "push bad JSON content is normalised as rawText",
+   "responses": {
+    "sessions": [
+     {
+      "status": 200,
+      "body": "{\"accessToken\":\"tok-1\",\"expiresIn\":600}"
+     }
+    ],
+    "request": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ],
+    "notify": [
+     {
+      "status": 202,
+      "body": ""
+     }
+    ]
+   },
+   "actions": [
+    {
+     "op": "fetchRecords",
+     "request": {
+      "subjectContext": {
+       "sessionId": "s-1",
+       "tenantId": "t-1",
+       "subjectAbhaRef": "abha-1",
+       "abdmConsentArtefactRef": "consent-77"
+      },
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "dateRangeStart": "2026-01-01T00:00:00.000Z",
+      "dateRangeEnd": "2026-06-30T12:00:00.000Z"
+     }
+    },
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "$last",
+      "entries": [
+       {
+        "content": "bm90IGpzb24gYXQgYWxs"
+       },
+       {
+        "content": [
+         123,
+         125
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "transactionState"
+    }
+   ],
+   "results": [
+    {
+     "op": "fetchRecords",
+     "result": {
+      "bundles": [],
+      "unavailableCategories": [],
+      "providerErrorCodes": []
+     },
+     "elapsedMs": 6
+    },
+    {
+     "op": "push",
+     "result": {
+      "status": "RECEIVED"
+     },
+     "elapsedMs": 2
+    },
+    {
+     "op": "transactionState",
+     "result": {
+      "keyPair": {
+       "privateKeyBase64": "MC4CAQAwBQYDK2VuBCIEIMCJgXaB9kgBX3tyZ0+zB0JYMGsMEmR4L3I3NrD0mS5h",
+       "publicKeyBase64": "MCowBQYDK2VuAyEAgFmLhmk7n1lGbK8T5fxqTdyNkMOhMlHxUhv+Qk3tNkU=",
+       "nonceBase64": "wa0hT/XZyKvcRM0NDSuc072ncN+2yiUIe1YE2kTanho=",
+       "keyMaterial": {
+        "cryptoAlg": "ECDH",
+        "curve": "Curve25519",
+        "dhPublicKey": {
+         "expiry": "2026-12-11T05:36:43.172Z",
+         "parameters": "Curve25519/32byte random key",
+         "keyValue": "MCowBQYDK2VuAyEAgFmLhmk7n1lGbK8T5fxqTdyNkMOhMlHxUhv+Qk3tNkU="
+        },
+        "nonce": "wa0hT/XZyKvcRM0NDSuc072ncN+2yiUIe1YE2kTanho="
+       }
+      },
+      "consentId": "consent-77",
+      "categories": [
+       "MEDICATION",
+       "ALLERGY"
+      ],
+      "bundles": [
+       {
+        "category": "MEDICATION",
+        "records": [
+         {
+          "category": "MEDICATION",
+          "sourceRef": "ABDM-HIP",
+          "fetchedAt": "2026-12-10T05:36:43.174Z",
+          "payload": {
+           "medicationName": "Prescribed Medication",
+           "dosage": "As directed",
+           "frequency": "Daily",
+           "instructions": "Take with water",
+           "status": "active",
+           "date": "2026-12-10T05:36:43.174Z"
+          }
+         }
+        ],
+        "partialResult": false,
+        "fetchedAt": "2026-12-10T05:36:43.174Z"
+       },
+       {
+        "category": "MEDICATION",
+        "records": [],
+        "partialResult": false,
+        "fetchedAt": "2026-12-10T05:36:43.174Z"
+       }
+      ],
+      "completed": true,
+      "createdAt": "2026-12-10T05:36:43.174Z"
+     },
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [
+    {
+     "path": "/api/hiecm/gateway/v3/sessions",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "3f8896e0-8df3-44a3-85db-4b2cca5bfaf8",
+      "timestamp": "2026-12-10T05:36:43.168Z",
+      "x-cm-id": "sbx"
+     },
+     "body": "{\"clientId\":\"SBX_CLIENT_123\",\"clientSecret\":\"SECRET_456\",\"grantType\":\"client_credentials\"}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/request",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "18005def-3d53-4c59-8bba-ca5b65a0428f",
+      "timestamp": "2026-12-10T05:36:43.172Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"hiRequest\":{\"consent\":{\"id\":\"consent-77\"},\"dateRange\":{\"from\":\"2026-01-01T00:00:00.000Z\",\"to\":\"2026-06-30T12:00:00.000Z\"},\"dataPushUrl\":\"https://vda.example.org/api/v3/hiu/data/notification\",\"keyMaterial\":{\"cryptoAlg\":\"ECDH\",\"curve\":\"Curve25519\",\"dhPublicKey\":{\"expiry\":\"2026-12-11T05:36:43.172Z\",\"parameters\":\"Curve25519/32byte random key\",\"keyValue\":\"MCowBQYDK2VuAyEAgFmLhmk7n1lGbK8T5fxqTdyNkMOhMlHxUhv+Qk3tNkU=\"},\"nonce\":\"wa0hT/XZyKvcRM0NDSuc072ncN+2yiUIe1YE2kTanho=\"}}}"
+    },
+    {
+     "path": "/api/hiecm/data-flow/v3/health-information/notify",
+     "method": "POST",
+     "headers": {
+      "content-type": "application/json",
+      "request-id": "94eacdf5-28e6-4f18-b723-ab2bac71b8c5",
+      "timestamp": "2026-12-10T05:36:43.174Z",
+      "x-cm-id": "sbx",
+      "x-hiu-id": "HIU-1",
+      "authorization": "Bearer tok-1"
+     },
+     "body": "{\"notification\":{\"consentId\":\"consent-77\",\"transactionId\":\"18005def-3d53-4c59-8bba-ca5b65a0428f\",\"doneAt\":\"2026-12-10T05:36:43.174Z\",\"notifier\":{\"type\":\"HIU\",\"id\":\"HIU-1\"},\"statusNotification\":{\"sessionStatus\":\"TRANSFERRED\",\"hipId\":\"ABDM_HIP\",\"statusResponses\":[{\"careContextReference\":\"CC-001\",\"hiStatus\":\"OK\",\"description\":\"Care Management\"}]}}}"
+    }
+   ],
+   "ranAt": "2026-12-10T05:36:43.176Z"
+  },
+  {
+   "name": "push content JSON null throws in the normalizer",
+   "responses": {},
+   "actions": [
+    {
+     "op": "push",
+     "payload": {
+      "transactionId": "txn-x",
+      "entries": [
+       {
+        "content": "bnVsbA=="
+       }
+      ]
+     }
+    }
+   ],
+   "results": [
+    {
+     "op": "push",
+     "throws": "Cannot read properties of null (reading 'entry')",
+     "errorName": "TypeError",
+     "elapsedMs": 0
+    }
+   ],
+   "requests": [],
+   "ranAt": "2026-12-10T05:36:43.176Z"
+  }
+ ]
+}

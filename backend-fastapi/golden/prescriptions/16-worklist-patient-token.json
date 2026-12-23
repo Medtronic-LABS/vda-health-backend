@@ -1,0 +1,39 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "worklist-patient-token",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/prescriptions",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 403,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-00610954-ee33-4770-b9cd-6cdeebe7442b",
+        "detail": {
+          "message": "PRESCRIPTION_VERIFIER_ROLE_REQUIRED",
+          "error": "Forbidden",
+          "statusCode": 403
+        }
+      }
+    }
+  },
+  "error": null
+}

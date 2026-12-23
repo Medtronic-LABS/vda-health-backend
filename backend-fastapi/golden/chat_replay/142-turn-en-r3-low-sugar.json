@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-r3-low-sugar",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-r3-low-sugar"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Sugar kam hone ke symptoms kya hain aur kya karein?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 59,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "With diabetes, sugar can drop below 70, for example after a late meal or because of some medicines.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "With diabetes, sugar can drop below 70, for example after a late meal or because of some medicines.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Signs: shaking, nervousness, sweating, irritability, confusion, fast heartbeat, dizziness, hunger, nausea, blurred vision, headache and weakness.\n• As soon as you notice them, eat a little sugar, misri, a toffee or biscuits. Always carry something like this.\n• Eat your meals on time and do not skip meals.\n• If your sugar often goes low, tell your doctor or CHO. If someone faints or has a fit, call 108 or 112 right away.",
+        "sections": [
+          {
+            "bullets": [
+              "Signs: shaking, nervousness, sweating, irritability, confusion, fast heartbeat, dizziness, hunger, nausea, blurred vision, headache and weakness.",
+              "As soon as you notice them, eat a little sugar, misri, a toffee or biscuits. Always carry something like this.",
+              "Eat your meals on time and do not skip meals.",
+              "If your sugar often goes low, tell your doctor or CHO. If someone faints or has a fit, call 108 or 112 right away."
+            ]
+          }
+        ],
+        "patient_text": "With diabetes, sugar can drop below 70, for example after a late meal or because of some medicines.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Signs: shaking, nervousness, sweating, irritability, confusion, fast heartbeat, dizziness, hunger, nausea, blurred vision, headache and weakness.\n• As soon as you notice them, eat a little sugar, misri, a toffee or biscuits. Always carry something like this.\n• Eat your meals on time and do not skip meals.\n• If your sugar often goes low, tell your doctor or CHO. If someone faints or has a fit, call 108 or 112 right away.",
+        "spoken_summary": "With diabetes, sugar can drop below 70, for example after a late meal or because of some medicines. You can change the language to Hindi in your Profile to get answers in Hindi. Signs: shaking, nervousness, sweating, irritability, confusion, fast heartbeat, dizziness, hunger, nausea, blurred vision, headache and weakness. As soon as you notice them, eat a little sugar, misri, a toffee or biscuits. Always carry something like this. Eat your meals on time and do not skip meals. If your sugar often goes low, tell your doctor or CHO. If someone faints or has a fit, call 108 or 112 right away."
+      },
+      "correlation_id": "vda-85da77a6-efc6-4326-ba54-0e38bf030d30",
+      "safety_status": "SAFE",
+      "intent": "GENERAL_HEALTH_QUERY",
+      "selected_agent": "approved-answer",
+      "latency": 28,
+      "created_at": "2026-12-07T12:00:34.605Z"
+    }
+  },
+  "error": null
+}

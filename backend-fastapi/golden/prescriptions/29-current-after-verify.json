@@ -1,0 +1,67 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "current-after-verify",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/00cb9b3b-048c-4fd6-b802-5badc80431e4/prescriptions/current",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "activePlan": {
+        "id": "109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+        "prescriptionId": "e9409f72-b5aa-4c8b-ad2c-84d396af67a4",
+        "sessionId": "00cb9b3b-048c-4fd6-b802-5badc80431e4",
+        "filename": "hba1c-photo.png",
+        "medications": [
+          {
+            "timing": "after food",
+            "strength": "500 mg",
+            "frequency": "BD",
+            "confidence": "WORKER_VERIFIED",
+            "medicationName": "Metformin"
+          }
+        ],
+        "investigations": [
+          {
+            "reason": "follow-up",
+            "rawName": "HbA1c",
+            "confidence": "WORKER_VERIFIED"
+          }
+        ],
+        "extractionStatus": "REVIEW_REQUIRED",
+        "verificationStatus": "VERIFIED",
+        "activePlan": true,
+        "planRevision": 1,
+        "supersedesPrescriptionId": null,
+        "createdAt": "2026-12-07T11:54:21.719Z",
+        "updatedAt": "2026-12-07T11:54:21.930Z"
+      },
+      "latestSubmission": {
+        "id": "30a0751b-061f-4097-a8c1-f1f3450b1b08",
+        "prescriptionId": "6ea6b13f-5ae5-427e-bbc4-5cf9b06aee50",
+        "filename": "hba1c-photo.png",
+        "extractionStatus": "REVIEW_REQUIRED",
+        "verificationStatus": "REJECTED",
+        "activePlan": false,
+        "planRevision": 1,
+        "patientReviewReason": "Wrong patient",
+        "createdAt": "2026-12-07T11:54:30.581Z",
+        "updatedAt": "2026-12-07T11:54:30.598Z"
+      }
+    }
+  },
+  "error": null
+}

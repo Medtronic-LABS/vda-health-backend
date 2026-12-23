@@ -1,0 +1,39 @@
+{
+  "scenario": "facilities_more",
+  "today": "2026-12-07",
+  "step": "import-document-no-state",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/facilities/import/documents/44444444-0000-0000-0000-000000000001",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {},
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 400,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INVALID_REQUEST",
+        "message": "The request parameters are invalid or missing.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The request parameters are invalid or missing.",
+          "hi": "अनुरोध मापदंड अमान्य या गायब हैं।"
+        },
+        "correlation_id": "vda-cced8ffb-204d-48fd-834a-1e3f1659e335",
+        "detail": {
+          "message": "state is required; it must be supplied from the authoritative source.",
+          "error": "Bad Request",
+          "statusCode": 400
+        }
+      }
+    }
+  },
+  "error": null
+}

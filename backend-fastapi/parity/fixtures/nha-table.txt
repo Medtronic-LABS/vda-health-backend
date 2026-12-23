@@ -1,0 +1,6 @@
+NHA empanelled hospitals
+Hospital ID  Hospital Name  District  Contact  Type
+HOSP9PAR001  Parity Civil Hospital  Faridabad  9876500001  Public PM-JAY
+HOSP9PAR002  Parity Care Clinic  Faridabad  9876500002  Private (Single) PM-JAY
+HOSP9PAR003  Parity Rural Centre Faridabad 9876500003  GOI
+HOSP9PAR004  only-one-column 9876500004  Public

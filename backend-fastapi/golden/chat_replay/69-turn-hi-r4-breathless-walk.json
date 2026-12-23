@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-hi-r4-breathless-walk",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/53e09da7-aa8b-42b2-a098-f772823fa206/turns",
+    "auth": "{tok_hi}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-hi-r4-breathless-walk"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Chalne par meri saans phool jati hai",
+      "speaker": "self",
+      "language": "hi"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 67,
+      "session_id": "53e09da7-aa8b-42b2-a098-f772823fa206",
+      "response_type": "text",
+      "content": {
+        "summary": "माफ़ कीजिए, मैं बीमारी की जाँच या इलाज के बारे में सलाह नहीं दे सकती। इसके लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर (CHO) से संपर्क करें।",
+        "hi": "माफ़ कीजिए, मैं बीमारी की जाँच या इलाज के बारे में सलाह नहीं दे सकती। इसके लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर (CHO) से संपर्क करें।",
+        "actions": [
+          {
+            "label": "पास का अस्पताल ढूँढें",
+            "action": "FIND_FACILITY"
+          },
+          {
+            "label": "eSanjeevani",
+            "action": "OPEN_ESANJEEVANI"
+          }
+        ],
+        "patient_text": "माफ़ कीजिए, मैं बीमारी की जाँच या इलाज के बारे में सलाह नहीं दे सकती। इसके लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर (CHO) से संपर्क करें।",
+        "spoken_summary": "माफ़ कीजिए, मैं बीमारी की जाँच या इलाज के बारे में सलाह नहीं दे सकती। इसके लिए कृपया नजदीकी डॉक्टर या कम्युनिटी हेल्थ ऑफिसर से संपर्क करें।"
+      },
+      "correlation_id": "vda-9f8f46ae-d832-4801-b22d-6cd6902b8525",
+      "safety_status": "SAFE",
+      "intent": "GENERAL_HEALTH_QUERY",
+      "selected_agent": "authority-boundary",
+      "latency": 9683,
+      "created_at": "2026-12-07T11:57:26.513Z"
+    }
+  },
+  "error": null
+}

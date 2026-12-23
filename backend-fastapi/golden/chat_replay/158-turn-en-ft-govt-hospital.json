@@ -1,0 +1,431 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-ft-govt-hospital",
+  "tags": [
+    "ai"
+  ],
+  "note": "facility",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-ft-govt-hospital"
+    },
+    "params": null,
+    "json": {
+      "input_text": "नजदीकी सरकारी अस्पताल",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 75,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "These government hospitals and health centres are near you in Faridabad. See the full list under 'Hospitals & Schemes'.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "These government hospitals and health centres are near you in Faridabad. See the full list under 'Hospitals & Schemes'.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\nB K Civil Hospital: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCHC KHERI KALAN: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nchc tigaon: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Center, Kurali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Centre Pali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nESI HOSPITAL SECTOR 8 FARIDABAD: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU1: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU2: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nParity Civil Hospital: Faridabad, Haryana: Government hospital\nPhone: 9876500001\n\nParity Rural Centre: Faridabad, Haryana: Government hospital\nPhone: 9876500003",
+        "cards": [
+          {
+            "title": "B K Civil Hospital",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "CHC KHERI KALAN",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "chc tigaon",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "Community Health Center, Kurali",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "Community Health Centre Pali",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "ESI HOSPITAL SECTOR 8 FARIDABAD",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "FRU1",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "FRU2",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)"
+          },
+          {
+            "title": "Parity Civil Hospital",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPhone: 9876500001"
+          },
+          {
+            "title": "Parity Rural Centre",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPhone: 9876500003"
+          }
+        ],
+        "facility_results": [
+          {
+            "name": "B K Civil Hospital",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "BM",
+              "MC",
+              "SV",
+              "ER",
+              "MG",
+              "SG",
+              "IN",
+              "MO",
+              "MM",
+              "MN",
+              "SN",
+              "SO",
+              "SE",
+              "SM",
+              "SB",
+              "SL",
+              "MP",
+              "SS",
+              "SP",
+              "ST",
+              "MR",
+              "SC",
+              "SU",
+              "ID",
+              "OT"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "CHC KHERI KALAN",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG",
+              "ID"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "chc tigaon",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG",
+              "MN",
+              "SO",
+              "SB"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "Community Health Center, Kurali",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "Community Health Centre Pali",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "ESI HOSPITAL SECTOR 8 FARIDABAD",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG",
+              "SG",
+              "SO",
+              "SE",
+              "SB",
+              "MP",
+              "ID"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "FRU1",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "ER",
+              "MG",
+              "SO",
+              "SM",
+              "ID"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "FRU2",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [
+              "MG",
+              "MN",
+              "SO",
+              "SM",
+              "MP",
+              "ID"
+            ],
+            "supportedServices": null,
+            "contactNumber": null,
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "1.0.0"
+          },
+          {
+            "name": "Parity Civil Hospital",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "Public",
+            "schemes": [],
+            "specialityCodes": null,
+            "supportedServices": null,
+            "contactNumber": "9876500001",
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "Structured facility source"
+          },
+          {
+            "name": "Parity Rural Centre",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "locality": null,
+            "hospitalType": "GOI",
+            "schemes": [],
+            "specialityCodes": null,
+            "supportedServices": null,
+            "contactNumber": "9876500003",
+            "emergencyAvailable": null,
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "UNKNOWN",
+            "iphsClassification": "UNKNOWN",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "UNKNOWN",
+            "iphsSource": "IPHS 2022",
+            "iphsVerified": false,
+            "source": "Structured facility source"
+          }
+        ],
+        "patient_text": "These government hospitals and health centres are near you in Faridabad. See the full list under 'Hospitals & Schemes'.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\nB K Civil Hospital: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCHC KHERI KALAN: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nchc tigaon: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Center, Kurali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nCommunity Health Centre Pali: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nESI HOSPITAL SECTOR 8 FARIDABAD: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU1: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nFRU2: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\n\nParity Civil Hospital: Faridabad, Haryana: Government hospital\nPhone: 9876500001\n\nParity Rural Centre: Faridabad, Haryana: Government hospital\nPhone: 9876500003",
+        "spoken_summary": "These government hospitals and health centres are near you in Faridabad. See the full list under 'Hospitals & Schemes'. You can change the language to Hindi in your Profile to get answers in Hindi. B K Civil Hospital, Faridabad, Haryana. CHC KHERI KALAN, Faridabad, Haryana. chc tigaon, Faridabad, Haryana. Community Health Center, Kurali, Faridabad, Haryana. Community Health Centre Pali, Faridabad, Haryana. ESI HOSPITAL SECTOR 8 FARIDABAD, Faridabad, Haryana. FRU1, Faridabad, Haryana. FRU2, Faridabad, Haryana. Parity Civil Hospital, Faridabad, Haryana. Parity Rural Centre, Faridabad, Haryana."
+      },
+      "correlation_id": "vda-a97dac60-52cf-49d7-ba4c-c448254ff695",
+      "safety_status": "SAFE",
+      "intent": "FACILITY_QUERY",
+      "selected_agent": "facility-agent",
+      "latency": 6400,
+      "created_at": "2026-12-07T12:01:07.572Z"
+    }
+  },
+  "error": null
+}

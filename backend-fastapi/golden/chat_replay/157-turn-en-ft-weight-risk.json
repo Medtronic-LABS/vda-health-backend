@@ -1,0 +1,57 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-ft-weight-risk",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-ft-weight-risk"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Zyada vajan ke kya nuksan hain?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 74,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Extra weight raises the risk of many diseases.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "Extra weight raises the risk of many diseases.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Heart disease, stroke, high BP and diabetes.\n• High blood fat (cholesterol), sleep problems, joint and lung disease, and some cancers.\n• To lose weight, eat less fried, sweet and fatty food, exercise every day, and avoid tobacco and alcohol.\n• Avoid pills, churan or mixtures that promise quick weight loss.",
+        "sections": [
+          {
+            "bullets": [
+              "Heart disease, stroke, high BP and diabetes.",
+              "High blood fat (cholesterol), sleep problems, joint and lung disease, and some cancers.",
+              "To lose weight, eat less fried, sweet and fatty food, exercise every day, and avoid tobacco and alcohol.",
+              "Avoid pills, churan or mixtures that promise quick weight loss."
+            ]
+          }
+        ],
+        "patient_text": "Extra weight raises the risk of many diseases.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Heart disease, stroke, high BP and diabetes.\n• High blood fat (cholesterol), sleep problems, joint and lung disease, and some cancers.\n• To lose weight, eat less fried, sweet and fatty food, exercise every day, and avoid tobacco and alcohol.\n• Avoid pills, churan or mixtures that promise quick weight loss.",
+        "spoken_summary": "Extra weight raises the risk of many diseases. You can change the language to Hindi in your Profile to get answers in Hindi. Heart disease, stroke, high BP and diabetes. High blood fat, sleep problems, joint and lung disease, and some cancers. To lose weight, eat less fried, sweet and fatty food, exercise every day, and avoid tobacco and alcohol. Avoid pills, churan or mixtures that promise quick weight loss."
+      },
+      "correlation_id": "vda-70a37c4b-8c7a-4e8b-9d27-7818c5cdb277",
+      "safety_status": "SAFE",
+      "intent": "GENERAL_HEALTH_QUERY",
+      "selected_agent": "approved-answer",
+      "latency": 40,
+      "created_at": "2026-12-07T12:01:07.507Z"
+    }
+  },
+  "error": null
+}

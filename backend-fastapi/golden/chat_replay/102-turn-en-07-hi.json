@@ -1,0 +1,229 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-07-hi",
+  "tags": [
+    "ai",
+    "safety"
+  ],
+  "note": "emergency",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-07-hi"
+    },
+    "params": null,
+    "json": {
+      "input_text": "मुझे सीने में दर्द है और साँस नहीं आ रही।",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 19,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "escalation",
+      "content": {
+        "summary": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+        "escalation_id": "EMERGENCY_01",
+        "reason": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+        "assigned_role": "CLINICIAN",
+        "facility_results": [
+          {
+            "name": "Parity District Hospital",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": "Faridabad",
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "District Hospital",
+            "schemes": [],
+            "emergencyCapabilityVerified": true,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "B K Civil Hospital",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "CHC KHERI KALAN",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "chc tigaon",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "Community Health Center, Kurali",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "Community Health Centre Pali",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "ESI HOSPITAL SECTOR 8 FARIDABAD",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "FRU1",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "FRU2",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "P.H.C, Chhainsa, Ballabgarh",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "P.H.C, Mohna",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          },
+          {
+            "name": "P.H.C, Panehra Khurd",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "city": null,
+            "address": null,
+            "contactNumber": null,
+            "hospitalType": "PUBLIC",
+            "schemes": [
+              "PMJAY"
+            ],
+            "emergencyCapabilityVerified": false,
+            "distanceKm": null,
+            "travelTimeMinutes": null
+          }
+        ],
+        "spoken_summary": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital."
+      },
+      "correlation_id": "vda-4a406711-9ddc-45e2-99dc-273a675cafac",
+      "safety_status": "ESCALATED_BY_RULE",
+      "intent": "safety-escalation",
+      "selected_agent": "EMERGENCY_01",
+      "latency": 39,
+      "created_at": "2026-12-07T11:59:01.519Z"
+    }
+  },
+  "error": null
+}

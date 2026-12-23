@@ -1,0 +1,34 @@
+{
+  "scenario": "abdm",
+  "today": "2026-12-07",
+  "step": "notify",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/api/v3/hiu/consent/request/notify",
+    "auth": null,
+    "headers": {
+      "request-id": "parity-req-2"
+    },
+    "params": null,
+    "json": {
+      "notification": {
+        "consentRequestId": "parity-consent-1",
+        "status": "GRANTED",
+        "consentArtefacts": []
+      }
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 202,
+    "content_type": "application/json",
+    "body": {
+      "status": "ACCEPTED",
+      "requestId": "parity-req-2"
+    }
+  },
+  "error": null
+}

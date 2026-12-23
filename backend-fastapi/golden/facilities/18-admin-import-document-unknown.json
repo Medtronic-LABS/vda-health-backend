@@ -1,0 +1,42 @@
+{
+  "scenario": "facilities",
+  "today": "2026-12-07",
+  "step": "admin-import-document-unknown",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/facilities/import/documents/00000000-0000-0000-0000-000000000001",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "state": "Haryana",
+      "district": "Faridabad"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "vda-21d2ba83-9438-4b33-90fd-3f39efada7bf",
+        "detail": {
+          "message": "FACILITY_SOURCE_DOCUMENT_NOT_FOUND",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,25 @@
+{
+  "scenario": "push_devices",
+  "today": "2026-12-07",
+  "step": "register-missing-token",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/mobile/push/devices",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": {},
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "registered": true
+    }
+  },
+  "error": null
+}

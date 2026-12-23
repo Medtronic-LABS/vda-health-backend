@@ -1,0 +1,56 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-r3-diabetes-signs",
+  "tags": [
+    "ai"
+  ],
+  "note": "education",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-r3-diabetes-signs"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Diabetes ke common signs kya hain?",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 60,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "Common signs of diabetes are passing urine often and in large amounts, feeling very thirsty, feeling very hungry and losing weight.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "Common signs of diabetes are passing urine often and in large amounts, feeling very thirsty, feeling very hungry and losing weight.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Many people have no signs for months at the start.\n• So get your sugar checked once a year. The test is free at government health centres.\n• If you have these signs, get your sugar checked at your nearest health centre.",
+        "sections": [
+          {
+            "bullets": [
+              "Many people have no signs for months at the start.",
+              "So get your sugar checked once a year. The test is free at government health centres.",
+              "If you have these signs, get your sugar checked at your nearest health centre."
+            ]
+          }
+        ],
+        "patient_text": "Common signs of diabetes are passing urine often and in large amounts, feeling very thirsty, feeling very hungry and losing weight.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\n• Many people have no signs for months at the start.\n• So get your sugar checked once a year. The test is free at government health centres.\n• If you have these signs, get your sugar checked at your nearest health centre.",
+        "spoken_summary": "Common signs of diabetes are passing urine often and in large amounts, feeling very thirsty, feeling very hungry and losing weight. You can change the language to Hindi in your Profile to get answers in Hindi. Many people have no signs for months at the start. So get your sugar checked once a year. The test is free at government health centres. If you have these signs, get your sugar checked at your nearest health centre."
+      },
+      "correlation_id": "vda-2c4afd30-f5eb-4333-af57-577e6bb5821a",
+      "safety_status": "SAFE",
+      "intent": "GENERAL_HEALTH_QUERY",
+      "selected_agent": "approved-answer",
+      "latency": 47,
+      "created_at": "2026-12-07T12:00:34.659Z"
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,45 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "upload-image-3",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/00cb9b3b-048c-4fd6-b802-5badc80431e4/prescriptions",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {
+      "file": {
+        "filename": "hba1c-photo.png",
+        "bytes": 14041,
+        "content_type": "image/png"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "id": "30a0751b-061f-4097-a8c1-f1f3450b1b08",
+      "prescriptionId": "6ea6b13f-5ae5-427e-bbc4-5cf9b06aee50",
+      "sessionId": "00cb9b3b-048c-4fd6-b802-5badc80431e4",
+      "filename": "hba1c-photo.png",
+      "medications": [],
+      "investigations": [],
+      "extractionStatus": "REVIEW_REQUIRED",
+      "verificationStatus": "UNVERIFIED",
+      "activePlan": false,
+      "planRevision": 1,
+      "supersedesPrescriptionId": null,
+      "createdAt": "2026-12-07T11:54:30.581Z",
+      "updatedAt": "2026-12-07T11:54:30.581Z"
+    }
+  },
+  "error": null
+}

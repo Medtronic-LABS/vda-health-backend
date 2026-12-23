@@ -1,0 +1,115 @@
+{
+  "scenario": "prescriptions",
+  "today": "2026-12-07",
+  "step": "detail",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/prescriptions/109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "id": "109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+      "prescriptionId": "e9409f72-b5aa-4c8b-ad2c-84d396af67a4",
+      "sessionId": "00cb9b3b-048c-4fd6-b802-5badc80431e4",
+      "filename": "hba1c-photo.png",
+      "medications": [],
+      "investigations": [],
+      "extractionStatus": "REVIEW_REQUIRED",
+      "verificationStatus": "UNVERIFIED",
+      "activePlan": false,
+      "planRevision": 1,
+      "supersedesPrescriptionId": null,
+      "createdAt": "2026-12-07T11:54:21.719Z",
+      "updatedAt": "2026-12-07T11:54:21.719Z",
+      "prescriptionCode": "RX-109F2E",
+      "patientRef": "mobile-user:8b7b4333-f6d6-4f6d-805f-f3e25932b7e1",
+      "patient": {
+        "patientRef": "mobile-user:8b7b4333-f6d6-4f6d-805f-f3e25932b7e1",
+        "patientType": "MOBILE_USER",
+        "patientCode": "PT-8B7B43",
+        "fullName": "Parity Documents",
+        "age": 50,
+        "gender": "female",
+        "phone": "9800000030",
+        "district": "Faridabad",
+        "state": "Haryana",
+        "preferredLanguage": "hi",
+        "abhaNumber": null
+      },
+      "patientHistory": [
+        {
+          "id": "109f2e52-ad43-4824-8b51-63a12c7b3dd4",
+          "prescriptionCode": "RX-109F2E",
+          "planRevision": 1,
+          "verificationStatus": "UNVERIFIED",
+          "extractionStatus": "REVIEW_REQUIRED",
+          "activePlan": false,
+          "reviewRequired": true,
+          "prescriberName": null,
+          "prescriptionDate": null,
+          "medicationCount": 0,
+          "medicationPreview": [],
+          "investigationCount": 1,
+          "verifiedBy": null,
+          "verifierRole": null,
+          "verifiedAt": null,
+          "createdAt": "2026-12-07T11:54:21.719Z",
+          "updatedAt": "2026-12-07T11:54:21.719Z"
+        },
+        {
+          "id": "fd47ff0b-8338-4312-9323-298f3160dfc1",
+          "prescriptionCode": "RX-FD47FF",
+          "planRevision": 1,
+          "verificationStatus": "UNVERIFIED",
+          "extractionStatus": "REVIEW_REQUIRED",
+          "activePlan": false,
+          "reviewRequired": true,
+          "prescriberName": null,
+          "prescriptionDate": null,
+          "medicationCount": 0,
+          "medicationPreview": [],
+          "investigationCount": 0,
+          "verifiedBy": null,
+          "verifierRole": null,
+          "verifiedAt": null,
+          "createdAt": "2026-12-07T11:54:18.865Z",
+          "updatedAt": "2026-12-07T11:54:18.865Z"
+        }
+      ],
+      "prescriptionDate": null,
+      "prescriberName": null,
+      "sourceMimeType": "image/png",
+      "extractedText": "",
+      "extractedMedications": [],
+      "extractedInvestigations": [
+        {
+          "reason": null,
+          "rawName": "HbA1c",
+          "confidence": "HIGH",
+          "instructions": null,
+          "normalizedName": "HbA1c"
+        }
+      ],
+      "verifiedMedications": null,
+      "verifiedInvestigations": null,
+      "verificationNote": null,
+      "patientReviewReason": null,
+      "verifiedBy": null,
+      "verifierRole": null,
+      "verifiedAt": null
+    }
+  },
+  "error": null
+}

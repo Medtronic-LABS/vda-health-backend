@@ -1,0 +1,39 @@
+{
+  "scenario": "medications",
+  "today": "2026-12-07",
+  "step": "confirm-unknown",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/patients/11111111-0000-0000-0000-000000000001/medications/00000000-0000-0000-0000-000000000009/confirm",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 404,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "SESSION_NOT_FOUND",
+        "message": "The requested session was not found.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "The requested session was not found.",
+          "hi": "अनुरोधित सत्र नहीं मिला।"
+        },
+        "correlation_id": "vda-b0b5b5cc-67c5-4056-96cb-1f7ae90612f6",
+        "detail": {
+          "message": "MEDICATION_NOT_FOUND",
+          "error": "Not Found",
+          "statusCode": 404
+        }
+      }
+    }
+  },
+  "error": null
+}

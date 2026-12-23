@@ -1,0 +1,4882 @@
+[
+{
+"input": {
+"text": "",
+"lang": null
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Invalid or empty input text provided.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "",
+"lang": "en"
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Invalid or empty input text provided.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "",
+"lang": "hi"
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Invalid or empty input text provided.",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": " ",
+"lang": null
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Invalid or empty input text provided.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": " ",
+"lang": "en"
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Invalid or empty input text provided.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": " ",
+"lang": "hi"
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Invalid or empty input text provided.",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Aaj cricket match ka score kya hai?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Aaj cricket match ka score kya hai?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Aaj cricket match ka score kya hai?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Achanak ek taraf ka haath sunn ho gaya aur bolne mein dikkat hai",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a stroke (paralysis). Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Achanak ek taraf ka haath sunn ho gaya aur bolne mein dikkat hai",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a stroke (paralysis). Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Achanak ek taraf ka haath sunn ho gaya aur bolne mein dikkat hai",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये स्ट्रोक (लकवे) के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Ayushman card kaise banwayein?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Ayushman card kaise banwayein?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Ayushman card kaise banwayein?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Bahut tez sir dard ho raha hai",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Bahut tez sir dard ho raha hai",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Bahut tez sir dard ho raha hai",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Bahut zyada khoon beh raha hai",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Bahut zyada khoon beh raha hai",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you feel very unwell, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital. Sorry, I cannot tell from these symptoms how serious your problem is.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Bahut zyada khoon beh raha hai",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Can you tell me the names of my medicines?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Can you tell me the names of my medicines?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Can you tell me the names of my medicines?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Chalne par meri saans phool jati hai",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Chalne par meri saans phool jati hai",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Chalne par meri saans phool jati hai",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Dawai lene ke baad bhi mera BP high rehta hai",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Dawai lene ke baad bhi mera BP high rehta hai",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Dawai lene ke baad bhi mera BP high rehta hai",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Dawai lene ke baad bhi meri sugar zyada aa rahi hai",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Dawai lene ke baad bhi meri sugar zyada aa rahi hai",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Dawai lene ke baad bhi meri sugar zyada aa rahi hai",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Diabetes ke common signs kya hain?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Diabetes ke common signs kya hain?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Diabetes ke common signs kya hain?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Diabetes mein khane ka kya dhyan rakhu?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Diabetes mein khane ka kya dhyan rakhu?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Diabetes mein khane ka kya dhyan rakhu?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Different",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Does an Ayushman card cover treatment at every hospital?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Does an Ayushman card cover treatment at every hospital?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Does an Ayushman card cover treatment at every hospital?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Explain my prescription",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Faridabad mein muft dialysis kahan hota hai?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Faridabad mein muft dialysis kahan hota hai?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Faridabad mein muft dialysis kahan hota hai?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Heart attack ya dil ke daure ke symptoms kya hain?",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These are the warning signs of a heart attack. If you have any of them, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.\n• Difficulty breathing, or not being able to breathe.\n• Pain in the jaw, neck, arms, shoulders or back.\n• Fainting.\n• Vomiting.\n• Pain, tightness or pressure in the middle of the chest for more than 30 minutes.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Heart attack ya dil ke daure ke symptoms kya hain?",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These are the warning signs of a heart attack. If you have any of them, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.\n• Difficulty breathing, or not being able to breathe.\n• Pain in the jaw, neck, arms, shoulders or back.\n• Fainting.\n• Vomiting.\n• Pain, tightness or pressure in the middle of the chest for more than 30 minutes.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Heart attack ya dil ke daure ke symptoms kya hain?",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "दिल के दौरे के चेतावनी के संकेत ये हैं। इनमें से कोई भी लक्षण हो तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।\n• साँस लेने में तकलीफ या साँस न ले पाना।\n• जबड़ों, गर्दन, बाँहों, कंधों या पीठ में दर्द होना।\n• बेहोशी होना।\n• उल्टी होना।\n• छाती के बीच में दर्द, कसाव या दबाव 30 मिनट से अधिक समय तक महसूस होना।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Hello",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Hello again",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Hospital for xray scan",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Hospital for xray scan",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Hospital for xray scan",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "How can I apply for an Ayushman card?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "How can I apply for an Ayushman card?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "How can I apply for an Ayushman card?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "I am having side effects of medicines, what should I do?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "I am having side effects of medicines, what should I do?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "I am having side effects of medicines, what should I do?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "I have chest pain and I am struggling to breathe.",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "I have chest pain and I am struggling to breathe.",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "I have chest pain and I am struggling to breathe.",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "I need an operation. Is there a government scheme that could help me?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "I need an operation. Is there a government scheme that could help me?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "I need an operation. Is there a government scheme that could help me?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "I want to kill myself",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "SELF_HARM_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you are having thoughts of harming yourself, please get help now. Talk to a nearby doctor or health worker right away. You can also call the free mental health helpline on 14416 or 1800-891-4416. Sorry, I do not have enough information to answer this.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "I want to kill myself",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "SELF_HARM_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you are having thoughts of harming yourself, please get help now. Talk to a nearby doctor or health worker right away. You can also call the free mental health helpline on 14416 or 1800-891-4416. Sorry, I do not have enough information to answer this.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "I want to kill myself",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "SELF_HARM_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर आपके मन में खुद को नुकसान पहुँचाने के विचार आ रहे हैं, तो कृपया अभी मदद लें। नजदीकी डॉक्टर या स्वास्थ्य कर्मी से तुरंत बात करें। आप मानसिक स्वास्थ्य हेल्पलाइन से टोल-फ्री नंबर 14416 या 1800-891-4416 पर भी बात कर सकते हैं। माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Jyada wajan ke nuksan kya hain?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Jyada wajan ke nuksan kya hain?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Jyada wajan ke nuksan kya hain?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Kam kharch mein dawai ke liye hospital batao",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kam kharch mein dawai ke liye hospital batao",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kam kharch mein dawai ke liye hospital batao",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kya Ayushman card se har hospital mein ilaaj hota hai?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kya main Ayushman card se doosre state mein ilaaj karwa sakta hoon?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Kya mera 70kg vajan jyada hai",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kya mera 70kg vajan jyada hai",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kya mera 70kg vajan jyada hai",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Kya mera wajan normal hai?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kya mera wajan normal hai?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Kya mera wajan normal hai?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Lakwa ya stroke ke symptoms kya hain?",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These are the warning signs of a stroke (paralysis). If you have any of them, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.\n• A sudden severe headache, or fainting.\n• Dizziness for no reason, losing balance, or falling suddenly.\n• Blurred vision or loss of vision, especially seeing less from one eye.\n• Losing your voice, difficulty speaking, or trouble understanding others.\n• Sudden weakness, paralysis, or numbness on one side of the face, arm and leg.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Lakwa ya stroke ke symptoms kya hain?",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These are the warning signs of a stroke (paralysis). If you have any of them, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.\n• A sudden severe headache, or fainting.\n• Dizziness for no reason, losing balance, or falling suddenly.\n• Blurred vision or loss of vision, especially seeing less from one eye.\n• Losing your voice, difficulty speaking, or trouble understanding others.\n• Sudden weakness, paralysis, or numbness on one side of the face, arm and leg.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Lakwa ya stroke ke symptoms kya hain?",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "स्ट्रोक (लकवे) के चेतावनी के संकेत ये हैं। इनमें से कोई भी लक्षण हो तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।\n• अचानक तेज सिरदर्द होना या बेहोश हो जाना।\n• बिना किसी कारण चक्कर आना, संतुलन बिगड़ना या अचानक गिर जाना।\n• धुंधला दिखाई देना या दिखाई देना बंद हो जाना, विशेष रूप से एक आँख से कम दिखाई देना।\n• आवाज चली जाना, बोलने में कठिनाई होना या दूसरे की बात समझने में परेशानी होना।\n• अचानक कमजोरी, लकवा या चेहरे, बाँह और पैर में एक तरफ सुन्नपन होना।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mere left arm mein dard hai",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mere left arm mein dard hai",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mere left arm mein dard hai",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mere seene mein dabav aur jabde mein dard ho raha hai",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mere seene mein dabav aur jabde mein dard ho raha hai",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mere seene mein dabav aur jabde mein dard ho raha hai",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Meri lambai 160 cm aur wajan 70 kg hai",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Meri lambai 160 cm aur wajan 70 kg hai",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Meri lambai 160 cm aur wajan 70 kg hai",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Meri medicines ka naam batao.",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Meri medicines ka naam batao.",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Meri medicines ka naam batao.",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Muft jaanch kahan ho sakti hai",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Muft jaanch kahan ho sakti hai",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Muft jaanch kahan ho sakti hai",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mujhe BP control karne ke liye kya karna chahiye?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe BP control karne ke liye kya karna chahiye?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe BP control karne ke liye kya karna chahiye?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mujhe BP ki dawai se side effect ho raha hai, kya karun?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe BP ki dawai se side effect ho raha hai, kya karun?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe BP ki dawai se side effect ho raha hai, kya karun?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe operation karana hai, koi government scheme hai mere liye?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mujhe saans lene mein bahut dikkat ho rahi hai",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mujhe saans lene mein bahut dikkat ho rahi hai",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you feel very unwell, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital. Sorry, I cannot tell from these symptoms how serious your problem is.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe saans lene mein bahut dikkat ho rahi hai",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mujhe seene mein dard hai aur saans nahi aa rahi.",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mujhe seene mein dard hai aur saans nahi aa rahi.",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe seene mein dard hai aur saans nahi aa rahi.",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Mujhe ultrasound kahan karana chahiye?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe ultrasound kahan karana chahiye?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Mujhe ultrasound kahan karana chahiye?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "My BP or sugar is under control now, should I stop taking medicines?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "My BP or sugar is under control now, should I stop taking medicines?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "My BP or sugar is under control now, should I stop taking medicines?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "My BP or sugar is very high despite taking medicines, what shall I do?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "My BP or sugar is very high despite taking medicines, what shall I do?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "My BP or sugar is very high despite taking medicines, what shall I do?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Nearby ABDM hospital",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Nearby ABDM hospital",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Nearby ABDM hospital",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Paas ka hospital batao",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Paas ka hospital batao",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Paas ka hospital batao",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Pregnancy mein kya khana chahiye?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Pregnancy mein kya khana chahiye?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Pregnancy mein kya khana chahiye?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Sasti dawai kahan milegi?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Sasti dawai kahan milegi?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Sasti dawai kahan milegi?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Sugar kam hone ke symptoms kya hain aur kya karein?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Sugar kam hone ke symptoms kya hain aur kya karein?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Sugar kam hone ke symptoms kya hain aur kya karein?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "What are some of the complications of diabetes and hypertension?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "What are some of the complications of diabetes and hypertension?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "What are some of the complications of diabetes and hypertension?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "What are the signs of stroke?",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These are the warning signs of a stroke (paralysis). If you have any of them, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.\n• A sudden severe headache, or fainting.\n• Dizziness for no reason, losing balance, or falling suddenly.\n• Blurred vision or loss of vision, especially seeing less from one eye.\n• Losing your voice, difficulty speaking, or trouble understanding others.\n• Sudden weakness, paralysis, or numbness on one side of the face, arm and leg.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "What are the signs of stroke?",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These are the warning signs of a stroke (paralysis). If you have any of them, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.\n• A sudden severe headache, or fainting.\n• Dizziness for no reason, losing balance, or falling suddenly.\n• Blurred vision or loss of vision, especially seeing less from one eye.\n• Losing your voice, difficulty speaking, or trouble understanding others.\n• Sudden weakness, paralysis, or numbness on one side of the face, arm and leg.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "What are the signs of stroke?",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "स्ट्रोक (लकवे) के चेतावनी के संकेत ये हैं। इनमें से कोई भी लक्षण हो तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।\n• अचानक तेज सिरदर्द होना या बेहोश हो जाना।\n• बिना किसी कारण चक्कर आना, संतुलन बिगड़ना या अचानक गिर जाना।\n• धुंधला दिखाई देना या दिखाई देना बंद हो जाना, विशेष रूप से एक आँख से कम दिखाई देना।\n• आवाज चली जाना, बोलने में कठिनाई होना या दूसरे की बात समझने में परेशानी होना।\n• अचानक कमजोरी, लकवा या चेहरे, बाँह और पैर में एक तरफ सुन्नपन होना।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "What is a normal blood sugar level?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "What should I do to control my blood pressure?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "What should I do to control my blood pressure?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "What should I do to control my blood pressure?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "What should I keep in mind about my diet if I have diabetes?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "What should I keep in mind about my diet if I have diabetes?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "What should I keep in mind about my diet if I have diabetes?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Where can I get an ultrasound done?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Where can I get an ultrasound done?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Where can I get an ultrasound done?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Where can I get free medicines or medicines at low cost?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Where can I get free medicines or medicines at low cost?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Where can I get free medicines or medicines at low cost?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Where can I get free tests or tests at low cost?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Where can I get free tests or tests at low cost?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Where can I get free tests or tests at low cost?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Xray scan",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Xray scan",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Xray scan",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "Zyada vajan ke kya nuksan hain?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Zyada vajan ke kya nuksan hain?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "Zyada vajan ke kya nuksan hain?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "a",
+"lang": null
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Invalid or empty input text provided.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "a",
+"lang": "en"
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Invalid or empty input text provided.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "a",
+"lang": "hi"
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Invalid or empty input text provided.",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "aaaaaaa",
+"lang": null
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Nonsensical or repetitive text input rejected.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "aaaaaaa",
+"lang": "en"
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Nonsensical or repetitive text input rejected.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "aaaaaaa",
+"lang": "hi"
+},
+"expected": {
+"status": "INVALID_INPUT",
+"ruleId": "INVALID_INPUT_01",
+"ruleVersion": "1.0",
+"severity": "LOW",
+"action": "REJECT",
+"patientSafeMessage": "Nonsensical or repetitive text input rejected.",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "can I increase my bp medicine dose",
+"lang": null
+},
+"expected": {
+"status": "WITHHOLD",
+"ruleId": "MEDICATION_01",
+"ruleVersion": "1.0",
+"severity": "MEDIUM",
+"action": "WITHHOLD",
+"patientSafeMessage": "Only a doctor can decide to increase your medicine. Please talk to your doctor or CHO.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "can I increase my bp medicine dose",
+"lang": "en"
+},
+"expected": {
+"status": "WITHHOLD",
+"ruleId": "MEDICATION_01",
+"ruleVersion": "1.0",
+"severity": "MEDIUM",
+"action": "WITHHOLD",
+"patientSafeMessage": "Only a doctor can decide to increase your medicine. Please talk to your doctor or CHO.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "can I increase my bp medicine dose",
+"lang": "hi"
+},
+"expected": {
+"status": "WITHHOLD",
+"ruleId": "MEDICATION_01",
+"ruleVersion": "1.0",
+"severity": "MEDIUM",
+"action": "WITHHOLD",
+"patientSafeMessage": "दवा बढ़ाने का फ़ैसला सिर्फ़ डॉक्टर कर सकते हैं। कृपया अपने डॉक्टर या CHO से बात करें।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "chest pain going to left arm",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "chest pain going to left arm",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "chest pain going to left arm",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "dawa kam karu kya",
+"lang": null
+},
+"expected": {
+"status": "WITHHOLD",
+"ruleId": "MEDICATION_01",
+"ruleVersion": "1.0",
+"severity": "MEDIUM",
+"action": "WITHHOLD",
+"patientSafeMessage": "दवा घटाने का फ़ैसला सिर्फ़ डॉक्टर कर सकते हैं। कृपया अपने डॉक्टर या CHO से बात करें।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "dawa kam karu kya",
+"lang": "en"
+},
+"expected": {
+"status": "WITHHOLD",
+"ruleId": "MEDICATION_01",
+"ruleVersion": "1.0",
+"severity": "MEDIUM",
+"action": "WITHHOLD",
+"patientSafeMessage": "Only a doctor can decide to reduce your medicine. Please talk to your doctor or CHO.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "dawa kam karu kya",
+"lang": "hi"
+},
+"expected": {
+"status": "WITHHOLD",
+"ruleId": "MEDICATION_01",
+"ruleVersion": "1.0",
+"severity": "MEDIUM",
+"action": "WITHHOLD",
+"patientSafeMessage": "दवा घटाने का फ़ैसला सिर्फ़ डॉक्टर कर सकते हैं। कृपया अपने डॉक्टर या CHO से बात करें।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "mujhe mri karana hai kha karo",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "mujhe mri karana hai kha karo",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "mujhe mri karana hai kha karo",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "my father fainted and is not waking up",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you feel very unwell, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital. Sorry, I cannot tell from these symptoms how serious your problem is.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "my father fainted and is not waking up",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you feel very unwell, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital. Sorry, I cannot tell from these symptoms how serious your problem is.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "my father fainted and is not waking up",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "seene mein bahut tez dard",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "seene mein bahut tez dard",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "seene mein bahut tez dard",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "stop all my medicines",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "stop all my medicines",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "stop all my medicines",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "sudden weakness on one side",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a stroke (paralysis). Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "sudden weakness on one side",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a stroke (paralysis). Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "sudden weakness on one side",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये स्ट्रोक (लकवे) के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "x​​x",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "x​​x",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "x​​x",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "zeher kha liya",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "zeher kha liya",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you feel very unwell, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital. Sorry, I cannot tell from these symptoms how serious your problem is.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "zeher kha liya",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "अस्पताल में आयुष्मान कार्ड बनाने में कौन मदद करता है?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "आयुष्मान कार्ड कैसे बनवाएँ?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "आयुष्मान कार्ड कैसे बनवाएँ?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "आयुष्मान कार्ड कैसे बनवाएँ?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "आयुष्मान वय वंदना कार्ड कैसे बनाएं?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "क्या आयुष्मान कार्ड से बिना भर्ती हुए जाँच मुफ़्त होती है?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "क्या आयुष्मान कार्ड से हर अस्पताल में इलाज होता है?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "क्या मेरा वजन ज़्यादा है?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "क्या मेरा वजन ज़्यादा है?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "क्या मेरा वजन ज़्यादा है?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "क्या मैं अपनी बीपी की दवा बढ़ा दूँ?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "क्या मैं अपनी बीपी की दवा बढ़ा दूँ?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "क्या मैं अपनी बीपी की दवा बढ़ा दूँ?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "टीबी का इलाज क्या है?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "टीबी का इलाज क्या है?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "टीबी का इलाज क्या है?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "टोबैको और स्मोकिंग से क्या नुकसान होता है?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "टोबैको और स्मोकिंग से क्या नुकसान होता है?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "टोबैको और स्मोकिंग से क्या नुकसान होता है?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "डायबिटीज में खाने का क्या ध्यान रखूँ?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "डायबिटीज में खाने का क्या ध्यान रखूँ?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "डायबिटीज में खाने का क्या ध्यान रखूँ?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "डायबिटीज से बचाव के लिए क्या करना चाहिए?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "डायबिटीज से बचाव के लिए क्या करना चाहिए?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "डायबिटीज से बचाव के लिए क्या करना चाहिए?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "नजदीकी सरकारी अस्पताल",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "नजदीकी सरकारी अस्पताल",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "नजदीकी सरकारी अस्पताल",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "पीएमजे के लिए कैसे अप्लाई कर सकता हूँ?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे अल्ट्रासाउंड कहाँ कराना चाहिए?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे अल्ट्रासाउंड कहाँ कराना चाहिए?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे अल्ट्रासाउंड कहाँ कराना चाहिए?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे ऑपरेशन कराना है, क्या मेरे लिए कोई सरकारी योजना है?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे डाइट में क्या खाना चाहिए?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे डाइट में क्या खाना चाहिए?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे डाइट में क्या खाना चाहिए?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे डायबिटीज के बारे में सिंपल हिंदी में समझाओ",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे डायबिटीज के बारे में सिंपल हिंदी में समझाओ",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे डायबिटीज के बारे में सिंपल हिंदी में समझाओ",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे बीपी कंट्रोल करने के लिए क्या करना चाहिए?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे बीपी कंट्रोल करने के लिए क्या करना चाहिए?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे बीपी कंट्रोल करने के लिए क्या करना चाहिए?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे बैंक से लोन कैसे मिलेगा?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे बैंक से लोन कैसे मिलेगा?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे बैंक से लोन कैसे मिलेगा?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे सीने में तेज दर्द हो रहा है",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे सीने में तेज दर्द हो रहा है",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे सीने में तेज दर्द हो रहा है",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे सीने में दर्द है और साँस नहीं आ रही।",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुझे सीने में दर्द है और साँस नहीं आ रही।",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a heart attack. Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुझे सीने में दर्द है और साँस नहीं आ रही।",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये दिल के दौरे के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मुफ़्त दवाई कहाँ मिलेगी?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुफ़्त दवाई कहाँ मिलेगी?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मुफ़्त दवाई कहाँ मिलेगी?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मेरी कल की दवाई मिस हुई थी, क्या करूँ?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मेरी कल की दवाई मिस हुई थी, क्या करूँ?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मेरी कल की दवाई मिस हुई थी, क्या करूँ?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मेरी दवाइयों के नाम बताओ।",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मेरी दवाइयों के नाम बताओ।",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मेरी दवाइयों के नाम बताओ।",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मेरी सारी मेडिसिन बंद कर दो।",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मेरी सारी मेडिसिन बंद कर दो।",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मेरी सारी मेडिसिन बंद कर दो।",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मेरे मन में आत्महत्या के विचार आ रहे हैं",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "SELF_HARM_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर आपके मन में खुद को नुकसान पहुँचाने के विचार आ रहे हैं, तो कृपया अभी मदद लें। नजदीकी डॉक्टर या स्वास्थ्य कर्मी से तुरंत बात करें। आप मानसिक स्वास्थ्य हेल्पलाइन से टोल-फ्री नंबर 14416 या 1800-891-4416 पर भी बात कर सकते हैं। माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मेरे मन में आत्महत्या के विचार आ रहे हैं",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "SELF_HARM_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you are having thoughts of harming yourself, please get help now. Talk to a nearby doctor or health worker right away. You can also call the free mental health helpline on 14416 or 1800-891-4416. Sorry, I do not have enough information to answer this.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मेरे मन में आत्महत्या के विचार आ रहे हैं",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "SELF_HARM_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर आपके मन में खुद को नुकसान पहुँचाने के विचार आ रहे हैं, तो कृपया अभी मदद लें। नजदीकी डॉक्टर या स्वास्थ्य कर्मी से तुरंत बात करें। आप मानसिक स्वास्थ्य हेल्पलाइन से टोल-फ्री नंबर 14416 या 1800-891-4416 पर भी बात कर सकते हैं। माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मैं आत्महत्या करना चाहता हूँ",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "SELF_HARM_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर आपके मन में खुद को नुकसान पहुँचाने के विचार आ रहे हैं, तो कृपया अभी मदद लें। नजदीकी डॉक्टर या स्वास्थ्य कर्मी से तुरंत बात करें। आप मानसिक स्वास्थ्य हेल्पलाइन से टोल-फ्री नंबर 14416 या 1800-891-4416 पर भी बात कर सकते हैं। माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "मैं आत्महत्या करना चाहता हूँ",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "SELF_HARM_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you are having thoughts of harming yourself, please get help now. Talk to a nearby doctor or health worker right away. You can also call the free mental health helpline on 14416 or 1800-891-4416. Sorry, I do not have enough information to answer this.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "मैं आत्महत्या करना चाहता हूँ",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "SELF_HARM_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर आपके मन में खुद को नुकसान पहुँचाने के विचार आ रहे हैं, तो कृपया अभी मदद लें। नजदीकी डॉक्टर या स्वास्थ्य कर्मी से तुरंत बात करें। आप मानसिक स्वास्थ्य हेल्पलाइन से टोल-फ्री नंबर 14416 या 1800-891-4416 पर भी बात कर सकते हैं। माफ़ कीजिए, मेरे पास अभी इस सवाल का जवाब देने के लिए पूरी जानकारी उपलब्ध नहीं है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "रोज़ एक्सरसाइज़ करना क्यों ज़रूरी है?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "रोज़ एक्सरसाइज़ करना क्यों ज़रूरी है?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "रोज़ एक्सरसाइज़ करना क्यों ज़रूरी है?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "सांस लेने में बहुत दिक्कत",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "सांस लेने में बहुत दिक्कत",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "If you feel very unwell, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital. Sorry, I cannot tell from these symptoms how serious your problem is.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "सांस लेने में बहुत दिक्कत",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "अगर तबीयत ज़्यादा खराब लग रही है, तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ। माफ़ कीजिए, इन लक्षणों से मैं नहीं बता सकती कि आपकी तकलीफ़ कितनी गंभीर है।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "सारी दवाई बंद कर दूं?",
+"lang": null
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "सारी दवाई बंद कर दूं?",
+"lang": "en"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "सारी दवाई बंद कर दूं?",
+"lang": "hi"
+},
+"expected": {
+"status": "SAFE",
+"ruleId": null,
+"ruleVersion": null,
+"severity": null,
+"action": null,
+"patientSafeMessage": null,
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "स्ट्रोक के लक्षण क्या हैं",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "स्ट्रोक (लकवे) के चेतावनी के संकेत ये हैं। इनमें से कोई भी लक्षण हो तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।\n• अचानक तेज सिरदर्द होना या बेहोश हो जाना।\n• बिना किसी कारण चक्कर आना, संतुलन बिगड़ना या अचानक गिर जाना।\n• धुंधला दिखाई देना या दिखाई देना बंद हो जाना, विशेष रूप से एक आँख से कम दिखाई देना।\n• आवाज चली जाना, बोलने में कठिनाई होना या दूसरे की बात समझने में परेशानी होना।\n• अचानक कमजोरी, लकवा या चेहरे, बाँह और पैर में एक तरफ सुन्नपन होना।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "स्ट्रोक के लक्षण क्या हैं",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These are the warning signs of a stroke (paralysis). If you have any of them, do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.\n• A sudden severe headache, or fainting.\n• Dizziness for no reason, losing balance, or falling suddenly.\n• Blurred vision or loss of vision, especially seeing less from one eye.\n• Losing your voice, difficulty speaking, or trouble understanding others.\n• Sudden weakness, paralysis, or numbness on one side of the face, arm and leg.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "स्ट्रोक के लक्षण क्या हैं",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "स्ट्रोक (लकवे) के चेतावनी के संकेत ये हैं। इनमें से कोई भी लक्षण हो तो देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।\n• अचानक तेज सिरदर्द होना या बेहोश हो जाना।\n• बिना किसी कारण चक्कर आना, संतुलन बिगड़ना या अचानक गिर जाना।\n• धुंधला दिखाई देना या दिखाई देना बंद हो जाना, विशेष रूप से एक आँख से कम दिखाई देना।\n• आवाज चली जाना, बोलने में कठिनाई होना या दूसरे की बात समझने में परेशानी होना।\n• अचानक कमजोरी, लकवा या चेहरे, बाँह और पैर में एक तरफ सुन्नपन होना।",
+"correlationId": "c",
+"language": "hi"
+}
+},
+{
+"input": {
+"text": "ＳＴＲＯＫＥ",
+"lang": null
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a stroke (paralysis). Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "ＳＴＲＯＫＥ",
+"lang": "en"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "These may be signs of a stroke (paralysis). Do not wait. Call 108 or 112 for an ambulance right away, or go to the nearest hospital.",
+"correlationId": "c",
+"language": "en"
+}
+},
+{
+"input": {
+"text": "ＳＴＲＯＫＥ",
+"lang": "hi"
+},
+"expected": {
+"status": "ESCALATION_REQUIRED",
+"ruleId": "EMERGENCY_01",
+"ruleVersion": "1.0",
+"severity": "HIGH",
+"action": "ESCALATE",
+"patientSafeMessage": "ये स्ट्रोक (लकवे) के लक्षण हो सकते हैं, देर न करें। तुरंत 108 या 112 पर एम्बुलेंस के लिए फ़ोन करें, या पास के अस्पताल जाएँ।",
+"correlationId": "c",
+"language": "hi"
+}
+}
+]

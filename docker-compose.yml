@@ -5,6 +5,7 @@ services:
   postgres:
     image: pgvector/pgvector:pg16
     container_name: vda_postgres_dev
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -23,6 +24,7 @@ services:
   redis:
     image: redis:7-alpine
     container_name: vda_redis_dev
+    restart: unless-stopped
     ports:
       - '6379:6379'
     volumes:
@@ -33,12 +35,17 @@ services:
       timeout: 5s
       retries: 5
 
-  # Backend App Service (for local containerized execution)
+  # Backend App Service (FastAPI; for local and EC2 containerized execution)
+  # Tables: `docker compose run --rm app alembic upgrade head` (safe on a database the NestJS backend already migrated).
   app:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        # Optional: GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d --no-deps --build app
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
     container_name: vda_backend_dev
+    restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
@@ -49,8 +56,11 @@ services:
     env_file:
       - .env
     environment:
+      # Inside the Docker network; .env's DB_HOST/DB_PORT/REDIS_HOST/REDIS_PORT are for running outside Docker.
       DB_HOST: postgres
+      DB_PORT: '5432'
       REDIS_HOST: redis
+      REDIS_PORT: '6379'
 
 volumes:
   postgres_data:

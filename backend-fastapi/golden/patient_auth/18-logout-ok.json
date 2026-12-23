@@ -1,0 +1,27 @@
+{
+  "scenario": "patient_auth",
+  "today": "2026-12-07",
+  "step": "logout-ok",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "auth": null,
+    "headers": {},
+    "params": null,
+    "json": {
+      "refreshToken": "u_Jx8IUuI8CGz8uKSGkD5tRww1O-HYxDQXmYJ5S9rnc"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "success": true
+    }
+  },
+  "error": null
+}

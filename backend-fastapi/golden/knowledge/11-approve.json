@@ -1,0 +1,48 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "approve",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/knowledge/documents/2106a808-cd88-4d9d-b83c-51f26cf3dab9/approve",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "id": "2106a808-cd88-4d9d-b83c-51f26cf3dab9",
+      "tenantId": "00000000-0000-0000-0000-000000000000",
+      "title": "Parity Hypertension Note v1",
+      "description": null,
+      "source": "Parity",
+      "sourceUrl": null,
+      "version": "1",
+      "language": "en",
+      "domain": "clinical",
+      "category": "general_education",
+      "role": null,
+      "state": "Haryana",
+      "district": null,
+      "status": "APPROVED",
+      "effectiveDate": null,
+      "reviewDate": null,
+      "checksum": "f34cccd3fd811e6573f694405f8a5d9a3f5400b09dec507728eb691f4f7f2fb6",
+      "metadata": {
+        "owner": "parity",
+        "rawContent": "Hypertension care at the CHC. Blood pressure should be checked at every visit. Patients with readings above 140/90 should be referred to the medical officer. Salt intake should be reduced and regular walking is advised.",
+        "contentSnippet": "Hypertension care at the CHC. Blood pressure should be checked at every visit. Patients with readings above 140/90 should be referred to the medical officer. Salt intake should be reduced and regular "
+      },
+      "createdAt": "2026-12-07T06:24:35.938Z",
+      "updatedAt": "2026-12-07T06:24:36.296Z"
+    }
+  },
+  "error": null
+}

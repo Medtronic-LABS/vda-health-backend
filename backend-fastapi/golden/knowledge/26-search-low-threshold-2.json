@@ -1,0 +1,153 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "search-low-threshold-2",
+  "tags": [
+    "rag"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/knowledge/search",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "query": "blood pressure referral",
+      "minRelevanceScore": "0.1",
+      "limit": "5"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "matchedChunks": [
+        {
+          "chunkId": "b6504324-841d-4791-a3ae-3fbbf98e6698",
+          "documentId": "cac1b1a0-3698-482a-9b30-9c61dda33fd7",
+          "documentVersion": "2",
+          "title": "Parity Hypertension Note",
+          "content": "Hypertension care at the CHC. Blood pressure should be checked at every visit. Patients with readings above 140/90 should be referred to the medical officer. Salt intake should be reduced and regular walking is advised. Version two adds follow-up every month.",
+          "source": "Parity",
+          "language": "en",
+          "domain": "clinical",
+          "category": "general_education",
+          "relevanceScore": 0.5022,
+          "distance": 0.4978,
+          "metadata": {
+            "chunkIndex": 0,
+            "documentId": "cac1b1a0-3698-482a-9b30-9c61dda33fd7",
+            "documentTitle": "Parity Hypertension Note"
+          }
+        },
+        {
+          "chunkId": "3589bb51-ad0d-49b3-8af3-608c2bf506b7",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "xxiv | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nNIBP \tNon-Invasive Blood Pressure\nNICU \tNeonatal Intensive Care Unit\nNMHP \tNational Mental Health Programme\nNPH \tNeutral Protamine Hagedorn\nNQAP \tNational Quality Assurance Program\nNQAS \tNational Quality Assurance Standards\nNRC \tNutrition Rehabilitation Centre\nNRHM \tNational Rural Health Mission\nNSV \tNo-Scalpel Vasectomy\nNTEP \tNational Tuberculosis Elimination Program\nNTG \tNitroglycerine\nNVBDCP \tNational Vector Borne Disease Control Program\nOAE \tOto Acoustic Emission\nOBGY \tObstetrics And Gynaecology\nOCT \tOptical Coherence Tomography\nOLCU \tObstetrician Led Care Unit\nOOPE \tOut of Pocket Expenditure\nOPD \tOutpatient Department\nOPG \tOrthopantomogram\nOPT \tOutcome Present State Test\nORIF \tOpen Reduction And Internal Fixation\nOT \tOperation Theatre\nPCPNDT \tPre-Conception And Pre-Natal Diagnostic Technique\nPCR \tPolymerase Chain Reaction\nPEP \tPost Exposure Prophylaxis\nPFMS \tPublic Financial Management System\nPFT \tPulmonary Function Test\nPG \tPost Graduate\nPHACO \tPhacoemulsification\nPHC \tPrimary Health Centre\nPICC \tPeripherally Inserted Central Catheter\nPICU \tPaediatric Intensive Care Unit\nPMR \tPhysical Medical Rehabilitation\nPNDT \tProgrammatic Management of Drug-Resistant Tb\nPOP \tPelvic Organ Prolapse\nPPE \tPersonal Protective Equipment\nPPH \tPost Partum Haemorrhage\nPPP \tPublic Private Partnership\nPPTCT \tPrevention of Parent to Child Transmission\nPR \tPremature Rupture of Membrane\nPRO \tPublic Relations Officer\nPROM \tPremature Rupture of Membranes\nPSA \tPressure Swing Adsorption\nPSU \tPublic Sector Undertaking",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.3811,
+          "distance": 0.6189,
+          "metadata": {
+            "chunkIndex": 13,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "f146a13a-bf1c-4592-965c-f4b3d782755c",
+          "documentId": "69f57553-8baf-4ac8-890e-3fef8231ef0c",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SHC HWC UHWC Guidelines",
+          "content": "Screening and Basic Management of Mental Health Ailments\nIn addition to providing clinical services, HWCs are also to be utilized as a platform for teleconsultation and\nexpanding the range of diagnostics. As defined in this guideline states can add more tests in hub & spoke\nmodel with a nearest CHC/UCHC if range of diagnostics is to be expanded particularly in urban areas. To ensure continuum of care, assured referral with facility readiness to manage referred cases must be\nestablished with the PHC/UPHC and secondary level facilities in rural and urban areas. The referral transport\nnetwork should have the requisite number of equipped ambulances (depending on population norms) and\nadequately trained human resources. The services envisaged- health\npromotion, early identification,\nensuring treatment, follow-up,\nensuring continuity of care by\nappropriate referrals. -- 38 of 120 -- Service Provision | 13\nApart from other services, an integration of Yoga and AYUSH services as appropriate to people’s needs are\nrequired for provision of all-inclusive health services.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.3647,
+          "distance": 0.6353,
+          "metadata": {
+            "chunkIndex": 33,
+            "documentId": "69f57553-8baf-4ac8-890e-3fef8231ef0c",
+            "documentTitle": "IPHS 2022 - SHC HWC UHWC Guidelines"
+          }
+        },
+        {
+          "chunkId": "94e0215a-a032-4fb5-b08e-f128508f66b1",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "General Principles | 11\nand providers, details of referral vehicles and facilities, the number of free drugs and diagnostics\nbeing provided and other citizen-friendly information. Patients’ rights should be ensured and\nthey should also be made aware of their responsibilities (e.g., to keep the facility clean and avoid\nspitting in corners, avoiding over-crowding by attendants, respecting visiting hours etc.). Important\ninformation such as mandatory notices (RTI Act, PCPNDT Act, MTP Act) and contact numbers (such\nas fire, police, ambulance, blood banks and referral centres) must be clearly visible. A sample citizens’\ncharter is placed at Annexure 1. Provision of real-time data and information through digital citizens’\ncharter should be considered. -- 41 of 244 -- Section\n12 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nCriTeria for ipHs\nComplianCe6\nFor any public health facility to be considered compliant with IPHS, a minimum standard for both the\nquantity and quality of services should be achieved.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.3159,
+          "distance": 0.6841,
+          "metadata": {
+            "chunkIndex": 44,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "0e98c9d5-88c5-46fe-bf90-8e5b43495d47",
+          "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - CHC Guidelines",
+          "content": "Desirable services\nare those that a facility should aspire to ultimately achieve (if not already being provided), over a period of\ntime, depending on the resource availability and capacity of States and also the needs of the community. The desirable services are in addition to Essential services. The details of services to be provided by CHC/\nUCHC are placed at Annexure 2 & 3. To ensure continuum of care, assured referral with facility readiness to manage referred cases must be\nestablished. The referral transport network should have the requisite number of equipped ambulances\n(depending on population norms) with adequately trained manpower. Follow-up care at the community\nlevel/primary health care centre level should also be linked.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.2994,
+          "distance": 0.7006,
+          "metadata": {
+            "chunkIndex": 32,
+            "documentId": "bda9c82c-3626-4eb1-b051-fb4cedcdf670",
+            "documentTitle": "IPHS 2022 - CHC Guidelines"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Parity Hypertension Note",
+          "source": "Parity",
+          "version": "2",
+          "domain": "clinical"
+        },
+        {
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        },
+        {
+          "title": "IPHS 2022 - SHC HWC UHWC Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        },
+        {
+          "title": "IPHS 2022 - CHC Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        }
+      ],
+      "formattedKnowledgePrompt": "[KNOWLEDGE SOURCE]\nTitle: Parity Hypertension Note\nSource: Parity (v2)\nDomain: clinical\nContent:\nHypertension care at the CHC. Blood pressure should be checked at every visit. Patients with readings above 140/90 should be referred to the medical officer. Salt intake should be reduced and regular walking is advised. Version two adds follow-up every month.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nxxiv | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nNIBP \tNon-Invasive Blood Pressure\nNICU \tNeonatal Intensive Care Unit\nNMHP \tNational Mental Health Programme\nNPH \tNeutral Protamine Hagedorn\nNQAP \tNational Quality Assurance Program\nNQAS \tNational Quality Assurance Standards\nNRC \tNutrition Rehabilitation Centre\nNRHM \tNational Rural Health Mission\nNSV \tNo-Scalpel Vasectomy\nNTEP \tNational Tuberculosis Elimination Program\nNTG \tNitroglycerine\nNVBDCP \tNational Vector Borne Disease Control Program\nOAE \tOto Acoustic Emission\nOBGY \tObstetrics And Gynaecology\nOCT \tOptical Coherence Tomography\nOLCU \tObstetrician Led Care Unit\nOOPE \tOut of Pocket Expenditure\nOPD \tOutpatient Department\nOPG \tOrthopantomogram\nOPT \tOutcome Present State Test\nORIF \tOpen Reduction And Internal Fixation\nOT \tOperation Theatre\nPCPNDT \tPre-Conception And Pre-Natal Diagnostic Technique\nPCR \tPolymerase Chain Reaction\nPEP \tPost Exposure Prophylaxis\nPFMS \tPublic Financial Management System\nPFT \tPulmonary Function Test\nPG \tPost Graduate\nPHACO \tPhacoemulsification\nPHC \tPrimary Health Centre\nPICC \tPeripherally Inserted Central Catheter\nPICU \tPaediatric Intensive Care Unit\nPMR \tPhysical Medical Rehabilitation\nPNDT \tProgrammatic Management of Drug-Resistant Tb\nPOP \tPelvic Organ Prolapse\nPPE \tPersonal Protective Equipment\nPPH \tPost Partum Haemorrhage\nPPP \tPublic Private Partnership\nPPTCT \tPrevention of Parent to Child Transmission\nPR \tPremature Rupture of Membrane\nPRO \tPublic Relations Officer\nPROM \tPremature Rupture of Membranes\nPSA \tPressure Swing Adsorption\nPSU \tPublic Sector Undertaking\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SHC HWC UHWC Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nScreening and Basic Management of Mental Health Ailments\nIn addition to providing clinical services, HWCs are also to be utilized as a platform for teleconsultation and\nexpanding the range of diagnostics. As defined in this guideline states can add more tests in hub & spoke\nmodel with a nearest CHC/UCHC if range of diagnostics is to be expanded particularly in urban areas. To ensure continuum of care, assured referral with facility readiness to manage referred cases must be\nestablished with the PHC/UPHC and secondary level facilities in rural and urban areas. The referral transport\nnetwork should have the requisite number of equipped ambulances (depending on population norms) and\nadequately trained human resources. The services envisaged- health\npromotion, early identification,\nensuring treatment, follow-up,\nensuring continuity of care by\nappropriate referrals. -- 38 of 120 -- Service Provision | 13\nApart from other services, an integration of Yoga and AYUSH services as appropriate to people’s needs are\nrequired for provision of all-inclusive health services.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nGeneral Principles | 11\nand providers, details of referral vehicles and facilities, the number of free drugs and diagnostics\nbeing provided and other citizen-friendly information. Patients’ rights should be ensured and\nthey should also be made aware of their responsibilities (e.g., to keep the facility clean and avoid\nspitting in corners, avoiding over-crowding by attendants, respecting visiting hours etc.). Important\ninformation such as mandatory notices (RTI Act, PCPNDT Act, MTP Act) and contact numbers (such\nas fire, police, ambulance, blood banks and referral centres) must be clearly visible. A sample citizens’\ncharter is placed at Annexure 1. Provision of real-time data and information through digital citizens’\ncharter should be considered. -- 41 of 244 -- Section\n12 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nCriTeria for ipHs\nComplianCe6\nFor any public health facility to be considered compliant with IPHS, a minimum standard for both the\nquantity and quality of services should be achieved.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - CHC Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nDesirable services\nare those that a facility should aspire to ultimately achieve (if not already being provided), over a period of\ntime, depending on the resource availability and capacity of States and also the needs of the community. The desirable services are in addition to Essential services. The details of services to be provided by CHC/\nUCHC are placed at Annexure 2 & 3. To ensure continuum of care, assured referral with facility readiness to manage referred cases must be\nestablished. The referral transport network should have the requisite number of equipped ambulances\n(depending on population norms) with adequately trained manpower. Follow-up care at the community\nlevel/primary health care centre level should also be linked.\n[/KNOWLEDGE SOURCE]",
+      "retrievedCount": 5,
+      "intent": "GENERAL_HEALTH_QUERY",
+      "providerType": "postgres_pgvector",
+      "latencyMs": 34
+    }
+  },
+  "error": null
+}

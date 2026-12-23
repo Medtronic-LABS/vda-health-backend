@@ -1,0 +1,58 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "patch-unknown-field",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/v1/dev/demo/patients/d004c108-3c00-409c-ac48-120a367298ef",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "city": "Ballabgarh",
+      "favouriteColour": "blue"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "id": "d004c108-3c00-409c-ac48-120a367298ef",
+      "tenantId": "00000000-0000-0000-0000-000000000000",
+      "syntheticPatientId": "dev-a0245481-bd34-4599-83ef-0b287ab2d8cd",
+      "name": "Parity Derived Review",
+      "age": 60,
+      "dateOfBirth": null,
+      "gender": "female",
+      "state": "Haryana",
+      "district": "Faridabad",
+      "city": "Ballabgarh",
+      "locality": null,
+      "language": "hi",
+      "timezone": "Asia/Kolkata",
+      "phoneNumber": null,
+      "clinicalProfile": {
+        "encounters": [
+          {
+            "end": "2026-11-12",
+            "type": "Hypertension",
+            "status": "finished"
+          },
+          {
+            "type": "Diabetes",
+            "start": "2026-12-05",
+            "status": "planned"
+          }
+        ]
+      },
+      "createdAt": "2026-12-07T11:54:16.251Z",
+      "updatedAt": "2026-12-07T11:54:16.401Z",
+      "favouriteColour": "blue"
+    }
+  },
+  "error": null
+}

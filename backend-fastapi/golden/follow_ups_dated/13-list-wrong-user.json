@@ -1,0 +1,39 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "list-wrong-user",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/6d05199d-4ebe-40a3-b5e1-621eeada1fee/follow-ups",
+    "auth": "doctor",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 403,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "TENANT_ACCESS_DENIED",
+        "message": "Access denied for the requested tenant or subject.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "Access denied for the requested tenant or subject.",
+          "hi": "अनुरोधित किरायेदार या विषय के लिए पहुंच अस्वीकृत।"
+        },
+        "correlation_id": "vda-e28a2b45-eddb-4d3f-ab10-435112e05656",
+        "detail": {
+          "message": "TENANT_ACCESS_DENIED",
+          "error": "Forbidden",
+          "statusCode": 403
+        }
+      }
+    }
+  },
+  "error": null
+}

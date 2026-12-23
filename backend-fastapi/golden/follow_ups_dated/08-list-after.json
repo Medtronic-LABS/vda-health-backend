@@ -1,0 +1,66 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "list-after",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/sessions/6d05199d-4ebe-40a3-b5e1-621eeada1fee/follow-ups",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "asOfDate": "2026-12-07",
+      "timezone": "Asia/Kolkata",
+      "followUps": [
+        {
+          "id": "cfu_f56b030b1e582dcdf6efcf89",
+          "type": "CHECKUP",
+          "title": "BP check",
+          "dueDate": "2026-12-07",
+          "dateSource": "EXPLICIT",
+          "daysUntil": 0,
+          "status": "DUE_TODAY",
+          "attendanceStatus": "PENDING",
+          "requiresAttendanceCheck": false
+        },
+        {
+          "id": "cfu_3d156033a2113e7ff599bf5c",
+          "type": "MEDICATION_REVIEW",
+          "title": "Medicine review",
+          "dueDate": "2026-12-08",
+          "dateSource": "EXPLICIT",
+          "daysUntil": 1,
+          "status": "DUE_TOMORROW",
+          "attendanceStatus": "PENDING",
+          "requiresAttendanceCheck": false
+        },
+        {
+          "id": "cfu_9327eeed743286690a55512d",
+          "type": "LAB_REVIEW",
+          "title": "HbA1c test",
+          "dueDate": "2026-12-10",
+          "dateSource": "EXPLICIT",
+          "condition": "Diabetes",
+          "guidance": "Bring your last report.",
+          "daysUntil": 3,
+          "status": "UPCOMING",
+          "attendanceStatus": "PENDING",
+          "requiresAttendanceCheck": false
+        }
+      ],
+      "progress": {
+        "completedFollowUpCount": 0
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,44 @@
+{
+  "scenario": "chat_edges",
+  "today": "2026-12-07",
+  "step": "turn-same-key-different-body",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/0e7c11f8-22db-434e-95d5-a44dfce61f3d/turns",
+    "auth": "{tok}",
+    "headers": {
+      "Idempotency-Key": "parity-edge-3"
+    },
+    "params": null,
+    "json": {
+      "input_text": "Different",
+      "speaker": "self"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 409,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "IDEMPOTENCY_CONFLICT",
+        "message": "An operations conflict occurred due to duplicate request parameters.",
+        "retryable": false,
+        "patient_safe_message": {
+          "en": "An operations conflict occurred due to duplicate request parameters.",
+          "hi": "समान अनुरोध मापदंडों के कारण परिचालन संघर्ष हुआ।"
+        },
+        "correlation_id": "vda-4fa196f9-dc16-4bed-878e-3dce0047855f",
+        "detail": {
+          "message": "IDEMPOTENCY_CONFLICT",
+          "error": "Conflict",
+          "statusCode": 409
+        }
+      }
+    }
+  },
+  "error": null
+}

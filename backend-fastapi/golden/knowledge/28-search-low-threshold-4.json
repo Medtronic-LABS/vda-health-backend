@@ -1,0 +1,117 @@
+{
+  "scenario": "knowledge",
+  "today": "2026-12-07",
+  "step": "search-low-threshold-4",
+  "tags": [
+    "rag"
+  ],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admin/knowledge/search",
+    "auth": "admin",
+    "headers": {},
+    "params": {
+      "query": "emergency services at district hospital",
+      "minRelevanceScore": "0.1",
+      "limit": "5"
+    },
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "matchedChunks": [
+        {
+          "chunkId": "8fb633b6-6f17-4722-8d5e-25f83bb2e1a0",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "The principle for the ‘time to care’ approach should ensure\nthe availability of emergency care services and stabilisation of the patient within the ‘Golden\nHour’ from the onset of the emergency within the population being catered to. ¾ \tDistrict and Sub District hospitals will provide secondary care services. ¾ \tSub District hospitals are below the district and above the block level (CHC) hospitals and act\nas Referral Units for the Tehsil/Taluk/Block population in which they are geographically located. -- 39 of 244 -- 10 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nThey form an important link between HWC, PHC and CHC on one end and District Hospitals\non the other end. They also save travel time for cases needing emergency care and reduce the\nworkload of the district hospital. y \tEvery district should have at least one district hospital which should be comprehensively functional\nfor providing secondary care services as defined in the guidelines.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.6653,
+          "distance": 0.3347,
+          "metadata": {
+            "chunkIndex": 40,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "4cc141a9-c5fe-4815-90c5-b2b77761f978",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "28 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nshould conform to the layout plan as per “Operational and Technical Guidelines on Emergency Services at\nDistrict Hospitals”. y \tThe emergency wing should be planned to keep in mind easy accessibility and quick response. y \tEmergency service provision through adequately trained human resources for health should be\navailable round-the-clock. y \tIt should preferably have a distinct entry independent of OPD main entry so that minimum time is lost\nin attending to cases that need resuscitation and also to others requiring emergency management. There should be easy approach and access for ambulances with adequate space for the free passage\nof vehicles and a covered area for alighting patients. y \tStretchers, wheelchairs, and trolleys should be available at the entrance of the emergency at a\ndesignated area. y \tLay out should be such that it follows the functional flow for clinical management of the patient. y \tSignage of emergency should be displayed at the entry of the hospital with additional signage at\nkey points.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.6484,
+          "distance": 0.3516,
+          "metadata": {
+            "chunkIndex": 91,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "4fa2cc7e-8c61-40ca-ae12-c89f56ef94d7",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "While they will be the over-all in-charge of\nEmergency Services, clinical service delivery in this Unit will mainly be provided by GDMOs and\nnurses trained in emergency care. Paediatric emergency care should be a part of the main Emergency\ndepartment of the hospital while all neonatal emergencies will directly go to SNCU. y \tThe number of anaesthesiologists will depend on the number of elective OT(s) and round the clock\nOTs. They will also be expected to provide clinical supervision and leadership for service provision\nin critical care units. y \tAll critical care areas should be manned by round the clock GDMOs trained for specific services in\nthat area. Ratio of such MOs should be one for every ten emergency beds. -- 79 of 244 -- 50 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\ny \tThe detailed list of specialists and medical officers at Sub District Hospital and District Hospitals\nis placed at Annexure 6.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.6421,
+          "distance": 0.3579,
+          "metadata": {
+            "chunkIndex": 150,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        },
+        {
+          "chunkId": "26a86449-6389-468b-ad1c-9d671f11893a",
+          "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+          "documentVersion": "2022",
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "content": "Information about the facility in terms of OPD hours, lab/imaging services, speciality clinics,\nambulance services, national and state programmes/schemes, and other information as mentioned in\nCitizens’ Charter should be available to the public through this channel. Besides telephone and mobile\nnetworks, web facilities can also be used. Internal communication systems through either the telephone line or wireless services for connecting\ndepartments such as Emergency, Labs, Imaging, Wards, OT, Kitchen, Laundry, CSSD, administration etc. should be established. Wireless services with police assistance and priority communication networks with the collector should be\ninstalled so that they can be used in emergencies. A 24/7 communication room should be present with linkages\nto ambulance services for emergency preparedness and any state centralised health call centre(s). Besides\ntelephone and mobile networks, web facilities can be used for both routine and emergency communication. Communication plan during times of emergency should be a part of the disaster management plan. Training\nof staff through orientation, mock-drills, regular supervision should be done on a regular basis. 26.",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "language": "en",
+          "domain": "healthcare_facilities",
+          "category": "iphs_2022_facility_standards",
+          "relevanceScore": 0.6369,
+          "distance": 0.3631,
+          "metadata": {
+            "chunkIndex": 116,
+            "documentId": "cd70d9e2-2fb5-4dfa-9dfa-508abd58e27d",
+            "documentTitle": "IPHS 2022 - SDH DH Guidelines"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "IPHS 2022 - SDH DH Guidelines",
+          "source": "Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022",
+          "version": "2022",
+          "domain": "healthcare_facilities"
+        }
+      ],
+      "formattedKnowledgePrompt": "[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nThe principle for the ‘time to care’ approach should ensure\nthe availability of emergency care services and stabilisation of the patient within the ‘Golden\nHour’ from the onset of the emergency within the population being catered to. ¾ \tDistrict and Sub District hospitals will provide secondary care services. ¾ \tSub District hospitals are below the district and above the block level (CHC) hospitals and act\nas Referral Units for the Tehsil/Taluk/Block population in which they are geographically located. -- 39 of 244 -- 10 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nThey form an important link between HWC, PHC and CHC on one end and District Hospitals\non the other end. They also save travel time for cases needing emergency care and reduce the\nworkload of the district hospital. y \tEvery district should have at least one district hospital which should be comprehensively functional\nfor providing secondary care services as defined in the guidelines.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\n28 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\nshould conform to the layout plan as per “Operational and Technical Guidelines on Emergency Services at\nDistrict Hospitals”. y \tThe emergency wing should be planned to keep in mind easy accessibility and quick response. y \tEmergency service provision through adequately trained human resources for health should be\navailable round-the-clock. y \tIt should preferably have a distinct entry independent of OPD main entry so that minimum time is lost\nin attending to cases that need resuscitation and also to others requiring emergency management. There should be easy approach and access for ambulances with adequate space for the free passage\nof vehicles and a covered area for alighting patients. y \tStretchers, wheelchairs, and trolleys should be available at the entrance of the emergency at a\ndesignated area. y \tLay out should be such that it follows the functional flow for clinical management of the patient. y \tSignage of emergency should be displayed at the entry of the hospital with additional signage at\nkey points.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nWhile they will be the over-all in-charge of\nEmergency Services, clinical service delivery in this Unit will mainly be provided by GDMOs and\nnurses trained in emergency care. Paediatric emergency care should be a part of the main Emergency\ndepartment of the hospital while all neonatal emergencies will directly go to SNCU. y \tThe number of anaesthesiologists will depend on the number of elective OT(s) and round the clock\nOTs. They will also be expected to provide clinical supervision and leadership for service provision\nin critical care units. y \tAll critical care areas should be manned by round the clock GDMOs trained for specific services in\nthat area. Ratio of such MOs should be one for every ten emergency beds. -- 79 of 244 -- 50 | INDIAN PUBLIC HEALTH STANDARDS | Sub District Hospital and District Hospital\ny \tThe detailed list of specialists and medical officers at Sub District Hospital and District Hospitals\nis placed at Annexure 6.\n[/KNOWLEDGE SOURCE]\n\n[KNOWLEDGE SOURCE]\nTitle: IPHS 2022 - SDH DH Guidelines\nSource: Ministry of Health and Family Welfare, Government of India - Indian Public Health Standards (IPHS) 2022 (v2022)\nDomain: healthcare_facilities\nContent:\nInformation about the facility in terms of OPD hours, lab/imaging services, speciality clinics,\nambulance services, national and state programmes/schemes, and other information as mentioned in\nCitizens’ Charter should be available to the public through this channel. Besides telephone and mobile\nnetworks, web facilities can also be used. Internal communication systems through either the telephone line or wireless services for connecting\ndepartments such as Emergency, Labs, Imaging, Wards, OT, Kitchen, Laundry, CSSD, administration etc. should be established. Wireless services with police assistance and priority communication networks with the collector should be\ninstalled so that they can be used in emergencies. A 24/7 communication room should be present with linkages\nto ambulance services for emergency preparedness and any state centralised health call centre(s). Besides\ntelephone and mobile networks, web facilities can be used for both routine and emergency communication. Communication plan during times of emergency should be a part of the disaster management plan. Training\nof staff through orientation, mock-drills, regular supervision should be done on a regular basis. 26.\n[/KNOWLEDGE SOURCE]",
+      "retrievedCount": 4,
+      "intent": "GENERAL_HEALTH_QUERY",
+      "providerType": "postgres_pgvector",
+      "latencyMs": 7
+    }
+  },
+  "error": null
+}

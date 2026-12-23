@@ -1,0 +1,35 @@
+{
+  "scenario": "follow_ups_dated",
+  "today": "2026-12-07",
+  "step": "patient-context",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/dev/demo/sessions/6d05199d-4ebe-40a3-b5e1-621eeada1fee/patient-context",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "development_demo": true,
+      "patient": {
+        "name": "Parity Follow-up",
+        "age": 60,
+        "gender": "female",
+        "language": "hi",
+        "dataSource": "synthetic",
+        "conditions": [],
+        "medications": [],
+        "labs": []
+      }
+    }
+  },
+  "error": null
+}

@@ -1,0 +1,89 @@
+{
+  "scenario": "chat_replay",
+  "today": "2026-12-07",
+  "step": "turn-en-log-mri",
+  "tags": [
+    "ai"
+  ],
+  "note": "facility",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/ca7db7f7-8325-4720-902e-295b649046de/turns",
+    "auth": "{tok_en}",
+    "headers": {
+      "Idempotency-Key": "parity-turn-en-log-mri"
+    },
+    "params": null,
+    "json": {
+      "input_text": "mujhe mri karana hai kha karo",
+      "speaker": "self",
+      "language": "en"
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "turn_number": 33,
+      "session_id": "ca7db7f7-8325-4720-902e-295b649046de",
+      "response_type": "text",
+      "content": {
+        "summary": "As per government standards, these hospitals in Faridabad may offer MRI. Please confirm MRI is available before you go.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.",
+        "en": "As per government standards, these hospitals in Faridabad may offer MRI. Please confirm MRI is available before you go.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\nSUB DIVISINAL HOSPITAL BALLABGARH: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\nRight level for MRI\nPhone: 8168109296",
+        "cards": [
+          {
+            "title": "SUB DIVISINAL HOSPITAL BALLABGARH",
+            "value": "Faridabad, Haryana",
+            "subtitle": "Government hospital\nPart of Ayushman Bharat (PM-JAY)\nRight level for MRI\nPhone: 8168109296"
+          }
+        ],
+        "facility_results": [
+          {
+            "name": "SUB DIVISINAL HOSPITAL BALLABGARH",
+            "state": "Haryana",
+            "district": "Faridabad",
+            "hospitalType": "Government",
+            "schemes": [
+              "PMJAY"
+            ],
+            "specialityCodes": [],
+            "contactNumber": "8168109296",
+            "distanceKm": null,
+            "travelTimeMinutes": null,
+            "iphsLevel": "SDH",
+            "iphsClassification": "SDH",
+            "iphsServices": {
+              "status": "NOT_VERIFIED",
+              "services": []
+            },
+            "emergencyCapability": "UNKNOWN",
+            "referralLevel": "SECONDARY",
+            "iphsSource": "NHA PM-JAY HEM listing supplied by user",
+            "iphsVerified": false,
+            "source": "1.0.0",
+            "matchedSourceServices": [],
+            "demoCapabilityProvenance": []
+          }
+        ],
+        "requestedService": "MRI",
+        "serviceAvailability": "NOT_VERIFIED",
+        "appropriateIphsLevels": [
+          "SDH",
+          "DH"
+        ],
+        "iphsEvidenceStatus": "VERIFIED",
+        "patient_text": "As per government standards, these hospitals in Faridabad may offer MRI. Please confirm MRI is available before you go.\n\nYou can change the language to Hindi in your Profile to get answers in Hindi.\n\nSUB DIVISINAL HOSPITAL BALLABGARH: Faridabad, Haryana: Government hospital\nPart of Ayushman Bharat (PM-JAY)\nRight level for MRI\nPhone: 8168109296",
+        "spoken_summary": "As per government standards, these hospitals in Faridabad may offer MRI. Please confirm MRI is available before you go. You can change the language to Hindi in your Profile to get answers in Hindi. SUB DIVISINAL HOSPITAL BALLABGARH, Faridabad, Haryana."
+      },
+      "correlation_id": "vda-7d7689a5-8637-4047-8aac-b8492516fc93",
+      "safety_status": "SAFE",
+      "intent": "FACILITY_QUERY",
+      "selected_agent": "facility-agent",
+      "latency": 6335,
+      "created_at": "2026-12-07T11:59:42.698Z"
+    }
+  },
+  "error": null
+}

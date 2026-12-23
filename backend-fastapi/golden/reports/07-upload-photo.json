@@ -1,0 +1,72 @@
+{
+  "scenario": "reports",
+  "today": "2026-12-07",
+  "step": "upload-photo",
+  "tags": [
+    "ai"
+  ],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/sessions/11ce87d4-4ea7-4acd-b008-78311df43c44/reports",
+    "auth": "{tok}",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": {
+      "report_consent": "true",
+      "language": "en"
+    },
+    "files": {
+      "file": {
+        "filename": "hba1c-photo.png",
+        "bytes": 14041,
+        "content_type": "image/png"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "id": "13399c63-0d5f-41a3-a49a-ba3082948e83",
+      "filename": "hba1c-photo.png",
+      "mimeType": "image/png",
+      "facts": {
+        "tests": [
+          {
+            "name": "HbA1c",
+            "unit": "%",
+            "value": "6.2",
+            "source": {
+              "bbox": {
+                "x0": 84,
+                "x1": 577,
+                "y0": 139,
+                "y1": 174
+              },
+              "page": 1,
+              "confidence": 89,
+              "rotationDegrees": 0
+            },
+            "evidence": "HbA1c 6.2 % 4.0-5.6 %",
+            "referenceRange": "4.0-5.6 %"
+          }
+        ],
+        "reportDate": null,
+        "reportName": null,
+        "verification": "INDEPENDENT_OCR_V1",
+        "partialReading": false
+      },
+      "reportType": "HBA1C",
+      "explanation": "HbA1c: This reflects average blood sugar over about three months. The reported result is 6.2%. This lab's printed range is 4.0–5.6 %. Your result is above that range.\n\nDiscuss out-of-range results with a clinician. Do not change medicines or doses without medical advice. Compare with the original report.\n\nSome results may have been missed.",
+      "extractionStatus": "EXTRACTED",
+      "readingCompleteness": "UNCONFIRMED",
+      "createdAt": "2026-12-07T11:54:34.378Z",
+      "category": "HBA1C",
+      "isCurrent": true,
+      "replacementOf": null
+    }
+  },
+  "error": null
+}

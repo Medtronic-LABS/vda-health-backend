@@ -1,0 +1,39 @@
+{
+  "scenario": "dev_demo",
+  "today": "2026-12-07",
+  "step": "feedback-wrong-shape",
+  "tags": [],
+  "note": "Old backend returns 500 for this body (no validation on the inline type)",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/dev/demo/feedback",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": {
+      "syntheticPatientId": "60baf6d7-a0d6-4ef5-801d-9ca84a5cf1b6",
+      "sessionId": "efecc112-a84d-463f-8198-1bc0d9dc694f",
+      "rating": 4
+    },
+    "form": null,
+    "files": {}
+  },
+  "response": {
+    "status": 500,
+    "content_type": "application/json",
+    "body": {
+      "error": {
+        "code": "INTERNAL_SERVER_ERROR",
+        "message": "A temporary system issue occurred. Please try again later.",
+        "retryable": true,
+        "patient_safe_message": {
+          "en": "A temporary system issue occurred. Please try again later.",
+          "hi": "एक अस्थायी सिस्टम समस्या उत्पन्न हुई। कृपया बाद में पुनः प्रयास करें।"
+        },
+        "correlation_id": "vda-0c261568-7f43-4ac8-b4cc-71390d3f03ee",
+        "detail": {}
+      }
+    }
+  },
+  "error": null
+}

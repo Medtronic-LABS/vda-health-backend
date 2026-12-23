@@ -1,0 +1,35 @@
+{
+  "scenario": "facilities_more",
+  "today": "2026-12-07",
+  "step": "import-file",
+  "tags": [],
+  "note": "",
+  "request": {
+    "method": "POST",
+    "path": "/api/v1/admin/facilities/import/documents/44444444-0000-0000-0000-000000000001/file",
+    "auth": "admin",
+    "headers": {},
+    "params": null,
+    "json": null,
+    "form": {
+      "state": "Haryana"
+    },
+    "files": {
+      "file": {
+        "filename": "nha-table.txt",
+        "bytes": 337,
+        "content_type": "text/plain"
+      }
+    }
+  },
+  "response": {
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "sourceDocumentId": "44444444-0000-0000-0000-000000000001",
+      "imported": 3,
+      "state": "Haryana"
+    }
+  },
+  "error": null
+}
