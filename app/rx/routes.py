@@ -250,6 +250,7 @@ def staff_detail(rx_id: int, x_admin_token: str | None = Header(None)):
         return {**rx, "lines": _lines(conn, rx_id), "followups": _followups(conn, rx_id),
                 "current_plan": {"id": active[0], "verified_at": _iso(active[1])} if active else None,
                 "has_masked": (service.folder(rx_id) / "masked.jpg").exists(),
+                "hidden": service.hidden_areas(rx_id),
                 "masking_reports": [{"by": a, "at": _iso(b), "note": c} for a, b, c in reports],
                 "events": [{"at": _iso(a), "actor": b, "action": c, "details": d} for a, b, c, d in events]}
 

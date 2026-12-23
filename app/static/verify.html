@@ -58,6 +58,18 @@
   .mark .num { position:absolute; left:-12px; top:50%; transform:translateY(-50%); width:22px; height:22px; border-radius:50%;
                background:var(--brand); color:#fff; font-size:12px; font-weight:700; display:grid; place-items:center; box-shadow:var(--shadow); }
   .mark.low .num { background:var(--bad); } .mark.fu .num { background:var(--info); }
+  /* hidden areas: where the privacy gateway hid something from the AI (one photo instead of "Original / What the AI saw",
+     2026-12-23). Striped box with a border; hover, focus or tap shows the original underneath. */
+  .hides { position:absolute; inset:0; pointer-events:none; }
+  .hide { position:absolute; pointer-events:auto; border:2px solid #1f2b3d; border-radius:4px; cursor:help; outline:none;
+          display:grid; place-items:center; overflow:hidden;
+          background:repeating-linear-gradient(135deg, rgba(31,43,61,.92) 0 7px, rgba(31,43,61,.62) 7px 14px);
+          transition:background-color .12s, opacity .12s; }
+  .hide .tag { max-width:calc(100% - 12px); background:#fff; color:#1f2b3d; font-size:11px;
+               font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+               box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .hide:hover, .hide:focus-visible, .hide.peek { background:transparent; border-style:dashed; }
+  .hide:hover .tag, .hide:focus-visible .tag, .hide.peek .tag { opacity:0; }
   .photo-tools { position:absolute; top:12px; left:12px; display:flex; gap:6px; z-index:3; }
   .seg { display:flex; background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:9px; padding:2px; box-shadow:var(--shadow); }
   .seg button { border:0; background:none; padding:5px 10px; border-radius:7px; font-size:12px; font-weight:600; color:var(--muted); }
@@ -443,19 +455,22 @@ function render() {
 
   // --- photo
   const tools = el("div", { class:"photo-tools" },
-    r.has_masked ? el("div", { class:"seg", role:"group", "aria-label":"Photo" },
-      el("button", { "aria-pressed": String(view === "original"), onclick: () => { view = "original"; render(); } }, "Original"),
-      el("button", { "aria-pressed": String(view === "masked"), onclick: () => { view = "masked"; render(); } }, "What the AI saw")) : null,
     el("button", { class:"tool", onclick: zoom, title:"Full size (key Z)" }, "Zoom"),
-    r.has_masked && view === "masked" ? el("button", { class:"tool danger", onclick: async () => {
+    r.has_masked ? el("button", { class:"tool danger", onclick: async () => {
       const note = await ask("Report masking problem", "Something on the masked copy should have been hidden, or medicines were covered. Say what (no names, please).", "Report");
       if (note === null) return;
       try { await post(`/admin/api/rx/${current}/masking-problem`, { by: me, note }); await reload(); } catch (e) { alert(e.message); } } }, "Report masking problem") : null);
-  const img = el("img", { id:"photo", alt: view === "masked" ? "The masked copy sent to the AI" : "The prescription photo", onclick: zoom });
+  const img = el("img", { id:"photo", alt:"The prescription photo", onclick: zoom });
   const marks = el("div", { class:"marks", id:"marks" });
-  $("photo-pane").replaceChildren(tools, el("div", { class:"photo-wrap" }, img, marks));
+  const hides = el("div", { class:"hides" }, (r.hidden || []).map(([y0, x0, y1, x1]) => {
+    const h = el("div", { class:"hide", tabindex:"0", role:"img", "aria-label":"Hidden from the AI. Hover or tap to see the original.",
+      title:"Hidden from the AI (patient details). Hover or tap to see the original.",
+      style:`top:${y0 * 100}%;left:${x0 * 100}%;height:${(y1 - y0) * 100}%;width:${(x1 - x0) * 100}%` }, el("span", { class:"tag" }, (x1 - x0) > 0.3 && (y1 - y0) > 0.04 ? "Hidden from AI · hover to see" : "Hidden from AI"));
+    h.onclick = (e) => { e.stopPropagation(); h.classList.toggle("peek"); };      // touch screens have no hover
+    return h; }));
+  $("photo-pane").replaceChildren(tools, el("div", { class:"photo-wrap" }, img, hides, marks));
   img.onload = () => layout();
-  photoBlobUrl(current, view).then((u) => { img.src = u; }).catch(() => { img.alt = "Photo not available"; });
+  photoBlobUrl(current, "original").then((u) => { img.src = u; }).catch(() => { img.alt = "Photo not available"; });
 
   // --- readings
   const notes = $("notes");
@@ -504,9 +519,7 @@ function layout() {
   if (!img || !rx) return;
   const narrow = matchMedia("(max-width: 900px)").matches;
   marks.replaceChildren(); svgEl.replaceChildren();
-  // boxes are on the ORIGINAL photo; the masked copy has the same size only when fields were blacked out in place
-  const sameSize = rx.mask && ["labels", "body_start", "body_start_names"].includes(rx.mask.method) && !rx.mask.crop_top;
-  const showMarks = view === "original" || sameSize;
+  const showMarks = true;          // line boxes are on the original photo, which is now always shown
   const ir = img.getBoundingClientRect();
   if (!ir.height) return;
   if (showMarks) for (const it of IT) {

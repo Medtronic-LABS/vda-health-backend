@@ -165,6 +165,44 @@ TEST_HINT = re.compile(r"report|hba1c|fbg|ppbg|rbs|sugar|kft|rft|lft|cbc|lipid|p
                        r"urine|ecg|x-?ray|test|investigation", re.I)
 
 
+def hidden_areas(rx_id: int) -> list:
+    """Where the privacy gateway hid something, as [ymin, xmin, ymax, xmax] fractions of the ORIGINAL photo, for the review
+    screen (one photo, hidden areas drawn as striped boxes; 2026-12-23). Worked out by comparing the two copies, so it
+    covers every masking method and older prescriptions: a copy cut below the Rx line (shorter, same width) hides the top
+    strip; blacked-out fields are pixels that are black in the masked copy but were not dark in the original. Cached in
+    hidden.json next to the photos (recomputed if the masked copy is newer)."""
+    import json
+    import cv2
+    import numpy as np
+    d = folder(rx_id)
+    o_f, m_f, cache = d / "original.jpg", d / "masked.jpg", d / "hidden.json"
+    if not (o_f.exists() and m_f.exists()):
+        return []
+    if cache.exists() and cache.stat().st_mtime >= m_f.stat().st_mtime:
+        return json.loads(cache.read_text())
+    o = cv2.imdecode(np.frombuffer(o_f.read_bytes(), np.uint8), cv2.IMREAD_COLOR)
+    m = cv2.imdecode(np.frombuffer(m_f.read_bytes(), np.uint8), cv2.IMREAD_COLOR)
+    if o is None or m is None or o.shape[1] != m.shape[1] or m.shape[0] > o.shape[0]:
+        return []
+    H, W = o.shape[:2]
+    top = H - m.shape[0]                                    # rows cut off above the Rx line
+    out = [[0.0, 0.0, round(top / H, 4), 1.0]] if top > 0 else []
+    s = min(1.0, 800 / W)                                   # work on a small copy: fast, and JPEG noise averages out
+    os_ = cv2.resize(o[top:], None, fx=s, fy=s, interpolation=cv2.INTER_AREA).max(axis=2).astype(int)
+    ms = cv2.resize(m, None, fx=s, fy=s, interpolation=cv2.INTER_AREA).max(axis=2).astype(int)
+    black = ((ms < 30) & (os_ - ms > 40)).astype(np.uint8)
+    black = cv2.morphologyEx(black, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    n, _lab, stats, _c = cv2.connectedComponentsWithStats(black)
+    h, w = black.shape
+    for x, y, bw, bh, area in stats[1:n]:
+        if area < 0.0008 * h * w or area < 0.4 * bw * bh:   # specks, or not box-shaped
+            continue
+        y0, y1 = (y / s + top) / H, ((y + bh) / s + top) / H
+        out.append([round(y0, 4), round(x / w, 4), round(min(1.0, y1), 4), round((x + bw) / w, 4)])
+    cache.write_text(json.dumps(out))
+    return out
+
+
 def photo_box(box, mask_report: dict) -> list | None:
     """The reader's box_2d [ymin, xmin, ymax, xmax] (0-1000, on the masked copy) -> the same box on the original photo,
     as fractions 0-1. A copy cropped below Rx starts lower on the photo (mask report "crop_top")."""
