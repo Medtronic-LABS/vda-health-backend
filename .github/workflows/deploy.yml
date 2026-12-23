@@ -72,6 +72,38 @@ jobs:
     timeout-minutes: 45
 
     steps:
+      # Clear errors for malformed secrets; values are never printed. The host key check itself stays in the SSH step.
+      - name: Check SSH secrets
+        shell: bash
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_HOST_FINGERPRINT: ${{ secrets.EC2_HOST_FINGERPRINT }}
+        run: |
+          set -uo pipefail
+          errors=0
+
+          if [[ "$EC2_SSH_KEY" != *"-----BEGIN "*"PRIVATE KEY-----"*"-----END "*"PRIVATE KEY-----"* ]] \
+            || [ "$(printf '%s\n' "$EC2_SSH_KEY" | wc -l)" -lt 3 ]; then
+            echo "::error::EC2_SSH_KEY is not a private key file. Paste the whole private key (pbcopy < ~/.ssh/id_ed25519), with its BEGIN/END lines and line breaks; not the .pub file."
+            errors=1
+          fi
+
+          if [[ ! "$EC2_HOST_FINGERPRINT" =~ ^SHA256:[A-Za-z0-9+/]{43}$ ]]; then
+            echo "::error::EC2_HOST_FINGERPRINT must be a single value like SHA256:<43 characters>, with no spaces, key type or newline."
+            errors=1
+          else
+            # The SSH client (Go) verifies the ECDSA host key when the server has one. Diagnostic only: a scan is not trusted.
+            scan="$(ssh-keyscan -T 10 -t ecdsa,ed25519,rsa "$EC2_HOST" 2>/dev/null | ssh-keygen -lf - 2>/dev/null || true)"
+            matched="$(printf '%s\n' "$scan" | awk -v fp="$EC2_HOST_FINGERPRINT" '$2 == fp { gsub(/[()]/, "", $NF); print $NF }')"
+            if [ -n "$scan" ] && [ "$matched" != "ECDSA" ] && grep -q "(ECDSA)" <<<"$scan"; then
+              echo "::error::EC2_HOST_FINGERPRINT ${matched:+is the ${matched} host key; it }must be the server's ECDSA host key fingerprint. Check it against your known_hosts: ssh-keygen -F <host> -l"
+              errors=1
+            fi
+          fi
+
+          exit "$errors"
+
       - name: Deploy app service over SSH
         uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
         env:
