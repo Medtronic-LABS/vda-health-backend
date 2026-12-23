@@ -17,3 +17,4 @@ backend-fastapi/parity
 backend-fastapi/tests
 backend-fastapi/tools
 backend-fastapi/docs
+**/node_modules
