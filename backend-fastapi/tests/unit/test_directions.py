@@ -16,7 +16,9 @@ import httpx
 import pytest
 
 from app.core.config import reset_settings
+from app.core.security.identity import HostIdentity
 from app.modules.directions import agent as agent_module
+from app.modules.directions import gates
 from app.modules.directions import router as directions_router
 from app.modules.directions.agent import Context, DirectionsAgent, Tool
 from app.modules.directions.gemini import URL, GeminiBrain, parse_reply
@@ -64,8 +66,110 @@ def test_nearby_lists_centres_nearest_first(agent: DirectionsAgent) -> None:
     minutes = [f["minutes"] for f in near["facilities"] if f["mode"] == "auto"]
     assert near["status"] == "ok" and len(minutes) > 5
     assert minutes == sorted(minutes), "nearest by travel time"
-    assert near["facilities"][0]["id"] == "FBD-072"
+    # Sub-centre Bhanakpur (2.2 km) and PHC Seekri (2.7 km) are both "10 minutes by auto": the shorter first.
+    assert [f["id"] for f in near["facilities"][:2]] == ["FBD-008", "FBD-072"]
     assert agent.answers.nearby("99999")["status"] == "unknown_village"
+
+
+def test_centres_with_the_same_time_are_listed_shorter_first(agent: DirectionsAgent) -> None:
+    # Mohna, X-ray: CHC Tigaon (19.6 km) and SDH Ballabgarh (19.1 km) are both "50 minutes by auto".
+    for village in (MOHNA, HARPHALA):
+        auto = [(f["minutes"], f["roadKm"]) for f in agent.answers.nearby(village)["facilities"] if f["mode"] == "auto"]
+        assert auto == sorted(auto), village
+
+
+# ---- find a service (17 Dec meeting) -------------------------------------------------------------------------------
+
+
+ATALI = "63564"
+SDH, PHC_CHHAINSA, SC_ATALI, SC_NARIYALA = "FBD-083", "FBD-063", "FBD-004", "FBD-040"
+
+
+def test_nearby_carries_the_service_list_and_where_to_start_the_map(agent: DirectionsAgent) -> None:
+    near = agent.answers.nearby(MOHNA)
+    ids = [s["id"] for s in near["services"]]
+    # Only what Dr. Garima's list has (23 Dec): no snake or dog bite, no "emergency" tile (108 is the chat's card).
+    assert {"doctor", "pregnancy", "tests", "eye", "xray", "ultrasound", "delivery"} <= set(ids)
+    assert not {"snake_bite", "dog_bite", "emergency"} & set(ids)
+    assert all(s["hi"] and s["en"] for s in near["services"])
+    assert [s["id"] for s in near["services"] if s["top"]][:3] == ["doctor", "bp_sugar", "pregnancy"]
+    assert "call before you go" in near["serviceNote"]["en"] and near["serviceNote"]["hi"]
+    point = near["villagePoint"]
+    assert 28.0 < point["lat"] < 28.6 and 77.1 < point["lon"] < 77.6, "Mohna, in Faridabad"
+
+
+def test_only_the_centres_on_dr_garimas_list_offer_services(agent: DirectionsAgent) -> None:
+    near = {f["id"]: f for f in agent.answers.nearby(ATALI)["facilities"]}
+    # X-ray only at SDH Ballabgarh; a PHC has its doctor and tests, a sub-centre its pregnancy clinic and tests.
+    assert "xray" in near[SDH]["services"] and "xray" not in near[PHC_CHHAINSA]["services"]
+    assert {"doctor", "bp_sugar", "women", "eye", "tests"} <= set(near[PHC_CHHAINSA]["services"])
+    assert near[SC_ATALI]["services"] == ["pregnancy", "tests"]
+    # A centre she does not list (CHC Kurali, private hospitals) offers nothing: no guess from the IPHS standard.
+    others = [f for f in near.values() if f["id"] not in agent.answers.listed]
+    assert others and all(f["services"] == [] and "offers" not in f for f in others)
+
+
+def test_each_listed_centre_carries_her_days_and_times(agent: DirectionsAgent) -> None:
+    near = {f["id"]: f for f in agent.answers.nearby(ATALI)["facilities"]}
+    sdh = {o["service"]: o for o in near[SDH]["offers"]}
+    assert sdh["doctor"]["times"] == [{"days": [1, 2, 3, 4, 5, 6], "from": "09:00", "to": "13:00"}]
+    assert sdh["doctor"]["whenEn"] == "Mon–Sat 9 AM–1 PM" and sdh["doctor"]["whenHi"] == "सोम–शनि, सुबह 9 से दोपहर 1 बजे"
+    assert sdh["delivery"]["whenEn"] == "24 hours, every day"
+    assert sdh["csection"]["whenEn"] == "Mon–Fri 8 AM–8 PM · Saturday 8 AM–1 PM"
+    assert sdh["xray"]["times"] == [] and sdh["xray"]["whenEn"] == "", "no time given: the app says call to ask"
+    phc = {o["service"]: o for o in near[PHC_CHHAINSA]["offers"]}
+    assert phc["doctor"]["whenEn"] == "Daily 9 AM–12 PM" and phc["eye"]["whenHi"] == "मंगलवार, दोपहर 2 से 3 बजे"
+    assert {"en": "Ambulance: 1", "hi": "एम्बुलेंस: 1"} in near[SDH]["facts"]
+    assert {"en": "Malaria", "hi": "मलेरिया"} in near[PHC_CHHAINSA]["tests"]
+    atali = near[SC_ATALI]
+    assert atali["offers"][0]["whenEn"] == "Saturday 10 AM–12 PM" and atali["under"] == PHC_CHHAINSA
+    assert [v["en"] for v in atali["villagesServed"]] == ["Atali", "Maujpur"]
+
+
+def test_her_spelling_is_shown_and_the_census_spelling_still_finds_it(agent: DirectionsAgent) -> None:
+    near = {f["id"]: f for f in agent.answers.nearby(ATALI)["facilities"]}
+    assert near[SC_NARIYALA]["name"] == "Sub-centre Nariyala" and near[SC_NARIYALA]["aliases"] == ["Sub-centre Naryala"]
+    for asked in ("Nariyala sub centre kaise jaun", "Naryala ka sub centre kahan hai"):
+        assert agent.understand(asked, village_code=ATALI).facility_id == SC_NARIYALA, asked
+
+
+def test_a_village_on_her_list_gets_its_own_sub_centre_and_phc(agent: DirectionsAgent) -> None:
+    assert agent.answers.nearby(ATALI)["homeCentres"] == [SC_ATALI, PHC_CHHAINSA]
+    assert agent.answers.nearby(MOHNA)["homeCentres"] == [], "Mohna is not on her list"
+
+
+def test_the_schedule_in_words() -> None:
+    from app.modules.directions.answers import schedule_text
+
+    assert schedule_text([{"days": [5, 6], "from": "09:00", "to": "13:00"}], hi=False) == "Fri, Sat 9 AM–1 PM"
+    assert schedule_text([{"days": [3, 4, 5], "from": "14:00", "to": "17:00"}], hi=True) == "बुध–शुक्र, दोपहर 2 से शाम 5 बजे"
+    assert schedule_text([{"days": [2], "from": "13:30", "to": "15:00"}], hi=False) == "Tuesday 1:30–3 PM"
+    assert schedule_text([{"days": None, "from": "08:30", "to": "11:00"}], hi=True) == "सुबह 8:30 से 11 बजे"
+
+
+def test_the_agent_answers_timing_and_service_questions_from_her_list(agent: DirectionsAgent) -> None:
+    eye = agent.ask("PHC Chhainsa mein aankh ka doctor kab aata hai?", village_code=ATALI)["reply"]
+    assert eye["en"].startswith("Yes. PHC Chhainsa — Eye specialist") and "Tuesday 2–3 PM" in eye["en"]
+    assert "मंगलवार, दोपहर 2 से 3 बजे" in eye["hi"]
+    opd = agent.ask("छांसा PHC कब खुलता है?", village_code=ATALI)["reply"]
+    assert "General OPD and NCD clinic (BP, sugar): Daily 9 AM–12 PM" in opd["en"]
+    delivery = agent.ask("SDH Ballabgarh mein delivery hoti hai kya", village_code=ATALI)["reply"]
+    assert "24 hours, every day" in delivery["en"] and "holidays" not in delivery["en"]
+    none = agent.ask("PHC Chhainsa mein ultrasound hota hai?", village_code=ATALI)["reply"]
+    assert none["en"] == "As per our list, PHC Chhainsa does not have ultrasound."
+    # A centre not on her list: still "not known", never a guess.
+    mohna = agent.ask("Mohna PHC kab khulta hai", village_code=ATALI)["reply"]
+    assert "We do not have PHC Mohna's opening hours yet" in mohna["en"]
+
+
+def test_each_facility_carries_its_own_point_and_how_exact_it_is(agent: DirectionsAgent) -> None:
+    facilities = agent.answers.nearby(MOHNA)["facilities"]
+    pointed = [f for f in facilities if f["point"]]
+    assert len(pointed) > 10
+    for f in pointed:
+        exact = f["pointConfidence"] in ("A", "B")
+        assert f["point"]["approximate"] is not exact
+        assert 27.8 < f["point"]["lat"] < 28.7 and 76.9 < f["point"]["lon"] < 77.7
 
 
 def test_emergency_answer_starts_with_108(agent: DirectionsAgent) -> None:
@@ -82,6 +186,29 @@ def test_the_way_to_a_chosen_centre(agent: DirectionsAgent) -> None:
     assert a["facility"]["id"] == "FBD-084" and a["roadKm"] > 10
     seekri = agent.answers.directions(need="doctor", village_code=HARPHALA, facility_id="FBD-072")
     assert len(seekri["routeLine"]) > 2, "the road drawn on the map"
+
+
+@pytest.mark.parametrize(
+    ("said", "village"),
+    [
+        ("मैं मोहना गाँव से हूँ", "Mohna"),
+        ("मेरा गांव मोहना है", "Mohna"),
+        ("सीकरी गाँव में रहते हैं", "Sikri"),
+        ("I live in Mohna", "Mohna"),
+        ("पनेहरा खुर्द गाँव", "Panehra Khurd"),
+    ],
+)
+def test_a_spoken_sentence_finds_the_village(agent: DirectionsAgent, said: str, village: str) -> None:
+    # The village picker's microphone sends what the patient said, the whole sentence.
+    result = agent.answers.villages(said)
+    assert result["villages"][0]["name"] == village
+    assert result["best"] == result["villages"][0]["code"]
+
+
+def test_a_spoken_part_name_still_asks_which(agent: DirectionsAgent) -> None:
+    result = agent.answers.villages("हम पनेहरा से हैं")
+    assert result["best"] is None
+    assert {v["name"] for v in result["villages"][:2]} == {"Panehra Khurd", "Panhera Kalan"}
 
 
 def test_an_unclear_village_name_is_asked_back(agent: DirectionsAgent) -> None:
@@ -503,6 +630,128 @@ def test_the_model_is_off_unless_switched_on() -> None:
 AUTH = {"authorization": "Bearer dev-token"}
 
 
+# ---- found by the blind 100-question test of 16 Dec -------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("said", "sign"),
+    [
+        ("chacha ko khet mein saap ne kaat liya", "snake bite or poison"),
+        ("बच्चे का हाथ गरम दूध से जल गया है", "burns"),
+        ("mere bete ka pair jal gaya hai bahut", "burns"),
+        ("dadi so kar uth hi nahi rahi", "fainting"),
+    ],
+)
+def test_more_danger_signs_are_seen(agent: DirectionsAgent, said: str, sign: str) -> None:
+    assert sign in agent.understand(said).flags_en
+    result = agent.ask(said, village_code="63510")
+    assert result["reply"]["hi"].startswith(SOS["hi"].strip())
+
+
+@pytest.mark.parametrize("said", ["bijli ka bulb jal gaya", "खाना जल गया", "सीने में जलन होती है", "burning in urine"])
+def test_burnt_food_or_heartburn_is_not_an_emergency(agent: DirectionsAgent, said: str) -> None:
+    assert not agent.understand(said).emergency
+
+
+def test_asking_ahead_about_an_emergency_names_108(agent: DirectionsAgent) -> None:
+    for said in ("raat ko koi emergency ho jaye to kahan jaayen", "कौन सा अस्पताल 24 घंटे खुला रहता है"):
+        result = agent.ask(said, village_code="63510")
+        assert result["status"] == "ok"
+        assert not result["understood"]["emergency"]
+        assert result["reply"]["hi"].startswith("आपात स्थिति में पहले 108")
+        assert level(agent, result) in ("CHC", "SDH", "DH")
+    # about the centre on screen it is a question of hours, not of where to go
+    on_screen = agent.ask("क्या यह 24 घंटे खुला रहता है?", village_code="63510", facility_id="FBD-083", need="hospital")
+    assert on_screen["understood"]["topic"] == "timing"
+
+
+def test_a_broken_bone_goes_to_a_hospital(agent: DirectionsAgent) -> None:
+    result = agent.ask("गिरने से हाथ की हड्डी टूट गई लगती है, कहाँ दिखाएँ", village_code="63510")
+    assert level(agent, result) in ("CHC", "SDH", "DH")
+
+
+@pytest.mark.parametrize(
+    ("said", "saved", "village"),
+    [
+        ("hum abhi mohna me hai, yahan doctor kahan milega", "63564", "63582"),  # says where they are now
+        ("मैं अभी दयालपुर में हूँ, बुखार है", "63582", "63527"),
+        ("behen ke ghar aayi hu dayalpur mein, teeka lagwana hai", "63582", "63527"),
+        ("hum sikri ke rehne wale hain, bp check karana hai", "63564", "63516"),
+        ("kabulpur bangar se bol rahe hain, doctor chahiye", None, "63508"),  # a two-word name
+        ("we live in pahladpur majra deeg, need a doctor", None, "63571"),  # three words, exact over partial
+        ("फिरोजपुर कलां में डॉक्टर कहाँ है", None, "63502"),
+        ("Fatehpur Billoch nearest hospital", None, "63572"),  # no village in the app: a clear name anywhere
+    ],
+)
+def test_the_village_is_found_in_a_sentence(agent: DirectionsAgent, said: str, saved: str | None, village: str) -> None:
+    result = agent.ask(said, village_code=saved)
+    assert result["status"] == "ok"
+    assert result["understood"]["villageCode"] == village
+
+
+def test_in_a_village_without_saying_so_is_the_centre_not_the_home(agent: DirectionsAgent) -> None:
+    # "पाली में डॉक्टर है?" asks about the Pali centre; the patient's village stays the app's
+    result = agent.ask("पाली में डॉक्टर है क्या?", village_code="63510")
+    assert result["understood"]["villageCode"] == "63510"
+
+
+def test_a_part_of_many_village_names_is_asked_back(agent: DirectionsAgent) -> None:
+    result = agent.ask("main majra se hoon, bp check karwana hai")
+    assert result["status"] == "ask"
+    assert len(result["choices"]) >= 2
+
+
+@pytest.mark.parametrize(
+    ("said", "saved", "centre"),
+    [
+        ("dhauj wala sarkari aspatal kahan hai", "63514", "FBD-065"),  # a three-letter name that is a village's
+        ("मोहना वाली डिस्पेंसरी का नंबर दो", "63582", "FBD-068"),  # "X वाली" names the centre; a dispensary has a doctor
+        ("sector 3 wala sarkari hospital kaise jaun", "63570", "FBD-082"),  # not FRU-1 Sector 30
+    ],
+)
+def test_a_centre_named_the_way_people_say_it(agent: DirectionsAgent, said: str, saved: str, centre: str) -> None:
+    result = agent.ask(said, village_code=saved)
+    assert result["answer"]["facility"]["id"] == centre
+
+
+def test_follow_ups_about_the_centre_on_screen(agent: DirectionsAgent) -> None:
+    def ask(said: str, fid: str, need: str = "doctor") -> Json:
+        return agent.ask(said, village_code="63510", facility_id=fid, need=need)
+
+    way = ask("yahan kaise jaaun, rasta batao", "FBD-072")  # "रास्ता" is not "आस्था" (Aastha Eye Centre)
+    assert way["answer"]["facility"]["id"] == "FBD-072"
+    far = ask("ye wala hospital ghar se kitne km padega", "FBD-072")
+    assert far["understood"]["topic"] == "distance"
+    assert far["answer"]["facility"]["id"] == "FBD-072"
+    other = ask("any other centre closer than this one?", "FBD-079", "hospital")  # "closer" is not "close" (hours)
+    assert other["understood"]["topic"] == "other"
+    assert other["answer"]["facility"]["id"] != "FBD-079"
+    cost = ask("आयुष्मान कार्ड नहीं है, पैसे लगेंगे क्या?", "FBD-079", "hospital")
+    assert cost["understood"]["topic"] == "cost"
+    xray = ask("x ray hota hai yahan?", "FBD-079", "hospital")
+    assert xray["understood"]["topic"] == "services"
+    night = ask("raat ko doctor milta hai kya", "FBD-079", "hospital")
+    assert night["understood"]["topic"] == "timing"
+
+
+def test_government_or_private(agent: DirectionsAgent) -> None:
+    result = agent.ask("ye sarkari hai ya private?", village_code="63504", facility_id="FBD-081", need="hospital")
+    assert result["understood"]["topic"] == "ownership"
+    assert "सरकारी" in result["reply"]["hi"]
+
+
+@pytest.mark.parametrize(
+    "said",
+    ["bacche ko paracetamol kitni deni hai", "namaste ji kaise ho", "doctor ka appointment book kar do kal ka"],
+)
+def test_a_dose_a_greeting_or_a_booking_is_for_the_chat(agent: DirectionsAgent, said: str) -> None:
+    assert agent.ask(said, village_code="63510")["status"] == "not_directions"
+
+
+def test_asking_where_still_wins_over_the_chat_words(agent: DirectionsAgent) -> None:
+    assert agent.ask("namaste ji, sabse paas doctor kahan hai", village_code="63510")["status"] == "ok"
+
+
 @pytest.fixture
 async def client(monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[httpx.AsyncClient]:
     async def no_limit(request: Any) -> None:
@@ -529,6 +778,21 @@ async def test_village_search_and_nearby_routes(client: httpx.AsyncClient) -> No
     missing = await client.get("/api/v1/directions/nearby?villageCode=99999", headers=AUTH)
     assert missing.status_code == 404
     assert (await client.get("/api/v1/directions/villages?query=", headers=AUTH)).status_code == 400
+
+
+async def test_locate_gives_the_village_the_phone_is_in(client: httpx.AsyncClient) -> None:
+    async def locate(gps: object) -> httpx.Response:
+        return await client.post("/api/v1/directions/locate", headers=AUTH, json={"gps": gps})
+
+    mohna = await locate({"lat": 28.2221, "lon": 77.4494})
+    assert mohna.status_code == 200 and mohna.json()["status"] == "ok"
+    assert mohna.json()["village"]["code"] == MOHNA and mohna.json()["inside"] is True
+    assert (await locate({"lat": 28.2221, "lon": 77.4494, "accuracy": 2000})).json()["status"] == "rough"
+    assert (await locate({"lat": 28.392, "lon": 77.299})).json() == {"status": "outside", "village": None}  # the city
+    assert (await locate({"lat": 12.97, "lon": 77.59})).json()["status"] == "outside"  # Bengaluru
+    assert (await locate({"lat": "28.2", "lon": 77.4})).status_code == 400
+    assert (await client.post("/api/v1/directions/locate", headers=AUTH, json={})).status_code == 400
+    assert (await client.post("/api/v1/directions/locate", json={"gps": {"lat": 28.2, "lon": 77.4}})).status_code == 401
 
 
 async def test_directions_route(client: httpx.AsyncClient) -> None:
@@ -596,13 +860,13 @@ class CheckingBrain(FakeBrain):
 
 
 def test_the_ai_check_adds_108_when_the_rules_miss_it(agent: DirectionsAgent) -> None:
-    brain = CheckingBrain(True, ("करंट लगना", "electric shock"))
-    r = agent.ask("ladke ko current lag gaya", village_code=HARPHALA, brain=brain)
+    brain = CheckingBrain(True, ("सिक्का निगलना", "swallowed a coin"))
+    r = agent.ask("bachche ne sikka nigal liya", village_code=HARPHALA, brain=brain)
     assert brain.checked and r["status"] == "ok" and r["secondCheck"] == "emergency"
     assert r["reply"]["hi"].startswith(SOS["hi"].strip()) and r["understood"]["need"] == "emergency"
     assert r["brain"] == "rules"  # an emergency the rules missed gets our own checked answer, not a model draft
     assert r["trace"][0]["kind"] == "safety" and r["trace"][0]["ok"] is True  # the rules found nothing
-    assert r["trace"][1]["ok"] is False and "करंट लगना" in r["trace"][1]["hi"] and "108" in r["trace"][1]["en"]
+    assert r["trace"][1]["ok"] is False and "सिक्का निगलना" in r["trace"][1]["hi"] and "108" in r["trace"][1]["en"]
     assert level(agent, r) not in ("SHC", "PHC", "UNKNOWN")  # CHC or above, as for any emergency
 
 
@@ -690,3 +954,229 @@ def test_gemini_emergency_check_bad_replies_raise(text: str) -> None:
 
     with pytest.raises(ValueError):
         GeminiBrain([(1, "key-1")], "m", post=post).emergency_check("q")
+
+
+# ---- gate readings -------------------------------------------------------------------------------------------------
+
+PHC_MOHNA = ("FBD-068", 28.222048, 77.440795)
+
+
+def gate_settings(tmp_path: Path, **more: str) -> Path:
+    path = tmp_path / "gate_points.csv"
+    reset_settings(make_settings(DIRECTIONS_GATE_FILE=str(path), **more))
+    return path
+
+
+async def test_a_patient_cannot_save_a_gate(client: httpx.AsyncClient, tmp_path: Path) -> None:
+    path = gate_settings(tmp_path)  # the dev login without a worker role, as a patient
+    fid, lat, lon = PHC_MOHNA
+    status = await client.get(f"/api/v1/directions/gates?facilityId={fid}", headers=AUTH)
+    assert status.status_code == 200 and status.json() == {"allowed": False}
+    gps = {"lat": lat, "lon": lon, "accuracy": 8}
+    res = await client.post("/api/v1/directions/gates", headers=AUTH, json={"facilityId": fid, "gps": gps})
+    assert res.status_code == 403
+    assert not path.exists()
+
+
+async def test_saving_a_gate_is_off_without_a_file(client: httpx.AsyncClient) -> None:
+    reset_settings(make_settings(DEV_AUTH_WORKER_ROLE="ASHA"))
+    status = await client.get("/api/v1/directions/gates?facilityId=FBD-068", headers=AUTH)
+    assert status.json() == {"allowed": False}
+
+
+async def test_a_health_worker_saves_a_gate(client: httpx.AsyncClient, tmp_path: Path) -> None:
+    path = gate_settings(tmp_path, DEV_AUTH_WORKER_ROLE="ANM")
+    fid, lat, lon = PHC_MOHNA
+
+    async def save(gps: object, facility: str = fid) -> httpx.Response:
+        return await client.post("/api/v1/directions/gates", headers=AUTH, json={"facilityId": facility, "gps": gps})
+
+    before = await client.get(f"/api/v1/directions/gates?facilityId={fid}", headers=AUTH)
+    assert before.json() == {
+        "allowed": True,
+        "landmarks": True,
+        "readings": 0,
+        "people": 0,
+        "confirmed": False,
+        "spreadM": None,
+    }
+
+    weak = await save({"lat": lat, "lon": lon, "accuracy": 60})
+    assert weak.json() == {"saved": False, "reason": "weak_gps", "accuracyM": 60}
+    far = await save({"lat": 28.40, "lon": 77.30, "accuracy": 5})
+    assert far.json()["saved"] is False and far.json()["reason"] == "too_far"
+    assert not path.exists(), "nothing is written for a reading that is not used"
+
+    first = await save({"lat": lat + 0.0003, "lon": lon, "accuracy": 7.6})
+    assert first.status_code == 200
+    body = first.json()
+    assert body["saved"] is True and body["readings"] == 1 and body["confirmed"] is False
+    assert 30 <= body["distanceM"] <= 37
+    again = await save({"lat": lat + 0.0003, "lon": lon + 0.0001, "accuracy": 9})
+    assert again.json()["readings"] == 2 and again.json()["people"] == 1
+    assert again.json()["confirmed"] is False, "the same person twice does not confirm a gate"
+
+    text = path.read_text(encoding="utf-8")
+    header, row = text.splitlines()[:2]
+    assert header == "vda_id,lat,lon,accuracy_m,taken_on,taken_by_role,taken_by,photo_file,note"
+    assert row.startswith(f"{fid},{lat + 0.0003:.6f},{lon:.6f},8,") and ",ANM," in row and row.endswith(",,app")
+
+    assert (await save({"lat": lat, "lon": lon})).status_code == 400  # no accuracy
+    assert (await save({"lat": lat, "lon": lon, "accuracy": 5}, facility="FBD-999")).status_code == 404
+    res = await client.post("/api/v1/directions/gates", headers=AUTH, json={"gps": {"lat": lat, "lon": lon}})
+    assert res.status_code == 400
+
+
+def test_two_people_close_together_confirm_a_gate() -> None:
+    def reading(lat: float, by: str) -> dict[str, str]:
+        return {"lat": str(lat), "lon": "77.44", "taken_by": by}
+
+    assert gates.confirmed([reading(28.2220, "a")]) == (False, None)
+    assert gates.confirmed([reading(28.2220, "a"), reading(28.2221, "a")])[0] is False
+    sure, spread = gates.confirmed([reading(28.2220, "a"), reading(28.2221, "b")])
+    assert sure is True and spread == 11
+    sure, spread = gates.confirmed([reading(28.2220, "a"), reading(28.2230, "b")])
+    assert sure is False and spread == 111, "two people 111 m apart: one more reading is needed"
+
+
+def test_who_may_save_a_gate() -> None:
+    def who(auth_type: Any, worker_role: str | None = None, mobile_user_id: str | None = None) -> HostIdentity:
+        return HostIdentity(
+            partner_id="p",
+            tenant_id="t",
+            external_id="x",
+            auth_type=auth_type,
+            worker_role=worker_role,
+            mobile_user_id=mobile_user_id,
+        )
+
+    assert gates.may_save(who("DEV", "ASHA"), set())
+    assert not gates.may_save(who("DEV"), set())
+    assert not gates.may_save(who("MOBILE", "ASHA", "u1"), set()), "a role claimed by an app login does not count"
+    assert gates.may_save(who("MOBILE", mobile_user_id="u1"), {"u1"})
+    assert not gates.may_save(who("MOBILE", mobile_user_id="u2"), {"u1"})
+    assert gates.saver_code(who("DEV")) == gates.saver_code(who("DEV"))
+    assert len(gates.saver_code(who("DEV"))) == 12
+
+
+# ---- landmarks said at the gate ------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("said", "found"),
+    [
+        ("गेट बस अड्डे के सामने है", [("बस अड्डे", "के सामने")]),
+        (
+            "हाँ जी अस्पताल जो है वो पुराने बस अड्डे के सामने है और पेट्रोल पंप के पास",
+            [("पुराने बस अड्डे", "के सामने"), ("पेट्रोल पंप", "के पास")],
+        ),
+        ("गेट राशन की दुकान के बिल्कुल सामने है।", [("राशन की दुकान", "के सामने")]),
+        ("ye hospital bus adde ke saamne hai", [("bus adde", "के सामने")]),
+        ("It is opposite the bus stand, near the SBI bank", [("bus stand", "के सामने"), ("sbi bank", "के पास")]),
+        ("मंदिर के पीछे वाली गली में", [("मंदिर", "के पीछे")]),
+        ("पता नहीं", []),
+    ],
+)
+def test_landmarks_are_understood_from_speech(said: str, found: list[tuple[str, str]]) -> None:
+    assert [(lm["labelHi"], lm["relationHi"]) for lm in gates.understand_landmarks(said)] == found
+
+
+async def test_a_health_worker_says_what_is_next_to_the_gate(client: httpx.AsyncClient, tmp_path: Path) -> None:
+    gate_settings(tmp_path, DEV_AUTH_WORKER_ROLE="ASHA")
+    path = tmp_path / "landmarks_app.csv"  # next to the gate file when DIRECTIONS_LANDMARK_FILE is not set
+    url = "/api/v1/directions/gates/landmarks"
+    said = "गेट बस अड्डे के सामने है, मंदिर के पास"
+
+    check = await client.post(url, headers=AUTH, json={"facilityId": "FBD-068", "said": said})
+    assert check.json() == {
+        "saved": False,
+        "landmarks": [{"labelHi": "बस अड्डे", "relationHi": "के सामने"}, {"labelHi": "मंदिर", "relationHi": "के पास"}],
+    }
+    assert not path.exists(), "nothing is written until the worker says it is right"
+    unclear = await client.post(url, headers=AUTH, json={"facilityId": "FBD-068", "said": "पता नहीं", "save": True})
+    assert unclear.json() == {"saved": False, "reason": "not_understood", "landmarks": []}
+
+    saved = await client.post(url, headers=AUTH, json={"facilityId": "FBD-068", "said": said, "save": True})
+    assert saved.json()["saved"] is True
+    lines = path.read_text(encoding="utf-8").splitlines()
+    assert lines[0] == ",".join(gates.LANDMARK_FIELDS)
+    assert lines[1].startswith("FBD-068,बस अड्डे,,,के सामने,,,yes,") and ",ASHA,," in lines[1]
+    assert lines[2].startswith("FBD-068,मंदिर,,,के पास,")
+    assert (await client.post(url, headers=AUTH, json={"facilityId": "FBD-068"})).status_code == 400
+    assert (await client.post(url, headers=AUTH, json={"facilityId": "FBD-999", "said": said})).status_code == 404
+
+
+async def test_a_patient_cannot_save_a_landmark(client: httpx.AsyncClient, tmp_path: Path) -> None:
+    gate_settings(tmp_path)
+    res = await client.post(
+        "/api/v1/directions/gates/landmarks", headers=AUTH, json={"facilityId": "FBD-068", "said": "मंदिर के पास"}
+    )
+    assert res.status_code == 403
+    assert not (tmp_path / "landmarks_app.csv").exists()
+
+
+def test_a_question_about_the_way_always_gets_the_way(agent: DirectionsAgent) -> None:
+    # 17 Dec: "nearest hospital route" got only the hospital, its distance and phone from the model.
+    brain = FakeBrain(
+        "बल्लभगढ़ का अस्पताल सबसे पास है। फ़ोन 92679 76577 है।",
+        "Ballabgarh hospital is the nearest. Phone 92679 76577.",
+        calls=(("nearest_centre", "hospital"),),
+    )
+    r = agent.ask("अस्पताल का रास्ता बताओ", village_code=HARPHALA, brain=brain)
+    assert r["brain"] == "gemini"
+    middle = [s for s in r["answer"]["steps"] if s["kind"] in ("via", "road", "canal", "rail")]
+    assert middle, "Harphala -> Ballabgarh has villages on the way in our data"
+    assert r["reply"]["hi"].startswith("बल्लभगढ़") and r["reply"]["hi"].endswith(
+        f"रास्ता: {middle[0]['hi']}" + ("" if len(middle) == 1 else f"; {'; '.join(s['hi'] for s in middle[1:])}") + "।"
+    )
+    assert "The way: go via" in r["reply"]["en"] or "The way: " in r["reply"]["en"]
+
+
+def test_the_way_is_not_said_twice() -> None:
+    answer = {
+        "steps": [
+            {"kind": "start", "hi": "क से निकलें", "en": "Start from K"},
+            {"kind": "via", "hi": "ख होते हुए जाएँ", "en": "Go via Kh"},
+            {"kind": "arrive", "hi": "ग पहुँचें", "en": "Reach G"},
+        ]
+    }
+    said = {"hi": "ख होते हुए ग जाएँ।", "en": "Go to G via Kh."}
+    assert DirectionsAgent._with_way(said, answer) == said
+    bare = DirectionsAgent._with_way({"hi": "ग सबसे पास है।", "en": "G is the nearest."}, answer)
+    assert bare == {"hi": "ग सबसे पास है। रास्ता: ख होते हुए जाएँ।", "en": "G is the nearest. The way: go via Kh."}
+    in_village = {"steps": [{"kind": "arrive", "hi": "ग आपके गाँव में ही है", "en": "G is in your village"}]}
+    assert DirectionsAgent._with_way({"hi": "ग", "en": "G"}, in_village) == {"hi": "ग", "en": "G"}
+
+
+@pytest.mark.parametrize("q", ["ambulance number", "ambulance ka number do", "एम्बुलेंस बुलानी है", "ambulence chahiye"])
+def test_an_ambulance_question_gets_108_first(agent: DirectionsAgent, q: str) -> None:
+    # 17 Dec: "ambulance number" got a CHC's own phone.
+    r = agent.ask(q, village_code=HARPHALA)
+    assert r["status"] == "ok" and r["understood"]["need"] == "emergency"
+    assert r["reply"]["hi"].startswith("आपात स्थिति में पहले 108") and "108" in r["reply"]["en"]
+
+
+@pytest.mark.parametrize(
+    "q", ["route to district hospital", "zila aspatal kaise jaye", "ज़िला अस्पताल कहाँ है", "civil hospital ka rasta"]
+)
+def test_the_district_hospital_is_the_district_hospital(agent: DirectionsAgent, q: str) -> None:
+    # 17 Dec: "route to district hospital" got the nearest CHC.
+    r = agent.ask(q, village_code="63582")
+    assert r["answer"]["facility"]["id"] == "FBD-084"  # BK Civil Hospital, Faridabad's district hospital
+
+
+def test_a_road_with_nothing_on_the_way_still_says_which_way(agent: DirectionsAgent) -> None:
+    # Mohna -> PHC Chhainsa is one straight road: no village, crossing or named road to name.
+    r = agent.ask("PHC Chhainsa ka rasta", village_code="63582")
+    assert r["answer"]["facility"]["name"] == "PHC Chhainsa"
+    road = [s for s in r["answer"]["steps"] if s["kind"] == "road"]
+    assert road and road[0]["en"].startswith("Head ") and road[0]["en"].endswith("towards Chhainsa")
+    assert road[0]["hi"].startswith("छांसा की ओर जाएँ (")
+
+
+def test_compass() -> None:
+    from app.modules.directions.answers import _compass
+
+    assert _compass(28.2, 77.4, 28.3, 77.4) == ("उत्तर", "north")
+    assert _compass(28.2, 77.4, 28.3, 77.51) == ("उत्तर-पूर्व", "north-east")
+    assert _compass(28.2, 77.4, 28.2, 77.3) == ("पश्चिम", "west")

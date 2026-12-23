@@ -437,6 +437,27 @@ class Settings:
         return self._bool("DIRECTIONS_GEMINI_ENABLED")
 
     @property
+    def directions_gate_file(self) -> str | None:
+        """Not in the NestJS backend: where health workers' gate readings are written (app/modules/directions/gates.py).
+        Unset: saving a gate is off."""
+        v = js_string(self.get("DIRECTIONS_GATE_FILE") or "").strip()
+        return v or None
+
+    @property
+    def directions_landmark_file(self) -> str | None:
+        """Where landmarks said at a gate are written ("बस अड्डे के सामने"): DIRECTIONS_LANDMARK_FILE, else
+        landmarks_app.csv next to the gate file. Unset with no gate file: off."""
+        v = js_string(self.get("DIRECTIONS_LANDMARK_FILE") or "").strip()
+        gate = self.directions_gate_file
+        return v or (str(Path(gate).with_name("landmarks_app.csv")) if gate else None)
+
+    @property
+    def directions_gate_savers(self) -> set[str]:
+        """App logins (mobile user ids, comma-separated) that may save gates besides health workers: a pilot field
+        team."""
+        return {v.strip() for v in js_string(self.get("DIRECTIONS_GATE_SAVERS") or "").split(",") if v.strip()}
+
+    @property
     def gemini_timeout_ms(self) -> int:
         return int(_truthy_or(self.get("GEMINI_TIMEOUT_MS"), 10000))
 

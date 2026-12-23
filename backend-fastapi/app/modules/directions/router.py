@@ -4,10 +4,14 @@
     GET  /directions/nearby?villageCode=63510     every centre near the village, nearest first
     POST /directions                              one answer: centre, distance, time, steps, map line
     POST /directions/ask                          the agent: the patient's own question, a short checked answer
+    GET  /directions/gates?facilityId=FBD-078     may this login save the centre's gate; readings so far
+    POST /directions/gates                        a health worker at the gate saves where it is (gates.py)
+    POST /directions/gates/landmarks              ... and says what is next to it ("बस अड्डे के सामने")
 
-Any signed-in user (patient, ASHA, staff). Nothing is stored. The village and a GPS point are used only to find the
-centre: they are never logged (village search is a GET, so run uvicorn with --no-access-log, as the Dockerfile does)
-and never sent to a model. The work is CPU-bound name matching, so it runs in a worker thread.
+Any signed-in user (patient, ASHA, staff). Nothing about the patient is stored: only gate readings, by health
+workers. The village and a GPS point are used only to find the centre: they are never logged (village search is a
+GET, so run uvicorn with --no-access-log, as the Dockerfile does) and never sent to a model. The work is CPU-bound
+name matching, so it runs in a worker thread.
 """
 
 from __future__ import annotations
@@ -16,18 +20,30 @@ import asyncio
 import logging
 import math
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Request
 
 from app.core.body import read_body
 from app.core.config import get_settings
-from app.core.errors import bad_request, not_found
+from app.core.errors import bad_request, forbidden, not_found
 from app.core.jsjson import JSONResponseJS
 from app.core.security.guards import rate_limit
 from app.core.security.identity import require_identity
 from app.modules.directions.agent import MAX_EXCLUDE, MAX_QUESTION, DirectionsAgent, describe
 from app.modules.directions.answers import DirectionsAnswers
+from app.modules.directions.gates import (
+    GOOD_ACCURACY_M,
+    TOO_FAR_KM,
+    GateStore,
+    add_landmark_rows,
+    landmark_rows,
+    may_save,
+    metres,
+    new_row,
+    understand_landmarks,
+)
 from app.modules.directions.gemini import GeminiBrain
 from app.modules.directions.service import NEEDS, DirectionsService, Json
 
@@ -36,6 +52,7 @@ router = APIRouter()
 
 MAX_QUERY = 60
 MAX_CODE = 20
+MAX_SAID = 300  # what a health worker said about the gate's surroundings
 
 
 @lru_cache(maxsize=1)
@@ -134,6 +151,17 @@ async def nearby(request: Request) -> JSONResponseJS:
     return JSONResponseJS(result)
 
 
+@router.post("/directions/locate")
+async def locate(request: Request) -> JSONResponseJS:
+    """The village the phone is in. The position comes in the body (never in the URL, so never in a log)."""
+    await require_identity(request)
+    gps = _gps(await _object(request))
+    if gps is None:
+        raise bad_request("gps is required")
+    result = await asyncio.to_thread(get_agent().answers.locate, gps["lat"], gps["lon"], gps["accuracy"])
+    return JSONResponseJS(result)
+
+
 @router.post("/directions")
 async def directions(request: Request) -> JSONResponseJS:
     await require_identity(request)
@@ -179,3 +207,80 @@ async def ask(request: Request) -> JSONResponseJS:
     )
     logger.info("[Directions] ask %s", describe(result))
     return JSONResponseJS(result)
+
+
+def _gates() -> GateStore | None:
+    path = get_settings().directions_gate_file
+    return GateStore(Path(path)) if path else None
+
+
+def _centre(facility_id: str | None) -> Json:
+    if not facility_id:
+        raise bad_request("facilityId is required")
+    centre = get_agent().answers.service.facilities.get(facility_id)
+    if centre is None:
+        raise not_found("Centre not found")
+    return centre
+
+
+@router.get("/directions/gates")
+async def gate_status(request: Request) -> JSONResponseJS:
+    identity = await require_identity(request)
+    centre = _centre((request.query_params.get("facilityId") or "").strip()[:MAX_CODE] or None)
+    store = _gates()
+    if store is None or not may_save(identity, get_settings().directions_gate_savers):
+        return JSONResponseJS({"allowed": False})
+    status = await asyncio.to_thread(store.status, centre["id"])
+    landmarks = get_settings().directions_landmark_file is not None
+    return JSONResponseJS({"allowed": True, "landmarks": landmarks, **status})
+
+
+@router.post("/directions/gates")
+async def save_gate(request: Request) -> JSONResponseJS:
+    """The reading comes in the body, unrounded: it is the gate's position, saved on purpose by a health worker."""
+    identity = await require_identity(request)
+    store = _gates()
+    if store is None or not may_save(identity, get_settings().directions_gate_savers):
+        raise forbidden("GATE_SAVER_REQUIRED")
+    body = await _object(request)
+    centre = _centre(_text(body, "facilityId", MAX_CODE))
+    gps = _gps(body)
+    if gps is None or gps["accuracy"] is None:
+        raise bad_request("gps with lat, lon and accuracy is required")
+    if gps["accuracy"] > GOOD_ACCURACY_M:
+        return JSONResponseJS({"saved": False, "reason": "weak_gps", "accuracyM": round(gps["accuracy"])})
+    away = None
+    if isinstance(centre.get("lat"), (int, float)) and isinstance(centre.get("lon"), (int, float)):
+        away = metres(gps["lat"], gps["lon"], centre["lat"], centre["lon"])
+        if away > TOO_FAR_KM * 1000:
+            return JSONResponseJS({"saved": False, "reason": "too_far", "distanceM": round(away)})
+    row = new_row(centre["id"], gps["lat"], gps["lon"], gps["accuracy"], identity)
+    await asyncio.to_thread(store.add, row)
+    status = await asyncio.to_thread(store.status, centre["id"])
+    logger.info("[Directions] gate saved for %s (%s readings)", centre["id"], status["readings"])  # never the position
+    return JSONResponseJS({"saved": True, "distanceM": None if away is None else round(away), **status})
+
+
+@router.post("/directions/gates/landmarks")
+async def save_gate_landmarks(request: Request) -> JSONResponseJS:
+    """What is next to the gate, as a health worker said it ("बस अड्डे के सामने, मंदिर के पास"). save false: what was
+    understood, for the worker to check; save true: written for the pipeline (raw/field/landmarks_app.csv format),
+    spoken to patients after a person has looked at it and the directions data is rebuilt."""
+    identity = await require_identity(request)
+    path = get_settings().directions_landmark_file
+    if path is None or not may_save(identity, get_settings().directions_gate_savers):
+        raise forbidden("GATE_SAVER_REQUIRED")
+    body = await _object(request)
+    centre = _centre(_text(body, "facilityId", MAX_CODE))
+    said = _text(body, "said", MAX_SAID)
+    if said is None:
+        raise bad_request("said is required")
+    found = understand_landmarks(said)
+    if not found:
+        return JSONResponseJS({"saved": False, "reason": "not_understood", "landmarks": []})
+    if body.get("save") is not True:
+        return JSONResponseJS({"saved": False, "landmarks": found})
+    rows = landmark_rows(centre["id"], found, identity)
+    await asyncio.to_thread(add_landmark_rows, Path(path), rows)
+    logger.info("[Directions] %s gate landmark(s) saved for %s", len(rows), centre["id"])  # never the words
+    return JSONResponseJS({"saved": True, "landmarks": found})

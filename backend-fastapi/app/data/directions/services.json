@@ -1,0 +1,1670 @@
+{
+ "about": "Which services each centre of the pilot area offers, and when, for the app's 'find a service' and each centre's page. Only Dr. Garima's list: a centre she does not list offers no service in the app.",
+ "source": "Dr. Garima (Medtronic LABS), 'Fairdabad - Ballabhgarh facilities and services - Draft.xlsx', received 23 Dec 2026. Built by facility-geocoding/scripts/build_services_from_field_list.py.",
+ "receivedOn": "2026-12-23",
+ "noteHi": "दिन और समय हमारी स्वास्थ्य टीम की सूची (दिसंबर 2026) से हैं। छुट्टी के दिन बदल सकते हैं: जाने से पहले फ़ोन करके पूछ लें।",
+ "noteEn": "Days and times are from our health team's list (December 2026). They may change on holidays: call before you go.",
+ "services": [
+  {
+   "id": "doctor",
+   "en": "Doctor",
+   "hi": "डॉक्टर",
+   "top": true
+  },
+  {
+   "id": "bp_sugar",
+   "en": "BP & sugar",
+   "hi": "BP और शुगर",
+   "top": true
+  },
+  {
+   "id": "pregnancy",
+   "en": "Pregnancy check-up",
+   "hi": "गर्भावस्था जाँच",
+   "top": true
+  },
+  {
+   "id": "tests",
+   "en": "Lab tests",
+   "hi": "लैब जाँच",
+   "top": true
+  },
+  {
+   "id": "women",
+   "en": "Women's doctor",
+   "hi": "महिला रोग डॉक्टर",
+   "top": true
+  },
+  {
+   "id": "child",
+   "en": "Child doctor",
+   "hi": "बच्चों के डॉक्टर",
+   "top": true
+  },
+  {
+   "id": "eye",
+   "en": "Eye doctor",
+   "hi": "आँख के डॉक्टर",
+   "top": true
+  },
+  {
+   "id": "ultrasound",
+   "en": "Ultrasound",
+   "hi": "अल्ट्रासाउंड",
+   "top": true
+  },
+  {
+   "id": "xray",
+   "en": "X-ray",
+   "hi": "एक्स-रे",
+   "top": false
+  },
+  {
+   "id": "mri",
+   "en": "MRI",
+   "hi": "MRI",
+   "top": false
+  },
+  {
+   "id": "ecg",
+   "en": "ECG",
+   "hi": "ECG",
+   "top": false
+  },
+  {
+   "id": "teeth",
+   "en": "Teeth",
+   "hi": "दाँत",
+   "top": false
+  },
+  {
+   "id": "skin",
+   "en": "Skin",
+   "hi": "त्वचा",
+   "top": false
+  },
+  {
+   "id": "ent",
+   "en": "Ear, nose, throat",
+   "hi": "कान-नाक-गला",
+   "top": false
+  },
+  {
+   "id": "bones",
+   "en": "Bones",
+   "hi": "हड्डी",
+   "top": false
+  },
+  {
+   "id": "mental",
+   "en": "Mental health",
+   "hi": "मानसिक स्वास्थ्य",
+   "top": false
+  },
+  {
+   "id": "surgery",
+   "en": "Surgery",
+   "hi": "सर्जरी",
+   "top": false
+  },
+  {
+   "id": "physio",
+   "en": "Physiotherapy",
+   "hi": "फ़िज़ियोथेरेपी",
+   "top": false
+  },
+  {
+   "id": "nutrition",
+   "en": "Nutrition",
+   "hi": "पोषण",
+   "top": false
+  },
+  {
+   "id": "delivery",
+   "en": "Delivery",
+   "hi": "डिलीवरी",
+   "top": false
+  },
+  {
+   "id": "csection",
+   "en": "C-section",
+   "hi": "सिजेरियन ऑपरेशन",
+   "top": false
+  },
+  {
+   "id": "blood_bank",
+   "en": "Blood transfusion",
+   "hi": "खून चढ़ाना",
+   "top": false
+  }
+ ],
+ "facilities": {
+  "FBD-083": {
+   "name": "SDH Ballabgarh",
+   "governmentName": "Sub-Divisional Hospital Ballabgarh",
+   "offers": [
+    {
+     "service": "doctor",
+     "en": "Medicine OPD",
+     "hi": "मेडिसिन OPD",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D3:E3"
+    },
+    {
+     "service": "women",
+     "en": "Obstetrics and gynaecology OPD",
+     "hi": "स्त्री रोग और प्रसूति OPD",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D4:E4"
+    },
+    {
+     "service": "child",
+     "en": "Paediatrics OPD",
+     "hi": "बच्चों का OPD",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D5:E5"
+    },
+    {
+     "service": "surgery",
+     "en": "Surgery OPD",
+     "hi": "सर्जरी OPD",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D6:E6"
+    },
+    {
+     "service": "eye",
+     "en": "Ophthalmology OPD",
+     "hi": "आँख का OPD",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D7:E7"
+    },
+    {
+     "service": "teeth",
+     "en": "Dental OPD",
+     "hi": "दाँत का OPD",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D8:E8"
+    },
+    {
+     "service": "mental",
+     "en": "Psychiatry OPD",
+     "hi": "मानसिक रोग OPD",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D9:E9"
+    },
+    {
+     "service": "skin",
+     "en": "Dermatology OPD",
+     "hi": "त्वचा रोग OPD",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D10:E10"
+    },
+    {
+     "service": "ent",
+     "en": "ENT OPD",
+     "hi": "कान-नाक-गला OPD",
+     "times": [
+      {
+       "days": [
+        3
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D11:E11"
+    },
+    {
+     "service": "physio",
+     "en": "Physical medicine and rehabilitation OPD",
+     "hi": "फ़िज़ियोथेरेपी (PMR) OPD",
+     "times": [
+      {
+       "days": [
+        4
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D12:E12"
+    },
+    {
+     "service": "bones",
+     "en": "Orthopaedics OPD",
+     "hi": "हड्डी रोग OPD",
+     "times": [
+      {
+       "days": [
+        5,
+        6
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D13:E13"
+    },
+    {
+     "service": "bp_sugar",
+     "en": "NCD clinic (BP, sugar)",
+     "hi": "NCD क्लिनिक (BP, शुगर)",
+     "times": [
+      {
+       "days": [
+        1
+       ],
+       "from": "14:00",
+       "to": "17:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D14:E14"
+    },
+    {
+     "service": "nutrition",
+     "en": "Nutrition clinic",
+     "hi": "पोषण क्लिनिक",
+     "times": [
+      {
+       "days": [
+        1
+       ],
+       "from": "14:00",
+       "to": "17:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D15:E15"
+    },
+    {
+     "service": "pregnancy",
+     "en": "Antenatal care clinic",
+     "hi": "गर्भावस्था जाँच (ANC) क्लिनिक",
+     "times": [
+      {
+       "days": [
+        3,
+        4,
+        5
+       ],
+       "from": "14:00",
+       "to": "17:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!D16:E16"
+    },
+    {
+     "service": "delivery",
+     "en": "Emergency labour room and delivery",
+     "hi": "इमरजेंसी लेबर रूम और डिलीवरी",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "from": "00:00",
+       "to": "24:00",
+       "allDay": true
+      }
+     ],
+     "source": "Ballabgarh SDH!D17:E17"
+    },
+    {
+     "service": "csection",
+     "en": "C-section",
+     "hi": "सिजेरियन ऑपरेशन",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "from": "08:00",
+       "to": "20:00"
+      },
+      {
+       "days": [
+        6
+       ],
+       "from": "08:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!J3"
+    },
+    {
+     "service": "ultrasound",
+     "en": "Ultrasound",
+     "hi": "अल्ट्रासाउंड",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "from": "09:00",
+       "to": "17:00"
+      },
+      {
+       "days": [
+        6
+       ],
+       "from": "09:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!B3"
+    },
+    {
+     "service": "xray",
+     "en": "X-ray",
+     "hi": "एक्स-रे",
+     "times": [],
+     "source": "Ballabgarh SDH!G3"
+    },
+    {
+     "service": "mri",
+     "en": "MRI",
+     "hi": "MRI",
+     "times": [],
+     "source": "Ballabgarh SDH!G3"
+    },
+    {
+     "service": "ecg",
+     "en": "ECG at the OPD",
+     "hi": "OPD में ECG",
+     "times": [],
+     "source": "Ballabgarh SDH!F3"
+    },
+    {
+     "service": "blood_bank",
+     "en": "Blood storage unit",
+     "hi": "ब्लड स्टोरेज यूनिट",
+     "times": [
+      {
+       "days": null,
+       "from": "09:00",
+       "to": "17:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!H3:I3"
+    },
+    {
+     "service": "tests",
+     "en": "Lab tests (samples taken 8:30-11 AM)",
+     "hi": "लैब जाँच (सैंपल सुबह 8:30-11 बजे)",
+     "times": [
+      {
+       "days": null,
+       "from": "08:30",
+       "to": "11:00"
+      }
+     ],
+     "source": "Ballabgarh SDH!F3"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Full blood count (CBC)",
+     "hi": "खून की पूरी जाँच (CBC)"
+    },
+    {
+     "en": "Blood group",
+     "hi": "ब्लड ग्रुप"
+    },
+    {
+     "en": "ESR",
+     "hi": "ESR"
+    },
+    {
+     "en": "Liver test (LFT)",
+     "hi": "लिवर की जाँच (LFT)"
+    },
+    {
+     "en": "Kidney test (KFT)",
+     "hi": "किडनी की जाँच (KFT)"
+    },
+    {
+     "en": "Sugar (FBS, RBS, HbA1c)",
+     "hi": "शुगर (FBS, RBS, HbA1c)"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    },
+    {
+     "en": "Thyroid (TFT)",
+     "hi": "थायरॉइड (TFT)"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "Stool test",
+     "hi": "मल की जाँच"
+    },
+    {
+     "en": "Typhoid",
+     "hi": "टाइफ़ाइड"
+    },
+    {
+     "en": "Dengue (NS1)",
+     "hi": "डेंगू (NS1)"
+    },
+    {
+     "en": "Malaria",
+     "hi": "मलेरिया"
+    },
+    {
+     "en": "TB (sputum, CBNAAT)",
+     "hi": "टीबी (बलगम, CBNAAT)"
+    }
+   ],
+   "facts": [
+    {
+     "en": "Ambulance: 1",
+     "hi": "एम्बुलेंस: 1"
+    },
+    {
+     "en": "Quick checks at the OPD: sugar (FBS), BP, ECG",
+     "hi": "OPD में तुरंत जाँच: शुगर (FBS), BP, ECG"
+    }
+   ]
+  },
+  "FBD-063": {
+   "name": "PHC Chhainsa",
+   "governmentName": "PHC Chhainsa",
+   "offers": [
+    {
+     "service": "doctor",
+     "en": "General OPD",
+     "hi": "सामान्य OPD",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "from": "09:00",
+       "to": "12:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "bp_sugar",
+     "en": "NCD clinic (BP, sugar)",
+     "hi": "NCD क्लिनिक (BP, शुगर)",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "from": "09:00",
+       "to": "12:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "women",
+     "en": "Obs/Gyne specialist",
+     "hi": "स्त्री रोग विशेषज्ञ",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "14:00",
+       "to": "15:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!F3:G3"
+    },
+    {
+     "service": "child",
+     "en": "Child specialist (speciality OPD)",
+     "hi": "बच्चों के विशेषज्ञ (स्पेशलिटी OPD)",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "14:00",
+       "to": "15:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "mental",
+     "en": "Psychiatrist (speciality OPD)",
+     "hi": "मानसिक रोग विशेषज्ञ (स्पेशलिटी OPD)",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "14:00",
+       "to": "15:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "eye",
+     "en": "Eye specialist (speciality OPD)",
+     "hi": "आँख के विशेषज्ञ (स्पेशलिटी OPD)",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "14:00",
+       "to": "15:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "tests",
+     "en": "Lab tests",
+     "hi": "लैब जाँच",
+     "times": [],
+     "source": "Chhainsa PHC and SHC-AAM!E3"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Sugar (HbA1c)",
+     "hi": "शुगर (HbA1c)"
+    },
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Haemoglobin (Hb)",
+     "hi": "हीमोग्लोबिन (Hb)"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    },
+    {
+     "en": "Typhoid",
+     "hi": "टाइफ़ाइड"
+    },
+    {
+     "en": "Malaria",
+     "hi": "मलेरिया"
+    },
+    {
+     "en": "TB (sputum)",
+     "hi": "टीबी (बलगम)"
+    }
+   ],
+   "facts": []
+  },
+  "FBD-064": {
+   "name": "PHC Dayalpur",
+   "governmentName": "PHC Dayalpur",
+   "offers": [
+    {
+     "service": "doctor",
+     "en": "General OPD",
+     "hi": "सामान्य OPD",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "from": "09:00",
+       "to": "12:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "bp_sugar",
+     "en": "NCD clinic (BP, sugar)",
+     "hi": "NCD क्लिनिक (BP, शुगर)",
+     "times": [
+      {
+       "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "from": "09:00",
+       "to": "12:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "women",
+     "en": "Obs/Gyne specialist",
+     "hi": "स्त्री रोग विशेषज्ञ",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "14:00",
+       "to": "15:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!F3:G3"
+    },
+    {
+     "service": "child",
+     "en": "Child specialist (speciality OPD)",
+     "hi": "बच्चों के विशेषज्ञ (स्पेशलिटी OPD)",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "15:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "mental",
+     "en": "Psychiatrist (speciality OPD)",
+     "hi": "मानसिक रोग विशेषज्ञ (स्पेशलिटी OPD)",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "15:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "eye",
+     "en": "Eye specialist (speciality OPD)",
+     "hi": "आँख के विशेषज्ञ (स्पेशलिटी OPD)",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "15:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C3:D3"
+    },
+    {
+     "service": "tests",
+     "en": "Lab tests",
+     "hi": "लैब जाँच",
+     "times": [],
+     "source": "Dayalpur PHC and SHC-AAM!E3"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Sugar (HbA1c)",
+     "hi": "शुगर (HbA1c)"
+    },
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Haemoglobin (Hb)",
+     "hi": "हीमोग्लोबिन (Hb)"
+    },
+    {
+     "en": "Blood group",
+     "hi": "ब्लड ग्रुप"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    },
+    {
+     "en": "Typhoid",
+     "hi": "टाइफ़ाइड"
+    },
+    {
+     "en": "Malaria",
+     "hi": "मलेरिया"
+    },
+    {
+     "en": "TB (sputum)",
+     "hi": "टीबी (बलगम)"
+    }
+   ],
+   "facts": []
+  },
+  "FBD-013": {
+   "name": "Sub-centre Chhainsa",
+   "governmentName": "Sub-centre Chhainsa",
+   "under": "FBD-063",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC clinic (pregnancy check-up)",
+     "hi": "गर्भावस्था जाँच (ANC) क्लिनिक",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "11:00",
+       "to": "13:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C4:D4"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Chhainsa PHC and SHC-AAM!E4"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Sugar (HbA1c)",
+     "hi": "शुगर (HbA1c)"
+    },
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Haemoglobin (Hb)",
+     "hi": "हीमोग्लोबिन (Hb)"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    },
+    {
+     "en": "Typhoid",
+     "hi": "टाइफ़ाइड"
+    },
+    {
+     "en": "Malaria",
+     "hi": "मलेरिया"
+    },
+    {
+     "en": "TB (sputum)",
+     "hi": "टीबी (बलगम)"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Chhainsa",
+     "hi": "छांसा"
+    },
+    {
+     "en": "Duleypur",
+     "hi": "Duleypur"
+    }
+   ],
+   "villageCodes": [
+    "63562",
+    "63556"
+   ]
+  },
+  "FBD-004": {
+   "name": "Sub-centre Atali",
+   "governmentName": "Sub-centre Atali",
+   "under": "FBD-063",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        6
+       ],
+       "from": "10:00",
+       "to": "12:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C5:D5"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Chhainsa PHC and SHC-AAM!E5"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Atali",
+     "hi": "अटाली"
+    },
+    {
+     "en": "Maujpur",
+     "hi": "मौजपुर"
+    }
+   ],
+   "villageCodes": [
+    "63564",
+    "63563"
+   ]
+  },
+  "FBD-040": {
+   "name": "Sub-centre Nariyala",
+   "governmentName": "Sub-centre Naryala",
+   "under": "FBD-063",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        3
+       ],
+       "from": "14:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C6:D6"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Chhainsa PHC and SHC-AAM!E6"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Nariyala",
+     "hi": "नरयाला"
+    },
+    {
+     "en": "Panhera",
+     "hi": "Panhera"
+    }
+   ],
+   "villageCodes": [
+    "63577"
+   ]
+  },
+  "FBD-020": {
+   "name": "Sub-centre Fatehpur Biloch",
+   "governmentName": "Sub-centre Fatehpur Biloch",
+   "under": "FBD-063",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        5
+       ],
+       "from": "14:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C7:D7"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Chhainsa PHC and SHC-AAM!E7"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Fatehpur Biloch",
+     "hi": "फतेहपुर बिलोच"
+    }
+   ],
+   "villageCodes": [
+    "63572"
+   ]
+  },
+  "FBD-032": {
+   "name": "Sub-centre Ladholi",
+   "governmentName": "Sub-centre Ladhauli",
+   "under": "FBD-063",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        1
+       ],
+       "from": "14:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C8:D8"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Chhainsa PHC and SHC-AAM!E8"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Ladholi",
+     "hi": "लधौली"
+    },
+    {
+     "en": "Behbalpur",
+     "hi": "भेबलपुर"
+    },
+    {
+     "en": "Fatehpur 2",
+     "hi": "Fatehpur 2"
+    }
+   ],
+   "villageCodes": [
+    "63573",
+    "63567"
+   ]
+  },
+  "FBD-026": {
+   "name": "Sub-centre Jawan",
+   "governmentName": "Sub-centre Jawan",
+   "under": "FBD-063",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        4
+       ],
+       "from": "14:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Chhainsa PHC and SHC-AAM!C9:D9"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Chhainsa PHC and SHC-AAM!E9"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Jawan",
+     "hi": "जवान"
+    },
+    {
+     "en": "Ahmedpur",
+     "hi": "Ahmedpur"
+    }
+   ],
+   "villageCodes": [
+    "63581",
+    "934125"
+   ]
+  },
+  "FBD-015": {
+   "name": "Sub-centre Dayalpur",
+   "governmentName": "Sub-centre Dayalpur",
+   "under": "FBD-064",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC clinic (pregnancy check-up)",
+     "hi": "गर्भावस्था जाँच (ANC) क्लिनिक",
+     "times": [
+      {
+       "days": [
+        2
+       ],
+       "from": "13:30",
+       "to": "15:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C4:D4"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Dayalpur PHC and SHC-AAM!E4"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Sugar (HbA1c)",
+     "hi": "शुगर (HbA1c)"
+    },
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Haemoglobin (Hb)",
+     "hi": "हीमोग्लोबिन (Hb)"
+    },
+    {
+     "en": "Blood group",
+     "hi": "ब्लड ग्रुप"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    },
+    {
+     "en": "Typhoid",
+     "hi": "टाइफ़ाइड"
+    },
+    {
+     "en": "Malaria",
+     "hi": "मलेरिया"
+    },
+    {
+     "en": "TB (sputum)",
+     "hi": "टीबी (बलगम)"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Dayalpur",
+     "hi": "दयालपुर"
+    },
+    {
+     "en": "Phaphunda",
+     "hi": "फफूंदा"
+    },
+    {
+     "en": "Kheda",
+     "hi": "Kheda"
+    }
+   ],
+   "villageCodes": [
+    "63527",
+    "63566"
+   ]
+  },
+  "FBD-022": {
+   "name": "Sub-centre Garkheda",
+   "governmentName": "Sub-centre Garhkhera",
+   "under": "FBD-064",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        6
+       ],
+       "from": "10:00",
+       "to": "12:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C5:D5"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Dayalpur PHC and SHC-AAM!E5"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Haemoglobin (Hb)",
+     "hi": "हीमोग्लोबिन (Hb)"
+    },
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Blood group",
+     "hi": "ब्लड ग्रुप"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Garkheda",
+     "hi": "गढ़खेड़ा"
+    },
+    {
+     "en": "Nirhawali",
+     "hi": "नरहाली"
+    }
+   ],
+   "villageCodes": [
+    "63565",
+    "63576"
+   ]
+  },
+  "FBD-028": {
+   "name": "Sub-centre Junhera",
+   "governmentName": "Sub-centre Junehera",
+   "under": "FBD-064",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        3
+       ],
+       "from": "14:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C6:D6"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Dayalpur PHC and SHC-AAM!E6"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Haemoglobin (Hb)",
+     "hi": "हीमोग्लोबिन (Hb)"
+    },
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Blood group",
+     "hi": "ब्लड ग्रुप"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Machhgarh",
+     "hi": "मच्छगर"
+    },
+    {
+     "en": "Junhera",
+     "hi": "जूनेरा"
+    },
+    {
+     "en": "DP Colony",
+     "hi": "DP Colony"
+    }
+   ],
+   "villageCodes": [
+    "63523",
+    "63528"
+   ]
+  },
+  "FBD-041": {
+   "name": "Sub-centre Nawada",
+   "governmentName": "Sub-centre Nawada Tigaon",
+   "under": "FBD-064",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        5
+       ],
+       "from": "14:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C7:D7"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Dayalpur PHC and SHC-AAM!E7"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Haemoglobin (Hb)",
+     "hi": "हीमोग्लोबिन (Hb)"
+    },
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Blood group",
+     "hi": "ब्लड ग्रुप"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Bukharpur",
+     "hi": "बुखारपुर"
+    },
+    {
+     "en": "Nawada",
+     "hi": "नवादा टीगांव"
+    },
+    {
+     "en": "Mujheri",
+     "hi": "मूजेरी"
+    }
+   ],
+   "villageCodes": [
+    "63526",
+    "63525",
+    "63524"
+   ]
+  },
+  "FBD-050": {
+   "name": "Sub-centre Shahpur Kalan",
+   "governmentName": "Sub-centre Sahpur Kalan",
+   "under": "FBD-064",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        1
+       ],
+       "from": "14:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C8:D8"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Dayalpur PHC and SHC-AAM!E8"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Haemoglobin (Hb)",
+     "hi": "हीमोग्लोबिन (Hb)"
+    },
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Blood group",
+     "hi": "ब्लड ग्रुप"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Shahpur Kalan",
+     "hi": "शाहपुर कलां"
+    },
+    {
+     "en": "Bhattpura",
+     "hi": "Bhattpura"
+    },
+    {
+     "en": "Sahupura",
+     "hi": "शाहूपुर"
+    },
+    {
+     "en": "Malerna",
+     "hi": "मलेरना"
+    }
+   ],
+   "villageCodes": [
+    "63569",
+    "63521",
+    "63520"
+   ]
+  },
+  "FBD-011": {
+   "name": "Sub-centre Chandawali",
+   "governmentName": "Sub-centre Chandawali",
+   "under": "FBD-064",
+   "offers": [
+    {
+     "service": "pregnancy",
+     "en": "ANC and extended health clinic",
+     "hi": "गर्भावस्था जाँच (ANC) और स्वास्थ्य क्लिनिक",
+     "times": [
+      {
+       "days": [
+        4
+       ],
+       "from": "14:00",
+       "to": "16:00"
+      }
+     ],
+     "source": "Dayalpur PHC and SHC-AAM!C9:D9"
+    },
+    {
+     "service": "tests",
+     "en": "Tests at the sub-centre",
+     "hi": "उप-केंद्र पर जाँच",
+     "times": [],
+     "source": "Dayalpur PHC and SHC-AAM!E9"
+    }
+   ],
+   "tests": [
+    {
+     "en": "Haemoglobin (Hb)",
+     "hi": "हीमोग्लोबिन (Hb)"
+    },
+    {
+     "en": "Blood sugar",
+     "hi": "ब्लड शुगर"
+    },
+    {
+     "en": "Blood group",
+     "hi": "ब्लड ग्रुप"
+    },
+    {
+     "en": "Urine test",
+     "hi": "पेशाब की जाँच"
+    },
+    {
+     "en": "HIV, hepatitis B and C, VDRL",
+     "hi": "HIV, हेपेटाइटिस B और C, VDRL"
+    }
+   ],
+   "facts": [],
+   "villages": [
+    {
+     "en": "Chandawali",
+     "hi": "चंदावली"
+    },
+    {
+     "en": "Sotai",
+     "hi": "सतई"
+    }
+   ],
+   "villageCodes": [
+    "63522",
+    "63568"
+   ]
+  }
+ }
+}

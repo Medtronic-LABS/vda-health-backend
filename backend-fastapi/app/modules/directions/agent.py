@@ -21,6 +21,7 @@ time, phone). It never sees the village, a GPS point, the route steps or the pat
 from __future__ import annotations
 
 import logging
+import math
 import re
 import time
 import unicodedata
@@ -87,14 +88,16 @@ RED_FLAGS = [
     (
         rf"{_BREATH}{_GAP}{_STUCK}|(?:तकलीफ़?|दिक्कत|परेशानी|taklee?f|dikk?at|difficult\w*|trouble|problem)"
         rf"(?:\s+(?:in|with|में|me|mein))?\s+{_BREATH}|दम\s*घुट|\bd[au]m\s*ghut|breathless|can'?t\s*breathe|"
-        r"cannot\s*breathe|short(?:ness)?\s*of\s*breath|gasp\w*|chok(?:e|ing)|suffocat\w*",
+        r"cannot\s*breathe|short(?:ness)?\s*of\s*breath|gasp\w*|chok(?:e|ing)|suffocat\w*|"
+        r"सा[ँं]स\s*(?:बहुत\s*)?(?:धीरे|धीमी|रुक)|\bsaa?ns\s*(?:bahut\s*)?(?:dheere|dhire|dhimi|ruk)",
         "साँस की तकलीफ़",
         "breathlessness",
     ),
     (
         r"बेहोश|होश\s*(?:में\s*)?नहीं|होश\s*खो|unconscious|faint(ed)?|behosh|hosh\s*(?:me|mein|main|mai)?\s*nahi|not\s*waking|"
         r"won'?t\s*wake|passed\s*out|collaps|not\s*respond\w*|unresponsive|respon\w*\W+(?:नहीं|nahi)|"
-        r"(?:उठ|जाग)\s*नहीं\s*रह|\b(?:uth|jaag)\s*nahi\s*rah",
+        r"(?:उठ|जाग)\s*(?:ही\s*)?नहीं\s*रह|\b(?:uth|jaag)\s*(?:hi\s*)?nahi\s*rah|"
+        r"आ[ँं]ख\s*(?:ही\s*)?नहीं\s*खोल|\baa?[nk]kh\s*(?:hi\s*)?(?:nahi|nhi)\s*khol",
         "बेहोशी",
         "fainting",
     ),
@@ -154,10 +157,38 @@ RED_FLAGS = [
         "heavy bleeding",
     ),
     (
-        r"सा[ँं]प|snake|sa+[nm]p\s*ne|ज़हर|जहर|zehar|jahar|poison|कीटनाशक|keetnashak|pesticide|insecticide|"
+        r"सा[ँं]प|snake|\bsa(?:a+[nm]?|[nm])p\b|ज़हर|जहर|\bze+h[ae]r|\bza+h[ae]r|\bja+h[ae]r|poison|कीटनाशक|"
+        r"\bk[ie]+t\w{0,2}nash?ak|pesticide|insecticide|"
         r"कीड़े?\s*मार(?:ने)?\s*की\s*दवा|chuh[ae]\s*maar|चूहे\s*मार|overdose",
         "साँप या ज़हर",
         "snake bite or poison",
+    ),
+    (  # "बच्ची बहुत जल गई है", "jal gaya", "tezaab": not "सीने में जलन" (heartburn) or "burning urine"
+        r"(?:बहुत|पूरा|पूरी|हाथ|पैर|पेट|चेहरा|मुँह|मुंह|बच्च|बेटा|बेटी|शरीर|बदन)\S*\s+(?:\S+\s+){0,3}?जल\s*(?:गया|गई|गयी|गए)|जल\s*(?:गया|गई|गयी|गए)\s+(?:है|हैं)?\s*"
+        r"(?:\S+\s+){0,3}?(?:बहुत|पूरा|पूरी)|आग\s*(?:से|में)?\s*(?:\S+\s+){0,2}?(?:जल|झुलस)|झुलस|तेज़ाब|तेजाब|"
+        r"\bburn(?:s|t|ed)?\b|(?:haa?th|pair|pet|chehr|mu[nh]|bah?ut|pura|poora|puri|bacch|bachch|bet[ai]|badan|sharir)\w*"
+        r"\s+(?:\S+\s+){0,3}?jal\s*ga(?:ya|yi|i|ye)\b|\bjal\s*ga(?:ya|yi|i|ye)\s+(?:\S+\s+){0,3}?(?:bah?ut|pura|poora|puri)\b|jhulas|tezaa?b|\bacid\b(?!\w*ity)|गरम\s*पानी\s*गिर|garam\s*paani\s*gir",
+        "जलना",
+        "burns",
+    ),
+    (  # a person in water ("तालाब में गिर गया"), not a phone in a bucket
+        r"डूब|\bdoo?b\s*(?:gay|gai|rah|ne|ja)|\bdrown|(?:तालाब|नहर|कु[एआ][ँं]?|कुएं|जोहड़|पोखर)\S*\s*में\s*गिर|"
+        r"\b(?:tala+b|nahar|kua|kue|kuye|kuen|johad|pokhar)\s*(?:me|mein|main)\s*gir|"
+        r"fell\s*(?:in|into)\s*(?:the\s*|a\s*)?(?:water|pond|canal|well|river)",
+        "डूबना",
+        "drowning",
+    ),
+    (
+        r"करंट\s*लग|\bcurrent\s*lag|bijli\s*(?:ka\s*)?(?:jhatka|current|shock)|बिजली\s*(?:का\s*)?(?:झटका|करंट)|"
+        r"electric\s*shock|electrocut",
+        "बिजली का झटका",
+        "electric shock",
+    ),
+    (
+        r"(?:छत|पेड़|पेड|सीढ़ी|ऊँचाई|ऊंचाई|दीवार)\s*से\s*गिर|\b(?:chhat|chat|ped|pedh|seedhi|sidhi|uchai|unchai|deewar|diwar)\s*"
+        r"se\s*gir|fell\s*(?:off|from)\s*(?:the\s*|a\s*)?(?:roof|tree|ladder|height|wall)",
+        "ऊँचाई से गिरना",
+        "fall from a height",
     ),
     (
         r"(?<!दिल\sका\s)दौरे?\s*पड़|(?<!दिल\sका\s)दौरा\s*पड़|झटके|मिर्गी|seizure|\bfits\b|convuls|jhatk|mirgi|"
@@ -558,8 +589,10 @@ NEED_RULES = [  # first match wins; emergency comes from RED_FLAGS
     (
         "hospital",
         r"\bchc\b|सीएचसी|सामुदायिक\s*स्वास्थ्य|community\s*health|"  # naming the level of centre sets the level of care
-        r"अस्पताल|हॉस्पिटल|hospital|aspatal|भर्ती|bharti|admit|डिलीवरी|delivery|प्रसव|ऑपरेशन|operation|एक्स-?रे|x-?ray|"
-        r"अल्ट्रासाउंड|ultrasound|\becg\b|ईसीजी|specialist|बड़े\s*डॉक्टर",
+        r"अस्पताल|हॉस्पिटल|hospital|aspatal|भर्ती|bharti|admit|डिलीवरी|delivery|प्रसव|ऑपरेशन|operation|एक्स[\s-]?रे|x[\s-]?ray|"
+        r"अल्ट्रासाउंड|ultrasound|\becg\b|ईसीजी|specialist|बड़े\s*डॉक्टर|"
+        r"हड्डी\s*(?:\S+\s+){0,2}?टूट|टूटी\s*हड्डी|haddi\s*(?:\S+\s+){0,2}?t[uo]+t|fracture|फ्रैक्चर|फ्रेक्चर|"
+        r"plaster|प्लास्टर",
     ),
     (
         "doctor",
@@ -578,21 +611,32 @@ PMJAY_WORDS = r"आयुष्मान|ayushman|aayushman|pm-?jay|पीएम
 TOPIC_RULES = [  # first match wins
     ("pmjay", PMJAY_WORDS),  # "क्या बत्रा अस्पताल में आयुष्मान कार्ड चलता है?" is about the official list
     ("phone", r"नंबर|नम्बर|फ़ोन|फोन|number|phone|\bcall\b|कॉल|\bfone\b"),
-    ("cost", r"किराया|किराए|भाड़ा|fare|पैसे|रुपये|रुपए|खर्च|cost|फ़ीस|फीस|\bfees?\b|मुफ़्त|मुफ्त|\bfree\b"),
+    (
+        "cost",
+        r"किराया|किराए|भाड़ा|fare|पैसे|रुपये|रुपए|खर्च|cost|फ़ीस|फीस|\bfees?\b|मुफ़्त|मुफ्त|\bfree\b|\bcharges?\b|"
+        r"\bpaise\b|\bpaisa\b|\brupa?y|\bkharc?h|\bkiraya\b|\bmuft\b",
+    ),
     (
         "distance",
         r"कितनी\s*दूर|कितना\s*दूर|kitni\s*d(?:u+|oo)r|kitna\s*d(?:u+|oo)r|how\s*far|कितना\s*(समय|टाइम)\s*लग|"
-        r"कितनी\s*देर|kitna\s*time|how\s*long",
+        r"कितनी\s*देर|kitna\s*time|how\s*long|कितने\s*(?:किलोमीटर|किमी|km)|kitne\s*(?:km|kilo\w*)|"
+        r"how\s*many\s*(?:km|kilo\w*)",
     ),
     (
         "services",
-        r"\becg\b|ईसीजी|एक्स-?रे|x-?ray|अल्ट्रासाउंड|ultrasound|डिलीवरी|delivery|डायलिसिस|dialysis|"
+        r"\becg\b|ईसीजी|एक्स[\s-]?रे|x[\s-]?ray|अल्ट्रासाउंड|ultrasound|डिलीवरी|delivery|डायलिसिस|dialysis|"
         r"टेस्ट|\btest\b|सुविधा|मशीन|\bicu\b|आईसीयू|ऑक्सीजन|oxygen",
     ),
     (
         "timing",
-        r"समय|टाइम|\btime\b|खुल|khul|बंद|\bband\b|\bopen\b|\bclose|कब|\bkab\b|बजे|baje|रविवार|इतवार|"
-        r"sunday|छुट्टी|24\s*घंटे",
+        r"समय|टाइम|\btime\b|खुल|khul|बंद|\bband\b|\bopen\b|\bclose[ds]?\b|कब|\bkab\b|बजे|baje|रविवार|इतवार|"
+        r"sunday|छुट्टी|24\s*घंटे|रात\s*(?:को|में)|\braat\s*(?:ko|me|mein|mai)\b|\bat\s*night\b",
+    ),
+    (  # "ये सरकारी है या प्राइवेट?"
+        "ownership",
+        r"सरकारी\s*(?:है|हैं)?\s*(?:या|कि)\s*(?:प्राइवेट|निजी)|(?:प्राइवेट|निजी)\s*(?:है|हैं)?\s*(?:या|कि)\s*सरकारी|"
+        r"sarkari\s*(?:h|hai|he)?\s*(?:ya|ki|or)\s*private|private\s*(?:h|hai|he)?\s*(?:ya|ki|or)\s*sarkari|"
+        r"government\s*(?:or|ya)\s*private|private\s*(?:or|ya)\s*government|is\s*(?:it|this)\s*(?:a\s*)?(?:government|govt|private)",
     ),
     ("other", r"दूसरा|दूसरे|और\s*कोई|कोई\s*और|dusra|dusre|koi\s*aur|another|\bother\b|\belse\b"),
 ]
@@ -656,23 +700,73 @@ NEED_ORDER = ["routine", "doctor", "hospital", "emergency"]
 LEVEL_NEED = {"SHC": "routine", "PHC": "doctor", "CHC": "hospital", "SDH": "hospital", "DH": "hospital"}
 OPEN_WORDS = r"खुल|बंद|\bopen|\bclose|khul|\bband\b|छुट्टी|chhutti|24\s*घंटे|ओपीडी|\bopd\b"
 MEDICINE_WORDS = r"दवा|दवाई|गोली|dawa|dawai|goli|medicine|tablet"
+NO_CARD_WORDS = (
+    r"(?:कार्ड|card)\s*(?:भी\s*)?(?:नहीं|नही|nahi|nahin|not)|(?:\bno|without|बिना|bina)\s+(?:\S+\s+)?(?:आयुष्मान|ayushman|card|कार्ड)|"
+    r"(?:आयुष्मान|ayushman)\s*(?:\S+\s+){0,2}?(?:नहीं|nahi)\s*(?:है|बना|hai|h|bana)"
+)
+DOSE_WORDS = (  # "paracetamol kitni deni chahiye": a dose is for the doctor or the chat
+    r"(?:दवा|दवाई|गोली|सिरप|पैरासिटामोल|dawa|dawai|goli|syrup|medicine|tablet|paracetamol|crocin|calpol|dolo)\w*\s+"
+    r"(?:\S+\s+){0,3}?(?:कितनी|कितना|कितने|kitni|kitna|kitne|how\s*much|how\s*many|dose|खुराक|khurak)|"
+    r"(?:कितनी|कितना|kitni|kitna|how\s*much)\s+(?:\S+\s+){0,2}?(?:दवा|दवाई|गोली|सिरप|dawa|dawai|goli|syrup|medicine|"
+    r"tablet|paracetamol)|\bdose\b|\bdosage\b|खुराक|\bmg\b"
+)
+CHAT_WORDS = (
+    r"(?:\bkha|खा)\s*(?:sakte|sakta|sakti|सकते|सकता|सकती)|खाना\s*चाहिए|\bkhana\s*chahiye|परहेज|\bparhe[zj]|\bdiet\b|"
+    r"can\s*(?:i|he|she|we|they)\s*eat|what\s*to\s*eat|side\s*effect|साइड\s*इफ़?फ़?ेक्ट|"
+    r"(?:दवा|दवाई|गोली|medicine|dawa|dawai|goli|tablet)\S*\s+(?:\S+\s+){0,2}?(?:की\s*|ki\s*)?(?:वजह|wajah|wajeh|कारण|karan)|"
+    r"video\s*call|वीडियो\s*कॉल|online\s*(?:doctor|consult)|ऑनलाइन\s*डॉक्टर|teleconsult|e-?sanjeevani|ई-?संजीवनी"
+)
+BOOKING_WORDS = r"\bbook\w*|appointment|अपॉइंटमेंट|अपोइंटमेंट|अपॉइंटमेन्ट|बुक\s*कर|बुकिंग|\bslot\b|टोकन|\btoken\b"
+GREETING_WORDS = {
+    "namaste", "namaskar", "नमस्ते", "नमस्कार", "hello", "hi", "hii", "helo", "hey", "ji", "जी", "kaise", "kese", "ho",
+    "aap", "कैसे", "हो", "आप", "kya", "क्या", "haal", "hal", "हाल", "hai", "है", "good", "morning", "evening",
+    "राम", "ram", "sat", "sri", "akal", "how", "are", "you", "thank", "thanks", "dhanyavad", "धन्यवाद", "shukriya",
+    "ok", "okay", "theek", "ठीक", "haan", "हाँ", "हां", "sab", "सब", "badhiya", "बढ़िया", "chal", "raha", "रहा",
+}  # fmt: skip
+# Asking ahead where to go in an emergency ("रात को इमरजेंसी हो जाए तो?"): the 24-hour hospital, and 108 is named
+# "ambulance ka number", "एम्बुलेंस बुलानी है": 108 first, then the nearest hospital for emergencies (17 Dec: the
+# reply gave a CHC's own number).
+AMBULANCE_WORDS = r"\bamb[ua]l[ae]n[cs]e?\b|एम्बुलेंस|एंबुलेंस|ऐम्बुलेंस|एम्बुलैंस|एंबुलैंस"
+# "district hospital", "ज़िला अस्पताल", "civil hospital": the district hospital itself, not the nearest CHC (17 Dec).
+DISTRICT_WORDS = (
+    r"district\s+(hospital|aspatal|hospit)|\b(zila|jila|zilla|jilla)\s+(aspatal|hospital|ka\s+aspatal)"
+    r"|(ज़िला|जिला|ज़िले|जिले)\s*(का\s+)?(अस्पताल|हॉस्पिटल)|civil\s+(hospital|aspatal)|सिविल\s+(अस्पताल|हॉस्पिटल)"
+)
+PLAN_EMERGENCY_WORDS = (
+    r"इमरजेंसी|इमर्जेंसी|एमरजेंसी|आपात|emergen\w*|emergancy|imergency|\b24\s*(?:घंटे|घण्टे|ghante|ghanta|hours?|hrs?)|"
+    r"24\s*[x×]\s*7|24/7|चौबीस\s*घंटे|ट्रॉमा|trauma|casualty"
+)
+PLAN_EMERGENCY_LINE = {"hi": "आपात स्थिति में पहले 108 पर फ़ोन करें।", "en": "In an emergency, call 108 first."}
 LEVEL_WORDS = [
     ("CHC", r"\bchc\b|सामुदायिक|सीएचसी"),
-    ("PHC", r"\bphc\b|प्राथमिक|पीएचसी"),
+    ("PHC", r"\bphc\b|प्राथमिक|पीएचसी|डिस्पेंसरी|dispensar"),  # a government dispensary has a doctor
     ("SHC", r"sub.?cent|उप\s*स्वास्थ्य|सब\s*सेंटर"),
 ]
 WHERE_WORDS = (
-    r"कहाँ|कहां|\bkaha+n?\b|where|पास|\bpaas\b|nearest|नज़दीक|नजदीक|najdee?k|रास्ता|rasta|route|\bway\b|"
+    r"कहाँ|कहां|\bkaha+n?\b|where|पास|\bpaas\b|nearest|\bnear\b|nearby|नज़दीक|नजदीक|najdee?k|रास्ता|rasta|route|\bway\b|"
     r"जाऊ|जाएँ|जाएं|जाना|\bjau|\bjaun|jaye|\bjana\b|पहु[ँं]च|pahunch|कैसे|kaise|\bhow\b|केंद्र|kendra|centre"
 )
-SERVICE_NAMES = [
-    (r"\becg\b|ईसीजी", "ECG", "ECG"),
-    (r"एक्स-?रे|x-?ray", "एक्स-रे", "X-ray"),
-    (r"अल्ट्रासाउंड|ultrasound", "अल्ट्रासाउंड", "ultrasound"),
-    (r"डिलीवरी|delivery", "डिलीवरी", "delivery"),
-    (r"डायलिसिस|dialysis", "डायलिसिस", "dialysis"),
-    (r"\bicu\b|आईसीयू", "ICU", "ICU"),
-    (r"ऑक्सीजन|oxygen", "ऑक्सीजन", "oxygen"),
+SERVICE_NAMES = [  # (words, Hindi, English, its id in services.json, or "" when Dr. Garima's list has no such service)
+    (r"\becg\b|ईसीजी", "ECG", "ECG", "ecg"),
+    (r"एक्स[\s-]?रे|x[\s-]?ray", "एक्स-रे", "X-ray", "xray"),
+    (r"अल्ट्रासाउंड|ultra\s?sound|सोनोग्राफी|sonograph", "अल्ट्रासाउंड", "ultrasound", "ultrasound"),
+    (r"\bmri\b|एमआरआई", "MRI", "MRI", "mri"),
+    (r"सिजेरियन|c[\s-]?section|ca?esarean|ऑपरेशन\s+से\s+डिलीवरी", "सिजेरियन ऑपरेशन", "C-section", "csection"),
+    (r"डिलीवरी|delivery|प्रसव", "डिलीवरी", "delivery", "delivery"),
+    (r"डायलिसिस|dialysis", "डायलिसिस", "dialysis", ""),
+    (r"\bicu\b|आईसीयू", "ICU", "ICU", ""),
+    (r"ऑक्सीजन|oxygen", "ऑक्सीजन", "oxygen", ""),
+    (r"आ[ँं]ख|\beyes?\b|नेत्र|\baa?nkh", "आँख के डॉक्टर", "an eye doctor", "eye"),
+    (r"दा[ँं]त|dental|dentist|\bteeth|\btooth", "दाँत के डॉक्टर", "a dentist", "teeth"),
+    (r"गर्भ|प्रेग्नेंसी|pregnan|\banc\b", "गर्भावस्था जाँच", "pregnancy check-ups", "pregnancy"),
+    (r"स्त्री\s+रोग|महिला\s+(?:रोग\s+)?डॉक्टर|lady\s+doctor|gyn", "महिला रोग डॉक्टर", "a women's doctor", "women"),
+    (
+        r"बच्च(?:ों|े)\s+(?:के|का)\s+डॉक्टर|child\s+(?:doctor|specialist)|paediatric|pediatric",
+        "बच्चों के डॉक्टर",
+        "a child doctor",
+        "child",
+    ),
+    (r"खून\s+चढ़|blood\s+bank|transfusion", "खून चढ़ाने", "blood transfusion", "blood_bank"),
 ]
 GENERIC_WORDS = {
     "hospital", "civil", "general", "government", "govt", "sub", "divisional", "district", "centre", "center",
@@ -683,13 +777,31 @@ GENERIC_WORDS = {
     "कलां", "कलाँ", "प्राइवेट", "लिमिटेड", "हॉस्पिटल", "हॉस्पिटल्स", "क्लिनिक", "esi", "esic", "nagrik", "doctor",
     "doctors", "today", "multispecialty", "specialty", "superspeciality", "care", "life", "new", "city", "heart",
     "child", "children", "mother", "eye", "dental", "maternity", "surgical", "diagnostic", "डॉक्टर", "gaon",
-    "gaanv", "गाँव", "गांव", "nagar", "नगर", "pur", "colony", "कॉलोनी", "village",
+    "gaanv", "गाँव", "गांव", "nagar", "नगर", "pur", "colony", "कॉलोनी", "village", "रास्ता", "रास्ते", "रस्ता",
+    "rasta", "raasta", "raste", "raaste",
 }  # fmt: skip
 GENERIC_KEYS = {name_key(w) for w in GENERIC_WORDS}
 ROMAN_NUMERALS = {"II", "III", "IV", "VI", "VII"}
+WALA = {"वाला", "वाली", "वाले", "wala", "wali", "wale", "waala", "waali", "waale"}
 ORIGIN_AFTER = {"से", "se", "say"}  # "हरफला से" = from Harphala
 ORIGIN_BEFORE = {"from", "गाँव", "गांव", "gaon", "gaanv", "village"}
 ORIGIN_AFTER_VILLAGE = {"गाँव", "गांव", "gaon", "village"}
+OF_AFTER = {"के", "का", "की", "ke", "ka", "ki"}  # "हम सिकरोना के हैं", "sikrona ke rehne wale"
+OF_THEN = {"हैं", "है", "रहने", "वाले", "निवासी", "hain", "hai", "h", "rehne", "rahne", "wale", "niwasi", "nivasi"}
+# "में" / "in" names where the patient is only when they say so ("मोहना में हूँ", "बहन के घर आई हूँ ... मोहना में",
+# "we live in X"), or when the app has no village yet; else "पाली में डॉक्टर है?" asks about the Pali centre.
+IN_AFTER = {"में", "मे", "me", "mein", "mai", "mei", "main"}
+IN_BEFORE = {"in"}
+BE_AFTER = {
+    "हूँ", "हूं", "हैं", "है", "रहते", "रहती", "रहता", "रहे", "hu", "hun", "hoon", "hain", "hai", "h", "he", "rehte",
+    "rehti", "rehta", "rahte", "rahti", "rahta",
+}  # fmt: skip
+STAY_WORDS = {
+    "आई", "आया", "आए", "आये", "घर", "रिश्तेदारी", "ठहरे", "अभी", "रहते", "रहती", "aayi", "aaya", "aaye", "aai", "ghar",
+    "rishtedari", "abhi", "rehte", "rehti", "live", "living", "lives", "stay", "staying", "am", "are", "now",
+    "currently", "visiting",
+}  # fmt: skip
+WEAK_CUE_SCORE = 0.92  # "में"/"in" is a weaker sign than "से", so the name must fit better
 # Words that may stand before "अस्पताल" without naming one.
 PLAIN_BEFORE_HOSPITAL = {
     "सरकारी", "बड़े", "बड़ा", "पास", "नज़दीकी", "नजदीकी", "उस", "इस", "किसी", "दूसरे", "दूसरा", "ज़िला", "जिला", "निजी",
@@ -722,6 +834,10 @@ SORRY = {
     "hi": "माफ़ कीजिए, अभी हमारे पास इसकी सही जानकारी नहीं है। आशा दीदी से पूछें।",
     "en": "Sorry, we do not have the right information for this yet. Please ask your ASHA.",
 }
+HOLIDAY = {  # after days and times from Dr. Garima's list: they are the usual week, not a promise for every day
+    "hi": "छुट्टी के दिन समय बदल सकता है।",
+    "en": "It may change on holidays.",
+}
 NOT_DIRECTIONS = {
     "hi": 'मैं बताती हूँ कि इलाज के लिए कहाँ जाएँ और कैसे पहुँचें। जैसे पूछिए: "सबसे पास का सरकारी अस्पताल कहाँ है?"',
     "en": 'I can tell you where to go for care and how to get there. For example: "Where is the nearest government '
@@ -750,6 +866,13 @@ class SafetyCheck(Protocol):
 def _sign_text(text: object) -> str:
     """The model's short name for the sign, shown only in the trace: letters and spaces, at most 40 characters."""
     return re.sub(r"\s+", " ", re.sub(r"[^\w\s\u0900-\u097F]", " ", str(text or ""))).strip()[:40]
+
+
+def _close(matches: list[tuple[float, Json]]) -> list[Json]:
+    """The villages a name may mean: the one it names exactly, else all within 0.05 of the best."""
+    exact = [v for score, v in matches if score >= 0.999]
+    top = matches[0][0]
+    return exact if exact else [v for score, v in matches if score >= top - 0.05]
 
 
 def _generic(word: str) -> bool:
@@ -785,8 +908,10 @@ class Understood:
     village_said: bool = False  # the village came from the question ("मैं मोहना से हूँ"), not the app
     service_hi: str = ""
     service_en: str = ""
+    service_id: str = ""  # its id in services.json, when Dr. Garima's list has such a service
     village_choices: list[Json] = field(default_factory=list)
     on_topic: bool = True
+    plan_emergency: bool = False  # asks ahead where to go in an emergency: no sign now, the 108 line still said
     asked_name: str = ""  # a hospital named in the question that is not in our data ("Batra Hospital")
 
     def to_dict(self) -> Json:
@@ -819,19 +944,25 @@ class DirectionsAgent:
         self.answers = answers
         self.service = answers.service
         self.brain = brain
-        self._tokens = {fid: self._distinctive(f) for fid, f in self.service.facilities.items() if f["general_public"]}
+        village_keys = {
+            name_key(n) for v in self.service.villages.values() for n in (v["name"], v.get("name_hi") or "")
+        }
+        self._tokens = {
+            fid: self._distinctive(f, village_keys) for fid, f in self.service.facilities.items() if f["general_public"]
+        }
 
     # ---- understanding -------------------------------------------------------------------------------------------
 
     @staticmethod
-    def _distinctive(f: Json) -> set[str]:
+    def _distinctive(f: Json, village_keys: set[str] | None = None) -> set[str]:
         out: set[str] = set()
-        for name in (f["name"], f.get("name_hi") or ""):
+        for name in (f["name"], f.get("name_hi") or "", *f.get("aliases", [])):
             for w in _words(name):
                 if _generic(w):
                     continue
                 key = name_key(w)
-                if len(key) >= 4 or (w.isupper() and len(key) >= 2 and w not in ROMAN_NUMERALS):
+                short_place = len(key) == 3 and key in (village_keys or set())  # "Dhouj", "धौज": a village's name
+                if len(key) >= 4 or short_place or (w.isupper() and len(key) >= 2 and w not in ROMAN_NUMERALS):
                     out.add(w)
         return out
 
@@ -884,17 +1015,17 @@ class DirectionsAgent:
                 context_need if context_need in NEEDS else "routine",
             )
         u.topic = next((topic for topic, pattern in TOPIC_RULES if re.search(pattern, q, re.I)), "way")
-        hit = next(((hi, en) for pattern, hi, en in SERVICE_NAMES if re.search(pattern, q, re.I)), None)
+        hit = next(((hi, en, sid) for pattern, hi, en, sid in SERVICE_NAMES if re.search(pattern, q, re.I)), None)
         if hit:
-            u.service_hi, u.service_en = hit
+            u.service_hi, u.service_en, u.service_id = hit
         elif u.topic == "services":
             u.service_hi, u.service_en = "यह", "this"
-        if u.topic == "services" and re.search(r"कहाँ|कहां|\bkaha+n?\b|where", q, re.I):
+        if u.topic in ("services", "timing") and re.search(r"कहाँ|कहां|\bkaha+n?\b|where", q, re.I):
             u.topic = "way"  # "डिलीवरी के लिए कहाँ जाएँ": the way, with a caveat
         u.private = bool(re.search(PRIVATE_WORDS, q, re.I))
 
         # The village: one the patient says in the question wins ("मैं मोहना से हूँ"); else the app's village.
-        said, choices, origin_word = self._village_in(question)
+        said, choices, name_words = self._village_in(question, has_village=village_code is not None)
         if said:
             u.village_code, u.village_said = said, True
         elif choices and village_code in {c["code"] for c in choices}:
@@ -905,7 +1036,9 @@ class DirectionsAgent:
             u.village_code = village_code
 
         home = self.service.villages.get(u.village_code or "")
-        named = self._facility_in(question, home, skip={origin_word} if origin_word else set())
+        named = self._facility_in(question, home, skip=name_words)
+        if not named and re.search(DISTRICT_WORDS, q, re.I):
+            named = self._district_hospital(home)
         u.facility_id = named or (context_facility if u.topic != "way" or not named_need else None)
         if named and not u.emergency and not named_need and context_need not in NEEDS:
             u.need = LEVEL_NEED.get(self.service.facilities[named]["level"], u.need)  # "BK Civil" is a hospital
@@ -915,6 +1048,8 @@ class DirectionsAgent:
             if floor and NEED_ORDER.index(floor) > NEED_ORDER.index(u.need):
                 u.need = floor  # "कोई और?" next to a hospital means another hospital
             u.facility_id = None
+        if u.topic == "pmjay" and re.search(NO_CARD_WORDS, q, re.I):
+            u.topic = "cost"  # "आयुष्मान कार्ड नहीं है, पैसे लगेंगे?" asks the cost, not about the card list
         if u.topic == "pmjay" and u.emergency:
             u.topic = "way"  # an emergency first: 108 and the nearest hospital, not a list
         card_only = u.topic == "pmjay" and bool(re.search(CARD_WORDS, q, re.I)) and not re.search(CARE_WORDS, q, re.I)
@@ -923,6 +1058,12 @@ class DirectionsAgent:
             listing = bool(re.search(LIST_WORDS, q, re.I))  # "कौन से प्राइवेट अस्पताल...": a list, not one hospital
             u.facility_id = None if listing else named
             u.asked_name = "" if named or listing else self._asked_hospital(question)
+        asks_place = u.topic == "way" or (u.topic == "timing" and not u.facility_id)  # "कौन सा अस्पताल 24 घंटे खुला?"
+        if not u.emergency and asks_place and re.search(PLAN_EMERGENCY_WORDS, q, re.I):
+            u.topic, u.need, u.plan_emergency = "way", "emergency", True
+        if not u.emergency and re.search(AMBULANCE_WORDS, q, re.I):
+            u.topic, u.need, u.plan_emergency = "way", "emergency", True  # 108 is said first
+            u.facility_id = named
         timing_unclear = u.topic == "timing" and not (u.facility_id or re.search(OPEN_WORDS, q, re.I))
         if timing_unclear and re.search(MEDICINE_WORDS, q, re.I):
             u.topic = "medicine_time"  # "दवाई कब लेनी है?" is for the chat, not for directions
@@ -931,6 +1072,7 @@ class DirectionsAgent:
             and not card_only
             and bool(
                 u.emergency
+                or u.plan_emergency
                 or named
                 or u.topic != "way"
                 or named_need
@@ -939,9 +1081,29 @@ class DirectionsAgent:
                 or choices
             )
         )
+        where = re.search(r"कहाँ|कहां|\bkaha+n?\b|where|\bnear|पास|\bpaas\b|नज़दीक|नजदीक", q, re.I)
+        if u.on_topic and not u.emergency and not named and not where and self._not_a_place(q):
+            u.on_topic = False  # a dose, a greeting or a booking is for the chat; no place is asked
         if u.disease_hi and not (named or u.topic != "way" or re.search(WHERE_WORDS, q, re.I) or said or choices):
             u.on_topic = False  # "can high BP cause a stroke?" is a question for the chat (ASHA module), not a place
         return u
+
+    def _district_hospital(self, home: Json | None) -> str | None:
+        """The district hospital nearest the patient's village (Faridabad has one: BK Civil Hospital)."""
+        s = self.service
+        dh = [f for f in s.facilities.values() if f["level"] == "DH" and f["lat"] is not None]
+        if not dh:
+            return None
+        routes = s.routes.get((home or {}).get("route_code") or (home or {}).get("code") or "", {})
+        return str(min(dh, key=lambda f: routes.get(f["id"], (math.inf, math.inf))[1])["id"])
+
+    @staticmethod
+    def _not_a_place(q: str) -> bool:
+        """A medicine dose or side effect, diet, a greeting only, booking or a video call: not where to go."""
+        if any(re.search(words, q, re.I) for words in (DOSE_WORDS, BOOKING_WORDS, CHAT_WORDS)):
+            return True
+        words = [w for w in _words(q) if w]
+        return bool(words) and all(w in GREETING_WORDS for w in words)
 
     @staticmethod
     def _sugar_out_of_range(plain: str) -> bool:
@@ -973,27 +1135,71 @@ class DirectionsAgent:
     def _names_a_need(q: str) -> bool:
         return any(re.search(pattern, q, re.I) for _, pattern in NEED_RULES)
 
-    def _village_in(self, question: str) -> tuple[str | None, list[Json], str | None]:
-        """(village code or None, choices, the word): the patient's own village, said as "हरफला से", "गाँव हरफला" or
-        "from Harphala"; choices when the name fits several villages."""
+    def _village_in(self, question: str, has_village: bool = True) -> tuple[str | None, list[Json], set[str]]:
+        """(village code or None, choices, the words of the name): the patient's own village, said as "हरफला से",
+        "गाँव हरफला", "from Harphala", "हम सिकरोना के हैं" or "मोहना में हूँ"; a name may be two or three words
+        ("कबूलपुर बांगर से"). Choices when the name fits several villages ("माजरा से")."""
         words = _words(question)
+        low = [w.lower() for w in words]
+        n = len(words)
         for i, w in enumerate(words):
-            before = words[i - 1].lower() if i else ""
-            after = words[i + 1].lower() if i + 1 < len(words) else ""
-            if not (after in ORIGIN_AFTER or after in ORIGIN_AFTER_VILLAGE or before in ORIGIN_BEFORE):
+            before = low[i - 1] if i else ""
+            after = low[i + 1] if i + 1 < n else ""
+            after2 = low[i + 2] if i + 2 < n else ""
+            near_before = set(low[max(0, i - 6) : i])
+            strong_after = (
+                after in ORIGIN_AFTER or after in ORIGIN_AFTER_VILLAGE or (after in OF_AFTER and after2 in OF_THEN)
+            )
+            strong_before = before in ORIGIN_BEFORE
+            said_so = after2 in BE_AFTER or bool(near_before & STAY_WORDS)  # "मोहना में हूँ", "we live in X"
+            weak_after = after in IN_AFTER and (said_so or not has_village)
+            weak_before = before in IN_BEFORE and (said_so or not has_village)
+            if not (strong_after or strong_before or weak_after or weak_before):
                 continue
-            if len(name_key(w)) < 4 or _generic(w):
-                continue
-            matches = self.service.village_matches(w, limit=4, min_score=0.8)
-            if not matches:
-                continue
-            top = matches[0][0]
-            close = [v for score, v in matches if score >= top - 0.05]
-            if len(close) == 1 and top >= 0.86:
-                return str(close[0]["code"]), [], w
-            if len(close) > 1:
-                return None, close, w
-        return None, [], None
+            if strong_before or weak_before:
+                spans = [words[i : i + k] for k in (3, 2, 1) if i + k <= n]
+            else:
+                spans = [words[i - k + 1 : i + 1] for k in (3, 2, 1) if i - k + 1 >= 0]
+            need = 0.86 if strong_after or strong_before or said_so else WEAK_CUE_SCORE
+            best: tuple[float, list[Json], list[str]] | None = None
+            for span in spans:
+                if all(_generic(x) for x in span) or len(name_key("".join(span))) < 4:
+                    continue
+                matches = self.service.village_matches(" ".join(span), limit=4, min_score=0.8)
+                if matches and (best is None or matches[0][0] > best[0] + 0.01):  # longest name first, on a tie
+                    best = (matches[0][0], _close(matches), span)
+            if best:
+                top, close, span = best
+                if len(close) == 1 and top >= need:
+                    return str(close[0]["code"]), [], set(span)
+                if len(close) > 1 and top >= need:
+                    return None, close, set(span)
+            part_of = (
+                self._villages_with_word(w) if len(name_key(w)) >= 4 and not (strong_before and _generic(w)) else []
+            )
+            if len(part_of) > 1:
+                return None, part_of[:4], {w}  # "माजरा से": which Majra?
+        if not has_village:  # no village in the app: a clear village name anywhere ("Fatehpur Billoch nearest ...")
+            for k in (3, 2, 1):
+                for i in range(n - k + 1):
+                    span = words[i : i + k]
+                    if any(_generic(x) for x in span) or len(name_key("".join(span))) < 5:
+                        continue
+                    matches = self.service.village_matches(" ".join(span), limit=3, min_score=WEAK_CUE_SCORE)
+                    close = _close(matches) if matches else []
+                    if len(close) == 1 and matches[0][0] >= (WEAK_CUE_SCORE if k > 1 else 0.97):
+                        return str(close[0]["code"]), [], set(span)
+        return None, [], set()
+
+    def _villages_with_word(self, word: str) -> list[Json]:
+        """Villages whose name has this word on its own: "majra" -> Majra Gurdas, Pehladpur Majra Deeg, ..."""
+        key = name_key(word)
+        found = [
+            v
+            for v in self.service.villages.values()
+            if key in {name_key(x) for x in re.split(r"[\s-]+", f"{v['name']} {v.get('name_hi') or ''}") if x}
+        ]
+        return sorted(found, key=lambda v: (not v.get("pilot"), v["name"]))
 
     def mask(self, text: str) -> str:
         """The text as a model may see it: every word that names a village becomes [गाँव]."""
@@ -1008,25 +1214,42 @@ class DirectionsAgent:
         return "".join(out)
 
     def _facility_in(self, question: str, home: Json | None, skip: set[str] | None = None) -> str | None:
-        words = [w for w in _words(question) if w not in (skip or set()) and not _generic(w)]
+        all_words = _words(question)
+        # "मोहना वाली डिस्पेंसरी" names the centre even when the patient is from Mohna
+        centre_words = {w for w, nxt in zip(all_words, [*all_words[1:], ""], strict=True) if nxt.lower() in WALA}
+        words = [w for w in all_words if (w not in (skip or set()) or w in centre_words) and not _generic(w)]
         home_keys = {name_key(home["name"]), name_key(home.get("name_hi") or "")} if home else set()
-        found: list[tuple[float, int, str]] = []
+        sector = re.search(r"(?:sector|सेक्टर)\s*-?\s*(\d+)", question, re.I)
+        if sector:  # "sector 3 wala": the centre in that sector (FRU-2 Sector 3, not FRU-1 Sector 30)
+            in_sector = [
+                fid
+                for fid in self._tokens
+                if re.search(rf"sector\s*-?\s*{sector.group(1)}\b", self.service.facilities[fid]["name"], re.I)
+            ]
+            if in_sector:
+                return max(in_sector, key=lambda fid: self.service.facilities[fid]["level_rank"] or 0)
+        found: list[tuple[float, int, str, int]] = []
         for fid, tokens in self._tokens.items():
             score = 0.0
+            matched: set[str] = set()  # the question's words that name this centre: two beat one ("फतेहपुर तगा")
             for token in tokens:
                 token_key = name_key(token)
                 for w in words:
-                    if name_key(w) in home_keys:
+                    if name_key(w) in home_keys and w not in centre_words:
                         continue  # "मैं सीकरी से हूँ" names the village, not the PHC
-                    s = (1.0 if name_key(w) == token_key else 0.0) if len(token_key) < 4 else alike(w, token)
+                    short = len(token_key) < 4 or len(name_key(w)) < 5  # "बढ़ी" is not "Bhankri": short words exactly
+                    s = (1.0 if name_key(w) == token_key else 0.0) if short else alike(w, token)
                     score = max(score, s)
+                    if s >= 0.86:
+                        matched.add(w)
+            hits = len(matched)
             if score >= 0.86:
-                found.append((score, self.service.facilities[fid]["level_rank"] or 0, fid))
+                found.append((score, self.service.facilities[fid]["level_rank"] or 0, fid, hits))
         if not found:
             return None
         level = next((lv for lv, pattern in LEVEL_WORDS if re.search(pattern, question, re.I)), None)
         facilities = self.service.facilities
-        found.sort(key=lambda r: (r[0], facilities[r[2]]["level"] == level, r[1]), reverse=True)
+        found.sort(key=lambda r: (r[0], r[3], facilities[r[2]]["level"] == level, r[1]), reverse=True)
         return found[0][2]
 
     # ---- tools (both brains use these) ----------------------------------------------------------------------------
@@ -1071,6 +1294,14 @@ class DirectionsAgent:
             "timings": "not known yet",
             "services": "not known yet",
         }
+        offers = self.answers.offers(f)
+        if offers:  # on Dr. Garima's list: her services, days and times
+            facts |= {
+                "listed": True,
+                "offers": offers,
+                "timings": "; ".join(f"{o['en']}: {o['whenEn'] or 'ask'}" for o in offers),
+                "services": ", ".join(o["en"] for o in offers),
+            }
         ctx.facts.append(facts)
         return facts
 
@@ -1160,6 +1391,8 @@ class DirectionsAgent:
             "government": f["ownership"] == "PUBLIC",
             "pmjay": f["pmjay"],
             "phone": f["phone"],
+            "listed": "offers" in f,
+            "offers": f.get("offers", []),
             "distanceHi": a["distanceHi"],
             "timeHi": a["timeHi"],
             "distanceEn": a["distanceEn"],
@@ -1265,12 +1498,12 @@ class DirectionsAgent:
             options = u.village_choices[:3]
             names = " या ".join(v["name_hi"] or v["name"] for v in options)
             names_en = " or ".join(v["name"] for v in options)
-            reply = {"hi": f"आप किस गाँव से हैं: {names}?", "en": f"Which village are you from: {names_en}?"}
-            out = self._reply("ask", u, reply, trace)
+            which = {"hi": f"आप किस गाँव से हैं: {names}?", "en": f"Which village are you from: {names_en}?"}
+            out = self._reply("ask", u, self._sos_first(u, which), trace)
             out["choices"] = [self.answers.village(v) for v in u.village_choices[:4]]
             return out
         if village is None:
-            return self._reply("need_village", u, NEED_VILLAGE, trace)
+            return self._reply("need_village", u, self._sos_first(u, NEED_VILLAGE), trace)
         trace.append({"kind": "understand", "ok": True, **self._understood_text(u, village)})
         shown = {x for x in (exclude or [])[:MAX_EXCLUDE] if isinstance(x, str)}
         if u.topic == "other" and facility_id:
@@ -1281,14 +1514,37 @@ class DirectionsAgent:
         reply, used = draft, "rules"
         if model is not None:
             reply, used = self._model_reply(model, q, u, ctx, draft, trace)
+        answer = next((a for a in reversed(ctx.answers) if a.get("status") == "ok"), None)
+        if used != "rules" and u.topic == "way" and answer:
+            reply = self._with_way(reply, answer)
         if u.emergency:
             reply = {"hi": f"{EMERGENCY_LINE['hi']} {reply['hi']}", "en": f"{EMERGENCY_LINE['en']} {reply['en']}"}
-        answer = next((a for a in reversed(ctx.answers) if a.get("status") == "ok"), None)
+        elif u.plan_emergency and "108" not in reply["hi"]:
+            line = PLAN_EMERGENCY_LINE
+            reply = {"hi": f"{line['hi']} {reply['hi']}", "en": f"{line['en']} {reply['en']}"}
         out = self._reply("ok", u, reply, trace)
         out.update(question=q, brain=used, answer=answer, followUps=self._follow_ups(u))
         if answer:
             out["understood"]["facilityId"] = answer["facility"]["id"]
         return out
+
+    @staticmethod
+    def _with_way(reply: dict[str, str], answer: Json) -> dict[str, str]:
+        """A question about the way gets the way. The model sometimes gives only the centre, its distance and phone
+        ("सबसे पास अस्पताल कोराली है, 14 किमी"): then the steps from our data are added, word for word."""
+        middle = [s for s in answer.get("steps") or [] if s.get("kind") in ("via", "road", "canal", "rail")]
+        if not middle or "होते हुए" in reply["hi"] or re.search(r"\bvia\b", reply["en"], re.I):
+            return reply
+        hi = "रास्ता: " + "; ".join(s["hi"] for s in middle) + "।"
+        en = "The way: " + "; ".join(s["en"][:1].lower() + s["en"][1:] for s in middle) + "."
+        return {"hi": f"{reply['hi']} {hi}", "en": f"{reply['en']} {en}" if reply.get("en") else en}
+
+    @staticmethod
+    def _sos_first(u: Understood, reply: dict[str, str]) -> dict[str, str]:
+        """An emergency is never held up by a question back: 108 comes first."""
+        if not u.emergency:
+            return reply
+        return {"hi": f"{EMERGENCY_LINE['hi']} {reply['hi']}", "en": f"{EMERGENCY_LINE['en']} {reply['en']}"}
 
     @staticmethod
     def _reply(status: str, u: Understood, reply: dict[str, str], trace: list[Json]) -> Json:
@@ -1348,6 +1604,7 @@ class DirectionsAgent:
             "services": f"{u.service_hi} की सुविधा",
             "other": "कोई दूसरा केंद्र",
             "pmjay": "आयुष्मान (PM-JAY)",
+            "ownership": "सरकारी या निजी",
         }[u.topic]
         v_hi = village["name_hi"] or village["name"]
         said_hi, said_en = (" (आपके सवाल से)", " (from the question)") if u.village_said else ("", "")
@@ -1432,6 +1689,20 @@ class DirectionsAgent:
                 "en": f"We do not have a phone number for {name_en}.",
             }
         if u.topic == "timing":
+            if u.service_id and r.get("listed"):
+                return DirectionsAgent._say_service(u, r, call_hi, call_en)
+            timed = [o for o in r.get("offers", []) if o.get("whenEn")]
+            if timed:  # Dr. Garima's list: the main one or two, as she gave them; the same times said once
+                main = sorted(timed, key=lambda o: o["service"] not in ("doctor", "pregnancy"))[:2]
+                groups: dict[str, list[Json]] = {}
+                for o in main:
+                    groups.setdefault(o["whenEn"], []).append(o)
+                parts_hi = [" और ".join(o["hi"] for o in g) + f": {g[0]['whenHi']}" for g in groups.values()]
+                parts_en = [" and ".join(o["en"] for o in g) + f": {g[0]['whenEn']}" for g in groups.values()]
+                return {
+                    "hi": f"{name_hi} — " + "; ".join(parts_hi) + f"। {HOLIDAY['hi']}",
+                    "en": f"{name_en} — " + "; ".join(parts_en) + f". {HOLIDAY['en']}",
+                }
             return {
                 "hi": f"{name_hi} के खुलने का समय अभी हमारे पास पक्का नहीं है। {call_hi}",
                 "en": f"We do not have {name_en}'s opening hours yet. {call_en}",
@@ -1443,7 +1714,17 @@ class DirectionsAgent:
                 "hi": f"किराया और फ़ीस की जानकारी अभी हमारे पास नहीं है।{extra_hi} {call_hi}",
                 "en": f"We do not have fares or fees yet.{extra_en} {call_en}",
             }
+        if u.topic == "ownership":
+            kind_hi, kind_en = ("सरकारी", "a government") if r.get("government") else ("निजी (प्राइवेट)", "a private")
+            card_hi = " यह आयुष्मान भारत (PM-JAY) की सूची में है।" if r.get("pmjay") else ""
+            card_en = " It is on the Ayushman Bharat (PM-JAY) list." if r.get("pmjay") else ""
+            return {
+                "hi": f"{name_hi} एक {kind_hi} केंद्र है।{card_hi}",
+                "en": f"{name_en} is {kind_en} centre.{card_en}",
+            }
         if u.topic == "services":
+            if u.service_id and r.get("listed"):
+                return DirectionsAgent._say_service(u, r, call_hi, call_en)
             return {
                 "hi": f"{name_hi} में {u.service_hi} की सुविधा है या नहीं, यह अभी हमारे पास पक्का नहीं है। {call_hi}",
                 "en": f"We do not know yet whether {name_en} has {u.service_en}. {call_en}",
@@ -1462,10 +1743,35 @@ class DirectionsAgent:
         text_en = f"{name_en}, {r['distanceEn']}, {r['timeEn']}."
         if u.topic == "other":
             text_hi, text_en = f"एक और विकल्प: {text_hi}", f"Another option: {text_en}"
-        if u.service_hi:
+        if u.service_id and r.get("listed"):
+            said = DirectionsAgent._say_service(u, r, call_hi, call_en)
+            text_hi, text_en = f"{text_hi} {said['hi']}", f"{text_en} {said['en']}"
+        elif u.service_hi:
             text_hi += f" वहाँ {u.service_hi} की सुविधा है या नहीं, यह अभी पक्का नहीं है: {call_hi}"
             text_en += f" We do not know yet whether it has {u.service_en}: {call_en}"
         return {"hi": text_hi, "en": text_en}
+
+    @staticmethod
+    def _say_service(u: Understood, r: Json, call_hi: str, call_en: str) -> dict[str, str]:
+        """A centre on Dr. Garima's list and a service she names: yes with her days and times, or no."""
+        name_hi, name_en = r["nameHi"], r["name"]
+        o = next((o for o in r.get("offers", []) if o["service"] == u.service_id), None)
+        if o is None:
+            return {
+                "hi": f"हमारी सूची के अनुसार {name_hi} में {u.service_hi} की सुविधा नहीं है।",
+                "en": f"As per our list, {name_en} does not have {u.service_en}.",
+            }
+        if o.get("whenEn"):
+            all_day = any(t.get("allDay") for t in o.get("times", []))
+            note_hi, note_en = ("", "") if all_day else (f" {HOLIDAY['hi']}", f" {HOLIDAY['en']}")
+            return {
+                "hi": f"हाँ। {name_hi} — {o['hi']}: {o['whenHi']}।{note_hi}",
+                "en": f"Yes. {name_en} — {o['en']}: {o['whenEn']}.{note_en}",
+            }
+        return {
+            "hi": f"हाँ। {name_hi} — {o['hi']}। समय के लिए {call_hi}",
+            "en": f"Yes. {name_en} — {o['en']}. {call_en}",
+        }
 
     @staticmethod
     def _say_ayushman(r: Json) -> dict[str, str]:

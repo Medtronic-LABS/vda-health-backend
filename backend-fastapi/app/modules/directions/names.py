@@ -93,6 +93,8 @@ def name_key(text: str | None) -> str:
     for a, b in _FOLDS:
         t = t.replace(a, b)
     t = re.sub(r"([bcdgjkpt])h+", r"\1", t)  # dh->d, kh->k, chh->c (all the h's)
+    # ड़ and ढ़ are written "d" or "r" ("gadhkheda" = "Garhkhera" = गढ़खेड़ा): after a vowel both become r
+    t = re.sub(r"(?<=[aeiou])d", "r", t.replace("rh", "r"))
     t = re.sub(r"(.)\1+", r"\1", t)  # doubled letters
     return re.sub(r"n(?=[gk])", "", t)
 

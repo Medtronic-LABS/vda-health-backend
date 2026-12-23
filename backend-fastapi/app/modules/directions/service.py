@@ -51,8 +51,14 @@ LANDMARK_ORDER = ["checked", "confirmed_by_visitors", "address", "candidate"]
 FILLER_WORDS = {
     "gaon", "gaav", "gav", "gaanv", "gram", "graam", "village", "vill", "mera", "mere", "main", "mai", "se", "hu",
     "hoon", "hun", "ka", "ki", "ke", "me", "mein", "ji", "near", "from",
+    "hum", "ham", "hai", "hain", "rehte", "rahte", "rehti", "rahti", "rehta", "rahta", "hamara", "hamare", "naam",
+    "wala", "wali", "wale", "i", "am", "we", "live", "in", "my", "is", "the", "of",
     "गाँव", "गांव", "गाव", "ग्राम", "मेरा", "मेरे", "मैं", "से", "हूँ", "हूं", "का", "की", "के", "में", "जी", "पास",
+    "हम", "है", "हैं", "रहते", "रहती", "रहता", "रहे", "हमारा", "हमारे", "नाम", "वाला", "वाली", "वाले",
 }  # fmt: skip
+# A spoken sentence ("सीकरी गाँव में रहते हैं") is matched one to three words at a time too; a part of the sentence
+# counts a little less than the whole of it.
+PART_OF_SENTENCE = 0.97
 SOS = {  # Dr. Garima's wording (questionnaire Q55, 15 Dec)
     "hi": "यह गंभीर लक्षण हो सकता है। तुरंत एम्बुलेंस बुलाएँ (108 या 112) या तुरंत नज़दीकी अस्पताल जाएँ। कृपया देर न करें। ",
     "en": "This may be an emergency situation. Call an ambulance now (108 or 112) or go to the nearest hospital "
@@ -246,24 +252,33 @@ class DirectionsService:
 
     def _scores(self, text: str | None, block: str | None = None) -> dict[str, tuple[float, str]]:
         """{village code: (best score, name matched)} for what the patient typed or said."""
-        words = [w for w in re.split(r"[\s,.।]+", text or "") if w and w.lower() not in FILLER_WORDS]
+        words = [w for w in re.split(r"[\s,.।?!]+", text or "") if w and w.lower() not in FILLER_WORDS]
         query = " ".join(words)
         if not query:
             return {}
-        qkey = name_key(query)
+        queries = {query: 1.0}
+        if len(words) > 1:
+            for n in (1, 2, 3):
+                for i in range(len(words) - n + 1):
+                    part = " ".join(words[i : i + n])
+                    if part != query and len(name_key(part)) >= 3:
+                        queries.setdefault(part, PART_OF_SENTENCE)
         best: dict[str, tuple[float, str]] = {}
-        for code, name, key, first_key in self._name_index:
-            v = self.villages[code]
-            if block and block.lower() not in (v["block"] + " " + v["subdistrict"]).lower():
-                continue
-            if key == qkey:
-                score = 1.0
-            elif first_key and first_key == qkey:
-                score = 0.9  # 'Panehra' could be Panehra Khurd or Panehra Kalan
-            else:
-                score = alike(query, name)
-            if score > best.get(code, (0.0, ""))[0]:
-                best[code] = (score, name)
+        for q, weight in queries.items():
+            qkey = name_key(q)
+            for code, name, key, first_key in self._name_index:
+                v = self.villages[code]
+                if block and block.lower() not in (v["block"] + " " + v["subdistrict"]).lower():
+                    continue
+                if key == qkey:
+                    score = 1.0
+                elif first_key and first_key == qkey:
+                    score = 0.9  # 'Panehra' could be Panehra Khurd or Panehra Kalan
+                else:
+                    score = alike(q, name)
+                score *= weight
+                if score > best.get(code, (0.0, ""))[0]:
+                    best[code] = (score, name)
         return best
 
     def village_matches(self, text: str | None, limit: int = 6, min_score: float = 0.6) -> list[tuple[float, Json]]:

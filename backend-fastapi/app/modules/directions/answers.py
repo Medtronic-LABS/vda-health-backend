@@ -12,15 +12,19 @@ No network. The patient's GPS point is used only to find the village and is neve
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
 from app.modules.directions.service import (
+    AUTO_FACTOR,
     DATA_DIR,
     NEEDS,
     Answer,
     DirectionsService,
     Json,
+    _km,
+    _round5,
     km_hi,
     minutes_en,
     minutes_hi,
@@ -46,12 +50,108 @@ NOTE_DOUBTFUL = {
 }
 
 
+COMPASS = [
+    ("उत्तर", "north"),
+    ("उत्तर-पूर्व", "north-east"),
+    ("पूर्व", "east"),
+    ("दक्षिण-पूर्व", "south-east"),
+    ("दक्षिण", "south"),
+    ("दक्षिण-पश्चिम", "south-west"),
+    ("पश्चिम", "west"),
+    ("उत्तर-पश्चिम", "north-west"),
+]
+
+
+def _compass(lat1: float, lon1: float, lat2: float, lon2: float) -> tuple[str, str]:
+    """Which way the centre lies from the village, in eight directions."""
+    deg = math.degrees(math.atan2((lon2 - lon1) * math.cos(math.radians(lat1)), lat2 - lat1)) % 360
+    return COMPASS[int((deg + 22.5) // 45) % 8]
+
+
 def _join_hi(names: list[str]) -> str:
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " और " + names[-1]
 
 
 def _join_en(names: list[str]) -> str:
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+# ----- days and times as words: "Mon–Sat 9 AM–1 PM", "सोम–शनि, सुबह 9 से दोपहर 1 बजे" -----
+
+DAY_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+DAY_EN_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+DAY_HI = ["सोम", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "रवि"]
+DAY_HI_FULL = ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"]
+
+
+def _days_text(days: list[int], hi: bool) -> str:
+    """ISO days (1 = Monday) as words: every day, one day in full, runs of three or more as "Mon–Sat"."""
+    days = sorted(set(days))
+    if days == list(range(1, 8)):
+        return "हर दिन" if hi else "Daily"
+    if len(days) == 1:
+        return (DAY_HI_FULL if hi else DAY_EN_FULL)[days[0] - 1]
+    short = DAY_HI if hi else DAY_EN
+    runs: list[list[int]] = []
+    for d in days:
+        if runs and d == runs[-1][-1] + 1:
+            runs[-1].append(d)
+        else:
+            runs.append([d])
+    parts: list[str] = []
+    for run in runs:
+        if len(run) >= 3:
+            parts.append(f"{short[run[0] - 1]}–{short[run[-1] - 1]}")
+        else:
+            parts.extend(short[d - 1] for d in run)
+    return ", ".join(parts)
+
+
+def _hm(clock: str) -> tuple[int, int]:
+    h, m = clock.split(":")
+    return int(h), int(m)
+
+
+def _clock_en(clock: str, meridiem: bool = True) -> str:
+    h, m = _hm(clock)
+    h12 = h % 12 or 12
+    text = f"{h12}:{m:02d}" if m else f"{h12}"
+    return f"{text} {'AM' if h < 12 else 'PM'}" if meridiem else text
+
+
+def _period_hi(h: int) -> str:
+    return "सुबह" if 4 <= h < 12 else "दोपहर" if 12 <= h < 16 else "शाम" if 16 <= h < 19 else "रात"
+
+
+def _clock_hi(clock: str) -> tuple[str, str]:
+    h, m = _hm(clock)
+    h12 = h % 12 or 12
+    return _period_hi(h), f"{h12}:{m:02d}" if m else f"{h12}"
+
+
+def time_range(start: str, end: str, hi: bool) -> str:
+    """ "9 AM–1 PM", "2–3 PM"; "सुबह 9 से दोपहर 1 बजे", "दोपहर 2 से 3 बजे"."""
+    if hi:
+        (p1, t1), (p2, t2) = _clock_hi(start), _clock_hi(end)
+        return f"{p1} {t1} से {t2} बजे" if p1 == p2 else f"{p1} {t1} से {p2} {t2} बजे"
+    same = (_hm(start)[0] < 12) == (_hm(end)[0] < 12)
+    return f"{_clock_en(start, meridiem=not same)}–{_clock_en(end)}"
+
+
+def schedule_text(times: list[Json], hi: bool) -> str:
+    """A service's days and times as words; empty when the list gives none ("call to ask")."""
+    parts: list[str] = []
+    for t in times:
+        if t.get("allDay"):
+            parts.append("24 घंटे, हर दिन" if hi else "24 hours, every day")
+            continue
+        when = time_range(t["from"], t["to"], hi)
+        days = t.get("days")
+        if not days:
+            parts.append(when)
+        else:
+            parts.append(f"{_days_text(days, hi)}, {when}" if hi else f"{_days_text(days, hi)} {when}")
+    return " · ".join(parts)
 
 
 class DirectionsAnswers:
@@ -62,6 +162,59 @@ class DirectionsAnswers:
         ids = data_dir / "pmjay_ids.json"
         # The backend's hospital list uses PM-JAY ids (HOSP6G...): the app matches its cards with these.
         self.pmjay_ids: dict[str, str] = json.loads(ids.read_text(encoding="utf-8")) if ids.exists() else {}
+        services = data_dir / "services.json"
+        # Which services each centre offers, and when: only Dr. Garima's list for the pilot area (received 23 Dec
+        # 2026; facility-geocoding/scripts/build_services_from_field_list.py). A centre she does not list offers
+        # nothing in the app: no guess from the IPHS standard (Harish, 23 Dec: "act on what she gives").
+        catalogue: Json = json.loads(services.read_text(encoding="utf-8")) if services.exists() else {}
+        self.services: list[Json] = list(catalogue.get("services", []))
+        self.listed: dict[str, Json] = dict(catalogue.get("facilities", {}))
+        self.service_note = {"hi": catalogue.get("noteHi", ""), "en": catalogue.get("noteEn", "")}
+        # Her spelling is the one shown ("Sub-centre Nariyala"); the census spelling stays as a second name, so a
+        # patient who types or says either one still finds it.
+        for fid, entry in self.listed.items():
+            f = service.facilities.get(fid)
+            if f is None or not entry.get("name") or f["name"] == entry["name"]:
+                continue
+            f["aliases"] = [*f.get("aliases", []), f["name"]]
+            f["name"] = entry["name"]
+        # The patient's own sub-centre and its PHC, from the villages each sub-centre serves (her list).
+        self.home_centres: dict[str, list[str]] = {}
+        for fid, entry in self.listed.items():
+            for code in entry.get("villageCodes", []):
+                self.home_centres.setdefault(code, [fid, *([entry["under"]] if entry.get("under") else [])])
+
+    def facility_services(self, f: Json) -> list[str]:
+        """The service ids a centre offers, from Dr. Garima's list; none for a centre she does not list."""
+        listed = self.listed.get(f["id"])
+        if listed is None:
+            return []
+        return list(dict.fromkeys(o["service"] for o in listed["offers"]))
+
+    def offers(self, f: Json) -> list[Json]:
+        """Each service of the centre with its days and times, and the same as words ("Mon–Sat 9 AM–1 PM")."""
+        listed = self.listed.get(f["id"])
+        if listed is None:
+            return []
+        return [
+            {
+                "service": o["service"],
+                "en": o["en"],
+                "hi": o["hi"],
+                "times": o["times"],
+                "whenEn": schedule_text(o["times"], hi=False),
+                "whenHi": schedule_text(o["times"], hi=True),
+            }
+            for o in listed["offers"]
+        ]
+
+    def service_catalogue(self) -> Json:
+        return {
+            "services": [
+                {"id": s["id"], "hi": s["hi"], "en": s["en"], "top": bool(s.get("top"))} for s in self.services
+            ],
+            "serviceNote": self.service_note,
+        }
 
     # ----- villages -----
 
@@ -82,6 +235,28 @@ class DirectionsAnswers:
             "nameHi": v["name_hi"] or v["name"],
             "block": v["block"],
             "pilot": bool(v.get("pilot")),
+        }
+
+    # ----- the village the phone is in -----
+
+    ROUGH_M = 1500.0  # a position less exact than this (Android's "approximate") cannot tell villages apart
+    NEAR_KM = 1.5  # outside every boundary: a village centre this close still counts (48 villages have no boundary)
+
+    def locate(self, lat: float, lon: float, accuracy: float | None = None) -> Json:
+        """The village at the phone's position (rounded to about 100 m first), for distances by road from it.
+        "rough": the phone's position is too inexact; "outside": not in or near a village we cover."""
+        if accuracy is not None and accuracy > self.ROUGH_M:
+            return {"status": "rough", "village": None}
+        lat, lon = round(lat, 3), round(lon, 3)
+        v, how, _, others = self.service.village_from_gps(lat, lon, accuracy)
+        inside = how == "phone GPS inside the village boundary"
+        if v is None or not (inside or _km(lat, lon, v["lat"], v["lon"]) <= self.NEAR_KM):
+            return {"status": "outside", "village": None}  # e.g. in the city: distances stay from the phone itself
+        return {
+            "status": "ok",
+            "village": self.village(v),
+            "inside": inside,
+            "others": [self.village(self.service.villages[c]) for c in others if c in self.service.villages][:3],
         }
 
     # ----- nearby centres -----
@@ -109,10 +284,23 @@ class DirectionsAnswers:
                 "hasLine": f"{village['code']}|{f['id']}" in self.lines,
             }
             rows.append((car_min, km, row))
-        rows.sort(key=lambda r: (r[0], r[1]))
-        return {"status": "ok", "village": self.village(village), "facilities": [r[2] for r in rows]}
+        # By the time by auto the patient is told (rounded to 5 minutes), then by km: two centres both "50 minutes" are
+        # listed shorter first, so the list never shows 19.6 km above 19.1 km (18 Dec phone test, Mohna, X-ray).
+        rows.sort(key=lambda r: (_round5(r[0] * AUTO_FACTOR), r[1]))
+        here = {"lat": village["lat"], "lon": village["lon"]} if village["lat"] is not None else None
+        shown = {r[2]["id"] for r in rows}
+        return {
+            "status": "ok",
+            "village": self.village(village),
+            "villagePoint": here,  # where the map starts when the phone's own position is not shown
+            "facilities": [r[2] for r in rows],
+            # The village's own sub-centre and its PHC (Dr. Garima's list), when the village is on it.
+            "homeCentres": [fid for fid in self.home_centres.get(village["code"], []) if fid in shown],
+            **self.service_catalogue(),
+        }
 
     def facility(self, f: Json) -> Json:
+        located = f["lat"] is not None and f["lon"] is not None
         return {
             "id": f["id"],
             "pmjayId": self.pmjay_ids.get(f["id"]),
@@ -124,6 +312,28 @@ class DirectionsAnswers:
             "pmjay": f.get("pmjay") == "Yes",
             "phone": f["phone"] or None,
             "pointConfidence": f["confidence"],
+            # The facility's own point, for the map and "open in Google Maps" (public data, never the patient's).
+            # approximate: only an OpenStreetMap or gate point (A, B) is the building itself; C and D are estimates.
+            "point": {"lat": f["lat"], "lon": f["lon"], "approximate": f["confidence"] not in ("A", "B")}
+            if located
+            else None,
+            "services": self.facility_services(f),
+            **self.listed_details(f),
+        }
+
+    def listed_details(self, f: Json) -> Json:
+        """For a centre on Dr. Garima's list: its services with days and times, its tests, other facts (ambulance),
+        the villages a sub-centre serves and the PHC above it. Nothing for any other centre."""
+        listed = self.listed.get(f["id"])
+        if listed is None:
+            return {}
+        return {
+            "aliases": list(f.get("aliases", [])),
+            "offers": self.offers(f),
+            "tests": listed.get("tests", []),
+            "facts": listed.get("facts", []),
+            "villagesServed": listed.get("villages", []),
+            "under": listed.get("under"),
         }
 
     @staticmethod
@@ -233,6 +443,21 @@ class DirectionsAnswers:
         for hi, en in list(crossings)[:2]:
             kind = "rail" if "रेलवे" in hi else "canal"
             steps.append({"kind": kind, "hi": f"{hi} पार करें", "en": f"Cross {en}"})
+        if a.mode == "auto" and len(steps) == 1 and origin.get("lat") is not None and f["lat"] is not None:
+            # No village, crossing or named road on the way (Mohna -> Chhainsa is one straight road): still say
+            # which way, towards the centre's village.
+            d_hi, d_en = _compass(origin["lat"], origin["lon"], f["lat"], f["lon"])
+            to = self.service.villages.get(f.get("home_village") or "")
+            if to and to["code"] != origin["code"]:
+                steps.append(
+                    {
+                        "kind": "road",
+                        "hi": f"{to['name_hi'] or to['name']} की ओर जाएँ ({d_hi} दिशा)",
+                        "en": f"Head {d_en} towards {to['name']}",
+                    }
+                )
+            else:
+                steps.append({"kind": "road", "hi": f"{d_hi} दिशा में जाएँ", "en": f"Head {d_en}"})
         if a.mode == "walk" and a.minutes is not None:
             steps.append(
                 {

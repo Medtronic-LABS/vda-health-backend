@@ -17,8 +17,12 @@ addition once agreed; they are not in the v1.0.2 corrections list, which is for 
 |---|---|---|
 | `GET /directions/villages` | `query` (1 to 60 characters), `limit` (1 to 10, default 6) | `{status: sure\|maybe\|ambiguous\|unknown, villages: [{code, name, nameHi, block, pilot, score}], best}` |
 | `GET /directions/nearby` | `villageCode` | `{status, village, facilities: [{id, pmjayId, name, nameHi, level, kindHi, ownership, pmjay, phone, pointConfidence, roadKm, minutes, mode, distanceHi, distanceEn, timeHi, timeEn, hasLine}]}`, nearest by travel time first. 404 for an unknown village |
+| `POST /directions/locate` | `{gps: {lat, lon, accuracy?}}` (in the body, never the URL; rounded to 3 decimals) | `{status: ok, village: {code, name, nameHi, block, pilot}, inside, others}` when the phone is inside a village boundary or within 1.5 km of a village centre; `{status: outside}` (the city, or far away) or `{status: rough}` (accuracy over 1500 m, e.g. Android's approximate location), with `village: null`. The app then measures road distances from that village |
 | `POST /directions` | `{need: routine\|doctor\|hospital\|emergency, villageCode? \| villageText? \| gps?: {lat, lon, accuracy?}, facilityId?, includePrivate?}` | one answer: `status` (ok, ask, abstain), `facility`, distance and time, `steps` (at most 5), `routeLine`, `start`, `end`, `note`, `alternatives`, `textHi`/`textEn`, `confidence`, `reasons` |
 | `POST /directions/ask` | `{question, villageCode?, facilityId?, need?, includePrivate?, exclude?: [ids]}` | `{status: ok\|ask\|need_village\|not_directions, reply: {hi, en}, speak: {hi, en}, understood, answer, followUps, brain: rules\|gemini, trace}`. Rate-limited like a chat turn |
+| `GET /directions/gates` | `facilityId` | `{allowed: false}` for a patient or when saving is off; for a health worker `{allowed: true, landmarks, readings, people, confirmed, spreadM}` (`landmarks`: saving landmarks is on) |
+| `POST /directions/gates` | `{facilityId, gps: {lat, lon, accuracy}}` (unrounded: the gate's position, saved on purpose) | `{saved: true, distanceM, readings, people, confirmed, spreadM}`; `{saved: false, reason: weak_gps, accuracyM}` over 30 m; `{saved: false, reason: too_far, distanceM}` over 5 km from the centre's point; 403 `GATE_SAVER_REQUIRED` for anyone else. Who: ASHA/ANM/CHO logins, and app logins listed in `DIRECTIONS_GATE_SAVERS`. Each reading is one CSV row in the facility-geocoding format (the saver only as a 12-character one-way code); "confirmed" = two different people within 30 m. Patients see nothing change until the data is checked and rebuilt |
+| `POST /directions/gates/landmarks` | `{facilityId, said, save}`: what a health worker said is next to the gate ("बस अड्डे के सामने, मंदिर के पास") | `{saved: false, landmarks: [{labelHi, relationHi}]}` to check first; with `save: true`, `{saved: true, landmarks}` and one row each in the facility-geocoding `landmarks.csv` format; `{saved: false, reason: not_understood}` when no "<place> के सामने/के पास/के बगल में/के पीछे/के अंदर" (or "opposite/near/next to/behind/inside") is found. Fixed patterns, no model. Same who-may-save rule and 403 as the gate. Spoken to patients only after a person has looked and the data is rebuilt |
 
 Bad input is a 400 in the backend's usual error envelope.
 
@@ -106,6 +110,9 @@ and "किमी" written out as "किलोमीटर". The app sends it t
 | Variable | Default | Meaning |
 |---|---|---|
 | `DIRECTIONS_GEMINI_ENABLED` | `false` | let the agent ask Gemini (the answer and the second safety check); uses `GEMINI_API_KEY`/`GEMINI_API_KEY_1..4`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS` |
+| `DIRECTIONS_GATE_FILE` | unset (saving off) | CSV file for health workers' gate readings (`raw/field/gate_points_app.csv` in facility-geocoding is what the points build reads). A file on one server is for a pilot; production needs shared storage |
+| `DIRECTIONS_GATE_SAVERS` | empty | app logins (mobile user ids, comma-separated) that may save gates besides health workers: a pilot field team |
+| `DIRECTIONS_LANDMARK_FILE` | `landmarks_app.csv` next to `DIRECTIONS_GATE_FILE` | where landmarks said at a gate are written; off when neither is set |
 
 Everything else works with no setting and no network.
 

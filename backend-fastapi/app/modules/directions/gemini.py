@@ -38,7 +38,9 @@ SYSTEM = (
     "nearest government centre of the right level. For 'another centre', use next_centre: it skips the centres in "
     "alreadyShown. (5) Simple, warm, spoken Hindi a village elder understands, at most 3 short sentences; distances "
     "and times as the tools wrote them. (6) For Ayushman (PM-JAY) questions, say only what factsSoFar says about the "
-    "official list and its date, and suggest the Ayushman helpline 14555 to confirm. (7) Reply only with JSON: "
+    "official list and its date, and suggest the Ayushman helpline 14555 to confirm. (7) Answer exactly what was "
+    "asked: the phone number only when the question asks for it or when we do not know the answer (rule 2); for a "
+    "phone question, the number and not the distance. (8) Reply only with JSON: "
     '{"hi": "<Hindi answer>", "en": "<the same in simple English>"}.'
 )
 
