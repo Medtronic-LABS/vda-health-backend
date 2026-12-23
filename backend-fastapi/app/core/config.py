@@ -403,6 +403,18 @@ class Settings:
         return [(1, single)] if single else []
 
     @property
+    def gemini_key_slots(self) -> list[int]:
+        """The slot numbers (1-4) of the configured keys, the same as in gemini_api_keys, built without the keys.
+        Logs show the slot, so keeping it apart from the key values keeps keys out of anything that is logged."""
+        numbered = [slot for slot in (1, 2, 3, 4) if js_string(self.get(f"GEMINI_API_KEY_{slot}") or "").strip()]
+        if numbered:
+            return numbered
+        return [1] if js_string(self.get("GEMINI_API_KEY") or "").strip() else []
+
+    def gemini_key_for_slot(self, slot: int) -> str:
+        return dict(self.gemini_api_keys)[slot]
+
+    @property
     def gemini_api_key(self) -> str | None:
         keys = self.gemini_api_keys
         return keys[0][1] if keys else None

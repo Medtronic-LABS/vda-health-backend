@@ -120,12 +120,13 @@ class GeminiProvider:
     async def generate(self, prompt: str, options: GenerateOptions | None = None) -> GenerateResult:
         settings = get_settings()
         now_ms = time.time() * 1000
-        candidates = [(s, k) for s, k in settings.gemini_api_keys if self.unavailable_until.get(s, 0) <= now_ms]
+        candidates = [slot for slot in settings.gemini_key_slots if self.unavailable_until.get(slot, 0) <= now_ms]
         if not candidates:
             raise ProviderError("GEMINI_PROVIDER_UNAVAILABLE")
         final: BaseException | None = None
-        for attempt, (slot, key) in enumerate(candidates):
+        for attempt, slot in enumerate(candidates):
             try:
+                key = settings.gemini_key_for_slot(slot)
                 return await self._generate_for_key(prompt, options, key, slot, attempt + 1)
             except Exception as err:  # mirrors the old catch-all
                 final = err
