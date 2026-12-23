@@ -102,7 +102,8 @@ def process(rx_id: int) -> None:
     with db.connect() as conn:
         for i, m in enumerate(meds, 1):
             line = build_line(m.get("written") or "", m.get("form") or "tablet", m.get("status"),
-                              ai=None if ai_lines is None else next((x for x in ai_lines if x.get("n") == i), {}))
+                              ai=None if ai_lines is None else next((x for x in ai_lines if x.get("n") == i), {}),
+                              fields=m)
             as_read = {f: m.get(f) for f in ("strength", "pattern", "frequency", "timing", "duration", "food", "as_needed")}
             as_read["check"] = m.get("check")
             as_read["box"] = photo_box(m.get("box_2d"), res["report"])
@@ -119,14 +120,15 @@ def process(rx_id: int) -> None:
                                                                   "seconds": reading["_meta"]["seconds"]})
 
 
-def build_line(written: str, form: str, line_status: str | None, ai: dict | None = None) -> dict:
-    """Fixed rules (+ the AI's cross-check when given) -> schedule, flags and confidence."""
+def build_line(written: str, form: str, line_status: str | None, ai: dict | None = None, fields: dict | None = None) -> dict:
+    """Fixed rules (+ the AI's cross-check when given) -> schedule, flags and confidence. fields = the reader's own
+    fields for the line (pattern, frequency, amount, duration ...), used when the written text does not say."""
     if line_status == "already_on" and "continue" not in written.lower():
         rl = {"kind": "history", "slots": {}, "dose_unit": None, "days": None, "food": None, "flags": [], "notes": []}
     elif line_status == "crossed_out":
         rl = {"kind": "crossed_out", "slots": {}, "dose_unit": None, "days": None, "food": None, "flags": [], "notes": []}
     else:
-        rl = rules.rules(written, form)
+        rl = rules.rules(written, form, fields)
     flags = list(rl.get("flags", []))
     diffs = []
     if ai is None:

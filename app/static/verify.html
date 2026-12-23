@@ -312,7 +312,18 @@ function confClass(l) {
   return l.score >= 90 ? "high" : l.score >= 70 ? "mid" : "low";
 }
 const CONF_LABEL = { high:"High", mid:"Medium", low:"Low", typed:"Typed" };
-function howOften(l) { const s = l.slots || {}; const p = ["morning", "afternoon", "night", "any"].filter((k) => s[k]).map((k) => `${SLOT[k]} ${s[k]}`); return p.length ? p.join(" · ") : null; }
+// "Morning 1 · Night 1" for tablets; other units are named ("Morning 5 ml", "2 puffs"); a dose at any time of day reads
+// "5 ml once a day" (it used to show "Once a day 5": the amount without its unit after the label)
+const UNIT = { ml:["ml", "ml"], tsp:["tsp", "tsp"], puff:["puff", "puffs"], drop:["drop", "drops"], application:["application", "applications"],
+               rinse:["rinse", "rinses"] };
+function amountText(n, unit) { const u = UNIT[unit]; return u ? `${n} ${n == 1 ? u[0] : u[1]}` : `${n}`; }
+function howOften(l) {
+  const s = l.slots || {}, unit = l.dose_unit;
+  const p = ["morning", "afternoon", "night"].filter((k) => s[k]).map((k) => `${SLOT[k]} ${amountText(s[k], unit)}`);
+  const every = (l.notes || []).includes("once a week") ? "week" : "day";      // weekly medicines (2026-12-23)
+  if (s.any) p.push(unit in UNIT ? `${amountText(s.any, unit)} once a ${every}` : s.any == 1 ? `Once a ${every}` : `${s.any} once a ${every}`);
+  return p.length ? p.join(" · ") : null;
+}
 function guessCondition(d) {
   const t = (d || "").toLowerCase();
   const htn = /\bhtn\b|hypertens|\bbp\b|high blood pressure/.test(t), dm = /\bt2?\s?dm\b|\bdm\b|diabet|\bsugar\b/.test(t);

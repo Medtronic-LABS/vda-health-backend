@@ -151,6 +151,8 @@ def today(patient_id: str):
     for m in plan["medicines"]:
         if m.get("until") and day > date.fromisoformat(m["until"]):
             continue
+        if "once a week" in (m.get("notes") or []) and (day - date.fromisoformat(plan["verified_on"])).days % 7:
+            continue                                  # weekly medicine: the same weekday as the first day
         for slot, amount in m["slots"].items():
             t = plan["times"].get(slot)
             if not t:

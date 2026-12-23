@@ -43,6 +43,7 @@ RX_READ_MODEL = os.getenv("RX_READ_MODEL", "gemini-3.6-flash")
 RX_READ_THINKING = os.getenv("RX_READ_THINKING", "high")        # main reading (2026-12-21: high = 89% names on Kaggle vs 79%)
 RX_CHECK_THINKING = os.getenv("RX_CHECK_THINKING", "minimal")
 RX_READ_PROMPT = os.getenv("RX_READ_PROMPT", "v2")          # v2 (default since 2026-12-22): amount / quantity / notations + examples; v1 = December prompt
+RX_READ_HINDI = os.getenv("RX_READ_HINDI", "1") == "1"       # 2026-12-23: Hindi instruction rules in prompt v2 (on; AIIMS set 1 unchanged: names 63/64, whole line 61/64)
 RX_FALLBACK_MODEL = os.getenv("RX_FALLBACK_MODEL", "gemini-3.1-pro-preview")
 RX_CHECK_MODEL = os.getenv("RX_CHECK_MODEL", "gemini-3.5-flash-lite")
 RX_DIR = DATA_DIR / "rx"              # per prescription: original.jpg (never sent) and masked.jpg

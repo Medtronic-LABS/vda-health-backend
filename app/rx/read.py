@@ -121,8 +121,24 @@ Also give, for every medicine and every "other" item, "box_2d": [ymin, xmin, yma
 on the photo, normalised 0-1000 (y from the top, x from the left), covering the whole written line including its dose
 and duration (used only to show the reading next to the line)."""
 
+# Hindi instructions (2026-12-23, Dr. Garima: pilot prescriptions will have "some Hindi text, especially instructions
+# for medication"). Inserted before the examples of prompt v2 when RX_READ_HINDI is on.
+HINDI_RULES = """- Instructions are often written in Hindi (Devanagari) beside or below a medicine, sometimes mixed with English.
+  Read them and use their meaning in the fields; keep the Hindi words in "written". Examples:
+    "4 बार" / "दिन में 4 बार" = 4 times a day: frequency "4 times a day", pattern null;
+    "3 बार" / "दिन में तीन बार" = frequency "TDS", pattern "1-1-1";  "2 बार" / "दो बार" / "सुबह-शाम" = "BD", "1-0-1";
+    "1 बार" / "एक बार" / "रोज़" = "OD";  "रात को" / "सोते समय" = pattern "0-0-1", timing "HS";
+    "सुबह" = morning; "दोपहर" = afternoon; "शाम" = evening (night slot);
+    "खाने के बाद" = food "after"; "खाने से पहले" / "खाली पेट" = food "before";
+    "5 दिन" = duration "5 days"; "1 हफ्ता" = "1 week"; "1 महीना" = "1 month";
+    "बुखार में" / "बुखार होने पर" / "ज़रूरत पड़ने पर" / "दर्द होने पर" = as_needed true (write the reason in frequency).
+  A Hindi number of times always wins over a guess from the dose pattern.
+"""
+
 # Which prompt the reader uses (2026-12-22): v2 separates amount / quantity, teaches dose notations, has examples.
-READ_PROMPT = READ_PROMPT_V2 if config.RX_READ_PROMPT == "v2" else READ_PROMPT_V1
+_V2 = READ_PROMPT_V2.replace("\nExamples (written -> entry):", "\n" + HINDI_RULES + "\nExamples (written -> entry):") \
+    if config.RX_READ_HINDI else READ_PROMPT_V2
+READ_PROMPT = _V2 if config.RX_READ_PROMPT == "v2" else READ_PROMPT_V1
 CHECK_PROMPT = READ_PROMPT + BOX_REQUEST
 
 SUGGEST_PROMPT = """Below are medicine lines from an Indian OPD prescription, exactly as written by the doctor.
