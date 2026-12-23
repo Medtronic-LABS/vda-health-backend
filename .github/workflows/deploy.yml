@@ -1,0 +1,146 @@
+name: VDA FastAPI CI/CD
+
+# Deploys only the FastAPI `app` service (container vda_backend_dev) on the shared EC2 server. Postgres, Redis, the
+# admin UI and other applications' containers are never touched: no `down`, no prune, always `--no-deps`.
+# Database migrations are not run here; they stay a manual step (see backend-fastapi/README.md).
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time. A running deployment is never cancelled; a newer push waits for it.
+concurrency:
+  group: vda-fastapi-dev-${{ github.repository }}
+  cancel-in-progress: false
+
+env:
+  HEALTH_URL: https://vda-api.mdtlabs.org/api/v1/health
+
+jobs:
+  validate:
+    name: Validate FastAPI backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The production image's base: the OCR unit tests expect Debian trixie's Tesseract 5.5 (Ubuntu ships 5.3).
+    container: python:3.12-slim-trixie
+    env:
+      UV_PYTHON_DOWNLOADS: never
+    defaults:
+      run:
+        working-directory: backend-fastapi
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Tesseract and uv (same versions as the Dockerfile)
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends tesseract-ocr
+          pip install --no-cache-dir --root-user-action=ignore uv==0.5.11
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Run Ruff lint
+        run: uv run --frozen ruff check .
+
+      - name: Check Ruff formatting
+        run: uv run --frozen ruff format --check .
+
+      - name: Run mypy
+        run: uv run --frozen mypy app
+
+      - name: Run unit tests
+        run: uv run --frozen pytest tests/unit
+
+  deploy:
+    name: Deploy backend to EC2
+    needs: validate
+    # A manual run from another branch would validate that branch but deploy dev; only deploy what was validated.
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Deploy app service over SSH
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        env:
+          TRIGGER_SHA: ${{ github.sha }}
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          passphrase: ${{ secrets.EC2_SSH_PASSPHRASE }}
+          fingerprint: ${{ secrets.EC2_HOST_FINGERPRINT }}
+          timeout: 30s
+          command_timeout: 30m
+          envs: TRIGGER_SHA
+          script: |
+            set -eu
+            # Fail instead of hanging if the server's GitHub credentials stop working.
+            export GIT_TERMINAL_PROMPT=0
+
+            cd ~/vda/backend
+
+            echo "Current Git branch: $(git rev-parse --abbrev-ref HEAD)"
+
+            if [ -n "$(git status --porcelain)" ]; then
+              echo "Deployment stopped: the EC2 working tree has uncommitted or untracked changes. Nothing was changed."
+              git status --short
+              exit 1
+            fi
+
+            # A single-branch clone does not fetch dev; add it to the remote's refspecs (only adds, changes nothing else).
+            if ! git config --get-all remote.origin.fetch | grep -qE '^\+?refs/heads/(\*|dev):refs/remotes/origin/(\*|dev)$'; then
+              git config --add remote.origin.fetch '+refs/heads/dev:refs/remotes/origin/dev'
+            fi
+            git fetch origin dev
+
+            if git show-ref --verify --quiet refs/heads/dev; then
+              git checkout dev
+            else
+              git checkout -b dev --track origin/dev
+            fi
+            git branch --set-upstream-to=origin/dev dev
+
+            git pull --ff-only origin dev
+
+            if ! git merge-base --is-ancestor "$TRIGGER_SHA" HEAD; then
+              echo "Deployment stopped: checked-out dev ($(git rev-parse --short HEAD)) does not contain the triggering commit $TRIGGER_SHA."
+              exit 1
+            fi
+
+            GIT_COMMIT="$(git rev-parse --short HEAD)"
+            export GIT_COMMIT
+            echo "Building and restarting only the app service at commit $GIT_COMMIT"
+            docker compose up -d --no-deps --build app
+            docker compose ps app
+
+      - name: Verify public health endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          for attempt in $(seq 1 12); do
+            echo "Health check attempt ${attempt}/12: ${HEALTH_URL}"
+            if body="$(curl -fsS --max-time 20 "${HEALTH_URL}")"; then
+              echo "Health: ${body}"
+              # Informational only: which backend and commit are live (temporary endpoint, see the health router).
+              curl -fsS --max-time 20 "${HEALTH_URL}/version" || true
+              echo
+              exit 0
+            fi
+
+            if [ "${attempt}" -lt 12 ]; then
+              sleep 10
+            fi
+          done
+
+          echo "::error::Health endpoint did not respond successfully after 12 attempts: ${HEALTH_URL}"
+          exit 1
