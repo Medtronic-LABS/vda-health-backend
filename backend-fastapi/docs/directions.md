@@ -1,11 +1,15 @@
 # Directions module (new, not part of the NestJS port)
 
 Owner: Harish Kumar (facility geocoding). Code: `app/modules/directions/`. Data: `app/data/directions/`.
-Tests: `tests/unit/test_directions.py`. Status: local branch `feature/directions-module`, for Aditya's review.
+Tests: `tests/unit/test_directions.py`, `tests/unit/test_facility_coordinates.py`. Status: branch
+`feature/hospital-services`, on top of `dev`, for Aditya's review.
 
 The patient asks "where do I go, and how do I get there?". The answer names the nearest government centre of the
 right level, the road distance and time by auto, up to five steps with landmarks, the road on a map, and the phone
 number. An agent answers the patient's own words ("BK Civil kaise jaun?", "इसका नंबर?", "papa ko seene me dard").
+
+The app (from 21 Dec 2026) shows the centre cards and opens the route in the patient's own Google Maps app. It does
+not draw the road line or the steps, which the answer still carries.
 
 This is a new feature, so it does not change any of the 97 ported operations. It adds 4 operations. Parity check 1
 ("97 operations served, none extra") will now list these 4 as extra, on purpose. They go into the contract as a v1.x
@@ -118,11 +122,18 @@ Everything else works with no setting and no network.
 
 ## Data (built offline in the facility-geocoding project)
 
-- `directions_bundle.json` (1 MB): 192 villages (Faridabad, 3 pilot villages), 101 centres with their level,
-  phone, point and confidence, road distances and times, village boundaries, checked landmarks, and route hints.
+- `directions_bundle.json` (15 MB, built 17 Dec 2026): 192 villages (Faridabad, 3 pilot villages), 144 village
+  boundaries, 101 centres with their level, phone, point and confidence, road distances and times from 177 villages
+  to the centres around them (36 to 89 each), checked landmarks, and route hints.
   Phones of PM-JAY hospitals come from the PM-JAY list of empanelled hospitals for Faridabad as on 3 Aug 2026, the
   source Dr. Garima named (Q44); two private hospitals that are no longer on it are left out.
-- `route_lines.json` (0.3 MB): the road line drawn on the map, for each pilot village and centre.
+- `route_lines.json` (15.5 MB, built 17 Dec 2026): the road line of each village-centre pair (15,821 lines, a point
+  about every 15 m). Pilot pairs come from the OSRM server (15 Dec); every other pair was routed on our laptop over the
+  same OpenStreetMap roads (facility-geocoding `build_all_routes.py`, 17 Dec). Sent in each directions answer.
+- `services.json` (36 KB): which services each centre offers, and when. Only from Dr. Garima's list ("Fairdabad -
+  Ballabhgarh facilities and services - Draft.xlsx", received 23 Dec 2026): 22 kinds of service at 15 centres. A centre
+  she does not list offers no service in the app. Built by facility-geocoding
+  `scripts/build_services_from_field_list.py`.
 - `pmjay_ids.json`: centre id → PM-JAY hospital id, so the app can match the hospital cards.
 
 Updating the data means replacing these files: no code change.
@@ -136,17 +147,19 @@ PHC Seekri) would make most pilot answers grade A.
 
 ## Speed
 
-The data is read once per process (about 50 ms). An answer is 30 to 100 ms of name matching, so it runs in a
-worker thread (`asyncio.to_thread`) and never blocks the event loop. The name keys are cached.
+The data is read once per process (about 0.4 s for the two 15 MB files). After that an answer takes about 1 ms
+(measured 23 Dec 2026 on the laptop, rules only, without Gemini). Answers still run in a worker thread
+(`asyncio.to_thread`), so they never block the event loop. The name keys are cached.
 
-## Checks run (14 Dec 2026, Windows laptop)
+## Checks run (23 Dec 2026, Windows laptop, on top of `dev` 824ba16)
 
 - `ruff check .`, `ruff format --check .` and `mypy app` (strict): clean.
-- `tests/unit/test_directions.py`: 55 passed (15 Dec 2026, after the data update).
-- The whole unit suite: 10,735 passed. 38 failed only because this laptop has no `tzdata` and no `../Backend`
-  fixtures; none of them touches directions.
-- The same 50 scorecard questions through the original agent and this module: 48 identical. The other 2 add "एक और
-  विकल्प:" ("another option") on purpose. Directions answers for the 3 pilot villages and all 4 needs: identical.
+- `pytest tests/unit`, as the CI/CD pipeline runs it: 10,931 passed (with `tzdata` installed; without it, the same 23
+  time-zone tests in `test_group1.py` fail on Windows as on `dev`). Directions and facility coordinates: 200 passed.
+- The same requests to this branch and to the code before it moved onto `dev`: identical answers (village search,
+  nearby centres, locate, directions for all 4 needs, the hospitals list).
+- 14 Dec: the same 50 scorecard questions through the original agent and this module: 48 identical. The other 2 add "एक
+  और विकल्प:" ("another option") on purpose. Directions answers for the 3 pilot villages and all 4 needs: identical.
 
 ## Decisions
 
