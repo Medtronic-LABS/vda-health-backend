@@ -1,0 +1,74 @@
+# Production: prescriptions only (FEATURES=rx), one server. Run from this folder:
+#   docker compose -f docker-compose.prod.yml --env-file .env up -d
+# Three containers: Caddy (HTTPS, the only one with open ports), the app, and Postgres (not reachable from outside).
+# No code is mounted: the app runs from the image (APP_IMAGE). Required settings have no defaults: compose stops with
+# a message if one is missing, and the app also refuses to start without them (app/config.py check_production).
+name: sehat
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+
+services:
+  db:
+    image: pgvector/pgvector:pg16          # the shared schema uses the vector type (document search, unused in rx mode)
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sehat
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sehat"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    mem_limit: 512m
+    logging: *logging
+
+  app:
+    image: ${APP_IMAGE:?set APP_IMAGE in .env, e.g. ghcr.io/<owner>/<repo>/sehat-rx:sha-abc1234}
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      FEATURES: rx
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/sehat
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?set GEMINI_API_KEY in .env}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-15}
+      RX_READ_MODEL: ${RX_READ_MODEL:-gemini-3.6-flash}
+      RX_FALLBACK_MODEL: ${RX_FALLBACK_MODEL:-gemini-3.1-pro-preview}
+      RX_CHECK_MODEL: ${RX_CHECK_MODEL:-gemini-3.5-flash-lite}
+    volumes:
+      - rxdata:/app/data                   # prescription photos (original + masked) and hidden-area files
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 1536m
+    logging: *logging
+
+  caddy:
+    image: caddy:2.8.4
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env, e.g. rx.example.org}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-15}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data                   # certificates
+      - caddy_config:/config
+    depends_on:
+      - app
+    mem_limit: 128m
+    logging: *logging
+
+volumes:
+  pgdata:
+  rxdata:
+  caddy_data:
+  caddy_config:

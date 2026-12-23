@@ -1,0 +1,126 @@
+# Sehat Saathi prescriptions (FEATURES=rx): check, build and deploy.
+# - Every push to the branch: compile check, quick tests, secret scan, multi-arch image build and push.
+# - Deploy to the server: only after a reviewer approves the "production" environment (Settings > Environments >
+#   production > Required reviewers). Reaches EC2 through AWS SSM Run Command with GitHub OIDC (no SSH keys, no AWS
+#   keys stored in GitHub); SSH is the fallback (vars.DEPLOY_METHOD = "ssh").
+# Repository settings to add (names only here; values never in this file): see deploy/README.md "GitHub set-up".
+name: sehat-rx
+
+on:
+  push:
+    branches: [poc/sehat-saathi-ai-service]
+  workflow_dispatch:
+
+concurrency:
+  group: sehat-rx-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install (prescriptions-only set)
+        run: pip install -r requirements-rx.txt -c requirements.lock
+      - name: Compile check
+        run: python -m compileall -q app tests
+      - name: Quick tests
+        run: python tests/test_quick.py
+      - name: Secret scan (gitleaks)
+        run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 detect --source /repo --no-banner --redact
+
+  build:
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write      # GHCR
+      id-token: write      # ECR via OIDC (only if vars.REGISTRY == 'ecr')
+    outputs:
+      image: ${{ steps.out.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Registry (GHCR by default)
+        id: reg
+        run: |
+          if [ "${{ vars.REGISTRY }}" = "ecr" ]; then
+            echo "repo=${{ vars.ECR_REPOSITORY }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "repo=ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')/sehat-rx" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Log in to GHCR
+        if: vars.REGISTRY != 'ecr'
+        uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: AWS credentials (OIDC, ECR only)
+        if: vars.REGISTRY == 'ecr'
+        uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.AWS_BUILD_ROLE_ARN }}", aws-region: "${{ vars.AWS_REGION }}" }
+      - name: Log in to ECR
+        if: vars.REGISTRY == 'ecr'
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push (linux/amd64 + linux/arm64)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.rx
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ steps.reg.outputs.repo }}:sha-${{ github.sha }}
+            ${{ steps.reg.outputs.repo }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - id: out
+        run: echo "image=${{ steps.reg.outputs.repo }}:sha-${{ github.sha }}" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: production          # waits for a required reviewer
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: AWS credentials (OIDC)
+        if: vars.DEPLOY_METHOD != 'ssh'
+        uses: aws-actions/configure-aws-credentials@v4
+        with: { role-to-assume: "${{ vars.AWS_DEPLOY_ROLE_ARN }}", aws-region: "${{ vars.AWS_REGION }}" }
+      - name: Deploy through SSM Run Command
+        if: vars.DEPLOY_METHOD != 'ssh'
+        env:
+          IMAGE: ${{ needs.build.outputs.image }}
+          INSTANCE: ${{ vars.EC2_INSTANCE_ID }}
+          DIR: ${{ vars.DEPLOY_DIR || '/opt/sehat/deploy' }}
+        run: |
+          id=$(aws ssm send-command --instance-ids "$INSTANCE" --document-name AWS-RunShellScript \
+                 --comment "sehat-rx ${GITHUB_SHA::7}" \
+                 --parameters "commands=[\"cd $DIR && sudo -u ${{ vars.DEPLOY_USER || 'ubuntu' }} ./deploy.sh $IMAGE\"]" \
+                 --query Command.CommandId --output text)
+          aws ssm wait command-executed --command-id "$id" --instance-id "$INSTANCE" || true
+          aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" \
+                 --query '{Status:Status,Out:StandardOutputContent,Err:StandardErrorContent}' --output json
+          test "$(aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" --query Status --output text)" = Success
+      - name: Deploy over SSH (fallback)
+        if: vars.DEPLOY_METHOD == 'ssh'
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ vars.EC2_HOST }}
+          username: ${{ vars.DEPLOY_USER || 'ubuntu' }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: cd ${{ vars.DEPLOY_DIR || '/opt/sehat/deploy' }} && ./deploy.sh ${{ needs.build.outputs.image }}
+      - name: Health check from outside
+        run: |
+          for i in $(seq 1 12); do
+            curl -fsS "https://${{ vars.APP_DOMAIN }}/healthz" && exit 0
+            sleep 5
+          done
+          echo "Health check failed"; exit 1

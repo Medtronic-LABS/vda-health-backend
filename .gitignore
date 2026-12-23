@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .DS_Store
 eval/results/
+
+# deployment (server-only files)
+deploy/.env
+deploy/.deployed

@@ -1,0 +1,18 @@
+# HTTPS in front of the app. Caddy gets and renews a free Let's Encrypt certificate for DOMAIN automatically
+# (the domain's DNS A record must point to this server and ports 80 and 443 must be open).
+# DOMAIN=localhost uses Caddy's own local certificate (for testing only).
+{$DOMAIN} {
+	encode gzip
+	request_body {
+		max_size {$MAX_UPLOAD_MB}MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	reverse_proxy app:8000
+}

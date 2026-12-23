@@ -51,6 +51,26 @@ Admin Documents list: one row per document (with its other-language edition, e.g
 and an edition check: same / not checked / different) and its live version; older and pending versions open under it
 ("N versions"); search, status filter and sort (recently updated, title, needs action first, most searchable chunks).
 
+### Prescriptions only (the pilot product)
+
+`FEATURES=rx` runs only the prescription part: the review screen (`/verify`), the prescription APIs, the privacy
+gateway and the AI reader (`app/main_rx.py`; `app/asgi.py` picks the app). Nothing from the document pipeline or chat
+is imported, so it uses the slim image `Dockerfile.rx` (734 MB, about 60 MB of memory idle, about 290 MB while
+processing a photo; builds for amd64 and arm64):
+
+```bash
+docker build -f Dockerfile.rx -t sehat-rx .
+docker run --rm -p 8100:8000 -e DATABASE_URL=... -e GEMINI_API_KEY=... -e ADMIN_TOKEN=... sehat-rx
+python tests/test_quick.py         # quick checks (also run in CI)
+```
+
+`/healthz` answers `{"status":"ok"}` when the app and database are up. With `APP_ENV=production` the API docs are off
+and the app refuses to start without `ADMIN_TOKEN` (24+ characters), `GEMINI_API_KEY` and a real database password.
+Uploads above `MAX_UPLOAD_MB` (15) are refused.
+
+**Server deployment** (HTTPS with Caddy, backups, GitHub Actions with an approval step, rollback): see
+[`deploy/README.md`](deploy/README.md).
+
 ## How it works
 
 ```
