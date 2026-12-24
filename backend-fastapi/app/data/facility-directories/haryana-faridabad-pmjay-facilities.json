@@ -15,10 +15,17 @@
       "Do not claim a specific test or procedure is available unless an explicit verified source capability mapping exists.",
       "Do not translate speciality abbreviations into diagnostic tests without an authoritative code mapping.",
       "IPHS level is inferred only from explicit facility naming such as PHC, CHC, SDH or UHC; UNKNOWN means no safe classification from the supplied listing.",
-      "Missing location coordinates remain null; never invent distance or travel time.",
+      "Coordinates are stored once (see dataset.coordinates), not looked up live. Missing coordinates remain null; never invent distance or travel time; say a distance to an AREA point is approximate.",
       "For service-specific questions, combine this directory with the separate VDA pilot capability mapping.",
       "This dataset is not a real-time availability feed."
-    ]
+    ],
+    "coordinates": {
+      "source": "VDA facility geocoding, 15 Dec 2026: OpenStreetMap, NIN 2019 health facility points and Survey of India village points; no Google or other paid map service.",
+      "accuracy": {
+        "PLACE": "the facility itself was found on the map (by name, or its NIN 2019 point)",
+        "AREA": "only its village, sector or road is known, so a distance to it is approximate (about 1-2 km)"
+      }
+    }
   },
   "specialityAbbreviationNote": "The NHA UI supplied labels such as ER, MG, SE, etc. They are preserved exactly as supplied. Their clinical meaning should be resolved only through an authoritative NHA mapping before being used as a service claim.",
   "facilities": [
@@ -52,8 +59,10 @@
         "SU"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.45203,
+        "longitude": 77.30077,
+        "accuracy": "AREA",
+        "source": "centre of Sector 45 (named in the official address; OpenStreetMap way/172320150)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -86,8 +95,10 @@
         "SL"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.41788,
+        "longitude": 77.28914,
+        "accuracy": "AREA",
+        "source": "centre of Sector 21D (named in the official address; OpenStreetMap way/172656596)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -118,8 +129,10 @@
         "SO"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.384515,
+        "longitude": 77.269671,
+        "accuracy": "AREA",
+        "source": "centre of Dabua (Survey of India name label (matched by name, no boundary))"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -171,8 +184,10 @@
         "OT"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.392656,
+        "longitude": 77.299579,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap way/172586583 'Badshah Khan Hospital'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -209,8 +224,10 @@
         "ID"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.337081,
+        "longitude": 77.329121,
+        "accuracy": "AREA",
+        "source": "centre of Ballabgarh (Survey of India name label (matched by name, no boundary))"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -242,8 +259,10 @@
         "ID"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.44404,
+        "longitude": 77.3204,
+        "accuracy": "AREA",
+        "source": "centre of Sector 30 (named in the official address; OpenStreetMap way/172344539)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -273,8 +292,10 @@
         "ID"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.408936,
+        "longitude": 77.373374,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap way/570846274 'CHC, Kherikalan'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -307,8 +328,10 @@
         "ID"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.35129,
+        "longitude": 77.33549,
+        "accuracy": "AREA",
+        "source": "centre of Sector 3 (Ballabgarh) (named in the official address; OpenStreetMap way/172518609)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -343,8 +366,10 @@
         "ID"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.368907,
+        "longitude": 77.33677,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap way/143898693 'Esi Hospital'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -372,8 +397,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.325266,
+        "longitude": 77.230753,
+        "accuracy": "AREA",
+        "source": "centre of Fatehpur Tanga (Survey of India name label (settlement))"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -402,8 +429,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.275005,
+        "longitude": 77.286625,
+        "accuracy": "AREA",
+        "source": "centre of Sikri (Survey of India village point)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -434,8 +463,10 @@
         "SM"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.222048,
+        "longitude": 77.440795,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7168803871 'PHC Mohna'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -464,8 +495,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.34497,
+        "longitude": 77.191883,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7168803814 'PHC, Dhoj'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -494,8 +527,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.300015,
+        "longitude": 77.389696,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7168803893 'PHC, Dayalpur'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -524,8 +559,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.262914,
+        "longitude": 77.466131,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7168803765 'PHC, Chhainssa'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -554,8 +591,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.255928,
+        "longitude": 77.363083,
+        "accuracy": "AREA",
+        "source": "centre of Fatehpur Billoch (Survey of India name label (settlement))"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -584,8 +623,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.463315,
+        "longitude": 77.264733,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7168803774 'PHC, Anang Pur'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -622,8 +663,10 @@
         "SL"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.26445,
+        "longitude": 77.399873,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7168803723 'PHC Panehra Khurd'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -652,8 +695,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.38176,
+        "longitude": 77.24415,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7168803835 'PHC Pali'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -682,8 +727,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.322667,
+        "longitude": 77.422862,
+        "accuracy": "PLACE",
+        "source": "NIN 2019 point (inside its own village)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -715,8 +762,10 @@
         "SB"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.349431,
+        "longitude": 77.388283,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7168803904 'Government Hospital Tigaon'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -745,8 +794,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.472043,
+        "longitude": 77.319544,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7168803845 'PHC, Palla'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -777,8 +828,10 @@
         "MN"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.34431,
+        "longitude": 77.29543,
+        "accuracy": "AREA",
+        "source": "centre of Sector 55 (OpenStreetMap node 9160036153)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -813,8 +866,10 @@
         "SU"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.36226,
+        "longitude": 77.33388,
+        "accuracy": "AREA",
+        "source": "centre of Sector 8 (named in the official address; OpenStreetMap way/172497992)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -842,8 +897,10 @@
         "SE"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.37555,
+        "longitude": 77.32617,
+        "accuracy": "AREA",
+        "source": "centre of Sector 10 (named in the official address; OpenStreetMap way/172405634)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -872,8 +929,10 @@
         "SG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.384775,
+        "longitude": 77.36739,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/5409224804 'ARSH HOSPITAL'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -904,8 +963,10 @@
         "SO"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.364658,
+        "longitude": 77.329655,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap way/143898698 'Goyal Hospital'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -936,8 +997,10 @@
         "SO"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.395574,
+        "longitude": 77.289929,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/6997380779 'Santosh Hospital, Faridabad'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -968,8 +1031,10 @@
         "SO"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.389201,
+        "longitude": 77.28963,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/6997308540 'Apurva Hospital'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -1029,8 +1094,10 @@
         "SE"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.4117,
+        "longitude": 77.314837,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7008343520 'Centre For Sight, Faridabad'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -1086,8 +1153,10 @@
         "ID"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.40915,
+        "longitude": 77.32225,
+        "accuracy": "AREA",
+        "source": "centre of Sector 16 (named in the official address; OpenStreetMap way/172383242)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -1113,8 +1182,10 @@
       "iphsLevel": "UNKNOWN",
       "specialities": [],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.41334,
+        "longitude": 77.30331,
+        "accuracy": "AREA",
+        "source": "centre of Railway Road (NIT) (named in the official address; OpenStreetMap way/172330846+172330855+1426398919)"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -1183,8 +1254,10 @@
       "iphsLevel": "UNKNOWN",
       "specialities": [],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.491003,
+        "longitude": 77.291167,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/11697169207 'supreme hospital'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -1212,8 +1285,10 @@
         "SE"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.395632,
+        "longitude": 77.306596,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7007875943 'Drishti Eye Centre, Faridabad'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -1241,8 +1316,10 @@
         "SE"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.392968,
+        "longitude": 77.304056,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/7008457201 'Aastha Eye Centre'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",
@@ -1273,8 +1350,10 @@
         "MG"
       ],
       "location": {
-        "latitude": null,
-        "longitude": null
+        "latitude": 28.425628,
+        "longitude": 77.355425,
+        "accuracy": "PLACE",
+        "source": "OpenStreetMap node/5401642227 'Amrita Hospital, Faridabad'"
       },
       "source": {
         "type": "NHA_PMJAY_HEM_LISTING",

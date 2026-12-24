@@ -34,6 +34,7 @@ from app.modules.abdm.router import router as abdm_router
 from app.modules.audit.service import exporter_loop
 from app.modules.auth.router import router as auth_router
 from app.modules.chat.router import router as turns_router
+from app.modules.directions.router import router as directions_router
 from app.modules.escalation.router import router as escalation_router
 from app.modules.evaluation.router import router as evaluation_router
 from app.modules.facilities.router import router as facilities_router
@@ -168,6 +169,7 @@ def create_app() -> FastAPI:
         (patients_router, prefix),
         (follow_ups_router, prefix),
         (facilities_router, prefix),
+        (directions_router, prefix),  # not in the NestJS backend: facility geocoding and directions
         (schemes_router, prefix),
         (medications_router, prefix),
         (push_router, prefix),
