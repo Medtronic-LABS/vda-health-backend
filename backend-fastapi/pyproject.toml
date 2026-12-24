@@ -27,6 +27,8 @@ dependencies = [
     "numpy>=2.5.5",
     "regex>=2026.12.6",
     "langsmith>=0.16.10",
+    "rapidocr==3.10.0",
+    "opencv-python-headless==5.1.0.95",
 ]
 
 [dependency-groups]
@@ -68,6 +70,10 @@ extend-immutable-calls = ["fastapi.Depends"]
 "app/modules/chat/orchestrator*.py" = ["E501"]  # patterns and patient texts verbatim from the TS source
 "app/modules/reports/service.py" = ["E501"]
 "app/modules/voice/*.py" = ["E501"]  # provider messages and speech rules verbatim from the TS source  # answerQuestion patterns and patient texts verbatim from the TS source
+# Prescription module: AI prompts and OCR patterns kept exactly as tested on the sample cards.
+"app/modules/rx/read.py" = ["E501"]
+"app/modules/rx/rules.py" = ["E501"]
+"app/modules/rx/privacy/strips.py" = ["E501"]
 "tests/**" = ["S", "N802", "E501"]
 "parity/**" = ["S", "E501"]
 "tools/**" = ["S", "E501"]

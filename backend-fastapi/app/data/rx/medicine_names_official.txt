@@ -1,0 +1,7616 @@
+# Built by tools/build_official_names.py from official Indian government lists only (NLEM 2022, Jan Aushadhi 2110 generics, NPPA price list 4 Nov 2025, CDSCO new drugs + FDC lists). g = generic
+g	a ethambutol hcl
+g	a history
+g	a m o x y c i l l i n
+g	a methyl cobalamin peripheral neuropathy
+g	a myo-inositol +l-methylfolate
+g	a phase iv study should be
+g	a t o r v a s t a t i n
+g	abacavir
+g	abacavir + lamivudine
+g	abacavir anti hiv
+g	abacavir as sulphate
+g	abacavir sulfate
+g	abacavir sulphate
+g	abatacept
+g	abciximab
+g	abemaciclib
+g	abiraterone
+g	abiraterone acetate
+g	abortificient
+g	above
+g	abrocitinib
+g	absolute
+g	absolute alchol
+g	acalabrutinib
+g	acalabrutinib maleate
+g	acamprosate
+g	acamprosate calcium
+g	acamprosate calcium alcohol dependency
+g	acarbose
+g	acebrofylline
+g	acebrophylline
+g	acebrophylline n-acetylcysteine
+g	acebrophylline sr
+g	acebrophyllline
+g	acebutolol
+g	acebutolol hcl
+g	aceclofeanc
+g	aceclofenac
+g	aceclofenac + rabeprazole sodium
+g	aceclofenac + thiocolchicoside
+g	aceclofenac + thiocolchicoside + methyl salicylate
+g	aceclofenac +paracetamol
+g	aceclofenac +pregabalin
+g	aceclofenac +thiocolchicoside
+g	aceclofenac inj
+g	aceclofenac nsaid
+g	aceclofenac paracetamol
+g	aceclofenac roll - on
+g	aceclofenac sodium
+g	aceclofenac+paracetamol
+g	aceclofenac+serratiopeptidase
+g	aceclofenac+tramadol
+g	acelofenac
+g	acenocoumarol
+g	aceponate
+g	acesulfame
+g	acesulfame potassium as sweetener pharmaceutical
+g	acetaminophen
+g	acetaminophen+codine phosphate
+g	acetat
+g	acetazolamide
+g	acetic
+g	acetonide
+g	acetyl
+g	acetyl cysteine
+g	acetyl salicylic
+g	acetyl salicylic acid
+g	acetylcystein
+g	acetylcystein antimycolytic enzyme march
+g	acetylcysteine
+g	acetylcysteine+selenomethionine+cholinebitartrate+pyridoxine+folicacid+vitamine+cyano
+g	acetylsalicyclic acid
+g	acetylsalicylic
+g	acetylsalicylic acid
+g	acetylsalicylic acid conventional
+g	acetylsalicylic acid gastro-resistant
+g	aciclovir
+g	acid
+g	acidophillus
+g	acidophilus
+g	acidphilus
+g	acids
+g	acipimox
+g	acitretin
+g	acitretin sever psoriasis
+g	aclarubicin
+g	aclarubicin hydrochloride
+g	acne
+g	acotiamide
+g	acotiamide hydrochloride
+g	acrivastine
+g	acrponate
+g	actarit
+g	acthib
+g	acting
+g	actinomycin
+g	actinomycin d
+g	activaed
+g	activated
+g	activated charcoal
+g	activated dimethicone
+g	activated dimethicone +magnesium
+g	activated dimethicone+magnesium
+g	activated dimethoicone
+g	activated methylpolysiloxane
+g	activated poly dimethyl siloxane
+g	activated simethicone
+g	activator
+g	active
+g	active rheumatoid arthritis
+g	activity
+g	actuatio
+g	actuation
+g	actuation delivers
+g	actuation mdi/dpi
+g	acute
+g	acute chronic
+g	acute chronic anxiety states
+g	acute deep
+g	acute lymphocytic
+g	acute or chronic
+g	acute rhinosinusitis
+g	acute st-segment
+g	acute stroke
+g	acyclovir
+g	acyclovir sr
+g	adapalene
+g	adapalene + benzoyl
+g	additional
+g	additional higher
+g	additional same as approved
+g	additive
+g	addl
+g	adefovir
+g	adefovir dipivoxil anti-viral
+g	ademetionine
+g	adenocylcobalamine+carbonylion+folicacid+zincascorbate
+g	adenocynocobalamine+carbonyliron+folic acid
+g	adenosine
+g	adenosine triphosphate disodium jpc
+g	adenosine triphosphate disodium jpc as
+g	adenosyl
+g	adenosylcobalamin
+g	adenoxylcobalamine
+g	adhesive
+g	adjunct
+g	adjunctive
+g	adjuvant
+g	administer
+g	adrenaline
+g	adrenochrome
+g	advanced
+g	aerobacter aerogenes specifically
+g	aescin
+g	aeterolane
+g	afatinib
+g	africum
+g	after
+g	against
+g	aged
+g	agent
+g	aggregation
+g	agomelatine
+g	agonist
+g	aids
+g	akiskiren
+g	akiskiren hemifumarate eq to aliskiren
+g	alafenamide
+g	alalevonadifloxacin mesylate
+g	alanyl
+g	albendazole
+g	alcaftadine
+g	alchol
+g	alclometasone
+g	alclometasone dipropionate
+g	alcohol
+g	alcohol content
+g	alectinib
+g	alectinib hard gelatin first-line anaplastic
+g	alendronate
+g	alendronate sodium
+g	alendronate sodium equiv to alendronic
+g	alendronate sodium+calcium carbonate+vit-d
+g	alendronate sodium+cholicalceferol+calciumcitrate+magnesium hydroxide
+g	alfa
+g	alfacalcidol
+g	alfacalcidol + calcium carbonate eq to elemental
+g	alfacalcidol soft gelatin
+g	alfacalcidol+ mocrocrytaline hydroxyapatite complex
+g	alfacalcidol+calcium carbonate
+g	alfacalciferol
+g	alfuzocin
+g	alfuzocin hcl er
+g	alfuzocin hcl er + dutasteride
+g	alfuzosin
+g	alfuzosin e r
+g	alfuzosin hydrochloride as
+g	algard
+g	algard - r
+g	algard hws
+g	alginate
+g	alginate raft
+g	alginic acid + magnesium hydroxide
+g	aliskiren
+g	aliskiren hemifumarate eq to aliskiren
+g	alkyl
+g	alkyl dimethyl benzoyl ammonium chloride
+g	alkyl dimethyl benzyl ammonium
+g	allantoin
+g	allantoin b p
+g	allergen
+g	allergen extracts january
+g	allergens
+g	allergens september
+g	allergic
+g	allograft
+g	allograft rejection resistant to
+g	allopurinol
+g	allopurinol table
+g	allylestrenol
+g	allyloestrenol
+g	almagate
+g	almotriptan
+g	aloe
+g	aloe ext russian pharmacopoeia drugs april
+g	aloe vera
+g	alogliptin
+g	alogliptin + metformin
+g	alpelisib
+g	alpha
+g	alpha amylase
+g	alpha chloropyridazine sodium
+g	alpha chymotrypsin
+g	alpha galactosidase
+g	alpha glycerylphosphorylcholine
+g	alpha ketoanalouge essential amino acid
+g	alpha lipioc acid
+g	alpha lipoic
+g	alpha lipoic + vitamin
+g	alpha lipoic acid
+g	alpha lipoic acid + epa + dha + mixed caretenoid
+g	alpha lipoic acid +co enzyme q
+g	alpha lipoic acid +folic acid
+g	alpha lipoic acid +folic acid +pyridoxine
+g	alpha lipoic acid +folic acid +pyridoxine hcl
+g	alpha lipoic acid +methylcobalamin
+g	alpha lipoic acid nf
+g	alpha lipoic acid nf + eicosa pentaenoic acid
+g	alpha lipoic acid+beta
+g	alpha lipoic acid+chromium+pyridoxine hcl+zinc
+g	alpha lipoic acid+folic
+g	alpha lipoic acid+folic acid+vitamin b
+g	alpha lipoic acid+inositol+vitamin
+g	alpha lipoic aicd
+g	alpha lipolic acid
+g	alpha-amylase
+g	alpha-amylase +papain
+g	alpha-amylase fungal diastase
+g	alphachymotrypsin
+g	alphachymotrypsin natural endopeptidase fungal
+g	alphagalactosidase+alpha amylase +pepsin +bio
+g	alphalipoic
+g	alprazolam
+g	alprazolam sr
+g	alprazolam sublingual
+g	alprazolam tab
+g	alprostadil
+g	alprostadil erectile dysfunction
+g	alteplase
+g	altretamine
+g	aluminate
+g	aluminium
+g	aluminium hydroxide
+g	aluminium hydroxide +magnesium
+g	aluminium hydroxide eq to dried aluminium hydroxide
+g	aluminium hydroxide eq to dried aluminum hydroxide
+g	aluminium salicylate anti-diarrhoeal antiseptic february
+g	aluminium sodium silicate + magnesium
+g	aluminum
+g	alzheimer
+g	amantadine
+g	amantadine hydrochloride
+g	amantadine hydrochloride parkinsonism december
+g	ambodryl
+g	ambrisentan
+g	ambroxol
+g	ambroxol + loratadine + guaifenesin
+g	ambroxol hcl
+g	ambroxol hcl +ammonium chloride
+g	ambroxol hcl +terbutalin
+g	ambroxol hcl +terbutaline sulphate
+g	ambroxol hcl +terbutaline sulphate eq to terbutaline+guaifenesin +menthol
+g	ambroxol hcl sr
+g	ambroxol hcl+guaifenesin+terbutaline
+g	ambroxol hcl+salbutamol sulphate
+g	ambroxol hcl+terbutaline
+g	ambroxol hydrochloride
+g	ambroxol hydrochloride + salbutamol sulphate eq to
+g	ambroxol s r
+g	ambroxol+pseudoephedmine+chlorphenira
+g	amifostine
+g	amifostine additional indication- use
+g	amikacin
+g	amikacin sulphate
+g	amiloride
+g	amine
+g	amineptine
+g	amineptine hcl
+g	amines n- c
+g	amino
+g	amino acid
+g	amino acid glucose parentral
+g	amino acid iv
+g	aminobenzoic
+g	aminoglutethimide
+g	aminoglutethimide anti cancer
+g	aminoglycoside
+g	aminomethyl
+g	aminomix
+g	aminophylline
+g	aminophylline cr
+g	aminosalicylic
+g	amiodarone
+g	amiodarone hcl
+g	amisulpiride
+g	amisulpiride schizophrenic disorder
+g	amisulpiride sr
+g	amisulpride
+g	amisulpride s r bilayered
+g	amitraz
+g	amitriptyline
+g	amitriptyline hcl
+g	amitriptyline hydrochloride
+g	amitryptilline
+g	amitryptylline
+g	amitryptylline hydrochloride
+g	amlexanox
+g	amlexanox apthous ulcers people
+g	amlodipine
+g	amlodipine + enalapril
+g	amlodipine + indapamide
+g	amlodipine + losartan
+g	amlodipine + metoprolol
+g	amlodipine + nebivolol
+g	amlodipine +atenolol
+g	amlodipine as
+g	amlodipine as besylate
+g	amlodipine besilate
+g	amlodipine besilate eq to
+g	amlodipine besilate eq to amlodipine
+g	amlodipine besylate
+g	amlodipine besylate eq to
+g	amlodipine besylate eq to amlodipine
+g	amlodipine besylate eq to amlodpine
+g	amlodipine besylate to amlodipine
+g	amlodipine besylate+olmesartan
+g	amlodipine orally
+g	amlodipine+lovastatin
+g	amlodipine+telmisartan
+g	amlodipinetablets
+g	ammoidin + amidine jul
+g	ammonium
+g	ammonium lactate
+g	ammosidine
+g	ammosidine sulphate
+g	amonium
+g	amorolfine
+g	amorolfine anti-fungal
+g	amorolfine nail lacquer
+g	amorphous
+g	amorphous hydrogel wound dressing colloidal silver
+g	amoscanate
+g	amoxapine
+g	amoxicilin
+g	amoxicilin potasium
+g	amoxicillin
+g	amoxicillin + clavulanic
+g	amoxicillin + cloxacillin
+g	amoxicillin trihydarte eq to amoxicillin
+g	amoxicillin trihydrate
+g	amoxicillin trihydrate eq to amoxicillin
+g	amoxicillin trihydrate eq to amoxycillin
+g	amoxycillin
+g	amoxycillin + clavulanic acid
+g	amoxycillin + clavulanic acid fc
+g	amoxycillin + clavulnic
+g	amoxycillin + combi pack
+g	amoxycillin + potassium
+g	amoxycillin +clavulanic
+g	amoxycillin antibiotic
+g	amoxycillin potassium
+g	amoxycillin present as amoxicillin trihydrate
+g	amoxycillin trihydrate
+g	amoxycillin trihydrate eq to
+g	amoxycillin trihydrate eq to amoxycillin
+g	amoxycilline trihydrate+clavulanate
+g	amphotericin
+g	amphotericin b
+g	amphotericin b lipid
+g	ampicillin
+g	ampicillin sodium
+g	ampicillin synthetic penicillin august
+g	ampicillin trihydrate +dicloxacillin
+g	ampicillin trihydrate eq to ampicillin
+g	ampoxin
+g	ampoxin cv forte
+g	amprolium hcl
+g	amrinone
+g	amrinone lactate
+g	amsacrine
+g	amsacrine anti cancer
+g	amtolmetin
+g	amtolmetin guacil
+g	amylase
+g	amylase + cellulose + protinase
+g	amylobarbitone + trifluperazine
+g	anabolic
+g	anabolizing
+g	anaesthetic
+g	anal
+g	analgesic
+g	anastrazole
+g	anastrazole anti cancer
+g	anastrozole
+g	anesthesia
+g	anesthetic
+g	anginal
+g	angiography
+g	anhydrous citric acid
+g	anhydrous cyproheptadine hcl
+g	anidulafungin
+g	anise oil
+g	antacid
+g	antacid antigas
+g	antagonist
+g	anthelmetic
+g	anthelmintic
+g	anthranilic
+g	anti
+g	anti cancer
+g	anti-d immunoglobulin
+g	anti-rabies
+g	anti-rabies vaccine killed
+g	anti-tetanus
+g	anti-tetanus activity
+g	antiacne
+g	antiallergic
+g	antiamoebic
+g	antiasthamatic
+g	antiasthmatic
+g	antibacterial
+g	antibiotic
+g	anticancer
+g	antidepressant
+g	antidiabetic
+g	antidiarrhoel
+g	antidote
+g	antidysentric
+g	antiepileptic
+g	antifibrinolytic
+g	antifungal
+g	antigas
+g	antigen
+g	antigonadotropin
+g	antihyertensive
+g	antihypertensive
+g	antimycolytic
+g	antineoplastic
+g	antioxidant
+g	antipsychotic
+g	antiseptic
+g	antispasmodic
+g	antithrombotic
+g	antitoxin
+g	antiulcer
+g	antiviral
+g	anxiety
+g	apalutamide
+g	apixaban
+g	apomorphine
+g	apomorphine hcl
+g	applicable
+g	apraclonidine
+g	apraclonidine ophthalmic sol alpha
+g	apramycin
+g	apramycin sulphate
+g	apremilast
+g	aprepitant
+g	aprepitant cap
+g	april
+g	aprotinin
+g	aprotinin acute pancreatitis november
+g	apthous
+g	aqueous
+g	arabinoside
+g	arbekacin
+g	are not
+g	aremther
+g	arformoterol
+g	argatroban hydrate
+g	arginine
+g	aripiprazole
+g	aripiprazole anti schizophrenia
+g	armodafinil
+g	armodafinil uncoated
+g	arrhythmic
+g	arsenic
+g	arsenic trioxide
+g	arteether
+g	artemether
+g	artemether + lumefantrine
+g	arteolane maleate
+g	arterolane
+g	arterolane maleate
+g	artesunate
+g	artesunate + amodiaquine
+g	artesunate combipack
+g	arthritis
+g	articaine
+g	articaine hydrochloride local anaesthetic agent spinal infiltration
+g	as a
+g	as a monotherapy
+g	as a once daily
+g	as a pituitary tsh suppressant
+g	as a prophylactic
+g	as a single agent
+g	as adjunct to diet to reduce total-c
+g	as an adjunct to diet to
+g	as an adjunctive
+g	as an adjunctive therapy
+g	as e r
+g	as first-line
+g	as monotherapy
+g	as replacement or supplemental therapy
+g	as sodium valproate
+g	ascerbine
+g	ascerbine burns december
+g	asciminib
+g	ascorbate
+g	ascorbic
+g	ascorbic acid
+g	ascorbic acid +niacinamide
+g	asenapine
+g	asenapine malate sublingual
+g	asenapine maleate sublingual
+g	ashwagandha
+g	asian
+g	asian ginseng extract
+g	asian ginseng extract +calcium
+g	asiatica
+g	asiaticoside
+g	asiaticoside november
+g	asparaginase
+g	aspart
+g	aspartate
+g	asparto
+g	aspergillus
+g	aspergillus oryzae+lactic acid bacillus
+g	aspirin
+g	aspirin bolus
+g	aspirin dl lysine
+g	aspirin ec
+g	aspirin gastro
+g	aspirin gastro resistant
+g	aspirin gastro-resistant
+g	associated
+g	astaxanthin
+g	astemizole
+g	asthematic
+g	asthma
+g	asthmatic
+g	at high risk
+g	atazanavir
+g	atazanavir + ritonavir fc
+g	atazanavir anti-hiv
+g	atenolol
+g	atenolol + chlorthalidone
+g	atenolol + hctz
+g	atenolol + hctz anti-hypertensive
+g	atenolol + indapamide
+g	atenolol + losartan
+g	atenolol + nifedipine
+g	atenolol january
+g	atenolol+hydrochlorothiazide+amiloride
+g	atomoxetine
+g	atomoxetine hcl
+g	atorvastatin
+g	atorvastatin + aspirin
+g	atorvastatin + aspirin + ramipril
+g	atorvastatin + ezetimibe
+g	atorvastatin + fenofibrate + ezetimibe
+g	atorvastatin + metformin
+g	atorvastatin + vitamin
+g	atorvastatin aspirin
+g	atorvastatin calcium
+g	atorvastatin calcium + fenofibrate
+g	atorvastatin calcium + ramipril
+g	atorvastatin calcium eq atorvastatin
+g	atorvastatin calcium eq to
+g	atorvastatin calcium eq to atorvastatin
+g	atorvastatin calcium+ramipril
+g	atorvastatin hard gelatin
+g	atorvastatin+acetyl salicylic acid
+g	atorvastatin+aspirin+ramipril
+g	atorvastatin+fenofibrate+ezitimibe
+g	atorvastatin+mecobalamine+folic acid
+g	atorvastatin+mecobalamine+folic acid+vit-b
+g	atorvastatin+ramipril
+g	atorvastatinand
+g	atorvastin
+g	atorvaststin
+g	atosiban acetate
+g	atovastatinand
+g	atracurium
+g	atracurium besylate i p
+g	atricurium
+g	atricurium dibesylate
+g	atropine
+g	atropine sulfate
+g	atropine sulphate
+g	august
+g	auranofin
+g	autolysate
+g	avanafil
+g	avanafil avanafil
+g	aviptadil
+g	aviptadil aviptadil
+g	axetil
+g	axitinib
+g	azabiperidol
+g	azabiperidol neroleptic agent
+g	azacitidine
+g	azacitidine lyophilized
+g	azatadine
+g	azatadine maleate
+g	azathioprine
+g	azelaic
+g	azelaic acid
+g	azelaic acid anti-acne
+g	azelaic acid inflammatory papules
+g	azelastin hcl
+g	azelastine
+g	azelastine hcl
+g	azelastine hcl + fluticasone
+g	azelastine hcl+mometasone furoate
+g	azelastine hydrochloride
+g	azelnidipine
+g	azelnidipine + metoprolol succinate eq
+g	azelnidipine azelnidipine
+g	azibact
+g	azibact - cf
+g	azilsartan
+g	azilsartan medoxomil
+g	azilsartan medoxomil + amlodipine
+g	azithromycin
+g	azithromycin + dexamethasone
+g	azithromycin sr
+g	aztemizole
+g	aztreonam
+g	aztreonam anti-bacterial
+g	b -arteether
+g	b-hydroxytheophylline february
+g	bacampicillin
+g	bacampicillin hcl
+g	bacillocid
+g	bacillocid special disinfectant surface
+g	bacillus
+g	bacillus calmette geurin anti cancer- to be
+g	bacillus calusii spores
+g	bacillus clausii spores
+g	bacillus mesentericus to-a jpc
+g	bacitracin
+g	baclofen
+g	baclofen e r spasticity
+g	baclofen er
+g	bacteria
+g	bacterial
+g	bacteriostatic
+g	balanced
+g	balanced salt intra ocular irrigating
+g	balofloxacin
+g	balsalezide
+g	balsalezide disodium ulcerative colitis
+g	bambuterol
+g	bambuterol hcl
+g	bandage
+g	banoxinate
+g	banoxinate hcl ophthalmic
+g	baricitinib
+g	barium
+g	barium sulphate
+g	based
+g	basic
+g	basiliximab
+g	basiliximab prophylaxis acute
+g	bcg vaccine
+g	bcg vaccine as licensed dose
+g	beads
+g	beclomethasone
+g	beclomethasone dipropionate
+g	beclomethasone dipropionate i miconazole nitrate +neomycin
+g	beclomethasone dipropionate+clotri
+g	beclomethasone propionate
+g	beclotiamine
+g	beclotiamine hydrochloride
+g	bedaquiline
+g	being
+g	belumosudil
+g	bemiparin sodium
+g	bempedoic
+g	bempedoic acid
+g	bempedoic acid + rosuvastatin calcium
+g	bempedoic acid bempedoic acid
+g	benazapril hcl
+g	benazepril
+g	benazepril hcl
+g	bendamustine
+g	bendamustine hydrochloride
+g	bendamustine hydrochloride lyophilised
+g	bendrofluazide
+g	bendrofluazide diuretic
+g	benedipine
+g	benedipine + telmisartan + chlorthalidone
+g	benestermycin intra mammary subclinical mastitis at drying off prevention
+g	benfothiamine
+g	benfothiamine+vitamin a acetate +riboflavin
+g	benfotiamin
+g	benfotiamine
+g	benfotiamine+ l-methyl folate calcium eq to l-methyl
+g	benfotiamine+mecobalamin+pyridoxine
+g	benfotiamine+ubidecarenone +lycopene
+g	benfotimine+pyridoxine+mecobalamine+inositol+alphalipoic acid
+g	benidipine
+g	benidipine + telmisartan
+g	benidipine hcl
+g	benidipine hydrochloride
+g	benorylate
+g	benzalkonium
+g	benzathine
+g	benzathine benzyl penicillin
+g	benzene
+g	benzethonium chloride
+g	benziquinone
+g	benziquinone guanyl
+g	benzoate
+g	benzocaine
+g	benzoic
+g	benzoic acid
+g	benzoic acid +salicylic
+g	benzoic acid +salicylic acid
+g	benzonatate
+g	benzonatate benzonatate
+g	benzophenone
+g	benzoxonium chloride+lidocaine hcl
+g	benzoyl
+g	benzoyl peroxide
+g	benzoyl peroxide medicated
+g	benzydamine
+g	benzydamine hcl
+g	benzydamine hydrochloride
+g	benzyl
+g	benzyl alcohol i p
+g	benzyl penicillin
+g	benzylpenicillin
+g	bepotastine
+g	bepotastine besilate
+g	beriplast
+g	beriplast fibrin adhesive
+g	besifloxacin
+g	besifloxacin ophthalmic
+g	beta
+g	beta carotene
+g	beta carotene+lycopene+pyridoxine hcl+vitamin
+g	beta carotene+vitamin b
+g	beta carotine
+g	beta-carotene dispersion
+g	beta-methyl digoxin cardiac glycoside december
+g	betacarotene
+g	betacarotene + copper sulphate
+g	betacarotene +vitamin d
+g	betacarotene dispersion
+g	betacarotine
+g	betacartone
+g	betacartone +lycopene preperation +l carnitine l-tartrate+sodium seleite pentahydrate eq
+g	betacartone +lycopene preperation +vitamin
+g	betacyclodextrin
+g	betadine
+g	betahistine
+g	betahistine di hydrochloride cr
+g	betahistine dihycrochloride
+g	betahistine dihydrochloride as
+g	betahistine hcl
+g	betahistine mesilate
+g	betahistinedihydrochloride
+g	betahistinedihydrochloride sr
+g	betamethasone
+g	betamethasone benzoate august
+g	betamethasone diprop
+g	betamethasone dipropioante eq to betamethasone
+g	betamethasone dipropionate
+g	betamethasone dipropionate eq to betamethasone
+g	betamethasone propionate eq to betamethasone
+g	betamethasone sodium
+g	betamethasone sodium phosphate
+g	betamethasone sodium phosphate eq to betamethasone
+g	betamethasone valerate
+g	betamethasone valerate eq to betamethasone
+g	betamethyl
+g	betamethyl digoxin
+g	betasmethasone dipropionate eq to betamethasone
+g	betaxolol
+g	betaxolol hcl
+g	bethanechol
+g	bethanechol chloride
+g	bethanidine
+g	bethanidine sulphate
+g	bezafibrate
+g	bezyl
+g	biapenem
+g	biapenem sterile biapenem
+g	bicalutamide
+g	bicalutamide anticancer
+g	bicarbonate
+g	biclotymol
+g	biclotymol respiratory tract infections
+g	bictegravir
+g	bifidobacterium
+g	bifidobacterium bifidum
+g	bifidobacterium breve+bifidobacterium
+g	bifidum
+g	bifidus
+g	bifonazole
+g	bilastine
+g	bilastine orodispersible
+g	bilayer
+g	bilayered
+g	bilayred
+g	bile
+g	billion
+g	billion cells
+g	billion+fructo oligo saccharides
+g	biloba
+g	bimatoprost
+g	bimatoprost anti-glaucoma
+g	bimatoprost drps
+g	bimatoprost ophthalmic
+g	bimatoprost opthalmic
+g	bioactive from small marine
+g	bioceramic composite materials a
+g	bioflavonoid
+g	biomycin
+g	biomycin russian pharmacopoeia drugs april
+g	biotic
+g	biotin
+g	biotin +n-acetyl-cysteine
+g	biotin+calcium d patothenate+para aminobenzoic
+g	biotin+n-acetyl cysteine+calcium
+g	biotin+n-acetylcysteine+vitamin e+calcium
+g	biperiden
+g	biperiden hydrochloride parkinsonism july
+g	biperiden lactate
+g	biphasic
+g	biphasic insulin lispro
+g	biphasic isophane insulin
+g	biphenyl
+g	biphenyl acetic
+g	bisacodyl
+g	bisglycinate
+g	bismuth
+g	bismuth aluminate new bismuth salt april
+g	bismuth citrate
+g	bisoprolol
+g	bisoprolol + amlodipine
+g	bisoprolol amlodipine
+g	bisoprolol fumarate
+g	bisoprolol fumarate + perindopril arginine
+g	bisoprolol fumarate amlodipine
+g	bisoprolol fumarate amlodipinetablets
+g	bisoprolol fumarate telmisartan
+g	bisoprolol fumerate
+g	bisulphate
+g	bisulphite
+g	bitartarate
+g	bitoscanate
+g	bitoscanate anthelmintic april
+g	bivalirudin
+g	bivalirudin anti-coagulant ptca
+g	bladder
+g	bleomycin
+g	bleomycin anti cancer
+g	bleomycin anticancer december
+g	bleomycin oil
+g	bleomycin sulphate
+g	blocker
+g	blocking
+g	blonanserin
+g	blood
+g	blue
+g	body
+g	bolus
+g	boplant
+g	boplant june
+g	boric
+g	boric acid
+g	bortezomib
+g	bortezomib inj
+g	bortezomib myeloma
+g	bosentan
+g	bosutinib
+g	bosutinib bosutinib
+g	boswellia
+g	boswellia serrata
+g	both
+g	bottle
+g	bottle i v
+g	botulinum
+g	botulinum toxin type a
+g	boulardii
+g	boulardil
+g	bound
+g	bowel
+g	bowel preparatory
+g	bowel preparatory one
+g	brain
+g	brain tumors
+g	breast
+g	breast cancer
+g	breve
+g	brexpiprazole
+g	brexpiprazole drug not applicable as it is a drug
+g	brigatinib
+g	brimonidine
+g	brimonidine + timolol
+g	brimonidine tartrate
+g	brimonidine tartrate + timolol
+g	brimonidine tartrate opthalmic
+g	brimonidine topical
+g	brinzolamide
+g	brinzolamide ophthalmic
+g	brivaracetam
+g	broad
+g	brobenzoxadine
+g	bromelain
+g	bromelin
+g	bromfenac
+g	bromfenac sodium
+g	bromhexine
+g	bromhexine hcl
+g	bromhexine hydrochloride
+g	bromo
+g	bromo-naphthol
+g	bromocriptine
+g	bromocriptine mesylate
+g	bronchial
+g	bronchitis
+g	broncho
+g	broncho-vaxom antiasthamatic immune
+g	bronchodilator
+g	brotezomib
+g	broxyquinoline + brobenzoxalidine may
+g	buclizine
+g	buclizine hcl
+g	budesonide
+g	budesonide + formoterol
+g	budesonide nebuliser
+g	budesonide ph eur
+g	budesonide respiratorsolution use
+g	bulaquine
+g	bulaquine compound
+g	bumetanide
+g	bumetidine
+g	buparvaquone
+g	bupivacaine
+g	bupivacaine hcl eq to anhydrous bupivacaine hcl
+g	bupivacaine hydrochloride
+g	bupivacaine hydrochloride anaesthetic september
+g	buprenorphin
+g	buprenorphine
+g	buprenorphine + naloxone
+g	buprenorphine hcl
+g	buprenorphine hcl eq to buprenorphine
+g	buprenorphine hydrochloride
+g	buprenorphine transdermal
+g	bupropion
+g	bupropion hydrochloride as
+g	bupropion sr smoking cessation adjunct
+g	burn
+g	burns
+g	bursal
+g	buserelin
+g	buserelin acetate
+g	buspirone
+g	buspirone hcl
+g	busulfan
+g	butafostane
+g	butamide
+g	butaphosphan
+g	butarphenol
+g	butarphenol tartarate opoid analgesic
+g	butarphenol tartrate
+g	butenafine
+g	butenafine hcl
+g	butenafine hcl antifungal
+g	butenafine hcl+betamethasone
+g	butybromide
+g	butyl
+g	butylbromide
+g	c e f i x i m e t r i h y d r a
+g	c l o t r i m a z o l e l o t i o n
+g	cabazitaxel
+g	cabergoline
+g	cabergoline hyperprolactemia
+g	cabonyl
+g	cabonyl iron
+g	cabonyl iron+folic acid +zinc
+g	cabozantinib
+g	cabozantinib - malate cabozantinib
+g	cacium carbonate+ magnesium hydroxide + stablized
+g	cadexomer iodine
+g	caff
+g	caffein
+g	caffeine
+g	caffeine + diphenhydramine + paracetamol
+g	caffeine citrate
+g	calamine
+g	calcipotriol
+g	calciptriol
+g	calcitonin
+g	calcitonin +benzalkonium
+g	calcitriol
+g	calcitriol + calcium + zinc
+g	calcitriol + calcium citrate+ magnesium oxide+ zinc
+g	calcitriol +calcium carbonate +soya isoflavones
+g	calcitriol +calcium carbonate +vitamin k
+g	calcitriol +calcium carbonate+vitamin
+g	calcitriol +calcium citrate +zinc sulphate
+g	calcitriol +calcium citrate eq to
+g	calcitriol +calcium orotate+calcium
+g	calcitriol calcium
+g	calcitriol+calcium carbonate+soya
+g	calcitriol+calcium carbonate+vitamin k
+g	calcitriol+methylcobalmin+folic
+g	calcitroil
+g	calcitrol
+g	calcitrol + calcium carbonate eq to calcium + zinc
+g	calcium
+g	calcium + vitamin d
+g	calcium acetate
+g	calcium ascorbate
+g	calcium ascorbate+lycopene+mix carotene
+g	calcium asparate
+g	calcium aspartate anhydrous
+g	calcium aspartate calcium orotate
+g	calcium aspartate+calcium
+g	calcium aspartate+calcium orotate+calcitriol
+g	calcium aspartate+vitamin d
+g	calcium carboante +tribasic calcium phosphate
+g	calcium carboante eq to
+g	calcium carboante+dibasic calcium
+g	calcium carbonate
+g	calcium carbonate + calcitriol
+g	calcium carbonate + calcitriol+ gamma linolenic acid
+g	calcium carbonate + calcitriol+ vitamink
+g	calcium carbonate + magnesium hydroxide + zinc
+g	calcium carbonate + mangesium
+g	calcium carbonate +calcitriol
+g	calcium carbonate +dibasic calcium phosphate
+g	calcium carbonate +glucosamine sulphate
+g	calcium carbonate +magnesium hydroxide +zinc
+g	calcium carbonate +vitamin d
+g	calcium carbonate derived from oyster shell eq to
+g	calcium carbonate eq to elemental
+g	calcium carbonate eq to elemental calcium
+g	calcium carbonate eq to elemental calcium +vitamin
+g	calcium carbonate eq to elemental calcium+vitamin
+g	calcium carbonate eq to elemetal calcium
+g	calcium carbonate eqvt to elemental
+g	calcium carbonate from an organic source
+g	calcium carbonate from an organic source eq to elemental calcium
+g	calcium carbonate from an organic source oyster
+g	calcium carbonate from oyster shell eq to elemental calcium
+g	calcium carbonate+ calcitriol + vitamin k
+g	calcium carbonate+ magnesium oxide +zinc sulphate
+g	calcium carbonate+dibasic calcium
+g	calcium carbonate+magnesium hydroxide+zinc
+g	calcium carbonate+vitamin d
+g	calcium citarte + tribasic calcium phasphate + calcium
+g	calcium citrate
+g	calcium citrate + magnesium hydroxide + zinc
+g	calcium citrate + vit -d
+g	calcium citrate +cholecalciferol +magnesium
+g	calcium citrate +elemental magnesium +zinc
+g	calcium citrate +magnesium hcl eq to
+g	calcium citrate +magnesium hydroxide
+g	calcium citrate +magnesium hydroxide +zinc
+g	calcium citrate +magnesium hydroxide eq to
+g	calcium citrate +tribasic calcium phosphate
+g	calcium citrate +vitamin d
+g	calcium citrate +zinc sulphate
+g	calcium citrate eq to elemental
+g	calcium citrate eq to elemental calcium
+g	calcium citrate eq to elemental calcium+vitamin
+g	calcium citrate malate
+g	calcium citrate malate eq to elemental calcium
+g	calcium citrate maleate
+g	calcium citrate maleate + vitamin d
+g	calcium citrate maleate eq to
+g	calcium citrate maleate eq to elemental
+g	calcium citrate maleate eq to elemental calcium
+g	calcium citrate maleate+magnesium hydroxide
+g	calcium citrate maleate+vitamin d
+g	calcium citrate maleate+vitamin k
+g	calcium citrate vitamin d
+g	calcium citrate+ magnesium hydroxide + zinc sulphate
+g	calcium citrate+ vitamin d
+g	calcium citrate+calcitriol+magnesium hydroxide+zinc
+g	calcium citrate+vit d
+g	calcium citrate+vitamin d
+g	calcium d-panththenate
+g	calcium debosilate monohydrate eq to anhydrous calcium dobesiate
+g	calcium dobesilate
+g	calcium dobesilate monohydrate
+g	calcium dobesilate monohydrate eq to anhydrous calcium dobesilate
+g	calcium folinate
+g	calcium fumarate+calcium
+g	calcium gluconate
+g	calcium glucono-galacto gluconate
+g	calcium gluconolactobionate+vitamin
+g	calcium hypochlorite
+g	calcium hypophosphite
+g	calcium lactate
+g	calcium lactate gluconate
+g	calcium lactobionate eq to
+g	calcium lactobionate eq to elemental calcium
+g	calcium levolinate dihydrate eq to elemental calcium
+g	calcium loaded sulfonated
+g	calcium lysinate
+g	calcium magnesium
+g	calcium magnesium zinc vitamin d
+g	calcium maleate
+g	calcium orotate
+g	calcium pantothenate
+g	calcium pentothenate
+g	calcium phosphate
+g	calcium phosphate + phosphorus + magnesium
+g	calcium phosphate eq to elemental calcium
+g	calcium phosphate eq to elemental calcium eq to
+g	calcium phosphate eqvt to elemental calcium eqvt
+g	calcium phosphorus
+g	calcium pidolate to
+g	calcium pidolate to calcium
+g	calcium polycarbophil
+g	calcium polycarbophil ibs
+g	calcium polystyrene sulphonate
+g	calcium succinate + iron
+g	calcium vitamin
+g	calcium vitamin d
+g	calcium vitamins
+g	calender pack containing
+g	calf
+g	calf lung surfactant intratracheal
+g	calmette
+g	calusii
+g	camostat
+g	camostat mesylate
+g	camphor
+g	camphor +thymol +menthol
+g	camylofin
+g	camylofin dihydrochloride
+g	camylofine dihydrochloride
+g	canagliflozin
+g	cancer
+g	cancer bladder
+g	candesartan
+g	candesartan cilexetil
+g	candid
+g	candur
+g	candur p parvovirus vaccine
+g	candur-r purified chick
+g	cangrelor
+g	cangrelor tetra sodium cangrelor
+g	canine
+g	canine distemper killed
+g	cannabidiol
+g	cannabidiol drug cannabidiol seizures
+g	cape aloes
+g	capecitabin
+g	capecitabine
+g	capmatinib
+g	capreomycin
+g	caproate
+g	caproic
+g	caps
+g	capsaicin
+g	capsicum
+g	capsicum oleoresin
+g	capsicum oleoresin eq to capsaicin
+g	capsular
+g	captopril
+g	capulses
+g	caraway
+g	caraway oil
+g	carbadox
+g	carbadox antibiotic
+g	carbamazepine
+g	carbamezepine
+g	carbazochrome
+g	carbazochrome salicylate eq
+g	carbenicillin
+g	carbenicillin disodium
+g	carbenoxolone
+g	carbenoxolone sodium
+g	carbenoxolone sodium gastric ulcer december
+g	carbetocin
+g	carbetocin carbetocin
+g	carbidopa
+g	carbimazole
+g	carboante
+g	carbocaine
+g	carbocisteine
+g	carbocisteine mucolytic agent- as
+g	carbohydrate
+g	carboinoxamine
+g	carboinoxamine maleate + ammonium
+g	carboinoxamine maleate + ammonium chloride
+g	carbomethoxy
+g	carbonyl
+g	carbonyl iron
+g	carbonyl iron eq to elemental iron
+g	carbonyl iron+ calcium citrate+ vitamin d
+g	carboplatin
+g	carboprost
+g	carboprost tromethamine
+g	carboprost tromethamine syncrhronisation oestrus
+g	carboquone
+g	carboxy
+g	carboxy methyl cellulose sodium lubricant
+g	carboxymaltose
+g	carboxymethlycellulose
+g	carboxymethyl
+g	carboxymethyl cellulose
+g	carboxymethylcellulose
+g	carboxymethylcellulose sodium
+g	carboxymethylecellulose
+g	cardamom
+g	cardiac
+g	cardio
+g	carenecaine
+g	carfilzomib
+g	carfilzomib sterile
+g	carica
+g	carica papaya leaf extract
+g	cariprazine
+g	cariprazine hydrochloride cariprazine
+g	carisoprodol
+g	carisoprodol muscle relaxant march
+g	carminatives
+g	carmustine
+g	carmustine inj
+g	carmustine polifeprosan
+g	carnitine
+g	carnosine
+g	carotene
+g	carotenoids
+g	carotine
+g	caroverine cap
+g	caroxy methyl
+g	carrot extract+beta carotene
+g	cartel
+g	cartenoids+lycopene preparations +astaxanthin
+g	carteolol
+g	carteolol hcl
+g	cartridge
+g	carvedilol
+g	carvedilol phosphate
+g	carvedilol phosphate er
+g	carvediloltablets
+g	caspofungin
+g	caspofungin acetate
+g	catalin
+g	catalin anti-cataract preparation
+g	cataract
+g	cattle
+g	caused
+g	ccm eq to elemental calcium
+g	cefaclass
+g	cefaclass injecton
+g	cefaclor
+g	cefadroxil
+g	cefadroxyl
+g	cefadroxyl+ambroxol
+g	cefalonium
+g	cefazolin
+g	cefazolin sodium
+g	cefdinir
+g	cefdinir antibacterial
+g	cefditeron
+g	cefditoren
+g	cefditoren pivoxil
+g	cefditorene
+g	cefditorene pivoxil
+g	cefepem
+g	cefepime
+g	cefepime + tazobactam
+g	cefepime new
+g	cefepine
+g	cefepine hcl anti-biotic
+g	cefetamet
+g	cefetamet pivoxil
+g	cefetamet pivoxil hcl
+g	cefetemet
+g	cefetemet-piroxil antibacterial
+g	cefixime
+g	cefixime + clavulanic
+g	cefixime + clavulanic acid
+g	cefixime + cloxacillin
+g	cefixime + dicloxacillin
+g	cefixime + ofloxacin
+g	cefixime + potassium
+g	cefixime cloxacillin
+g	cefixime dicloxacillin
+g	cefixime eq to anhydrous cefixime
+g	cefixime erdosteine
+g	cefixime ofloxacin
+g	cefixime sr
+g	cefixime trihydrate
+g	cefixime trihydrate eq to anhydrous
+g	cefixime trihydrate eq to anhydrous cefixime
+g	cefixime trihydrate eq to cefixime
+g	cefixime+ linezolid
+g	cefixime+ambroxol+lactic acid
+g	cefixime+ofloxacin
+g	cefoperazone
+g	cefoperazone sod eq to cefoperazone
+g	cefoperazone sodium
+g	cefotaxim
+g	cefotaxime
+g	cefotaxime sodium
+g	cefotaxime sodium + sulbactam sodium
+g	cefotaxime sodium antibiotic- april
+g	cefovecin
+g	cefpirome
+g	cefpirome sulfate
+g	cefpodoxim
+g	cefpodoxime
+g	cefpodoxime proxetil
+g	cefprozil
+g	cefprozil antibiotic
+g	ceftaroline
+g	ceftaroline fosamil
+g	ceftazidime
+g	ceftazidime + sulbactam
+g	ceftazidime + tobramycin
+g	ceftazidine
+g	ceftazidine + sulbactam
+g	ceftibuten
+g	ceftiofur
+g	ceftiofur crystalline free acid equi to
+g	ceftiofur hcl
+g	ceftiofur sodium
+g	ceftizoxime
+g	ceftizoxime sodium sterile
+g	ceftriaxone
+g	ceftriaxone + sulbactam
+g	ceftriaxone + sulbactam additional
+g	ceftriaxone disodium
+g	ceftriaxone sodium
+g	ceftriaxone sodium eq to ceftriaxone
+g	ceftriaxone sodium eq to ceftriaxone sodium
+g	ceftriazone
+g	ceftriazone + sulbactum
+g	cefuroxime
+g	cefuroxime axetil
+g	cefuroxime axetil + clavulanic acid
+g	cefuroxime axetil er
+g	cefuroxime sodium
+g	cefuroximeaxetil
+g	cefuroximeaxetil potassium
+g	ceiling prices fixed budesonide respirator use nebulizer
+g	ceiling prices fixed enoxaparin
+g	ceiling prices fixed paclitaxel
+g	celecoxib
+g	celecoxib acute pain
+g	celecoxib mouth dissolving
+g	celiprolol
+g	celiprolol hydrochloride
+g	cell
+g	cells
+g	cellulose
+g	centbucridine
+g	centbucridine + feracrylem
+g	centbucridine + feracrylem hemorrhoid anal fissure
+g	centbutindole
+g	centbutindole neuroleptic agent december
+g	centchroman
+g	centella
+g	centhaquine
+g	centhaquine citrate centhaquine
+g	centpropazine
+g	cephacetrile
+g	cephacetrile sodium
+g	cephalaxin
+g	cephalaxin anhydrous
+g	cephalaxin monohydrate eq to cephalexin
+g	cephalexin
+g	cephalexin anhydrous
+g	cephalexin broad spectrum antibiotic october
+g	cephalexin monohydrate eq to cephalaxin
+g	cephalosporin
+g	cephalothin
+g	cephalothin sodium cephalosporin antibiotic
+g	cephradine
+g	cephradine antibiotic
+g	cereal
+g	cereal based foods products
+g	cerebral
+g	cerebrolysin
+g	cerebroprotein
+g	cerebroprotein hydrolysate
+g	ceritinib
+g	cerivastatin
+g	cerivastatin sodium
+g	certoparin
+g	certoparin sodium
+g	cessation
+g	cetilistat
+g	cetilistat cetilistat
+g	cetirizine
+g	cetirizine dihydrochloride
+g	cetirizine hcl
+g	cetirizine hcl anti-histaminic
+g	cetirizine hcl+ambroxol
+g	cetirizine hydrochloride
+g	cetrimide
+g	cetrimide +calcium pantothenate
+g	cetrizine
+g	cetrizine hcl
+g	cetrizine hydrochloride
+g	cetrorelix
+g	cetrorelix acetate
+g	cetyl
+g	cetyl alcohol
+g	cetyl myristoleate esterified fatty
+g	chains
+g	chamber
+g	chamomile
+g	chandonium
+g	chandonium iodide
+g	charcoal
+g	chelate
+g	chelated
+g	chelated amino acid based
+g	chemically
+g	chemically sodium
+g	chemotherapeutic
+g	chemotherapy
+g	chenodeoxycholic
+g	chenodeoxycholic acid
+g	chewing
+g	chick
+g	chiro
+g	chlophedianol
+g	chlophedianol hydrochloride
+g	chlorambucil
+g	chloramphenicol
+g	chloramphenicol +dexamethasone
+g	chloramphenicol palmitoyl
+g	chlorampheniramine
+g	chlorbutanol
+g	chlorbutol
+g	chlordantoin
+g	chlordantoin august
+g	chlordentoin
+g	chlordiazepoxide
+g	chlorhexidine
+g	chlorhexidine acetate +silver
+g	chlorhexidine gluconate
+g	chlorhexidine gluconate +sodium
+g	chlorhexidine gluconate eq
+g	chlorhexidine gluconate eq to chlorhexadine
+g	chlorhexidine gluconate eq to chlorhexidine gluconate
+g	chlorhexidine gluconate eq to chlorhidine gluconate
+g	chlorhexidine hcl
+g	chlorhidine
+g	chloride
+g	chlorine-based disinfectant
+g	chlormezanone
+g	chlorohexidine
+g	chlorohexidine gluconate
+g	chloroquine
+g	chloroquine phosphate
+g	chloroxylenol
+g	chloroxylenol +terpineol
+g	chloroxylenol +turpineol
+g	chloroxylenol+terpineol + alcohol
+g	chlorphenesin +zinc oxide +starch
+g	chlorpheniramine
+g	chlorpheniramine malate
+g	chlorpheniramine maleate
+g	chlorpheniramine maleate +paracetamol
+g	chlorpheniramine maleate +phenylephrine hcl
+g	chlorpheniramine maleate +sodium
+g	chlorpheniramine maleate+phenylephirine hcl
+g	chlorpheniramne
+g	chlorpheniramne maleate
+g	chlorphenoxamine
+g	chlorphenoxamine embonate
+g	chlorphenoxamine hcl
+g	chlorpromazine
+g	chlorprothixene
+g	chlorthalidone
+g	chlorthalidone + amlodipine besylate eq to amlodipine + telmisartan
+g	chlorthalidone + cilnidipine
+g	chlorthalidone diuretic september
+g	chlorthalidonetablets
+g	chlorzoxazone
+g	chlorzoxazone+nimesulide
+g	chlorzoxazone+paracetamol
+g	chlosal
+g	chlosal butamide
+g	chocolate
+g	cholecalciferol
+g	cholecalciferol +cyanocobalamin
+g	cholecalciferol +pyridoxine hcl +niacinamide
+g	cholecalciferol aqueous
+g	cholecalciferol soft gelatin
+g	cholecalciferol solid
+g	cholecalciferol vitamin
+g	cholecalciferol+ pyridoxine hcl
+g	cholecystography
+g	cholestyramine
+g	choline
+g	choline bitartrate
+g	choline dihydrogen citrate usnf
+g	choline fenofibrate dr
+g	choline salicyalte eq to choline salicylate
+g	choline salicylate
+g	choline salicylate +benzalkonium chloride
+g	choline salicylate analgesic april
+g	choline salicylate eq to choline salicylate
+g	chondroitin
+g	choriocarcinoma
+g	chorionic
+g	chromium
+g	chromium + zinc
+g	chromium picolinate
+g	chromium piconate
+g	chromium polynicotinate
+g	chromium polynicotinate as chromium
+g	chronic
+g	chronic hepatitis
+g	chronic iron
+g	chronic itp
+g	chronic lymphocytic leukaemia
+g	chyawanprash
+g	chyawanprash special
+g	chymotripsin
+g	chymotrypsin
+g	chymotrypsin trypsin
+g	ciclesonide
+g	ciclesonide + formoterol + tiotropium
+g	ciclesonide asthma
+g	ciclopirox
+g	ciclopirox olamine
+g	ciclopirox olamine nail lacquer
+g	ciclosonide
+g	ciclsonide
+g	cidofovir
+g	cidofovir dihydrate drug cidofovir
+g	cifixime
+g	cilastatin
+g	cilexetil
+g	cilnidipine
+g	cilnidipine + metoprolol
+g	cilnidipine + telmisartan
+g	cilnidipine tabs
+g	cilnidipine telmisartan chlorthalidone
+g	cilnidipine telmisartan chlorthalidonetablets
+g	cilostazol
+g	cilostazol intermittent claudication
+g	cilostazole
+g	cilostazole e r
+g	cimetidine
+g	cimetidine hydrochloride september
+g	cimetropium
+g	cimetropium bromide
+g	cinacalet
+g	cinidipine
+g	cinitapride
+g	cinitapride hydrogen tartrate
+g	cinnamate
+g	cinnamon
+g	cinnarazine
+g	cinnarizine
+g	cinnarizine +domperidone
+g	ciprofibrate
+g	ciprofloxacin
+g	ciprofloxacin +dexomethasone
+g	ciprofloxacin hcl
+g	ciprofloxacin hcl +dexamethasone
+g	ciprofloxacin hcl eq to ciprofloxacin
+g	ciprofloxacin hydrochloride
+g	ciprofloxacin hydrochloride eq to ciprofloxacin
+g	ciprofloxacin lactate
+g	cisapride
+g	cisapride + m p s management dyspepsia due to
+g	cisatracurium
+g	cisatracurium besylate
+g	cisplatin
+g	citalopram
+g	citalopram hydrobromide antidepressant
+g	citarte
+g	citicholine
+g	citicoline
+g	citicoline cr tab
+g	citicoline sodium eq to
+g	citicoline sodium eq to citicoline
+g	citicoline troches
+g	citric
+g	citric acid
+g	citrus
+g	citrus bioflavonoid compound
+g	cladribine
+g	cladribine anti-cancer
+g	clarithromycin
+g	claudication
+g	clausii
+g	clavulanate
+g	clavulanate potassium e q to
+g	clavulanic
+g	clavulanic acid
+g	clavulanic acid antibacterial agent- to be used
+g	clavulnic
+g	clebopride
+g	clemastine
+g	clemastine anti-histaminic
+g	clemastine as hydrogen
+g	clemustine
+g	clemustine as hydrogen
+g	clenbuterol
+g	clenbuterol hydrochloride
+g	clestabol
+g	clidinium
+g	clidinium bromide
+g	clindamycin
+g	clindamycin antibiotic
+g	clindamycin palmitate hcl
+g	clindamycin phoasphate+ clotrimazole
+g	clindamycin phosphate
+g	clindamycin phosphate eq t o clindamycin
+g	clindamycin phosphate eq to
+g	clindamycin phosphate eq to clindamycin
+g	clindamycin phosphate inj
+g	clindamycin phosphate+ clotrimazole
+g	clindamycin phosphatebp eq to clindamycin
+g	clindamycin+clotrimazole+metronidazole
+g	clinidipine
+g	clobazam
+g	clobazam mouth
+g	clobestasol
+g	clobestasol propionate
+g	clobestasol propionate + calcipotriol
+g	clobetasol
+g	clobetasol + neomycin
+g	clobetasol butyrate
+g	clobetasol propionate
+g	clobetasol propionate + gentamycin
+g	clobetasol propionate + salicylic
+g	clobetasol propionate +gentamicin
+g	clobetasol propionate +ketoconazole
+g	clobetasol propionate +miconazole
+g	clobetasol propionate +neomycin
+g	clobetasol propionate +ofloxacin
+g	clobetasol propionate +zinc
+g	clobetasol propionate eq to clobetasol
+g	clobetasol propionate+salicylic
+g	clobetasole
+g	clobetasole propionate
+g	clobetasole propionate + neomycin
+g	clobetasone
+g	clofarabine
+g	clofazemine
+g	clofazimine
+g	clofibrate
+g	clomiphene
+g	clomiphene citrate
+g	clomiphene citrate b p
+g	clomipramine
+g	clomipramine hcl
+g	clomipramine hydrochloride
+g	clonazepam
+g	clonazepam + propranolol
+g	clonazepam ir
+g	clonazepam mouth
+g	clonazepam mouth dissolving
+g	clonazepam orally
+g	clonidin
+g	clonidin hcl
+g	clonidine
+g	clonidine antihypertensive march
+g	clonidine hcl
+g	clonidine hcl antihypertensive agent
+g	clonidine+chlorthalidone
+g	clonidine+hydrochlorothiazide
+g	clopamide
+g	clopedogrel bisulphate eq to clopidogrel
+g	clopidogrel
+g	clopidogrel + aspirin
+g	clopidogrel antithrombotic platelet
+g	clopidogrel aspirin
+g	clopidogrel bisulphate eq to
+g	clopidogrel bisulphate eq to clopidogrel
+g	clopidogrel+aspirin+atorvastatin
+g	clopidol
+g	clopidol coccodiosis january
+g	clorexolone
+g	closantel
+g	clostebol
+g	clostebol acetate protein anabolizing agent preparation containing drug
+g	clostimethate
+g	clostimethate sodium
+g	clostridium
+g	clostridium botulinum
+g	clostridium botulinum toxin
+g	clostridium botulinum toxin type a
+g	clostridium botulinum toxin type-a
+g	clostridium botulinum type-a toxin
+g	clotrimazole
+g	clotrimazole + lignocaine hydrochloride
+g	clotrimazole + methyl prednisolone aceponate
+g	clotrimazole + methyl-prednisolone
+g	clotrimazole +beclomethasone
+g	clotrimazole +dexamethasone
+g	clotrimazole +lignocaine hcl
+g	clotrimazole +selenium sulfide
+g	clotrimazole antifungal local anti
+g	clotrimazole mouth paint
+g	clotrimazole+beclo
+g	clottable protein
+g	clove oil
+g	cloxacillin
+g	cloxacillin benzathine
+g	cloxacillin sodium
+g	cloxacillin sodium eq to cloxacillin
+g	cloxacillin synthetic penicillin august
+g	clozapine
+g	cm x
+g	co-enzyme q
+g	co-pack
+g	co-trimoxazole sulphamethoxazole
+g	coagulant
+g	coagulation
+g	coagulation factor ix
+g	coagulation factor viii
+g	coal
+g	coal tar
+g	coal tar topical
+g	coaltar
+g	cobalamin
+g	cobalamine
+g	cobalt glutamate + copper glycinate aug
+g	coccodiosis
+g	cocoalkyl dimethylbenzyl ammonium
+g	coenzyme
+g	coenzyme q
+g	cogulation
+g	cohorton
+g	cohorton may
+g	colchicine
+g	colesevelam
+g	colesevelam hydrochloride
+g	colesevelamhcl
+g	colestyramine
+g	colfosceril
+g	colfosceril palmitate
+g	coli
+g	coligen
+g	coligen escherichia coli
+g	colistimethate
+g	colistimethate sodium
+g	colistin
+g	colistin sulphate
+g	colitis
+g	collagen
+g	collagen fleece surgical procedure
+g	collagen gentamicin
+g	collagen peptide
+g	collagenase
+g	colloid
+g	colloidal
+g	colloidal iron
+g	colloidal iron eq to elemental iron
+g	colloidal iron+folic
+g	collor veternary use
+g	colour tartrazine blue black iron oxide
+g	comb
+g	comb pack
+g	comb two
+g	comb two azaranari
+g	combi
+g	combi pack
+g	combi torasemide
+g	combikit
+g	combikit clarithromycin
+g	combikit containstablet a one ibandronate ibandronate sodium monohydrate eq to ibandronic acid
+g	combikit eplerenone
+g	combikit one
+g	combikit one ibandronate sodium
+g	combikit part a - one
+g	combikit tamsulosin hcl
+g	combination
+g	combination azacitidine
+g	combination l oxethazaine + aluminium
+g	combination lactic acid bacteria mild to moderately active ulcerative
+g	combination prednisone
+g	combination vaccine dpt
+g	combinations
+g	combined
+g	combined hypertipidemia
+g	combipack
+g	combipack a one
+g	combipack ambrisentan
+g	combipack amino
+g	combipack artesunate
+g	combipack artesunate fdc
+g	combipack artesunate table
+g	combipack clarithromycin
+g	combipack containing
+g	combipack desogestral ethinyl
+g	combipack docosahexenoic acid
+g	combipack estradiol + dydrogesterone
+g	combipack fdc gestodene
+g	combipack mifepristone
+g	combipack one biotin
+g	combipack one bottle
+g	combipack one cap aprepitant
+g	combipack part one strip
+g	combipack polyethylene glycoll
+g	combipack two
+g	combipack two chloroquine
+g	combo
+g	combo pack vitamin c vitamin b
+g	comipack ibandronic acid
+g	compartment b
+g	complex
+g	complexes
+g	composition
+g	composition amino acid
+g	composition hydroxyl ethyl starch
+g	compound
+g	conc
+g	concentrated
+g	concentration
+g	conditions
+g	condom
+g	conivaptan
+g	conivaptan hydrochloride
+g	conjugate vaccine
+g	conjugated
+g	conjugated estrogens
+g	conjunctivitis
+g	conscious
+g	conscious sedation surgical
+g	consists rosuvastatin
+g	constipation
+g	containing
+g	contraceptive
+g	contrast
+g	contrast enhancement cranial
+g	contrast enhancement magnetic resonance angiograpy
+g	contrast enhancement mri other body regions liver kidneys
+g	control
+g	controlled
+g	conventional
+g	copper
+g	copper as copper sulphate
+g	copper sulphate
+g	coronary
+g	corresponding
+g	corticosteroid
+g	corticosteroids
+g	coryza
+g	coseal
+g	coseal surgical sealent
+g	cough
+g	coumaphos
+g	coumarin
+g	coumarin july
+g	cpasule
+g	cr polynicotinate
+g	cranial
+g	creatine
+g	creatine monohydrate+magnesium orotate+l carnitine l-tartate eq to l-carnitine+ubidecarenone
+g	creatine phosphate
+g	crisaborole
+g	crisaborole drug
+g	crizotinib
+g	crizotinib hard gelatin
+g	crohn
+g	cromoglucolate
+g	cromoglycate
+g	cross
+g	cross linked hyaluronic acid
+g	crotamiton
+g	cryoprecipitate
+g	crystalline
+g	crystals
+g	cumophos
+g	cutaneous
+g	cyanoacrylate
+g	cyanocobalamin
+g	cyanocobalamin +folic acid
+g	cyanocobalamine
+g	cyanocobalamine + zinc tannic acid
+g	cyblex
+g	cyblex m
+g	cyblex mv
+g	cyclandelate
+g	cyclandelate vasodilating agent october
+g	cyclobenzaprine
+g	cyclobenzaprine hcl er
+g	cyclobenzaprinehcl
+g	cyclopenthiazide
+g	cyclopentolate
+g	cyclopentolate hcl
+g	cyclophosphamide
+g	cycloserine
+g	cyclosporin
+g	cyclosporin capulses
+g	cyclosporin ophthalmic use
+g	cyclosporine
+g	cynocobalamin
+g	cynocobalamin +nicotinamide +choline bitartrate
+g	cypermethrin
+g	cypermethrin high cis
+g	cypermethrin+miconazole nitrate
+g	cypionate
+g	cyproheptadine
+g	cyproheptadine hcl
+g	cyproheptadine hcl eq to anhydrous cyproheptadine hydrochloride
+g	cyproheptadine hcl+tricholine
+g	cyproheptadine hydrochloride
+g	cyproterone
+g	cyproterone acetate
+g	cyproterone prostatic cancer
+g	cysteine
+g	cytarabine
+g	cytarabine anticancer
+g	cytosine
+g	cytosine arabinoside
+g	cytotoxic
+g	d i c l o f e n a c c a p s u l e
+g	d- penicillamine
+g	d-norgestrel
+g	d-panthenol
+g	d-pencillamine
+g	d-penicillamine
+g	d-trans fentantyl transdermal patches pain
+g	d-trans fentanyl metrix system
+g	dabigatran
+g	dabigatran etexilate hard gelatin
+g	dabigatran etexilate mesilate
+g	dabigatran etexilate mesilate hard gelatin
+g	dabigatranetexilatemesilateeq
+g	dabigatranetexilatemesilateeq to
+g	dabrafenib
+g	dacarbazine
+g	daclatasvir
+g	daclatasvir + sofosbuvir
+g	daclizumab
+g	dacomitinib
+g	daily
+g	dalbavancin hydrochloride drug
+g	dalfampridine extented
+g	dalteparin
+g	dalteparin sodium
+g	danazol
+g	danazol gonadotropic inhibitor
+g	danofloxacin
+g	danofloxacin mesylate
+g	dapagliflozin
+g	dapagliflozin is
+g	dapagliflozin propanedilol
+g	dapagliflozin propanediol
+g	dapagliflozin propanediol monohydrate
+g	dapagliflozin propanediol monohydrate eq
+g	dapagliflozin sitagliptin
+g	dapagliflozinand
+g	dapoxetine
+g	dapoxetine hcl
+g	dapsone
+g	daptomycin
+g	darifenacin
+g	darolutamide
+g	darunavir
+g	darunavir + ritonavir
+g	darunavirethanolate
+g	dasatinib
+g	daunorubicin
+g	daunorubicin anticancer december
+g	daunorubicin hydrochloride
+g	daunorubicin i v
+g	days
+g	days gestation based on
+g	debriment
+g	decamethylene
+g	decapeptide
+g	decapeptide vitiligo
+g	december
+g	decitabine
+g	decitabine lyophilised
+g	decitabine lyophilized
+g	decongestant
+g	decyl
+g	deep
+g	deep vein
+g	defenac
+g	deferasirox
+g	deferiprone
+g	defetilide dofetilide
+g	deflazacort
+g	deflazacort anti-asthma anti-arthritis
+g	deflazocort
+g	degarelix
+g	degree
+g	dehydro
+g	dehydro-emetine anti-emetine april
+g	dehydroepiandroster
+g	dehydroepiandrosterone
+g	delamanid
+g	delivers
+g	deltamethrin
+g	deltamethrine
+g	dementia
+g	demulcent
+g	denaverine hydrochloride
+g	denosumab
+g	deoxyribonuclease
+g	dependency
+g	depo
+g	depo-provera
+g	depressant
+g	depression
+g	dequalinium
+g	dequalinium acetate bacteriostatic november
+g	derived
+g	derives
+g	dermatophagoides
+g	dermatophyte
+g	dermatoses
+g	desamino
+g	desamino-oxytocin
+g	desferrioxamine
+g	desflurane induction
+g	desidustat
+g	desloratadine
+g	desloratadine + ambroxol
+g	desloratidine
+g	desloratidine antiallergic
+g	desmopressin
+g	desmopressin acetate
+g	desmopressin intranasal
+g	desmoprission
+g	desmoprission lyophilisate
+g	desogestrel
+g	desogestrel contraceptive- to be used
+g	desonide
+g	desoximetasone
+g	desoximetasone topical corticosteroid management
+g	desoximetasone+clotrimazole
+g	desvenlafaxine
+g	desvenlafaxine succinate eq to desvenlafaxine
+g	dex rabeprazole sodium
+g	dexamethason
+g	dexamethasone
+g	dexamethasone acetate
+g	dexamethasone intravitreal implant
+g	dexamethasone phosphate
+g	dexamethasone sodium
+g	dexamethasone sodium phosphate
+g	dexamethasone sodium phosphate eq to dexamethasone phosphate
+g	dexamethasone trimethyl
+g	dexarazoxane
+g	dexarazoxane cardio protective agent
+g	dexchlorpheniramine
+g	dexchlorpheniramine maleate
+g	dexfenfluramine
+g	dexfenfluramine hcl
+g	dexibuprofen
+g	dexibuprofen oa ra ankylosing
+g	dexketoprofen
+g	dexketoprofen trometamol
+g	dexketoprofen trometamol er
+g	dexketoprofen+linseed oil +methyl
+g	dexlansoprazole
+g	dexlansoprazole mr
+g	dexmedetomidine
+g	dexmedetomidine hcl
+g	dexrabeprazole
+g	dexrabeprazole sodium
+g	dexrabeprazole sodium e
+g	dexrabeprazole sodium+levosulpiride
+g	dextrabeprazole sodium
+g	dextran
+g	dextranomer
+g	dextranomer soluidine
+g	dextrochlorpheniramine
+g	dextrometharpahan
+g	dextrometharpahan hbr
+g	dextromethophan hydrobromide
+g	dextromethor
+g	dextromethor phan
+g	dextromethorp
+g	dextromethorphan
+g	dextromethorphan hbr
+g	dextromethorphan hydrobromide
+g	dextromethorphan hydrobromide i
+g	dextromethorphan orodispersible strip
+g	dextromethorpran
+g	dextrose
+g	dextrose intravenouse
+g	dextrose monohydrate
+g	di iodochlorhydroxyquinoline
+g	di-hydralazine hydrochloride
+g	diabetes
+g	diabetes care protein
+g	diabetes mellitus
+g	diabetes mellitus when both
+g	diabetic
+g	diacerein
+g	diacerein +glucosamine sulphate
+g	diacerein osteoarthritis
+g	diacerin
+g	diacetate
+g	diagnosed
+g	diagnosed but unrectable locally
+g	diagnostic
+g	dialysis
+g	dialysis - management
+g	diamine
+g	diarrhea
+g	diarrhoeal
+g	diastase
+g	diastase +cinnamon oil
+g	diastase +papain
+g	diastase +pepsin +simethicon
+g	diastase derives from fungal-aspergillus
+g	diastase fungal derived from aspergillus
+g	diastase fungal diastase derived aspergillus
+g	diastase pepsin enzyme
+g	diatrizoate
+g	diazepam
+g	diazepam tranquiliser march
+g	diazine
+g	diazinon
+g	diazinon flea
+g	diazoxide
+g	diazoxide antihyertensive agent reduction
+g	dibasic
+g	dibasic calcium phosphate
+g	dibasic calcium phosphate +vitamin
+g	dibazole
+g	dibazole russian pharmacopoeia drugs april
+g	dibesylate
+g	dichloro
+g	dichlorometaxylenol
+g	dichlorometaxylenol + terpineol
+g	dichlorometaxylenol b p c + terpineol
+g	dichlorphenamide
+g	dicitrate
+g	dicitrato
+g	diclofenac
+g	diclofenac + absolute
+g	diclofenac + linseed
+g	diclofenac + methyl
+g	diclofenac + thiocolchicoside
+g	diclofenac + virgin
+g	diclofenac +methyl
+g	diclofenac cholestyramine eq to diclofenac sodium
+g	diclofenac colestyramine
+g	diclofenac diethyl
+g	diclofenac diethyl amine
+g	diclofenac diethylamine
+g	diclofenac diethylamine + diclofenac
+g	diclofenac diethylamine +capsicum oleoresin
+g	diclofenac diethylamine eq to
+g	diclofenac diethylamine eq to diclofenac sodium
+g	diclofenac diethylammic
+g	diclofenac dithylamine
+g	diclofenac gastro-resistant
+g	diclofenac methyl
+g	diclofenac potassium
+g	diclofenac pottasium
+g	diclofenac sodium
+g	diclofenac sodium + chlorzoxazone
+g	diclofenac sodium +menthol
+g	diclofenac sodium as
+g	diclofenac sodium as + misoprostol
+g	diclofenac sodium as acute inflammation
+g	diclofenac sodium sr
+g	diclofenac sodium two
+g	diclofenac sodium+dicyclomine hcl
+g	diclofenac transdermal
+g	diclofenac virgin
+g	diclofenac+famotidine
+g	diclofenac+linseed oil
+g	diclofenac+methylsalicylate+linoleicacid+menthol
+g	diclofenac+tizanidine
+g	diclofenacpotassium+serratiopeptidase
+g	diclofenacsodium+rabeprazole
+g	diclonac
+g	dicloxacillin
+g	dicloxacillin antibiotic- infection
+g	dicloxocillin
+g	dicloxocillin sodium
+g	dicyclomine
+g	dicyclomine hci
+g	dicyclomine hcl
+g	dicyclomine hcl+tramadol hcl
+g	dicyclomine hydrochloride
+g	dicyclomine hydrochloride+ simethicone
+g	dicyclomine+mefenamicacid+paracetamol
+g	didanosine
+g	didecyl
+g	didecyl dimethyl ammonium
+g	didecyl dimethyl ammonium chloride
+g	dienogest
+g	dienogest+ethinyloestradiol l methylfolate calcium
+g	diet
+g	diethyl
+g	diethylamine
+g	diethylamine salicylate
+g	diethylcarbamazine
+g	diethylcarbamazine citrate
+g	diflorasone
+g	diflorasone diacetate corticosteroid responsive dermatoses
+g	difluprednate
+g	difluprednate opthalmic
+g	digestive
+g	digoxin
+g	dihydo
+g	dihydro
+g	dihydroartemisinin
+g	dihydrochloride
+g	dihydrogen
+g	dihydrotestesterone
+g	dihydroxy acetate
+g	dihydroxyphenylalanine
+g	dil oil
+g	dilazep
+g	dilazep dihydrochloride
+g	dill
+g	dill oil
+g	diloxanide
+g	diloxanide furoate
+g	diltiazam
+g	diltiazam hcl
+g	diltiazam hcl eq to
+g	diltiazem
+g	diltiazem hcl
+g	diltiazem hydrochloride
+g	dimalate
+g	dimeglumine
+g	dimercaprol
+g	dimethicone
+g	dimethindene
+g	dimethindene msaleate anti-histaminic january
+g	dimethothiazine
+g	dimethyl
+g	dimethyl fumarate
+g	dimethyl polysiloxone
+g	dimethylpolysiloxane
+g	dimetridazole
+g	dimetridazole veterinary
+g	dinitrate
+g	dinoprost
+g	dinoprostone
+g	dioctyl
+g	dioctyl sodium sulfosuccinate
+g	diosmin
+g	dioxide
+g	diperoxochloric acid
+g	diphenhydramine
+g	diphenhydramine as methyl
+g	diphenhydramine hci
+g	diphenhydramine hcl
+g	diphenhydramine hcl +ammonium
+g	diphenhydramine hcl+ammonium
+g	diphenhydramine hydrochloride
+g	diphenhydromine hcl
+g	diphenoxylate
+g	diphenoxylate hcl
+g	diphenoxylate hcl july
+g	diphenoxylate hcl may
+g	diphenoxylate hydrochloride
+g	diphenylpyraline
+g	diphtheria
+g	diphtheria antitoxin
+g	diphtheria toxoid
+g	dipiprolate
+g	dipivefrin
+g	dipivefrin hcl
+g	dipivoxil
+g	diprop
+g	diptheria+tetanus toxoid + pertussis
+g	dipyridamole
+g	disabling
+g	disease
+g	disinfectant
+g	disintegrating
+g	disodium cromoglycate
+g	disodium hydrogen citrate
+g	disodium pamidronate
+g	disoidum phosphate
+g	disophenol
+g	disophenol c c
+g	disoproxil
+g	disopyramide
+g	disopyramide phosphate
+g	disorder
+g	dispensing
+g	dispersion
+g	disposable
+g	disposable containing
+g	disproxil
+g	dissolving
+g	distemper
+g	distress
+g	disulfiram
+g	disulphide
+g	dithylamine
+g	ditosylate
+g	diurectic
+g	diuretic
+g	divalproax
+g	divalproax sodium antiepileptic
+g	divalproex
+g	divalproex sodium
+g	divalproex sodium e r
+g	dl alpha tocopheryl acetate + sodium
+g	dl norgestrel
+g	dl there is a positive family
+g	dl-methionine
+g	dl-methionine +choline dihydrogen
+g	dl-methonine
+g	dl-norgestrel
+g	dobesilate
+g	dobutamine
+g	dobutamine hcl
+g	docaravimab
+g	docetaxel
+g	docetaxel conc
+g	docetaxel trihydrate
+g	docetrizoate
+g	docohexanoic acid
+g	docosahexaenoic
+g	docosahexaenoic acid
+g	docosahexaenoic acid+folic acid +potassium
+g	docosahexanoic
+g	docosahexanoic acid
+g	dolutegravir
+g	dolutegravir + emtricitabine + tenofovir
+g	dolutegravir + lamivudine + tenofovir
+g	domperidone
+g	domperidone + activaed
+g	domperidone +magaldarate
+g	domperidone maleate
+g	domperidone+ranitidine
+g	domperidoneand
+g	donepezil
+g	donepezil hcl alzheimer s dementia
+g	donepezil hydrochloride
+g	donepezil hydrochloride orally disintegrating strips
+g	dopa
+g	dopamine
+g	dopamine hcl
+g	dopamine hydrochloride
+g	doramectin
+g	doravirine drug
+g	doripenem
+g	dorzolamide
+g	dorzolamide + timolol
+g	dorzolamide opthalmic
+g	dose delivers
+g	dosing
+g	dosulepin
+g	dosulepin hcl
+g	dosulepine
+g	dosulepine hcl
+g	dothiepin
+g	dothiepin hydrochloride anti depressant
+g	doxapram
+g	doxapram hydrochloride
+g	doxapram hydrochloride respiratory stimulant
+g	doxazocin
+g	doxazocin mesylate
+g	doxazosin
+g	doxepin
+g	doxepin hcl
+g	doxepin hydrochloride psychotic drug july
+g	doxepine
+g	doxepine hydrochloride
+g	doxercalciferol
+g	doxercalciferol soft gelatin
+g	doxifluridine
+g	doxofylline
+g	doxofylline bronchial asthma
+g	doxofylline er
+g	doxofylline mr
+g	doxophylline
+g	doxorubicin
+g	doxorubicin hcl
+g	doxorubicin hcl pegylated liposomal
+g	doxorubicin hydrochloride
+g	doxorubicin hydrochloride july
+g	doxycyclilne
+g	doxycyclilne + lactic
+g	doxycycline
+g	doxycycline + lactic
+g	doxycycline hcl eq to
+g	doxycycline lactic
+g	doxylamine
+g	doxylamine succinate
+g	doxyphylline
+g	dpt acthib vaccine january
+g	dpt vaccine
+g	dpt+ hib+ hep b vaccine as licensed
+g	dr reddy s
+g	dragee
+g	dreid ferrous sulphate eq to elemental iron
+g	dressing
+g	dried
+g	dried aluminium hydroxide
+g	dried aluminium hydroxide added as
+g	dried aluminum hydroxide
+g	dried alumunium hydroxide
+g	dried extract gingo biloba
+g	dried extract to ginkgo biloba
+g	dried ferrous sulphate
+g	dried ferrous sulphate + ferrous
+g	dried ferrous sulphate eq to
+g	dried ferrous sulphate eq to ferrous iron
+g	dried ivy leaf extract cough
+g	dried yeast
+g	drink
+g	dronedarone
+g	drosperinone
+g	drosperinone + ethinylestradiol
+g	drospirenone
+g	drotaverine
+g	drotaverine + aceclofenac
+g	drotaverine hydrochloride
+g	drotaverinehydrochloride+mefenamic acid
+g	drotrecogin
+g	drotrecogin alpha severe sepsis
+g	droxidopa
+g	droxidopa drug droxidopa
+g	drps
+g	dtp + hepatitis b vaccine multidose
+g	dual
+g	duloxetin
+g	duloxetin hydrochloride
+g	duloxetine
+g	duloxetine gastro resistant
+g	duloxetine gastro-resistant
+g	duloxetine hcl additional
+g	duloxetine hcl anti-depressant
+g	duodenal
+g	dusting
+g	dutasteride
+g	dutasteride + silodosin jp
+g	dutasteride bph
+g	dybendal
+g	dydrogestero
+g	dydrogesterone
+g	dysfunction
+g	ebastine
+g	ebastine antiallergic
+g	eberconazole
+g	eberconazole dermatophyte infection skin
+g	echinococcosis
+g	econazole
+g	econazole nitrate
+g	edetate
+g	edmoustan
+g	edoxaban
+g	edoxaban tosylate
+g	edrophonium
+g	edrophonium chloride
+g	efavirenz
+g	efavirenz + lamivudine
+g	efavirenz anti-aids
+g	efavirenz anti-hiv
+g	eflornithine hcl reduction unwanted
+g	efonidipine
+g	efonidipine hydrochloride
+g	efonidipine hydrochloride ethanolate
+g	eicosahexaenoic acid
+g	eicosapentaenoic
+g	eicosapentaenoic acid
+g	either
+g	elagolix
+g	elagolix sodium elagolix
+g	electrolytes
+g	elemental
+g	elemental calcium
+g	elemental calcium + elemental phosphorus + soya
+g	elemental chromium
+g	elemental iron
+g	elemental iron + folic acid
+g	elemental iron a complex
+g	elemental iron as carbonyl
+g	elemental iron as carbonyl iron+ascorbic acid
+g	elemental iron as carbonyl iron+vitamin
+g	elemental iron as ferric ammonium citrate
+g	elemental iron+folic
+g	elemental zinc as zinc sulphate
+g	elemental+folic acid
+g	elemetal
+g	eletriptan
+g	eletriptan hydrobromide
+g	eletriptanhydrobromide
+g	eliglustat
+g	elimination
+g	elimination biting lice felicola
+g	elimination fleas
+g	elimination ticks ixodes
+g	elobixibat hydrate drug
+g	eltrmbopagolamine
+g	eltrombopag
+g	eltrombopag olamine
+g	eltrombopagolamine
+g	embonate
+g	embryo
+g	emetine
+g	empagliflozi
+g	empagliflozin
+g	empagliflozin + linagliptin + metformin
+g	empagliflozin + sitagliptin phosphate
+g	empagliflozin metformin
+g	emphagliflozin
+g	empty hydroxy propyl methyl
+g	emtricitabine
+g	emtricitabine hiv infection
+g	emtricitabine+tenofovira
+g	enalapril
+g	enalapril + hctz
+g	enalapril maleate
+g	enalapril maleate september
+g	enanthate
+g	encephalitis
+g	endopeptidase
+g	endoxifen
+g	endoxifen citrate endoxifen
+g	energy
+g	enhancement
+g	enmetazobactam drug
+g	enoxaparin
+g	enoxaparin sodium
+g	enoxaparin sodium additional indication prophylaxis deep vain
+g	enrofloxacin
+g	entacapone
+g	entacapone parkinson s disease
+g	entecavir
+g	entrectinib
+g	enzalutamide
+g	enzalutamide hard
+g	enzalutamide soft
+g	enzo
+g	enzyme
+g	enzyme mixed fruit flavour
+g	epalrestat
+g	eperisone
+g	eperisone hcl
+g	eperisone hydrochloride
+g	ephedrine
+g	ephedrine resonate
+g	ephedrine sulphide
+g	epicillin
+g	epigallocatechin gallate+chromium polynicotinate
+g	epileptic
+g	epinastine hcl opthlamic allergic conjunctivitis
+g	epirubicin
+g	epirubicin anti cancer drug
+g	eplerenone
+g	eplerenone hypertension
+g	eplerstat
+g	eprinomectin
+g	eprosartan
+g	eprosartan mesylate
+g	epsilon
+g	epsilon amino caproic acid anti-hemorrhage november
+g	epsilon caproic acid
+g	eptifibatide
+g	eq to
+g	eq to elemental iron
+g	eq to elemental phosphorous
+g	eq to tenofovir alafenamide
+g	equi
+g	equine
+g	equine influenza equine
+g	equiv
+g	eqvt
+g	erbumine
+g	erdafitinib
+g	erdafitinib drug
+g	erdosteine
+g	erdosteine chronic obstructive bronchitis
+g	erectile
+g	ergometrine
+g	eribulin
+g	eribulin mesylate
+g	eribulinmesylate
+g	erlotinib
+g	erlotinib hcl
+g	erlotinib hydrochloride
+g	erone
+g	ertapenem
+g	erysimiine
+g	erysimiine russian pharmacopoeia drugs april
+g	erythromycin
+g	erythromycin estolate
+g	erythromycin propionate eq to
+g	erythromycin stearate
+g	erythropoeitin
+g	erythropoietin
+g	erythropoietin + human
+g	erythropoietininjection
+g	escherichia
+g	escherichia coli specifically urinary tract
+g	escitalopram
+g	escitalopram + clonazepam
+g	escitalopram oxalate
+g	escitalopram oxalate anti depressant
+g	escitalopram oxalate eq to escitalopram
+g	escitalopram oxelate
+g	escitalopramtablet
+g	escitlopram
+g	eslicarbazepine
+g	eslicarbazepine acetate
+g	esmolol
+g	esmolol hydrochloride
+g	esomeprazole
+g	esomeprazole dual- gastro resistant
+g	esomeprazole gastro-resistance
+g	esomeprazole mag
+g	esomeprazole mag antiulcer
+g	esomeprazole magnesium
+g	esomeprazole magnesium eq to
+g	esomeprazole magnesium eq to esomeprazole
+g	esomeprazole magnesium trihydrate eq to esomeprazole
+g	esomeprazole magnessium
+g	esomeprazole sodium bicarbonate as
+g	esomeprazole sodium gerd esophagitis
+g	esophagitis
+g	essential
+g	established osteoporosis / post
+g	estemestane
+g	estemestane antineoplastic
+g	esters
+g	estolate
+g	estraderm
+g	estraderm transdermal tts
+g	estradiol
+g	estradiol topical
+g	estradiol valerate
+g	estramustine
+g	estramustine phosphate
+g	estriol
+g	estriol succinate
+g	estrogen
+g	estrogens
+g	eszopiclone
+g	etabonate
+g	etamsylate
+g	etamsylate+ citrus bioflavonoid + menadione + tribasic
+g	etanercept
+g	etanercept-recomb antirheumatic tumor necrosis
+g	etexilate
+g	ethacridine
+g	ethacridine lactate
+g	ethacridine lactate anti-diarrhoeal agent february
+g	ethacrynic
+g	ethacrynic acid
+g	ethambutal
+g	ethambutal dihydrochloride
+g	ethambutol
+g	ethamivan
+g	ethamivan june
+g	ethamsylate
+g	ethanoate
+g	ethanol
+g	ethanolate
+g	ethanolic
+g	ethaverine
+g	ethinyl
+g	ethinyl estradiol
+g	ethinylestradiol
+g	ethinyloestradiol
+g	ethionamide
+g	ethosuximide
+g	ethoxybenzamide
+g	ethyl
+g	ethyl alcohol
+g	ethyl esters
+g	ethyl esters iodized fatty acids poppy
+g	ethylene
+g	ethylestrenol
+g	ethynodial diacetate
+g	ethynodiol diacetate
+g	etidronate
+g	etidronate disodium
+g	etifoxine hydrochloride drug
+g	etizolam
+g	etizolam anxiety disorder associated
+g	etizolam controlled
+g	etizolam cr
+g	etodolac
+g	etodolac er
+g	etodolac i m
+g	etofylline
+g	etofylline +theophylline anhydrous
+g	etofylline+theophyllin
+g	etofylline+theophylline
+g	etomidate
+g	etonogestrel
+g	etonogestrel + ethinylestradiol
+g	etophyllin
+g	etophylline
+g	etoposide
+g	etoposide anti cancer
+g	etoricoxib
+g	etoricoxib + paracetamol
+g	etoricoxib + pcm
+g	etoricoxib + pcm short term use acute
+g	etoricoxib nsaid
+g	etoricoxib roll on topical
+g	etrasimod
+g	etravirine
+g	eucalyptus oil
+g	euphorbia
+g	euphorbia prostrata extract
+g	euphorbia prostrata extract ethanolic
+g	euphorbia prostrate extract+calcium
+g	evening
+g	evening primrose oil
+g	everolimus
+g	everolirnus
+g	evogliptin
+g	evogliptin + metformin
+g	evogliptin tartarate
+g	evogliptin tartrate
+g	exemestane
+g	exenatide
+g	exenatide -pre-filled
+g	exenatide additional
+g	exenatide inj additional
+g	exert
+g	exsiccated
+g	exsiccated ferrous sulphate
+g	exsiccated ferrous sulphate +folic
+g	extend
+g	extented
+g	extract
+g	extract centella asiatica
+g	extract centella asiatica as february
+g	extract mycobacterium
+g	extracted
+g	extracts
+g	ezetimibe
+g	ezetimibe lipid lowering agent
+g	f o r m o t e r o l f u m a r
+g	factor
+g	faecalis
+g	famciclovir
+g	famciclovir antiviral
+g	family
+g	famotidine
+g	famotidine calcium
+g	faropenam
+g	faropenam sodium
+g	faropenem
+g	faropenem + clavulanic acid
+g	faropenem+clavulanate potassium
+g	fast
+g	fatal
+g	fatty
+g	favipiravir
+g	favipiravir favipiravir
+g	fdc aeterolane malate + piperaquine
+g	fdc amino acid carbohydrate
+g	fdc amlodipine
+g	fdc amlodipine + bisoprolol
+g	fdc as prebiotic probiotic glutamine zinc pack
+g	fdc atorvastatin
+g	fdc atorvastatin + niacin
+g	fdc atorvastatin calcium
+g	fdc azelnidipine
+g	fdc azilsartan + chlorthalidone
+g	fdc bempedoic acid
+g	fdc bictegravir emtricitabine tenofovir
+g	fdc bilastine
+g	fdc buprenorphin
+g	fdc calciptriol
+g	fdc calciptriol + betamethasone
+g	fdc ceftolozane tazobactum
+g	fdc ceftriaxone
+g	fdc combipack strips
+g	fdc emtricitabine
+g	fdc epi-growth factor
+g	fdc esomeprazole
+g	fdc gabapentin
+g	fdc gatifloxacin
+g	fdc glibenclamide
+g	fdc glimepiride
+g	fdc glucose
+g	fdc lamivudine
+g	fdc levocetirizine + ambroxol
+g	fdc lovastatin
+g	fdc lovastatin + nicacin
+g	fdc methylcobalamin
+g	fdc nebivolol
+g	fdc nebivolol hcl
+g	fdc olmesartan medoxomil
+g	fdc papain + urea debriment necrotic tissues
+g	fdc rabeprazole
+g	fdc rabeprazole sodium
+g	fdc relugolix estradiol
+g	fdc s-metoprolol succinate
+g	fdc sucralfate
+g	fdcs
+g	febental
+g	february
+g	febuxostat
+g	feed
+g	felodipine
+g	fenbandazole
+g	fenbendazole
+g	fenbendazole + praziquantel
+g	fenbendazole anthelmetic- to treat
+g	fenbendazole january
+g	fenfluramine
+g	fenfluramine hcl
+g	fenfluramine hcl anti-obesity drug january
+g	fenfluramine hydrochloride
+g	fenofibrate
+g	fenofibric acid
+g	fenofovir
+g	fenofovir disoproxil fumarate
+g	fenoverine
+g	fenoverine anti-spasmodic
+g	fenpipramide
+g	fenpipramide methobromide
+g	fenpivirinium hydrobromide
+g	fenspiride hydrochloride
+g	fentanyl
+g	fentanyl transdermal
+g	fenticonazole nitrate
+g	feracrylem
+g	feracrylum
+g	feracrylum + metronidazole
+g	feracrylum sterile antiseptic
+g	feredate
+g	feredetate
+g	feropenem
+g	feropenem sodium
+g	ferous
+g	ferous ascorbate eq to elemental iron
+g	ferric
+g	ferric ammonium
+g	ferric ammonium citrate
+g	ferric ammonium citrate +calcium
+g	ferric ammonium citrate +calcium gluconate
+g	ferric ammonium citrate +folic acid
+g	ferric ammonium citrate +l-lysine hydrochloride
+g	ferric ammonium citrate +protein
+g	ferric ammonium citrate +vitamin b
+g	ferric ammonium citrate eq to
+g	ferric ammonium citrate eq to elemental iron
+g	ferric ammonium citrate eq to iron + folic acid
+g	ferric ammonium citrate eqvt to elemental iron
+g	ferric ammonium citrate+cyanocobalamine+folic
+g	ferric amonium citrate
+g	ferric amonium citrate +calcium gluconate
+g	ferric amonium citrate +folic acid
+g	ferric ascorbate eq to elemental
+g	ferric carboxymaltose
+g	ferric carboxymaltose to elemental
+g	ferric hydroxide complex
+g	ferric sodium citrate april
+g	ferrous
+g	ferrous + folic acid
+g	ferrous ascorbate
+g	ferrous ascorbate + folic
+g	ferrous ascorbate + folic acid
+g	ferrous ascorbate + folic acid + zinc fc
+g	ferrous ascorbate + folic acid equiv
+g	ferrous ascorbate eq to elemental
+g	ferrous ascorbate eq to elemental iron
+g	ferrous asparto glycinate
+g	ferrous asparto-glycinate eq to elemetal iron
+g	ferrous bis
+g	ferrous bis glycinate eq to elemetal iron
+g	ferrous bis-glycinate eq to elemental iron
+g	ferrous bis-glycinate to elemental iron
+g	ferrous bisglycinate
+g	ferrous bisglycinate chelate eq to elemental iron
+g	ferrous bisglycinate eq to elemental iron
+g	ferrous calcium citrate
+g	ferrous calcium citrate complex eq to iron
+g	ferrous calcium citrate eq to elemental
+g	ferrous calcium citrate eq to elemental iron
+g	ferrous calcium citrate eq to iron
+g	ferrous calcium citrate eq to iron+folic
+g	ferrous ethylene diamine
+g	ferrous fumarate
+g	ferrous fumarate + folic acid + cyanocobalamin
+g	ferrous fumarate + l-histidine + l lysine + glycine + pyridoxine + folic
+g	ferrous fumarate +cyanocobalamin
+g	ferrous fumarate +folic acid +zinc
+g	ferrous fumarate eq t o elemental iron
+g	ferrous fumarate eq to elemental iron
+g	ferrous fumarate eq to elemental iron+vitamin
+g	ferrous fumarate eq to elemental to
+g	ferrous fumarate+folic acid +vitamin
+g	ferrous fumarate+vitamin b
+g	ferrous fumurate
+g	ferrous fumurate +protein hydrolysate
+g	ferrous gluconate
+g	ferrous gluconate +folic acid +l lysine monohydrate
+g	ferrous gluconate eq to elemental iron
+g	ferrous gluconate+astaxanthin+zinc oxide+l arginine+pyridoxine hcl+lycopene+folic acid+l selenomethionine+vitamin b
+g	ferrous glycine sulpahte elemental to ferrous iron
+g	ferrous glycine sulphate
+g	ferrous glycine sulphate cr
+g	ferrous glycine sulphate eq to elemental iron
+g	ferrous glycine sulphate+folic acid
+g	ferrous glycine sulphate+vitamin b
+g	ferrous salt + folic acid
+g	ferrous succinate
+g	ferrous sulphate
+g	ferrous sulphate eq to elemental iron
+g	ferumoxytol drug
+g	fesoteroterodine fumarate
+g	fexofenadine
+g	fexofenadine hcl
+g	fexofenadine hydrochloride
+g	fexuprazan hydrochloride
+g	fibrin
+g	fibrinolysin
+g	fibrinolysin + desoxyribonuclease feb
+g	filgrastim
+g	fill volume
+g	filled
+g	fimasartan potassium trihydrate drug
+g	finasteride
+g	finerenone
+g	finerenone drug
+g	fingolimod
+g	fipronil
+g	first
+g	fish
+g	fish gut sutures
+g	fissure
+g	flavanoid
+g	flavonoid
+g	flavonoids
+g	flavonoids extracted from
+g	flavophospholipol
+g	flavour
+g	flavoured
+g	flavoxate
+g	flavoxate hydrochloride
+g	flea
+g	flea infestations
+g	flecainide
+g	flecanide
+g	fleece
+g	flouride
+g	flucinolone
+g	fluconazole
+g	fluconazole + zinc pyrethione
+g	fluconazole + zinc pyrethrone
+g	fluconazole dusting
+g	fluconazole tinidazole
+g	fludarabine
+g	fludarabine phosphate
+g	fludrocortisone
+g	flufenamic acid
+g	fluid
+g	flumequine
+g	flumequine respiratory tract infections september
+g	flumethasone pivalate
+g	flumethrin
+g	flunarizine
+g	flunarizine + domperidone
+g	flunarizine + propranolol
+g	flunarizine hcl
+g	flunisolide
+g	fluocinolone
+g	fluocinolone acetonide
+g	fluocinolone acetonide corticosteroid august
+g	fluocinonide
+g	fluocinonide topical
+g	fluocortolene + flucortolene caproate jul
+g	fluocortolone
+g	fluocortolone caproate
+g	fluocortolone trimethylacetae
+g	fluorescein
+g	fluorescein sodium ophthalmological
+g	fluoride
+g	fluorometholone
+g	fluorouracil
+g	fluorouracil cytotoxic december
+g	fluoxetine
+g	fluoxetine hcl
+g	fluoxetine hydrochloride
+g	flupenthixol
+g	flupenthixol decanoate
+g	flupenthixol dihydrochloride eq to
+g	flupenthixol hydrochloride
+g	flupenthixol neuroleptic agent
+g	flupentixol
+g	flupentixole
+g	fluphenazene
+g	fluphenazine
+g	fluphenazine decanoate
+g	fluphenazine decanoate anti-psychotic september
+g	fluphenazine enanthate
+g	flupirtine
+g	flupirtine maleate
+g	flupirtine maleate + paracetamol
+g	fluprednidene acetate
+g	fluprednylidene
+g	fluprednylidene acetate
+g	fluralaner
+g	flurazepam
+g	flurbiprofen
+g	flurbiprofen flurbiprofen
+g	flurbiprofen plaster
+g	flurbiprofen sod
+g	flurbiprofen sodium
+g	fluromethalone
+g	flurometholone
+g	flutamide
+g	fluticasone
+g	fluticasone furoate
+g	fluticasone furoate ihs
+g	fluticasone furoate ph eur
+g	fluticasone furoate+azelastine hcl
+g	fluticasone propionate
+g	fluticasone propionate b p
+g	fluticasone+formoterol
+g	fluvastatin
+g	fluvastatin as
+g	fluvastatin sodium lipid lowering agent
+g	fluvestrant
+g	fluvoxamine
+g	fluvoxamine maleate
+g	foilc
+g	foilc acid
+g	foilc acid + cyanocobalamin+ vitamin b
+g	folate
+g	folic
+g	folic acid
+g	folic acid + methylcobalamin
+g	folic acid + pyridoxine hcl
+g	folic acid +cyanocobalamin +vitamin b
+g	folic acid +methylcobalamin
+g	folic acid +pottasium iodine eq to elemental
+g	folic acid+cyanacobalamin+vitamin b
+g	folic acid+cynocobalamin+nicotinamide+benzyl
+g	folicacid
+g	folicacid +iodine as potassium
+g	folinate
+g	follicle
+g	follicular
+g	follicular lymphoma
+g	follow
+g	fomepizole
+g	fomepizole fomepizole
+g	fondaparinax
+g	fondaparinax sodium additional
+g	fondaparinax sodium lmwh
+g	food
+g	foods
+g	footcare
+g	formestane
+g	formestane sterile
+g	formeterol
+g	formeterol fumarate dihydrate eq to formeterol fumarate
+g	formoteral fumarate
+g	formoteraol
+g	formoteraol fumarate
+g	formoterol
+g	formoterol fumarate
+g	formoterol fumarate + fluticasone propionate
+g	formoterol fumarate dihydrate
+g	formoterol fumarate dihydrate eq to formoterol fumarate
+g	formoterol fumarate dihydro
+g	formoterol fumerate dihydrate eq to
+g	formoterol fumerate+beclomethasone
+g	formoterol fumerate+fluticasone
+g	formotnol fumarate
+g	formotorol fumarate
+g	formulation sodium valproate includes combination sodium valproate
+g	formulations
+g	forskolin open angle glaucoma
+g	fort
+g	forte
+g	fortison
+g	fosamil
+g	fosaprepitant
+g	fosfomycin
+g	fosfomycin tromethamine
+g	fosinopril
+g	fosinopril sodium antihypertensive
+g	fosphenytoin
+g	fosphenytoin sod anti-epileptic
+g	fotemustine
+g	fraction
+g	framycetin
+g	framycetin skin
+g	framycetin sulphate
+g	free
+g	free lutein+zeaxanthin+lycopene+methylcobalamin
+g	freeze
+g	freeze-dried
+g	frequency
+g	fresemide
+g	from an organic source eq to elemental
+g	frontline plus
+g	fructo
+g	fructo oligosachharides
+g	fructooligosaccaride+l glutamine+bifidobacterium
+g	fructooligosaccharides+l glutamine+bifidobacterium
+g	fructose
+g	fruit
+g	frusemide
+g	fulvestrant
+g	fulvestrant inj
+g	fumerate
+g	fumurate
+g	fungal
+g	fungal diastase
+g	fungal diastase + caraway oil +cinnamon
+g	fungal diastase + pepsin + sorbitol
+g	fungal diastase +caraway oil +cinnamon
+g	fungal diastase +cinnamon
+g	fungal diastase +dill oil +caraway oil
+g	fungal diastase carminatives
+g	fungal diastase derived from aspergillus
+g	fungikind
+g	furaltadone
+g	furaltadone june
+g	furazolidone
+g	furfuryl
+g	furosemide
+g	furosemide diuretic april
+g	fusafungine
+g	fusafungine fungal antibiotic
+g	fusafungine hcl
+g	fusafungine old drug new pump
+g	fusidate
+g	fusidic
+g	fusidic acid
+g	fusidic acid eq to anhydrous fusidic acid
+g	fusidic acid hemihydrate
+g	g l i m e p i r id e
+g	g l i m e p i r id e t a b l e t
+g	g to
+g	g/ conditioning prior to haematopoetic stem-cell transplantation
+g	g/day or less
+g	g/litre being maintained on
+g	gabapentin
+g	gabapentin er
+g	gabapentin sr
+g	gabapentin+mecobalamin+thioctic acid
+g	gabapentin+mecobalamin+thiocticacid+folicacid+pyridoxine
+g	gabapentin+mecobalamine+pyridoxine+folic acid
+g	gabapentine
+g	gabepentin
+g	gadobenate
+g	gadobenate dimeglumine iv
+g	gadobutrol
+g	gadodiamide
+g	gadopentetic
+g	gadopentetic acid
+g	gadopentetic acid contrast media- cranial
+g	gadoteric
+g	gadoteric acid
+g	gadoteridol
+g	gadoversetamide
+g	gadoversetamide mri contrast medium
+g	galanthamine
+g	galanthamine hydrobromide
+g	gama
+g	gama benzene hexachloride
+g	gamabenzenehexachloride
+g	gamma
+g	gamma benzene hexachloride
+g	gamma linolenic acid
+g	ganciclovir
+g	garenoxacin
+g	garenoxacin mesylate
+g	garenoxacinmesylate
+g	gastric
+g	gastro
+g	gastrointestinal
+g	gatifloxacin
+g	gatifloxacin + prednisolone acetate
+g	gatifloxacin +ornidazole
+g	gatifloxacin antibacterial
+g	gatifloxacin eq to gatifloxacin
+g	gatifloxacin ophthalmic use
+g	gatifloxacin sesquihydroate eq gatifloxacin
+g	gefitinib
+g	gefitinib anti-cancer
+g	gefitinib tab
+g	gelatin
+g	gemcitabine
+g	gemcitabine anti-cancer
+g	gemcitabine combine cisplatin additional indication
+g	gemcitabine hcl
+g	gemcitabine hcl ready to
+g	gemcitabine hydrochloride
+g	gemfibrozil
+g	gemifloxacin
+g	gemifloxacin + ambroxol
+g	gemifloxacin + ambroxol fc
+g	gemigliptin
+g	gemtuzumab
+g	gemtuzumab myeloid leukemia
+g	genirelix
+g	genirelix antigonadotropin releasing
+g	genopep
+g	genopep genopep
+g	genotropin
+g	gentamicin
+g	gentamicin sulphate
+g	gentamicin sulphate +fluocinolone
+g	gentamicin sulphate eq to
+g	gentamicin sulphate urinary tract infection july
+g	gerd
+g	germ
+g	germicidal
+g	gestation
+g	gestodene
+g	geurin
+g	gilteritinib
+g	gimeracil oteracil potassium
+g	ginger
+g	ginkgo
+g	ginkgo biloba extract
+g	ginko
+g	ginko biloba
+g	ginseng
+g	ginseng + lycopene+ benfothiamine+ pyridoxine
+g	ginseng +vitamin a +vitamin b
+g	ginseng extract +niacinamide +vitamin b
+g	ginseng multivitamins multiminerals
+g	ginseng+vitamin a +vitamin b
+g	ginseng+vitamin e acetate +ferric ammonium
+g	gits
+g	glargine
+g	glass bottle
+g	glatiramer
+g	glatiramer acetate
+g	glaucoma
+g	glemipiride
+g	glibenclamide
+g	glibeneclamide
+g	gliclazide
+g	gliclazide + metformin
+g	gliclazide + pioglitazone + metformin
+g	gliclazide er
+g	gliclazide m r
+g	gliclazide mr
+g	glimeperide
+g	glimeperide+pioglitazone
+g	glimepiride
+g	glimepiride + metformin
+g	glimepiride + metformin hydrochloride
+g	glimepiride + sitagliptin phosphate
+g	glimepiride + voglibose
+g	glimepiride +voglibose
+g	glimepiride voglibose
+g	glimepiride voglibose metformin
+g	glimepiride+voglibose
+g	glimepride
+g	glimepride + metformin
+g	glimiepiride
+g	glimiepiride + metformin
+g	glipizide
+g	glucagon
+g	glucagon hypoglycemic agent
+g	glucoheptonate
+g	glucomannan
+g	glucosamine
+g	glucosamine sulphate
+g	glucosamine sulphate potassium
+g	glucosamine sulphate potassium chloride
+g	glucose
+g	glucose + sodium
+g	glutamic
+g	glutamine
+g	glutaraldehyde
+g	glutathione
+g	glybenclamide
+g	glybenclamide anti-diabetic april
+g	glycapyrrolate
+g	glycerin
+g	glycerin/glycerol as
+g	glycerine
+g	glycerol
+g	glyceryl
+g	glyceryl trinitrate
+g	glyceryl trinitrate controlled
+g	glyceryl trinitrate sublingual
+g	glycinate
+g	glycine
+g	glycol
+g	glycolic
+g	glycolic acid
+g	glycopyrrolate
+g	glycopyrrolate + neostigmine
+g	glycopyrronium
+g	glycopyrronium + formoterol
+g	glycopyrronium bromide
+g	glycopyrronium bromide eq to
+g	glycopyrronium ph
+g	glycoside
+g	glydiazinamide
+g	glydiazinamide hypoglycemic acid
+g	glylim
+g	glylim forte
+g	gm + omega
+g	gm + sodium bicarbonate
+g	gm halobetasol
+g	gm lactobacillus reuteri
+g	gm+ egg lecithin
+g	gm+egg lecithin
+g	goats
+g	gonadotrophin
+g	gonadotropic
+g	gonorrheal
+g	goserelin
+g	goserelin acetate
+g	goserelin acetate depot
+g	grade
+g	gram
+g	gram neomycin sulphate
+g	gramicidin
+g	gramicidin russian pharmacopoeia drugs april
+g	granisetron
+g	green
+g	green tea extract +natural mixed
+g	green tea extract+carotenoids
+g	grid
+g	griseofulvin
+g	growth
+g	guacil
+g	guaifenesin
+g	guaiphenasin
+g	guaiphenesin
+g	guaiphenesin er
+g	guanethidine
+g	guanethidine sulphate
+g	guanyl
+g	guggulsterone
+g	gugulipid
+g	gugulipid eq to guggulsterone
+g	gugulipid lipid lowering agent june
+g	guiphenesin
+g	gynaecologic
+g	gynaecological
+g	h influenzae specifically meningeal
+g	haematinic
+g	haematinic iron
+g	haemmacel
+g	haemodialysis
+g	haemodialysis / containing
+g	haemodialysis fluid as license
+g	haemofiltration
+g	haemofiltration haemodialysis
+g	haemophilus
+g	haemophilus type-b
+g	haemorrhage
+g	halcinonide
+g	halcinonide topical
+g	halobetasol
+g	halobetasol fusidic acid
+g	halobetasol propionate
+g	halobetasol propionate + salicylic
+g	halobetasol scalp approved
+g	halobetazol
+g	halobetazol propionate
+g	halofuginone
+g	halofuginone poultry feed additive
+g	halometasone
+g	halometasone monohydrate
+g	haloperidol
+g	haloperidol as approved earlier
+g	haloperidol decanoate
+g	haloperidol march
+g	halothane
+g	halquinol
+g	halquinol antiamoebic antidysentric september
+g	hamycin
+g	hamycin glycerine
+g	hand
+g	hand sanitizer
+g	hard
+g	hard gealtin
+g	hard gelatin
+g	hard gelatin new
+g	hctz
+g	head neck cancer
+g	heart
+g	heavy
+g	heavy magnesium
+g	helmenthiasis
+g	hemifumarate
+g	hemitartrate
+g	hemorrhage
+g	hemorrhoid
+g	heparin
+g	heparin sodium
+g	heparin sodium topical
+g	heparinoid
+g	heparinoid hyaluronidase
+g	hepatic
+g	hepatitis
+g	hepatitis a
+g	hepatitis b
+g	hepatitis b surface antigen
+g	hepatitis b vaccine
+g	hepatitis b vaccine as licensed
+g	hexachloride
+g	hexadimethrine
+g	hexadimethrine bromide
+g	hexafluoride
+g	hexahydrate
+g	high
+g	higher
+g	histaminic
+g	histidine
+g	hodgkin
+g	hodgkin s disease as secondary
+g	homatropine
+g	homatropine hydrobromide
+g	hormone
+g	hormone releasing iud
+g	hormone replacement
+g	hormone-free white
+g	horse
+g	horse anti human
+g	hpct
+g	hpmc
+g	hpmc +inner hpmc streptococcus
+g	hpmc eq to anhydrous cefixime
+g	hpmc inner hpmc streptococcus faecalis t
+g	hrs usual medical management e g fluid
+g	human
+g	human chorionic
+g	human chorionic gonadotrophin
+g	human cogulation
+g	human follicle stimulating
+g	human insulin
+g	human normal
+g	human normal immunoglobulin
+g	human normal immunoglobulin intravenous use
+g	human papillomavirus quadrivalent types
+g	human placental extract
+g	human prothrombin
+g	human recombinant
+g	husk
+g	hyaluronate
+g	hyaluronic
+g	hyaluronic acid
+g	hyaluronic acid pre- filled
+g	hyaluronic acid salt
+g	hyaluronic acid sodium salt
+g	hyaluronidase
+g	hydralazine
+g	hydramine
+g	hydrate
+g	hydrchloride
+g	hydrocarticosone acetate
+g	hydrochlorothiazide
+g	hydrochlorothizide
+g	hydrocortisone
+g	hydrocortisone aceponate
+g	hydrocortisone acetate
+g	hydrocortisone acetate +lidocaine
+g	hydrocortisone sodium
+g	hydrocortisone sodium succinate
+g	hydroflumethiazide
+g	hydrogel
+g	hydrogen
+g	hydrogen peroxide
+g	hydrogen peroxide disinfectant
+g	hydrolysate
+g	hydroquinone
+g	hydroquinone + tretinoin
+g	hydroquinone+tretinoin+mometasone furoate
+g	hydrotalcite
+g	hydrous benzoyl peroxide eq to
+g	hydroxide
+g	hydroxocobalamin
+g	hydroxy
+g	hydroxy ethyl starch
+g	hydroxy propyl methyl
+g	hydroxyapatite
+g	hydroxychloroquin
+g	hydroxychloroquine
+g	hydroxychloroquine sulphate
+g	hydroxychloroquine sulphate additional
+g	hydroxycobalamine
+g	hydroxycobalamine same as vitamin b
+g	hydroxyethyltheophylline
+g	hydroxyl
+g	hydroxyl propyl methyl cellulose
+g	hydroxyprogesterone
+g	hydroxypropyl
+g	hydroxypropyl cellulose +borax
+g	hydroxypropyl methylcellulose
+g	hydroxypropyl methylcellulose+sodium
+g	hydroxypropylmethylcellulose
+g	hydroxytheophylline
+g	hydroxyurea
+g	hydroxyzine
+g	hydroxyzine hydrochloride
+g	hydroxyzine hydrochloride sr
+g	hylan
+g	hylan gf
+g	hyoscine
+g	hyoscine butybromide
+g	hyoscine butyl
+g	hyoscine butylbromide
+g	hyoscine-n-butyl bromide gastrointestinal
+g	hyoscine-n-butylbromide
+g	hyper
+g	hyper immune rabies serum
+g	hyperbaric
+g	hypercalcaemia
+g	hypercalcemia malignancy
+g	hypercholesterolemia
+g	hyperprolactemia
+g	hypersecretory
+g	hypertension
+g	hypertensive
+g	hyperthyroidism
+g	hypertipidemia
+g	hypnotic
+g	hypocalcaemia
+g	hypochlorite
+g	hypoglycemic
+g	hypromellose
+g	hypromellose + polivinyl alcohal
+g	i -metenolone acetate
+g	i ambroxol hcl
+g	i artemether
+g	i azithromycin dihydrate
+g	i bambuterol hcl
+g	i betadine containing
+g	i bifonazole
+g	i cefaclor monohydrate
+g	i cefpodoxime proxetil
+g	i ceftibuten
+g	i cetrizine dihydrochloride
+g	i clarithromycin
+g	i enrofloxacin
+g	i eptifibatide
+g	i esmolol hcl
+g	i flecainide acetate
+g	i fluconazole
+g	i fluorometholone
+g	i fluticasone propionate
+g	i formoterol fumerate
+g	i ganciclovir
+g	i granisetron hcl
+g	i kitotifen fumerate
+g	i lamivudine
+g	i levofloxacin
+g	i lyophillized s boulardii
+g	i maduramicin amonium
+g	i nefopam hydrochloride
+g	i nevirapine
+g	i nimesulide
+g	i nimodipine
+g	i ondansetron hcl dihydrate
+g	i ornidazole
+g	i oxybutynin chloride
+g	i pefloxacin mesylate
+g	i ritodrine hcl
+g	i roxithromycin
+g	i salmeterol xinafoate
+g	i salmon calcitonin
+g	i secnidazole
+g	i sodium alginate
+g	i sodium picosulphate
+g	i somatropin
+g	i sumatriptan
+g	i terconazole
+g	i topiramate
+g	i tramadol hcl
+g	i trapidil
+g	i vancomycin hcl
+g	i zuclopenthixol acetate
+g	ibandronate
+g	ibandronic
+g	ibandronic acid
+g	ibandronic acid addl same as approved
+g	ibandronic acid calcium carbonate eq to
+g	ibandronic acid inj
+g	ibopamine
+g	ibopamine hcl opthalmic
+g	ibrutinib
+g	ibrutinib hard
+g	ibrutinib hard gelatin
+g	ibuprofen
+g	ibuprofen + paracetamol
+g	ibuprofen +paracetamol
+g	ibuprofen sodium dihydrate drug
+g	ibuprofen soft
+g	ibuprofen+carisoprodol
+g	ibuprofen+codeine
+g	ibuprofen+dextropropoxyphene
+g	ibuprofen+paracetamol+caffeine
+g	ibuprofen+pseudoephedrine+chlorpheniramine maleate
+g	ibuprofen+tizanidine
+g	ibutilide amp
+g	icaridin
+g	icaridin api icaridin
+g	icatibant acetate
+g	icodextrin
+g	icosapent
+g	icosapent ethyl
+g	idaravone
+g	idebenone
+g	idelalisib
+g	idoxuridine
+g	ifosfamide
+g	ifosfamide anticancer
+g	iguratimod
+g	ilaprazole
+g	iloperidone
+g	imatinib
+g	imatinib mesilate
+g	imatinib mesylate
+g	imatinib mesylate anticancer
+g	imeglimin
+g	imeglimin hydrochloride
+g	imidacloprid
+g	imidapril
+g	imidapril anti-hypertensive
+g	imipenem
+g	imipenem +cilastatin anti-bacterial
+g	imipenem eq to anhydrous
+g	imipramine
+g	imipramine + diazepam
+g	imipramine hydrochloride
+g	imipramine pamoate
+g	imiquimod
+g	immune
+g	immunity
+g	immunization
+g	immuno
+g	immunoglobulin
+g	immunomodulator
+g	immunosuppressant
+g	implant
+g	improve glycemic control
+g	inactivated
+g	inactivated rabies vaccine
+g	inactivator
+g	inclisiran
+g	includes
+g	indacaterol
+g	indacaterol maleate eq to
+g	indacaterol maleate eq to indacaterol
+g	indacateroland
+g	indapamide
+g	indapamide hemihydrate
+g	indapamide sr
+g	inderal
+g	indicate
+g	indication
+g	indication diabetec neuropathy
+g	indication metastatic setting
+g	indication pain
+g	indicus
+g	indinavir
+g	indinavir sulphate antiviral
+g	indomethacin
+g	indomethacin anti-rheumatic anti inflammatory
+g	induced
+g	induction
+g	induction anesthesia
+g	infection
+g	infections
+g	infectious
+g	infectious bursal disease
+g	infectious coryza vaccine
+g	infestation
+g	infestations
+g	infiltration
+g	inflammatory
+g	infliximab
+g	influenza
+g	influenza vaccine inactivated
+g	infusio
+g	inhalent
+g	inhalent softgel camphor
+g	inhibitor
+g	initial
+g	injectable
+g	injecton
+g	inner
+g	inosine
+g	inosine pranobex
+g	inositol
+g	insert
+g	insulin
+g	insulin aspart
+g	insulin glargine
+g	insulin human
+g	insulin intermediate
+g	insulin lispro mixtures
+g	interferon
+g	interferon alpha
+g	intermediate
+g	intermittent
+g	intra
+g	intralipid
+g	intralipids
+g	intralipids intravenous fat
+g	intranasal
+g	intratracheal
+g	intravenous
+g	intravenous fat medium
+g	intravenouse
+g	intravitreal
+g	invert sugar+sodium chloride
+g	iobenzamic
+g	iobenzamic acid cholecystography august
+g	iobitridol
+g	iobitridol contrast medium
+g	iocarmate
+g	iodamide
+g	iodide
+g	iodine
+g	iodinetopical
+g	iodised
+g	iodised peptone +magnesium
+g	iodised peptone representing
+g	iodized
+g	iohexol
+g	iohexol sterile x-ray contrast medium neuroradiology
+g	iomeprol
+g	iomeprol corresponding to
+g	iopamidol
+g	iopamidol sterile x-ray contrast medium neuroradiology
+g	iopromide
+g	iopromide equ to
+g	iopromide used as a contrast medium july
+g	iothalamate
+g	ioversol
+g	ipratropium
+g	ipratropium bromide
+g	ipratropium bromide respirator
+g	ipratropium respirator use
+g	ipriflavone
+g	irbesartan
+g	irinotecan
+g	irinotecan hcl trihydrate
+g	iron
+g	iron amino acid chelate as ferrous
+g	iron choline citrate+folic acid
+g	iron choline citrate+thiamine
+g	iron dextran glycoside
+g	iron folic acid
+g	iron folic acid a flavoured base
+g	iron hydroxide polymaltose complex
+g	iron hydroxide polymaltose complex eq to elemental iron
+g	iron isomaltoside
+g	iron polymaltose
+g	iron protein succinate
+g	iron protein succinylate
+g	iron protein succinylate +ferrous
+g	iron sorbitol citric
+g	iron sorbitol citric acid
+g	iron sucrose
+g	iron sucrose complex i v
+g	iron tonic
+g	iron vitamin b
+g	iron-sorbitol citric acid
+g	irradiation
+g	irrigating
+g	irritable
+g	irsogladine
+g	irsogladine maleate
+g	is applicable to combinations paracetamol other analgesic/anti
+g	is applicable to combinations paracetamol other analgesic/anti inflammatory drugs
+g	is not
+g	is not interchangeable
+g	is therefore half
+g	isavuconazole
+g	isavuconazolesulfate
+g	isepamicin
+g	isepamicin sulfate
+g	ismn
+g	ismn sr
+g	iso-dihydo-ethaverine chloride antispasmodic april
+g	isocarboxacid
+g	isocyanurate
+g	isoflavanoid
+g	isoflavones
+g	isoflupredone
+g	isoflurane
+g	isoflurane used induction
+g	isoleucine
+g	isomaltoside
+g	isometamidium
+g	isometamidium chloride
+g	isoniazid
+g	isophane
+g	isophane insulin
+g	isopregnenone
+g	isoprenaline
+g	isoprenaline sulphate
+g	isoprenaline sulphate cardiac drug april
+g	isopropamide
+g	isopropamide iodide
+g	isopropyl
+g	isopropyl alcohol
+g	isopropyl thioimidazolidine
+g	isopropyl unoprostone ophthalmic
+g	isoptin
+g	isoptin hydrochloride
+g	isosobide
+g	isosobide dinitrate
+g	isosorbibe
+g	isosorbid-mononitrate
+g	isosorbide
+g	isosorbide dinitrate
+g	isosorbide mononitrate
+g	isosorbidemononitrate
+g	isotonic
+g	isotretinoin
+g	isotretinoin acne
+g	isotretinoin soft cap acne vulgaris
+g	isoxsuprine
+g	isoxsuprine hydrochloride
+g	ispaghula
+g	ispaghula /husk
+g	isphghula
+g	it is also
+g	itopiride
+g	itopiride gastro prokinetic agent
+g	itopride
+g	itopride hcl
+g	itraconazole
+g	itraconazole cpasule
+g	itraconazole dusting
+g	itraconazolecapsules
+g	itrolan
+g	iud containing
+g	iv/im pack
+g	ivabradine
+g	ivabradine hcl
+g	ivabradine pr
+g	ivermectin
+g	ivosidenib
+g	ixabepilone
+g	ixabepilone lyophilized additional
+g	ixabepilone lyophilized inj
+g	jan pudina soft
+g	janani
+g	janaushadhi
+g	janaushadhi antiseptic bandage cetrimide
+g	janaushadhi burn relief lidocaine
+g	janaushadhi energy drink
+g	janaushadhi footcare urea
+g	janaushadhi immunity bar
+g	janaushadhi janani
+g	janaushadhi mosquito repellent n n-diethyl
+g	janaushadhi mouth ulcer choline salicylate
+g	janaushadhi nirmal nicotine polacrilex chewing gum
+g	janaushadhi onco-care protein
+g	janaushadhi pain relief wintergreen tel
+g	janaushadhi poshan
+g	janaushadhi protein
+g	janaushadhi protein bar
+g	janaushadhi ragi malt based food
+g	janaushadhi ragi sticks screw-cap
+g	janaushadhi urja
+g	janaushadhi women protein
+g	january
+g	janushadhi
+g	janushadhi madhurak
+g	janushadhi madhurak stevia natural sweetener
+g	japanese
+g	japanese encephalitis
+g	jedux
+g	july
+g	june
+g	kabiven
+g	kabiven peripheral
+g	kalazar
+g	kallikrein
+g	kanamycin
+g	kanamycin sulphate
+g	karaya gum
+g	ketamine
+g	ketamine hydrochloride anaesthetic agent august
+g	ketoanalouge
+g	ketoconazole
+g	ketoconazole +zinc
+g	ketoconazole dusting
+g	ketoconazole shampoo
+g	ketoconazole soap
+g	ketoconazole+becl
+g	ketoprofen
+g	ketoprofen plaster
+g	ketorolac
+g	ketorolac moxifloxacin
+g	ketorolac ods
+g	ketorolac tromethamine
+g	ketorolac tromethamine ophthalmic
+g	ketorolac tromethamine+moxifloxacin
+g	ketoroloc tromethamine
+g	ketotifen
+g	ketotifen fumerate
+g	kfd vaccine kyasanur
+g	kg body weight
+g	kg/m
+g	killed
+g	kitotifen
+g	klebsiella pneumoniae specifically
+g	knee
+g	kojic acid
+g	korsolex
+g	korsolex concentrated
+g	kyasanur
+g	l methyl folate
+g	l methylfolate+methylcobalamin+pyridoxal
+g	l- arginine
+g	l- arginine + betacarotene
+g	l- arginine + lycopene + zinc sulphate monohydrate
+g	l- carnitine +ubidecarenone +lycopene
+g	l- glutamic acid
+g	l- isoleucine
+g	l- lysine hcl
+g	l- ornithine l-aspartate
+g	l-acidophillus
+g	l-alanyl l-glutamine
+g	l-arginine
+g	l-arginine + acetylcysteine + calcium carbonate
+g	l-arginine hcl +l-histidine hcl +l-isoleucine
+g	l-arginine hydrochloride
+g	l-arginine hydrochloride + l-histidine
+g	l-asparaginase
+g	l-asparaginase anticancer may
+g	l-carnitine
+g	l-carnitine +coenzyme q
+g	l-carnitine fumarate+acetyl l-carnitine
+g	l-carnitine l-tartrate
+g	l-carnitine l-tartrate +co-enzyme q
+g	l-carnitine l-tartrate eq to l-carnitine
+g	l-carnitine l-tartrate+co enzyme q
+g	l-carnitine l-tartrate+co-enzyme q
+g	l-carnitine l-tartrate+coenzyme q
+g	l-carnitine+ ubidecarenone
+g	l-carnitine+ ubidecarenone+ l- arginine+ lycopene
+g	l-carnitine+acetyl l-carnitine hcl+fructose
+g	l-carnitine+ubidecarenone+ elemental zinc
+g	l-carnitine-l-tartrate
+g	l-carnitine-l-tartrate eq to l-carnitine+lycopene
+g	l-dihydroxyphenylalanine
+g	l-glutamic acid
+g	l-glutamine
+g	l-isoleucine
+g	l-leucine
+g	l-lysine + multivitamins
+g	l-lysine hcl
+g	l-lysine hcl +l-threonine +l mthionine +l-tryptophan +l leucine +l-isoleucine +l phenylalanine +l-va
+g	l-lysine hcl +l-threonine +l-mthionine
+g	l-lysine hcl +pyridoxine hcl
+g	l-lysine mono-hcl
+g	l-lysine monohydrochloride
+g	l-methionine
+g	l-methyl calcium eq to l-methyl folate
+g	l-methyl folate
+g	l-methyl folate calcium
+g	l-methylfoate calcium
+g	l-methylfolate
+g	l-methylfolate calcium
+g	l-methylfolate calcium eq to l-methylfolate
+g	l-methylfolate calcium+pyridoxal
+g	l-ornithin l-aspartate
+g	l-ornithine l-aspartate
+g	l-valine
+g	labetalol
+g	labetalol hydrochloride
+g	labetolol
+g	labetolol hydrochloride anti hypertensive agent all
+g	labetolol hydrochloride january
+g	lacidipine
+g	lacosamide
+g	lacquer
+g	lacti
+g	lacti syn conc june
+g	lactic
+g	lactic acid
+g	lactic acid +sorbitol +cocamidopropyl
+g	lactic acid bacillus
+g	lactic acid bacillus + folic acid + cyanocobalamin
+g	lactic acid bacillus +nicotinamide +folic
+g	lactic acid bacillus unique is
+g	lactic acid bacillus+ nicotinamide + folic acid
+g	lactic acid bacillus+folic acid +vitamin b
+g	lactic acid bacillus+nicotinamide+folic
+g	lactic acid bacillus+riboflavin+nicotinamide+folic
+g	lactic acid bacillus+saccharomyces
+g	lactic acid bacillus+vitamin b
+g	lactic acid baclillus + nicotinamide + folic acid
+g	lactitol
+g	lactitol constipation
+g	lactitol monohydrate
+g	lactobacilllus acidophilus ubla
+g	lactobacillus
+g	lactobacillus acidophillus la
+g	lactobacillus acidophillus+ lactobacillus
+g	lactobacillus acidophillus+lactobacillus
+g	lactobacillus acidophilus
+g	lactobacillus acidophilus +lactpbacillus rhamnosus +bifidobacterium longum + bifidobacterium infantis
+g	lactobacillus acidophilus ubla
+g	lactobacillus acidophilus+ lactobacillus rhamnosus+ bifidobacterium bifidum+bifidobacterium longum+ saccharomyces
+g	lactobacillus acidophilus+lactobacillus
+g	lactobacillus acidphillus+lactobacillus
+g	lactobacillus acidphilus
+g	lactobacillus acidphilus +lactobacillus rhamnosus+bifidobacterium bifidus+bifidobacterium longum+saccharomyces
+g	lactobacillus acidphilus lactobacillus rhamnosus sacchromyces boulardil bifidobacterium bifidus bifidobacterium
+g	lactobacillus acidphilus ubla
+g	lactobacillus brevis cd
+g	lactobacillus mesentricus
+g	lactobacillus reuteri dsm
+g	lactobacillus rhammnosus
+g	lactobacillus sporogenes
+g	lactobacillus sporogenes+diastase
+g	lactobacilluse
+g	lactobacilluse acidphilus
+g	lactobionate
+g	lactulose
+g	lactulose constipation hepatic
+g	lactum
+g	lafutidine
+g	lamivudine
+g	lamivudine + tenofovir
+g	lamivudine +nevirapine
+g	lamivudine +stavudine
+g	lamotrigin
+g	lamotrigine
+g	lamotrigine er
+g	lamotrigine mr
+g	lamotrigine orodispersible
+g	lamotrigine s r
+g	lansoprazole
+g	lansoprazole+amoxycillin+clarithromycin
+g	lansoprazole+amoxycillin+tinidazole
+g	lansoprazole+domperidone
+g	lansoprazole+tinidazole+clarithromycin
+g	lanthanum
+g	lanthanum carbonate
+g	lapatanib
+g	lapatinib
+g	lapatinib ditosylate
+g	laropiprant
+g	lasmiditan hemisuccinate drug
+g	latanoprost
+g	leaf
+g	lecithin
+g	lecithin+vitamin d
+g	ledipasvir
+g	leflunomide
+g	leflunomide anti-rheumatoid arthritis
+g	lemborexant
+g	lenalidomide
+g	lenvatinib
+g	leprosy
+g	leprosy immunomodulator
+g	lercanidine
+g	lercanidine hcl antihypertensive
+g	lercanidipine
+g	less
+g	letermovir drug
+g	letrozole
+g	leucine
+g	leucoderma
+g	leucovorin
+g	leucovorin calcium
+g	leukemia
+g	leukotriene
+g	leuprolide
+g	leuprolide acetat
+g	leuprolide acetate
+g	levamisole
+g	levamisole hydrochloride
+g	levetiracetam
+g	levetiracetam + sodium
+g	levetiracetam addl
+g	levetiracetam anti-epileptic
+g	levetiracetam infusio
+g	levetiracetam sodium
+g	levetiracetam sr
+g	levo
+g	levo-carnitine
+g	levobetaxolol
+g	levobetaxolol hcl opthalmic
+g	levobunolol
+g	levobunolol hcl
+g	levocarnitine
+g	levocetirizem
+g	levocetirizine
+g	levocetirizine allergic rhinitis urticaria
+g	levocetirizine di-hcl
+g	levocetirizine di-hcl mouth
+g	levocetirizine dihydrochloride
+g	levocetirizine hcl
+g	levocetirizine ods
+g	levocetirizine orally disintegrating strips
+g	levocetrizine
+g	levocetrizine anti-histaminic
+g	levocetrizine di hcl
+g	levocetrizine dihydrochloride
+g	levocetrizine hydrochloride
+g	levocetrizine+montelukast
+g	levocetrtizine dihydrochloride
+g	levocitirizine
+g	levocloperastine
+g	levocloperastine fendizoate eq to
+g	levodopa
+g	levodopa + carbidopa
+g	levodopa+carbidopa dec
+g	levodropropizine
+g	levodropropizine eur ph
+g	levodropropizine non-productive cough
+g	levofloxacin
+g	levofloxacin + ambroxol sr
+g	levofloxacin + prednisolone acetate
+g	levofloxacin oph solu
+g	levofloxacin ophthalmic susceptible bacterial conjunctivitis
+g	levofloxacin+ambroxol
+g	levofloxacin+ornidazole
+g	levomilnacipran er
+g	levonadifloxacin l-arginine tetrahydrate
+g	levonorgesterel
+g	levonorgestrel
+g	levosalbutamol
+g	levosalbutamol mdi
+g	levosalbutamol sulphate
+g	levosalbutamol sulphate eq to levosalbutamol
+g	levosalbutamol sulphate eq to salbutamol
+g	levosalbutamol+ipratropium bromide
+g	levosalbutamoland
+g	levosimendan
+g	levosulpiride
+g	levosulpiride as uncoated
+g	levosulpiride inj
+g	levosulpride
+g	levosulpride er
+g	levothyroxine
+g	levovist
+g	license
+g	licensed
+g	licomycin
+g	lidocaine
+g	lidocaine calcium dobesilate
+g	lidocaine hcl ophthalmic sterile
+g	lidocaine hydrochloride
+g	lidocaine prilocaine
+g	lidoflazine
+g	lifescience
+g	lifitegrast
+g	lifitegrast drug lifitegrast ophthalmic
+g	light
+g	light paraffin
+g	ligliptin
+g	lignocaine
+g	lignocaine + adrenaline
+g	lignocaine adrenaline
+g	lignocaine hcl
+g	lignocaine hcl +hamamelis water
+g	lignocaine hydrochloride
+g	lignocaine topical
+g	limited
+g	linaclotide drug
+g	linagliptin
+g	linagliptin + metformin
+g	linagliptin + metformin hydrochloride
+g	linagliptin metformin
+g	lincomycin
+g	lincomycin hcl
+g	lincomycin hcl eq to
+g	lincomycin hydrochloride
+g	line
+g	linezolid
+g	linezolid + dextrose
+g	linezolid antibacterial
+g	linezolid osteomyelitis
+g	lini
+g	linked
+g	linolenic
+g	linseed
+g	linseedoril
+g	liothyronine
+g	liothyronine sodium liothyronine
+g	lipid
+g	lipid based amphotericin
+g	lipid based amphotericin-b
+g	lipid based tacrolimus
+g	lipoic
+g	lipolic
+g	lipoproteins
+g	lipoproteins extracted from
+g	liposomal
+g	liposomal amphotericin b
+g	liposomal doxorubicin hcl
+g	liquor bismuth ammonium citrate
+g	lisinopril
+g	lisinopril dihydrate
+g	lispro
+g	lithium
+g	lithium carbonate
+g	lithium carbonate er
+g	lithium carbonate manic depression august
+g	litre
+g	live
+g	live freeze-dried lactic acid bacteria
+g	liver
+g	liver fraction +concentrated yeast extract + alcohol
+g	livetiracetam
+g	livetiracetam conc
+g	lixisenatide pre-filled
+g	lmwh
+g	loaded
+g	lobeglitazone
+g	lobeglitazone sulfate
+g	lobeglitazonesulfate
+g	local
+g	locally
+g	lofepramine
+g	lomefloxacin
+g	lomefloxacin hcl
+g	lomustine
+g	long
+g	longum
+g	loperamide
+g	loperamide anti diarrhoeal agent
+g	loperamide hcl
+g	loperamide hcl+lactic acid bacillus
+g	loperamide hydrochloride orally
+g	loperamide october
+g	lopinavir
+g	lopinavir + ritonavir
+g	lopinavir ritonavir
+g	lopinavir+ritonavir
+g	loratadine
+g	loratidine
+g	lorazepam
+g	lorazepam psychiatric drug september
+g	lorcaserin hydrochloride
+g	lorlatinib
+g	lornoxicam
+g	lornoxicam er
+g	lornoxicam sr
+g	losartan
+g	losartan + chlorthalidone
+g	losartan + hctz additional
+g	losartan + hctz mild to moderate
+g	losartan + s- amlodipine
+g	losartan potassium
+g	losartan+perindopril
+g	losarten
+g	loteprednol
+g	loteprednol etabonate
+g	lovastatin
+g	lower
+g	lower respiratory tract infections
+g	lowering
+g	loxapine
+g	loxapine succinate
+g	loxitalmic
+g	loxitalmic acid cerebral angiography
+g	loxoprofen
+g	loxoprofen sodium
+g	lrti
+g	lrti infections
+g	lubiprostone
+g	lubiprostone soft gelatin
+g	lubricant
+g	luetin +lycopene +astaxanthin
+g	luliconazole
+g	lumacaftor
+g	lumacaftor ivacaftor lumacaftor
+g	lumateperone tosylate drug
+g	lumber
+g	lumefantrine
+g	lumiracoxib
+g	lung
+g	luprostiol
+g	lurasidone
+g	lurasidone hydrochloride
+g	lutein
+g	lutein + lycopene preparations
+g	lutein +beta carotene eq to
+g	lutein preparation +l-glutathione +lycopene
+g	lutetium lu
+g	lutin
+g	lutin / zeaxanthin
+g	lycopene
+g	lycopene + beta carotene + mecobalamin
+g	lycopene + betacarotene + selenium
+g	lycopene + l-cartinine+ zinc sulphate
+g	lycopene + lutein/zeaxanthin
+g	lycopene + mecobalamin
+g	lycopene + selenium dioxide monohydrate + calcium
+g	lycopene + ubidecarenone + zinc sulphate
+g	lycopene +beta carotene+cyanocobalamin
+g	lycopene +betacarotene
+g	lycopene +lutein +sodium selenate+folic
+g	lycopene +mix carotene+ refined wheat germ oil
+g	lycopene +niacinamide +pyridoxine hcl
+g	lycopene multivitamins multi minerals
+g	lycopene preparation
+g	lycopene preparations + greentea extract
+g	lycopene preparations +ubidecarenone
+g	lycopene preparations+zinc sulphate+copper
+g	lycopene+betacarotene
+g	lycopene+lutein+manganese sulfate eq to elemental
+g	lycopene+methylcobalamin+zinc sulphate+lutein
+g	lycopene+mix carotene+refined wheat germ
+g	lycopene+niacinamide+pyridoxine
+g	lycopene+ubidecarenone +zinc sulphate
+g	lycopene+vitamin e+copper sulphate+chromium
+g	lymecycline
+g	lymecycline antibiotic october
+g	lymecycline eq to
+g	lymphocytic
+g	lymphoma
+g	lymphomas
+g	lymphoseek
+g	lynestrenal
+g	lynestrenol
+g	lynestrenol b p
+g	lynestrenol progesterone hormone january
+g	lynestronol
+g	lyophilisate
+g	lyophilised
+g	lyophilised saccharomyces boulardii
+g	lyophilized
+g	lyophillized
+g	lysine
+g	lysine hcl
+g	lysine hcl +thiamine hcl
+g	lysine monohydrochloride
+g	m e t o p r o l o l
+g	m mol/l+chloride
+g	m/s bdr
+g	m/s cartel lifescience pvt ltd approved price
+g	m/s cartel lifescience pvt ltd approved price formulations specified at
+g	m/s cipla ltd
+g	m/s jedux parenteral private limited only prices
+g	macitentan
+g	macrogol
+g	made
+g	madhu
+g	madhurak
+g	maduramicin
+g	magaldrate
+g	magaldrate +simethicone
+g	magaldrate eq to anhydrous magaldrate
+g	magaldrate+ oxethazaine + dicyclomine
+g	magestrol
+g	magestrol acetate progestational april
+g	magladrate eq to anhydrous magaldrate
+g	maglumine
+g	magnesium
+g	magnesium chloride hexahydrate
+g	magnesium hydroxide
+g	magnesium hydroxide + zinc sulphate + vitamin d
+g	magnesium hydroxide +dried
+g	magnesium hydroxide as
+g	magnesium oxide
+g	magnesium sulphate
+g	magnesium trisilicate
+g	magnesium valporate
+g	magnesium valproate cr
+g	magnessium
+g	magnesuim
+g	magnesuim valproate
+g	maintained
+g	maintenance
+g	malate
+g	malathion
+g	male
+g	males
+g	malignant pleural
+g	malt
+g	malt extract +ferric ammonium citrate +calcium
+g	management chronic refractory
+g	management mild to moderate pain
+g	management moderate to severe pain as an
+g	management post
+g	management psoriasis
+g	manganese
+g	manganese sulphate
+g	manic
+g	mannitol
+g	mannitol intravenous
+g	mannitolip
+g	mantle cell lymphoma
+g	manufacture market combikit
+g	marantel
+g	marantel tartrate august
+g	maraviroc
+g	marcaine
+g	march
+g	marek
+g	marek s disease vaccine april
+g	mavacamten
+g	mbq/m l reg
+g	me-salicylate
+g	measles
+g	measles edmoustan zagreta
+g	measles mumps rubella
+g	measles rubella
+g	measles vaccine
+g	measles vaccine as licensed
+g	measles virus vaccine live
+g	mebendazole
+g	mebeverine
+g	mebeverine + chlordiazepoxide
+g	mebeverine hcl
+g	mebeverine hydrochloride
+g	mebeverine+plantagoovata
+g	mebhydroline
+g	mebhydroline napadisylate
+g	mebrophen
+g	mebrophen hydramine
+g	mebrophen hydramine anti-histaminic july
+g	meclizine hcl +pyridoxine hcl
+g	mecobalamin
+g	mecobalamin gabapentin
+g	mecobalamin jp
+g	mecobalamin orally disintegrating strips
+g	mecobalamin zinc
+g	mecobalamin+ pyridoxine hcl + biotin+ folic acid
+g	mecobalaminalphalipoicacid+folic acid+vit-b
+g	mecobalamine
+g	mecobalamine e r neuropathic pain
+g	mecobalamine+alphalipoic acid
+g	mecobalamine+alphalipoic acit+vit-b
+g	mecobalamine+alphalipoicacid+folic acid
+g	mecobalamine+biotin
+g	mecobalamine+calciumpantothenate
+g	mecobalamine+folic acid
+g	mecobalamine+vit-a+vit-e+vit-c+vit-b
+g	mecobalamine+vit-b
+g	media
+g	medical
+g	medicated
+g	medicated pad
+g	medium
+g	medoximil
+g	medoxomil
+g	medoxyprogesterone acetate
+g	medronic acid
+g	medroxy
+g	medroxy progesterone acetate
+g	medroxyprogest
+g	medroxyprogest erone
+g	medroxyprogeste
+g	medroxyprogesterone
+g	medroxyprogesterone acetate
+g	medrysone
+g	mefanamic
+g	mefanamic acid
+g	mefanamic acid analgesic anti
+g	mefenamic
+g	mefenamic acid
+g	mefenamic acid + paracetamol
+g	mefenamic acid paracetamol
+g	mefenamicacid
+g	mefenamicacid+dicyclomine
+g	mefloquine
+g	mefloquine hcl
+g	mefloquine hydrochloride
+g	megaldrate
+g	megestrol
+g	megestrol acetate
+g	meglumine
+g	meglumine diatrizoate
+g	meglumine gadoteric contrast media
+g	meglumine iocarmate x-ray contrast media february
+g	meglumine iothalamate angiography august
+g	meglumine sodium salt
+g	meglunine ioxaglate sodium + sodium
+g	melagenina
+g	melagenina leucoderma
+g	melatonin
+g	melatonin + zolpidem
+g	mellitus
+g	meloxicam
+g	meloxicam inj nsaid
+g	meloxicam odt
+g	meloxicam+paracetamol
+g	melphalan
+g	melphalan anti-cancer drug october
+g	melt
+g	melting
+g	memantine
+g	memantine er
+g	memantine hcl
+g	memantine hcl er
+g	memantine hydrochloride
+g	men metastatic
+g	menadione
+g	menadione sodium bisulphite
+g	menopausal
+g	menotrophin
+g	mentha oil +spearmint oil
+g	menthol
+g	menthol cinnamon pine oil
+g	menthol q s
+g	menthone
+g	mepatricin
+g	mepenzolate
+g	mepenzolate methylbromite
+g	mephenesin
+g	mephenesin +methyl salicylate
+g	mephenesin+methyl nicotinate
+g	mepyramine maleate
+g	mercaptopurine
+g	meropenam +tazobactum
+g	meropenem
+g	meropenem inj beta-lactum antibiotic
+g	mesalamine
+g	mesalamine pr
+g	mesalazine
+g	mesalazine sr bowel disease
+g	mesentericus
+g	mesilate
+g	mesna
+g	mesterolone
+g	mestranol
+g	metadoxine
+g	metadoxine hepatic disorder
+g	metaraminol
+g	metaraminol bitartarate
+g	metastatic
+g	metaxalone
+g	metaxalone + diclofenac
+g	metaxalone + diclofenac potassium
+g	metaxalone muscle relaxant
+g	metenolone
+g	metered dose
+g	metformin
+g	metformin + gliclazide
+g	metformin + glimepiride
+g	metformin + voglibose
+g	metformin er
+g	metformin hcl
+g	metformin hcl er
+g	metformin hcl hypoglycemic agent september
+g	metformin hcl sr
+g	metformin hydrchloride
+g	metformin hydrchloride as
+g	metformin hydrochloride
+g	metformin hydrochloride as
+g	metformin hydrochloride as sr
+g	metformin hydrochloride+mecobalamine
+g	metformin sr
+g	metformin type-ii diabetes mellitus
+g	methacarbamol + diclofenac
+g	methacycline
+g	methacycline hcl antibiotic december
+g	methadone
+g	methadone hydrochloride
+g	methandienone
+g	methaqualone
+g	methaqualone hydrochloride
+g	methdilazine
+g	methenamine hippurate drug
+g	methenolone
+g	methicillin
+g	methicillin sodium antibiotic- indicate july
+g	methimazole
+g	methimazole hyperthyroidism
+g	methionine
+g	methobromide
+g	methocarbamol
+g	methocarbamol+ibuprofen
+g	methocarbamol+nimesulide
+g	methocarbamol+paracetamol
+g	methohexital
+g	methohexital sodium
+g	methophenazine
+g	methophenazine tranquiliser april
+g	methotrexate
+g	methotrexate topical addl
+g	methotrimeprazine
+g	methotrimeprazine acid
+g	methoxsalen
+g	methoxy
+g	methoxycinnamate
+g	methoxyflurane
+g	methoxyflurane bottle
+g	methychlothiazide
+g	methycobalamin
+g	methyl
+g	methyl cobalamine
+g	methyl dopa
+g	methyl ergometrine
+g	methyl hydroxy propyl
+g	methyl phenidate er
+g	methyl prednisolone
+g	methyl prednisolone aceponate
+g	methyl prednisolone aceponate atopic dermatitis
+g	methyl salicylate
+g	methyl salicylate +mephenesin
+g	methyl valerate
+g	methylbromide
+g	methylbromite
+g	methylcellulose
+g	methylcobala
+g	methylcobalam
+g	methylcobalami
+g	methylcobalamin
+g	methylcobalamin + alpha lipoic
+g	methylcobalamin +pyridoxine hcl
+g	methylcobalamin jp
+g	methylcobalamin jp+alpha lipoic acid
+g	methylcobalamin jp+folic acid +co enzyme q
+g	methylcobalamin orally disintegrating
+g	methylcobalamin+ folic acid+ pyridoxine hcl+ inositol
+g	methylcobalamin+ pyridoxine hcl+ folic
+g	methylcobalamin+ vitamin a acetate+ vitamind
+g	methylcobalamin++alpha lipoic
+g	methylcobalamin+alpha lipoic acid +chromium
+g	methylcobalamin+benfothiamine+l methylfolate+alpha lipoic acid+zinc sulphate
+g	methylcobalamin+folic acid
+g	methylcobalamin+l methylfolate+pyridoxyl
+g	methylcobalamin+lycopene+zinc sulpahte+l carnitine fumarate+taurine+caffeine+inositol
+g	methylcobalamine
+g	methylcobalamine + alpha lipoic
+g	methylcobalamine jp
+g	methyldopa
+g	methylergometrine
+g	methylfoate
+g	methylfolate
+g	methylmercadone
+g	methylparaben
+g	methylphenidate
+g	methylphenidate hcl
+g	methylprednisolo
+g	methylprednisolo ne
+g	methylprednisolone
+g	methylprednisolone aceponate
+g	methylprednisolone acetate
+g	methylprednisolone acrponate
+g	methylprednisolone corticosteroids
+g	methylprednisolone sodium succinate
+g	methylrosanilinium
+g	methylsulphate
+g	methylthioninium
+g	methylthioninium chloride
+g	metoclopramide
+g	metoclopramide hcl
+g	metoclopramide hydrochloride
+g	metoclopramide hydrochloride+paracetamol
+g	metoclopromide
+g	metolazone
+g	metolazone + spironolactone fc
+g	metolazone diuretic
+g	metoprolol
+g	metoprolol + chlorthalidone
+g	metoprolol + ramipril
+g	metoprolol er
+g	metoprolol er + amlodipine
+g	metoprolol er + amlodipine additional
+g	metoprolol pr
+g	metoprolol succinate
+g	metoprolol succinate eq to metoprolol tartrate
+g	metoprolol succinate equiv to metoprolol
+g	metoprolol succinate equiv to metoprolol tartrate
+g	metoprolol succinate er
+g	metoprolol succinate to
+g	metoprolol succinate to metoprolol
+g	metoprolol tartarate
+g	metoprolol tartrate
+g	metoprolol tartrate antihypertensive agent
+g	metoprolol tartrate er
+g	metoprolol tartrate september
+g	metoprololsuccinate
+g	metrix
+g	metrizamide
+g	metrizamide x-ray contrast medium lumber thoracic
+g	metromidazile
+g	metronidazole
+g	metronidazole + povidone iodine
+g	metronidazole +furazolidone
+g	metronidazole +povidone iodine
+g	metronidazole benzoate eq to
+g	metronidazole benzoate eq to metronidazole
+g	metronidazole cr
+g	metronidazole furazolidone
+g	metronodazole
+g	metylcobalamin
+g	mexiletine
+g	mexiletine hcl
+g	mgliquid
+g	mianserin
+g	mianserin hcl
+g	micafungin
+g	micafungin sodium
+g	miconazole
+g	miconazole nitate
+g	miconazole nitrate
+g	miconazole nitrate +chlorhexidine
+g	miconazole nitrate+ fluocinolone
+g	micro
+g	microbes
+g	microcrystalline
+g	microcrystalline hydroxyapatite complex
+g	micronazole nitrate
+g	micronised
+g	micronised purified flavonoid
+g	micronised purified flavonoid fraction rutacea
+g	micronized
+g	micronized purified flavanoid fraction mpff
+g	microsphere
+g	midazolam
+g	midazolam hcl
+g	midazolam maleate anesthetic
+g	midodrine
+g	midodrine hydrochloride
+g	midodrine hydrochloride drug
+g	midostaurin
+g	mifepristone
+g	mifepristone + misoprostol
+g	mifepristone progesterone antagonist
+g	miglitol
+g	miglitol + metformin
+g	miglitol + metformin hcl sr
+g	migrain
+g	milbemycin oxime
+g	mild
+g	mild to
+g	mild to moderate crohn s disease either
+g	mild to severe chronic heart
+g	milk
+g	milk calcium
+g	milk magnesia
+g	million
+g	million + lactic acid bacillus
+g	million cells prebiotic- inulin
+g	million cells+lactobacillus
+g	million spores
+g	million+lactic acid bacillus
+g	milnacipran
+g	milnacipran hcl
+g	milrinone
+g	miltefosin
+g	miltefosine
+g	miltefosine kalazar
+g	min l
+g	mineral
+g	minerals
+g	minocycline
+g	minocycline hydrochloride
+g	minoxidil
+g	minoxidil topical
+g	mirabegron
+g	mirtazapine
+g	mirtazapine antidepressant
+g	misoprostol
+g	misoprostol antiulcer agent
+g	mitomycin
+g	mitomycin-c
+g	mitoxantrone
+g	mitoxantrone hcl
+g	mixed
+g	mixed carotenoids
+g	mixture sodium salt + methyl glucamine
+g	mixtures
+g	mizolastine
+g	mizolastine antiallergic
+g	mlsyrup
+g	mmol
+g	mmol/l
+g	mmr vaccine
+g	moclobemide
+g	modafinil
+g	modafinil sleeping disorder
+g	moderate
+g	moderate persistent asthma as an add on therapy
+g	moderately
+g	modulator
+g	mofetil
+g	molnupiravir
+g	molnupiravir molnupiravir
+g	momentasone
+g	momentasone furoate
+g	mometasone
+g	mometasone aqueous
+g	mometasone furoate
+g	mometasonefuroatemonohydr
+g	monensin
+g	monensin sodium
+g	mono
+g	mono ammonium glycyrrhizinate
+g	mono basic sodium phosphate
+g	monocef
+g	monocomponent
+g	monocomponent insulin
+g	monofluorophosphate
+g	monohydrochloride
+g	mononitrate
+g	monotherapy
+g	monteleukast
+g	monteleukast sodium
+g	montelucast
+g	montelucast + desloratidine
+g	montelucast + desloratidine fc
+g	montelukast
+g	montelukast eq to montelukast
+g	montelukast orally
+g	montelukast prophylaxis chronic
+g	montelukast sod eq to montelukast
+g	montelukast sodium
+g	montelukast sodium antiasthmatic leukotriene
+g	montelukast sodium eq to montelukast
+g	months
+g	months adjuvant
+g	morphazinamide
+g	morphazinamide hcl
+g	morphine
+g	morphine sr
+g	morphine sulphate
+g	mosapride
+g	mosapride + dimethicone
+g	mosapride citrate
+g	mosapride citrate dihydrate eq to
+g	mosapride prokinetic agent gerd
+g	mosquito
+g	mouth
+g	mouth dissolving
+g	mouth ulcer choline salicylate sodium
+g	moxidectin
+g	moxifloxacin
+g	moxifloxacin + cefixime
+g	moxifloxacin + dexamethasone
+g	moxifloxacin antibacterial
+g	moxifloxacin bacterial conjunctivitis
+g	moxifloxacin hcl
+g	moxifloxacin hcl + ketorolac
+g	moxifloxacin hcl + prednisolone
+g	moxifloxacin hcl +cefixime
+g	moxifloxacin hcl eq to moxifloxacin
+g	moxifloxacin hydrochloride
+g	moxifloxacin ophthalmic use
+g	moxifloxacineye
+g	moxonidine
+g	mpff
+g	mri breast to assess
+g	msaleate
+g	mthionine
+g	mucolytic
+g	mucosal
+g	mucotrol
+g	mucotrol concentrated wafer
+g	multi
+g	multi organ preservative
+g	multibic
+g	multiminerals
+g	multiple
+g	multiple myeloma
+g	multivitamin
+g	multivitamin chocolate flavour
+g	multivitamins
+g	mumps
+g	mupirocin
+g	mupirocin + methylprednisolone
+g	mupirocin+metronidazole
+g	muscle
+g	my-inositol
+g	mycobacterium
+g	mycophenolate
+g	mycophenolate mofetil
+g	mycophenolate sodium
+g	mycophenolate sodium gastro-resistant
+g	myelodysplastic
+g	myelodysplastic syndrome
+g	myeloid
+g	myeloma
+g	myo-inositol
+g	myo-inositol +vitamin d
+g	myo-inositol d-chiro
+g	n -l-alanyl -l glutamine
+g	n-acetyl-sulphamethoxy
+g	n-acetylcysteine
+g	n-acetylcysteine+astaxanthin+chromium
+g	n-alkyl dimethyl benzyl ammonium chloride
+g	n-butyl cyanoacrylate
+g	n-n-decamethylene-n-n decamethylene-bis-amino
+g	n-phenylethyl anthranilic
+g	nabivolol
+g	nabivolol hcl eq nabivolol
+g	nabumetone
+g	nacl
+g	nadifloxacin
+g	nadifloxacin + miconazole nitrate
+g	nadifloxacin + mometasone
+g	nadifloxacin + mometasone furoate
+g	nadifloxacin antibacterial antiacne
+g	nadolol
+g	nafarelin
+g	nafarelin acetate
+g	naftifine
+g	naftifine hcl
+g	naftifine hydrochloride
+g	naftopidil
+g	nail
+g	nalbuphine
+g	nalidix
+g	nalidix acid
+g	nalidixic
+g	nalidixic acid
+g	naloxone
+g	naloxone hcl
+g	naloxone hcl eq to naloxone
+g	naltrexone
+g	naltrexone hcl
+g	nandrolone
+g	nandrolone decanoate
+g	nanocrystalline
+g	nanocrystalline silver
+g	nanoparticle
+g	napadisylate
+g	naphthol
+g	naproxen
+g	naproxen+domperidone
+g	naratriptan
+g	natamycin
+g	natamycin ophthalmic
+g	nateglinide
+g	nateglinide antidiabetic
+g	natiglinide
+g	natural
+g	natural beta carotene
+g	natural beta carotene other mixed carotenoids+l cysteine hcl monohydrate eq to l-cysteine+l glutamic acid +gl
+g	natural calcitriol + calcium carbonate+ omega
+g	natural micronised progesterone
+g	nausea
+g	nd degree burns
+g	nealbarbitone
+g	nebivolol
+g	nebivolol hcl
+g	nebivolol hcl antihypertensive
+g	nebivolol hcl eq to nebivolol
+g	nebivolol hydrochloride
+g	nebuliser
+g	nebulizer
+g	necrotic
+g	nefopam
+g	nelarabine
+g	nelarabine drug nelarabine
+g	nelfinavir
+g	nelfinavir mesylate anti-hiv
+g	neomycin
+g	neomycin + bacitracin+ polymix b sulphate
+g	neomycin sulohate
+g	neomycin sulpahte
+g	neomycin sulphate
+g	neomycin sulphate+dexamethasone
+g	neostigmine
+g	neostigmine methylsulphate
+g	neotame
+g	neotame sweetening agent
+g	nepafenac
+g	nepafenac ophthalmic
+g	nepafenac opthalmic
+g	neroleptic
+g	netarsudil
+g	netarsudil mesylate netarsudil
+g	netilmicin
+g	netilmicin sulphate
+g	netupitant
+g	neurocysticercosis
+g	neurocysticerosis
+g	neurogenic
+g	neuroleptic
+g	neuropathic
+g	neuropathy
+g	neuroradiology
+g	neutral
+g	neutral insulin insulin zinc
+g	neutral insulin insulin zinc sep
+g	nevibolol
+g	nevirapine
+g	nevirapine extented
+g	new rhumacort
+g	newly
+g	niacin
+g	niacinamide
+g	nicardipine
+g	nicardipine hcl
+g	nicergoline
+g	niclosamide
+g	niclosamide anthelmintic against tape
+g	nicorandil
+g	nicorandil e r angina pectoris
+g	nicotinamide
+g	nicotinamide hydrochloride b complex september
+g	nicotinamlide
+g	nicotinate
+g	nicotine
+g	nicotine disintegrating strips
+g	nicotine nicotine
+g	nicotine polacrilex gum
+g	nicotine transdermal
+g	nicotinic
+g	nicotinic acid laropiprant
+g	nicoumalone
+g	nicoumalone/acenocoumarol
+g	nifedipine
+g	nifedipine + lidocaine
+g	nifedipine sr
+g	niflumic
+g	niflumic acid
+g	niflumic acid anti-inflammatory drug
+g	nilotinib
+g	nilotinib hard
+g	nilutamide
+g	nimesulid
+g	nimesulide
+g	nimesulide er
+g	nimodipine
+g	nimorazole
+g	nimustine
+g	nimustine hydrochloride
+g	nintedanib
+g	nintedanib soft gelatin
+g	niraparib
+g	nirmal
+g	nirmatrelvir
+g	nirmatrelvir combipack nirmatrelvir
+g	nitazoxanide
+g	nitazoxanide + ofloxacin
+g	nitazoxanide anti-diarrhoeal
+g	nitisinone
+g	nitisinone it is
+g	nitrate
+g	nitrazepam
+g	nitrazepam epileptic june
+g	nitrazepam i p
+g	nitrendipine
+g	nitric oxide
+g	nitrite
+g	nitrofurantoin
+g	nitrofurantoin i p
+g	nitrofurantoin sr tab
+g	nitrofurazane
+g	nitrogen
+g	nitroglycerin
+g	nitroglycerin cardiac drug
+g	nitroglycerin controlled
+g	nitroglycerin oitnment anti-anginal drug
+g	nitroglycerine
+g	nitroprusside
+g	nitroscanate
+g	nitrous
+g	nitrous oxide
+g	nitrous oxide as licensed medical
+g	nitroxazepine
+g	nitroxazepine hydrochloride
+g	non-hodgkin s lymphomas as
+g	non-small cell lung
+g	nonoxynol
+g	noradrenaline
+g	norethindrone
+g	norethindrone acetate
+g	norethisteone
+g	norethisteone acetate
+g	norethisterane acetate + ethinyl estradiol may
+g	norethisterone
+g	norethisterone acetate
+g	norethisterone acetate + ethinyl
+g	norethisterone acetate controlled
+g	norethisterone b p
+g	norethisterone enanthate
+g	norethynodrel ethinyl
+g	norfloxacin
+g	norfloxacin+ornidazole
+g	norfloxacin+tinidazole+lactobacillus
+g	norgestimate
+g	norgestrel
+g	norgestrel + ethinyloestradiol aug
+g	norlestrin
+g	norlestrin april
+g	normal
+g	northynodrel
+g	nortriptyline
+g	nortriptylline hcl
+g	noscapine
+g	nose
+g	nova
+g	nova-t iud- contraceptive august
+g	november
+g	nsaid
+g	nystatin
+g	o l m e s a r t a n
+g	o-ethoxybenzamide
+g	obesity
+g	obeticholic
+g	obeticholic acid
+g	obeticholic acid drug obeticholic acid
+g	obstructive
+g	obtained
+g	octinoxate
+g	october
+g	octreotide
+g	octreotide long acting
+g	octyl
+g	octyl decyl dimethyl ammonium chloride
+g	octyl methoxy cinnamate
+g	octyl methoxycinnamate
+g	ocular
+g	oestradiol
+g	oestradiol phenyl propionate
+g	oestrus
+g	ofartesunate
+g	ofloxacin
+g	ofloxacin + ornidazole
+g	ofloxacin + ornidazole diarrhea mixed infection
+g	ofloxacin +dexamethasone sodium
+g	ofloxacin+metronidazole
+g	ofloxacin+ornidazole+lactobacillus
+g	ofloxacin+prednisolone
+g	ofloxacin+tinidazole
+g	oitnment
+g	olamine
+g	olanzapine
+g	olanzapine pamoate
+g	olanzapine suspensian schizophrenia
+g	olaparib
+g	old pulmonary arterial
+g	oleoresin
+g	oleoresin capsicum eqvt to capsaicin
+g	oleoresin capsicum eqvt to capsicum
+g	oleoresin capsicum to capsaicin
+g	olepresin capsaicin
+g	oleum
+g	oleum lini
+g	oleum-lini
+g	olmesartan
+g	olmesartan + amlodipine + chlorthalidone
+g	olmesartan + atorvastatin
+g	olmesartan + metoprolol
+g	olmesartan + ramipril
+g	olmesartan medoximil
+g	olmesartan medoxomil
+g	olmesartan medoxomil + amlodipine
+g	olmesartan medoxomil amlodipine
+g	olmetab
+g	olmetab h
+g	olopatadime
+g	olopatadime ophthalmic
+g	olopatadine
+g	olopatadine hci
+g	olopatadine hcl
+g	olopatadine hydrochloride
+g	olopatadine hydrochloride ophthalmic
+g	olopatadine ophthalmic allergic conjunctivitis
+g	omega
+g	omeprazole
+g	omeprazole + sodium
+g	omeprazole + sodium bicarbonate
+g	omeprazole +sod
+g	omeprazole as caoted
+g	omeprazole gastro-resistant
+g	omeprazole magnesium
+g	omeprazole magnesium eq to
+g	omeprazole magnesium eq to omeprazole
+g	omeprazole sodium
+g	omidenepag isopropyl ophthalmic
+g	once
+g	onco
+g	ondansetron
+g	ondansetron fast
+g	ondansetron fast dissolving strips
+g	ondansetron hcl
+g	ondansetron hydrochloride
+g	ondansetron hydrochloride mouth melting
+g	ondansetron orally
+g	ondansetron orally disintegrating
+g	ondansetron rapid strip
+g	one containing
+g	one prior systemic therapy
+g	one sterile water
+g	one strip
+g	ophthalmic
+g	ophthalmic preservative
+g	opioid dependence
+g	opipramol
+g	opipramol dihydrochloride
+g	opoid
+g	opthalmic
+g	or without total body irradiation
+g	orally
+g	orally once daily to
+g	orange
+g	orciprenaline
+g	orciprenaline sulphate
+g	organ
+g	organ rejection
+g	organic
+g	orlistat
+g	orlistat anti-obesity
+g	ormeloxifene
+g	ornidazole
+g	ornidazole + miconazole
+g	ornithine
+g	orodispersible
+g	orotate
+g	orphenadrine citrate
+g	orphenedrine
+g	orphenedrine citrate
+g	ors zincpowder
+g	orthoclone
+g	orthoclone sterile acute allograft
+g	oseltamivir
+g	oseltamivir formulation prophylaxis
+g	oseltamivir phosphate
+g	oseltamivir phosphate additional
+g	osimertinib
+g	osmotic
+g	osteoarthritis
+g	osteomyelitis
+g	osteoporosis
+g	osteosarcoma
+g	other
+g	otilonium
+g	otilonium bromide
+g	outbreak
+g	outbreak restricted
+g	outer
+g	outer layer simethicone
+g	ovate
+g	overactive
+g	ox bile
+g	oxaceprol
+g	oxacillin
+g	oxacillin sodium
+g	oxalate
+g	oxaliplatin
+g	oxalobacter formigenes
+g	oxandrolone to promote weight gain
+g	oxaprozine
+g	oxazepam
+g	oxazole
+g	oxcarbazepine
+g	oxcarbazepine antiepileptic
+g	oxcarbazepine s r
+g	oxelate
+g	oxetacaine
+g	oxetacaine aluminium hydroxide magnesium
+g	oxethazaine
+g	oxethazine
+g	oxethazine hcl an antacid demulcent mucosal
+g	oxibendazole
+g	oxiconazole
+g	oxiconazole nitrate
+g	oxolinic
+g	oxolinic acid urinary antibacterial
+g	oxprenolol
+g	oxprenolol hydrochloride beta-blocker june
+g	oxtiv
+g	oxtiv ap
+g	oxybenzone
+g	oxybutynin
+g	oxybutynin chloride
+g	oxybutynine
+g	oxybutynine e r neurogenic
+g	oxybutynine e r neurogenic bladder disorder
+g	oxyclozanide
+g	oxyclozanide november
+g	oxyfedrine
+g	oxyfedrine coronary vasodilator april
+g	oxygen
+g	oxygen as licensed medical
+g	oxygen medical
+g	oxymetazoline
+g	oxymetazoline decongestant nose
+g	oxymetazoline hcl
+g	oxymetazoline hydrochloride
+g	oxymetholone
+g	oxyphenbutazone
+g	oxyphencyclamine
+g	oxyphencyclamine hcl
+g	oxytetracycline
+g	oxytetracycline dihydrate
+g	oxytetracycline hcl
+g	oxytocin
+g	oyster
+g	ozagrel
+g	ozagrel hcl
+g	ozenoxacin
+g	ozenoxacin ozenoxacin
+g	ozothine
+g	p a r a c e t a m o l + c a f
+g	p o v i d o n e i o d i n e
+g	p+clotrimazole
+g	p-aminomethyl benzoic acid
+g	p-piperidinoethoxy-o carbomethoxy benzophenone
+g	pacimol
+g	pacimol mf
+g	pack
+g	pack pack pack
+g	pack pack who ors pack
+g	package
+g	package insert should
+g	paclitaxel
+g	paclitaxel combination
+g	paclitaxel conc
+g	paclitaxel inj
+g	paclitaxel is
+g	paclitaxel is as first
+g	paclitaxel lipid
+g	paclitaxel nanoparticle
+g	paclitaxel nanoparticle breast cancer
+g	paclitaxel nanoparticle inj
+g	paclitaxel protein
+g	paclitaxel protein bound
+g	paediatric
+g	paediatric chronic phase
+g	paediatric newly
+g	paediatric newly diagnosed
+g	pain
+g	paint
+g	palbociclib
+g	palbociclib is a
+g	paliperidone
+g	paliperidone er
+g	palliative
+g	palliative metastatic
+g	palmetic acid
+g	palmiate
+g	palmitoyl
+g	palonesetron
+g	palonosetron
+g	palonosetron hcl
+g	palonosetron melt mouth
+g	pamabrom
+g	pamidronate
+g	pamoate
+g	panchronium
+g	panchronium bromide
+g	pancreatin
+g	pancreatin +activated dimethicone
+g	pancreatin +bile
+g	pancreatin containing
+g	pancreatin eq to pancreatin
+g	pancreatin lipase +protase
+g	pancreatine containing
+g	pancreatitis
+g	panitumumab
+g	panobinostat hard gelatin
+g	pantaprazole
+g	pantaprazole sodium
+g	pantaprozole
+g	pantaprozole dual
+g	panthenol
+g	pantoprazole
+g	pantoprazole + domperidone
+g	pantoprazole + mosapride
+g	pantoprazole dual
+g	pantoprazole gastro
+g	pantoprazole gastro resistant
+g	pantoprazole gastro-resistance
+g	pantoprazole gastro-resistant
+g	pantoprazole mouth dissolving
+g	pantoprazole sodium
+g	pantoprazole sodium as
+g	pantoprazole sodium eq to pantoprazole
+g	pantoprazole sodium sesquihydrate
+g	pantoprazole sodium sesquihydrate eq
+g	pantoprazole sodium sesquihydrate eq to pantoprazole
+g	pantoprazole sodium sodium
+g	pantoprazole sodium sodium bicarbonate as
+g	pantoprazole sodium+domperidone
+g	pantoprazolesodium
+g	pantothenate
+g	papain
+g	papaya
+g	papaya leaf extract
+g	papillomavirus
+g	papules
+g	para
+g	para aminobenzoic acid
+g	para dichlorobenzene+benzocaine
+g	para-aminosalicylic acid
+g	paracetamol
+g	paracetamol + caffeine
+g	paracetamol + chlorpheniramine maleate
+g	paracetamol + chlorphenirmaine maleate + phenylephrine
+g	paracetamol + meloxicam + benzyl alcohol
+g	paracetamol + phenylephrine hydrochloride
+g	paracetamol +caffeine
+g	paracetamol +chlorpheniramine
+g	paracetamol +chlorpheniramine hcl +phenylephirine
+g	paracetamol +chlorpheniramine maleate
+g	paracetamol +nimesulide
+g	paracetamol +phenylepherine hcl
+g	paracetamol +phenylephirine hcl +chlorpheniramine
+g	paracetamol +phenylephrine hcl +chlorpheniramine
+g	paracetamol +tizanidine hcl eq to
+g	paracetamol bilayer
+g	paracetamol caffeine
+g	paracetamol eq to paracetamol
+g	paracetamol fast
+g	paracetamol orally
+g	paracetamol paediatric
+g	paracetamol sr
+g	paracetamol+caff
+g	paracetamol+chlorampheniramine
+g	paracetamol+dicycloverine+mefenamic
+g	paracetamol+phenylephrine hcl+chlorampheniramine
+g	paracetamol+phenylephrine hcl+chlorpheniramine
+g	paracetamol+tolperisone
+g	paracetamolbilayered
+g	paradichlorobenzene
+g	paradichlorobenzene chlorbutol
+g	paradiochlorobenzene+benzocaine
+g	paraffin
+g	paramethasone
+g	paramethasone acetate corticosteroid august
+g	parbendazole
+g	parbendazole helmenthiasis february
+g	parecoxib
+g	parecoxib inj nsaid
+g	parenteral
+g	parentral
+g	pargyline
+g	pargyline hcl anti-depressant november
+g	parkinsonism
+g	paromomycin
+g	paromomycin inj
+g	paroxetin
+g	paroxetine
+g	paroxetine controlled
+g	paroxetine hcl
+g	paroxetine hydrochloride hemihydrate eq to
+g	part
+g	parvo
+g	parvo virus vaccine
+g	parvo-virus vaccine
+g	parvovirus
+g	pasireotide
+g	pasireotide long-acting
+g	paspat
+g	paspat bronchial asthma spastic
+g	pathological
+g	pathological hypersecretory conditions
+g	paziquantel
+g	pazopanib
+g	pazufloxacin
+g	pazufloxacin mesylate i v
+g	pefloxacin
+g	pefloxacin mesylate dihydrate
+g	peg l
+g	peg l-asparaginase
+g	peg-electrolytes iso-osmotic
+g	pegaptinib sodium neovascular
+g	pegaspargase
+g	pegasperagase
+g	pegylated
+g	pellets
+g	pemetrexed
+g	pemetrexed disodium
+g	penamecillin
+g	pencillamine
+g	penfluridol
+g	penicillamine
+g	penicillin
+g	penicillin g
+g	pentamidine
+g	pentazocine
+g	pentazocine base as
+g	pentazocine lactate
+g	pentosan
+g	pentosan polysulfate sodium
+g	pentoxifylline
+g	pentoxifylline vasodialator
+g	pentoxyfyline
+g	pentoxyfyline august
+g	pentoxyphylline
+g	people
+g	peppermint
+g	pepsin
+g	pepsin + alpha-amylase
+g	pepsin +vitamin b
+g	peptidase
+g	peptide
+g	peptone
+g	peptone+ferrous fumarate +folic acid +vitamin
+g	peptonised
+g	peptonised iron eq to
+g	peracetic acid + hydrogen
+g	perampanel
+g	perflutren microsphere injectable diagnostic use
+g	pergolide
+g	pergolide mesylate
+g	pericyazine
+g	pericyazine severe anxiety tension
+g	perindopril
+g	perindopril arginine
+g	perindopril erbumine
+g	perinial
+g	peripheral
+g	peritoneal
+g	peritoneal dialysis as licensed
+g	permanganate
+g	permethrin
+g	peroxide
+g	phan
+g	pharmaceutical
+g	pharmacopoeia
+g	phase
+g	phase iv clinical trial at
+g	phase iv study is required to
+g	phenelzine
+g	phenelzine dihydrogen
+g	phenidate
+g	pheniramine
+g	pheniramine maleate
+g	pheniramine maleate retard
+g	phenobarbitone
+g	phenobarbitone sodium
+g	phenprobamate
+g	phenyl
+g	phenyl dimethyl isopropyl pyrazolone
+g	phenyl propalamine hcl
+g	phenylbutazone
+g	phenylbutazone calcium
+g	phenylbutazone sodium
+g	phenylepharine hcl+dextromethorphan
+g	phenylephirine
+g	phenylephirine hcl
+g	phenylephirine hcl +chlorpheniramine maleate
+g	phenylephrine
+g	phenylephrine hcl
+g	phenylephrine hcl +chlorpheniramine
+g	phenylephrine hcl+chlorpheniramine
+g	phenylephrine hydrochloride
+g	phenylethyl
+g	phenylmethylamine
+g	phenylmethylamine-amino benzene
+g	phenylmethylamine-p-amino
+g	phenyramidol
+g	phenyramidol hcl
+g	phenyramidol hydrochloride
+g	phenytoin
+g	phenytoin er
+g	phenytoin sodium addl
+g	phenytoin sodium e r
+g	phenytoin sodium er
+g	pholcodiene
+g	phosphatidylcholine
+g	phosphatidylcholine which
+g	phospholipids fraction from bovine
+g	phosphorus
+g	phytomenadione
+g	phytomenadione vitamin
+g	picolinate
+g	picosulphate
+g	pidolate
+g	pidotimod
+g	pills
+g	pills fdc levonorgestrel
+g	pills placebo/inert
+g	pilocarpine
+g	pilocarpine hcl
+g	pilocarpine hydrochloride
+g	pimaricin
+g	pimavanserin tartrate
+g	pimcrolimus
+g	pimozide
+g	pimozide neuroleptic anti psychotic
+g	pinaverium
+g	pinaverium bromide
+g	pindolol
+g	pindolol beta blocking agent september
+g	pine
+g	pinene
+g	pioglitazo
+g	pioglitazone
+g	pioglitazone + glimepiride
+g	pioglitazone hcl
+g	pioglitazone hcl eq to pioglitazone
+g	pioglitazone hydrochloride
+g	pioglitazone hydrochloride eq to
+g	pioglotazone
+g	pipazethate
+g	pipecuronium
+g	pipecuronium bromide
+g	pipenzolate
+g	pipenzolate methyl bromide
+g	pipenzolate methylbromide
+g	piperacillin
+g	piperacillin sodium
+g	piperacillin sodium eq to piperacillin
+g	piperaquine
+g	piperaquine phosphate
+g	piperidinoethoxy
+g	piperidolate
+g	piperidolate hydrochloride
+g	piperine
+g	piracetam
+g	pirarubicin
+g	pirarubicin hcl anti cancer may
+g	pirfenidone
+g	piribedil
+g	piroxicam
+g	piroxicam betacyclodextrin
+g	piroxicam bezyl alcohol
+g	piroxicam sublingual
+g	piroxicam transdermal
+g	piroxil
+g	pitavastatin
+g	pitavastatin calcium eq to pitavastatin
+g	pitavastatin lipid lowering agent
+g	pitolisant drug
+g	pituitary
+g	pivazide
+g	pivoxil
+g	pixantrone
+g	placental
+g	plantago
+g	plantago ovate seed
+g	plasminogen
+g	plaster
+g	platelet
+g	plazomicin
+g	plecanatide
+g	plecanatide drug plecanatide
+g	plerixafor
+g	pneumococcal
+g	podophyllin
+g	podophyllin resin
+g	podophyllotoxin
+g	podophyllum
+g	podophyllum resin
+g	poisoning
+g	polacrilex
+g	policresulen
+g	polidocanol
+g	polidocanol anti sclerosis
+g	polifeprosan
+g	polio
+g	polio vaccine vaccine
+g	polio virus vaccine live
+g	poliomyelitis
+g	poliomyelitis vaccine
+g	polmacoxib
+g	polmacoxib drug polmacoxib
+g	polonosetron
+g	polyarthritic
+g	polyarthritic severe active
+g	polycarbophil
+g	polycythemia
+g	polycythemia vera
+g	polydimethylsiloxane+magnesium
+g	polyestradiol
+g	polyestradiol phosphate
+g	polyethylene
+g	polyethylene glycol
+g	polyethylin
+g	polyethylin glycol
+g	polyglycolic
+g	polyglycolic acid sutures may
+g	polyhexamethylene guanidine hydrochloride
+g	polyhydroxy
+g	polymaltose
+g	polymixin
+g	polymixin b sulphate
+g	polymixin-b sulphate + chloramphenicol
+g	polymorphic light eruption
+g	polymoxinb sulpahte
+g	polymyxin
+g	polymyxin b
+g	polymyxin b sulpahte
+g	polymyxin b sulphate
+g	polynicotinate
+g	polypack
+g	polypeptide
+g	polysachharide
+g	polysachharide pneumococcal
+g	polystyrene
+g	polysulfate
+g	polythiazide
+g	polyvidone
+g	polyvinyl
+g	polyvinyl alcohol
+g	polyvinyl alochol
+g	polyvinyl polymer+benzocaine
+g	polyvinyl pyrrolidone iodine antiseptic/germicidal septembet
+g	polyvitamin
+g	polyvitamin nfi
+g	pomalidomide
+g	poppy
+g	poractant
+g	poractant a respiratory distress preterm
+g	posaconazole
+g	posaconazole gatro resistant
+g	poshan
+g	positive
+g	post
+g	potasium
+g	potassium chloride
+g	potassium citarte monohydrate
+g	potassium citrate
+g	potassium citrate +magnesium citrate
+g	potassium citrate monohydrate
+g	potassium citrate+magnesium citrate+vitamin b
+g	potassium clavulanate e q to
+g	potassium clavulanate eq to
+g	potassium clavulanic eq to clavulanic acid
+g	potassium fluoride + sodium
+g	potassium iodide
+g	potassium iodide +sodium chloride
+g	potassium iodine
+g	potassium magnesium citrate
+g	potassium nitrate
+g	potassium nitrate +sodium flouride
+g	potassium nitrate +triclosan
+g	potassium nitrate toothpaste
+g	potassium permanganate crystals topical
+g	pottasium
+g	poultry
+g	povidone
+g	povidone iodine
+g	povidone iodine +metronidazole
+g	povidone iodine +tinidazole
+g	povidone iodine containing
+g	povidone iodine scrub
+g	povidone iodine throat
+g	povidone iodinetopical
+g	povidone- iodine
+g	povidone-iodine
+g	practolol
+g	practolol cardiac drug november
+g	pralidoxime
+g	pralidoxime chloride
+g	pralidoxime iodide antidote poisoning march
+g	pralsetinib
+g	pramipexole
+g	pramipexole di hcl monohydrate
+g	pramipexole di-hydrochloride
+g	pramipexole dihydrochloride
+g	pranobex
+g	prasugrel
+g	prasugrel hydrochloride
+g	pravastatin
+g	pravastatin sodium
+g	praziquantal
+g	praziquantel
+g	praziquantel neurocysticercosis
+g	praziquntel
+g	prazocin
+g	prazocin gits
+g	prazosin
+g	prazosin hcl
+g	prazosin hydrochloride
+g	prazosin mesylate mild to moderate hypertension
+g	pre pro-biotic bacillus mesentericus
+g	pre probiotics cefixime -ds outer
+g	pre probiotics glutamine zinc outer
+g	pre-dialysis management secondary
+g	pre-dispensed dose
+g	prebio
+g	prebiotic
+g	precipitated
+g	prednicarbate
+g	prednimustine
+g	prednimustine anti cancer drug
+g	prednisolone
+g	prednisolone acetate
+g	prednisolone acetate +ofloxacin
+g	prednisolone sodium phosphate
+g	prednisolone stearoylglucolate
+g	prednisolone stearoylglycolate corticosteroid november
+g	pregabalin
+g	pregabalin + duloxetine hydrochloride
+g	pregabalin management
+g	pregabalin neuropathic pain
+g	pregabalin sr
+g	pregabalin sr+aceclofenac sr
+g	pregabalin+mecobalamine
+g	pregabalin+mecobalamine+pyridoxine+thiocticacid+folic acid
+g	pregabalin+methylcobalamin+alpha
+g	pregabalin+thiocticacid+folicacid+pyridoxine
+g	premetrexed inj
+g	premetrxed
+g	premetrxed disodium
+g	premix
+g	premix insulin
+g	prenoxdiazine
+g	prenoxdiazine hcl
+g	prenylamine
+g	prenylamine lactate
+g	prenylamine lactate coronary vasodilator october
+g	preparation
+g	preparations
+g	preparatory
+g	prepared coal tar
+g	preperation
+g	prescribing information
+g	preservative
+g	preterm
+g	pretomanid
+g	pretomanid pretomanid
+g	prevention
+g	prevention acute nausea
+g	prevention corticosteroid induced osteoporosis
+g	prevention nausea vomiting
+g	prevention osteoporosis
+g	prices
+g	prilocaine
+g	primaquine
+g	primaquine phosphate
+g	primary
+g	primary knee
+g	primidone
+g	primrose
+g	prior
+g	prior anthracycline
+g	private
+g	proanthocyanidin
+g	proanthocynidine
+g	probio
+g	probio prebio
+g	probiotic
+g	probiotic microbes
+g	probiotic not less than
+g	probiotics
+g	probiotics not less than
+g	procaine
+g	procaine penicillin
+g	procarbazine
+g	procarbazine hydrochloride
+g	procedure
+g	prochlorperazine
+g	prochlorperazine maleate
+g	prochlorperazine maleate+paracetamol
+g	procyclidine
+g	productive
+g	products
+g	progestational
+g	progesterone
+g	progesterone micronized soft
+g	prokinetic
+g	promegestone
+g	promegestone gynaecological conditions
+g	promethazine
+g	propafenone
+g	propafenone hydrochloride anti arrhythmic agent
+g	propanedilol
+g	propanediol
+g	propanidiol
+g	propanol
+g	proparacaine
+g	prophylaxis
+g	prophylaxis transplant rejection
+g	propionyl-l-carnitine hcl
+g	propofol
+g	propoxur
+g	propoxyphene napasylate
+g	propranalol
+g	propranalol hcl
+g	propranolol
+g	propranolol + flunarizine
+g	propranolol hcl
+g	propranolol hydrochloride
+g	propyl
+g	propyl docetrizoate
+g	propylene
+g	propylene glycol
+g	proresid
+g	proresid june
+g	prostatic
+g	prostrata
+g	protamine
+g	protamine sulphate
+g	protective
+g	protein
+g	protein derived from soya
+g	protein hydrolase+ carbohydrate+ niacinamide+ iron
+g	protein hydrolysate
+g	protein hydrolysate +ferric ammonium citrate
+g	protein hydrolysate +niacinamide+iron
+g	protein hydrolysate +pyridoxine hcl
+g	protein hydrolysate eq to
+g	protein hydrolysate+dl-methionine+l-lysine
+g	protein hydrolysate+ferric ammonium
+g	protein hydrolysate+iron choline citrate+thiamine
+g	protein hydrolysate+niacinamide +iron choline
+g	protein hydrolysate+niacinamide +magnesium
+g	protein hydrolysate+pyridoxine hcl+niacinamide+iron
+g	protein hydrolysate+thiamine hcl
+g	protein hydrolysate+vitamin b
+g	proteine
+g	proteine hydrolysate
+g	proteine hydrolysate eq to nitrogen
+g	proteine hydrolysate eq to nitrogen+iron choline
+g	proteine hydrolystate+niacinamide +iron chloline
+g	proteollysed liver
+g	proteolysed
+g	proteolysed liver derives from not less than
+g	proteolysed liver extract+proteolysed meat
+g	proteolytic enzyme enriched
+g	prothionamide
+g	prothionamide anti t b drug septembet
+g	prothionamide b p anti t b june
+g	prothipendyl
+g	prothipendyl hydrochloride
+g	prothrombin
+g	protien hydrosylate
+g	protokylol
+g	protokylol hydrochloride
+g	proton
+g	protriptyline
+g	protriptyline hcl
+g	provera
+g	proxetil
+g	prucalopride
+g	prulifloxacin
+g	prussian
+g	prussian blue insolube
+g	prussian blue insoluble
+g	pseudoehedrine hcl
+g	pseudoephedrine
+g	pseudoephedrine hcl
+g	psoralen
+g	psoriasis
+g	psychiatric
+g	psychotic
+g	ptca
+g	ptrotein hydrolysate
+g	pudina
+g	pulmonary
+g	pump
+g	purified
+g	purified chick embryo cell
+g	purified freeze
+g	purified vi-capsular
+g	pvp/va resin
+g	pychotic
+g	pygenum
+g	pygenum africum bph
+g	pyrantel
+g	pyrantel embonate
+g	pyrantel pamoate
+g	pyrantel pamoate anthelmintic july
+g	pyrantel tartrate
+g	pyrazinamide
+g	pyrazinamide anti-tuberculosis september
+g	pyrethione
+g	pyrethrone
+g	pyridine
+g	pyridostigmine
+g	pyridostigmine bromide
+g	pyridoxal
+g	pyridoxamine dihydrochloride
+g	pyridoxine
+g	pyridoxine hcl
+g	pyridoxine hcl +nicotinamide +cyanocobalamin
+g	pyridoxine hcl+ niacinamide + folic acid +lactic acid
+g	pyridoxine hcl+ niacinamide + thiamine hcl
+g	pyridoxine hcl+nicotinamide+vitamin b
+g	pyridoxine hydrochloride
+g	pyridoxine hydrochloride +vitamin d
+g	pyrimethamine
+g	pyritinol
+g	pyritinol cerebral stimulant april
+g	pyrrolidone
+g	pyrvinium
+g	pyrvinium pamoate anthelmintic october
+g	quadrivalent
+g	quaternary
+g	quetiapen
+g	quetiapen fumarate
+g	quetiapine
+g	quetiapine fumarate
+g	quetiapine fumarate sr
+g	quetiapine fumerate antipsychotic
+g	quetiapine s r
+g	quetiapine sr
+g	quinapril
+g	quinapril anti hypertensive
+g	quinapril hcl eq to quinapril
+g	quinapyramine
+g	quinestrol
+g	quinethazone
+g	quinidine
+g	quinidine phenylethyl
+g	quinine
+g	quinine sulphate
+g	r human erythropoeitin
+g	r o s u v a s t a t i n
+g	r ondansetron chemotherapeutic induced nausea
+g	r ondansetron chemotherapy induced nausea
+g	r-follicle stimulating hormone
+g	r-ondansetron as hcl
+g	r-sibutramine
+g	rabbit
+g	rabbit anti human
+g	rabeprazole
+g	rabeprazole + mosapride
+g	rabeprazole antiulcer proton pump inhibitor
+g	rabeprazole gastro resistant
+g	rabeprazole sodium
+g	rabeprazole sodium + domperidone
+g	rabeprazole sodium +ondansetron
+g	rabeprazole sodium eq to
+g	rabeprazole sodium eq to rabeprazole
+g	rabeprazole sodium pellets
+g	rabeprazole sodium sodium
+g	rabeprazole sodium sodium bicarbonate as
+g	rabeprazole sodium+ cinitapride
+g	rabeprazole+ondansetron
+g	rabeprazoleand
+g	rabies
+g	rabies human
+g	rabies vaccine
+g	rabies vaccine as licensed
+g	rabies vaccine human
+g	rabies vaccine inactivated after
+g	rabies veterinary vaccine
+g	racecadotril
+g	racecadotril antidiarrhoel
+g	racecadotril new
+g	radiation
+g	raft
+g	ragi
+g	raloxifene
+g	raloxifene hcl menopausal osteoporosis
+g	raltegravir
+g	ramelteon
+g	ramipril
+g	ramipril + metoprolol
+g	ramipril + telmisartan hypertension
+g	ramipril mr
+g	ramipril+ amlodipine
+g	ramosetron
+g	ramosetron hydrochloride
+g	ranelate
+g	ranitidine
+g	ranitidine hci
+g	ranitidine hcl
+g	ranitidine hcl eq to ranitidine
+g	ranitidine hydrochloride
+g	ranolazine
+g	ranolazine er
+g	rantidine hydrochloride eq to ranitidine
+g	rapid
+g	rasagiline
+g	raubasine
+g	rdesat
+g	rdna
+g	rdna hepatitis b vaccine
+g	rebamipide
+g	rebamipideophthalmic
+g	rebeprazole sodium
+g	reboxetine
+g	reboxetine anti-depressant
+g	recalcitrant
+g	recombinant
+g	recombinant human
+g	recombinant human additional indication
+g	recombinant human tissue
+g	recombinant human tissue type plasminogen activator
+g	recombinant interferon alpha
+g	recombinant rabies g
+g	reconstituted
+g	recurrent
+g	recurrent scchn if surgery or radiation
+g	reduce
+g	reduction
+g	reduction fever
+g	refined
+g	refined borage oil providing linolenic acid
+g	refined sunflower oil + sodium
+g	refractory
+g	regorafenib
+g	rehydration
+g	rehydration salt
+g	rehydration salts
+g	rehydration salts as licensed
+g	rehydration salts orange flavour
+g	rejection
+g	relapsed
+g	relapsed or refractory follicular
+g	relapsed or refractory marginal
+g	relapsing
+g	relapsing remitting
+g	relapsing remitting mul
+g	relaxant
+g	releasing
+g	relief
+g	relugolix
+g	relugolix drug relugolix
+g	remdesivir
+g	remdesivir drug
+g	remifentanil
+g	remifentanil hydrochloride
+g	remifentanil hydrochloride ep
+g	remitting
+g	remogliflozin
+g	remogliflozin etabonate
+g	remogliflozin etabonate remogliflozin
+g	renal
+g	renal care protein
+g	renal care protein dialysis
+g	renolazine
+g	renolazine extend
+g	repaglinide
+g	repellent
+g	repens
+g	replacement
+g	representing
+g	reproterol
+g	reproterol hcl
+g	reproterol hydrochloride bronchodilator
+g	reserpine
+g	resin
+g	resistance
+g	resistant
+g	resonate
+g	resperidone
+g	resperidone acute mania mixed
+g	resperidone e r
+g	respirator
+g	respiratorsolution
+g	respiratory
+g	responsive
+g	restricted
+g	resveratrol
+g	resveratrol + l-arginine + grape seed extract
+g	retail
+g	retapamulin
+g	retard
+g	reuteri
+g	revaprazan
+g	rhammnosus
+g	rhamnosus
+g	rheumatic
+g	rheumatoid
+g	rhinitis
+g	rhumacort
+g	rhuman
+g	rhuman erythropoeitin
+g	ribavirin
+g	ribociclib
+g	riboflavin
+g	riboflavin +folic acid +niacinamide +lactic
+g	riboflavin folic acid
+g	riboflavin ophthalmic
+g	riboflavin+folic acid+niacinamide+lactic acid
+g	riboflavin+vitamin b
+g	riboflavine
+g	rifabutin
+g	rifampicin
+g	rifampicin + inh + piperine
+g	rifampicin +piperine
+g	rifampicin june
+g	rifampicin+isoniazide+pyrazinamide+et
+g	rifapentine
+g	rifapentine fdc isoniazid
+g	rifaximin
+g	rifaximine
+g	rilmenidine
+g	rilmenidine dihydrogen
+g	riluzole
+g	rimegepant
+g	rimonabant
+g	ringer
+g	ringer lactate
+g	riociguat
+g	ripaglinide
+g	ripasudil
+g	ripasudil hydrochloride hydrate drug
+g	ripasudil hydrochloride hydrate eq to
+g	risdiplam
+g	risedronate
+g	risedronate sodium
+g	risedronate sodium osteoporosis
+g	risk
+g	risk reduction nsaid associated
+g	risperidone
+g	risperidone long acting
+g	risperidone long-acting
+g	ritodrine
+g	ritonavir
+g	rituximab
+g	rivaroxaban
+g	rivastigmine
+g	rivastigmine hydrogen
+g	rivastigmine transdermal
+g	rizatriptan
+g	rizatriptan anti migrain
+g	rizatriptan benzoate
+g	rizatriptan benzoate orally
+g	rizatriptan benzoate orally disintegrating strips
+g	rnyelorna
+g	rocuronium
+g	rocuronium bromide
+g	rofecoxib
+g	roflumilast
+g	roflumilast tab
+g	roll
+g	romiplostim
+g	romiplostim solvent
+g	ropinirole
+g	ropinirole dopamine agonist
+g	ropinirole er
+g	ropivacaine
+g	ropivacaine hcl inj
+g	rosehip
+g	rosehip extract
+g	rosiglitazone
+g	rosiglitazone maleate
+g	rosiglitazone maleate eq to rosiglitazone
+g	rosoxacin
+g	rosuvastatin
+g	rosuvastatin + aspirin
+g	rosuvastatin + cholecalciferol
+g	rosuvastatin + clopidogrel
+g	rosuvastatin + ezetimibe
+g	rosuvastatin aspirin
+g	rosuvastatin calcium
+g	rosuvastatin calcium eq to rosuvastatin
+g	rosuvastatin calcium eq to rosuvastatin as
+g	rosuvastatin lipid lowering agent
+g	rosuvastatin+fenofibrate acid
+g	rosuvastation
+g	rotavirus
+g	rotavirus vaccine
+g	rotavirus vaccine as licensed
+g	route administration
+g	roxatidine
+g	roxatidine acetate hcl
+g	roxithromycin
+g	roxithromycin+ambroxol
+g	roxithromycin+carbocisteine
+g	rozuplatt
+g	rubella
+g	rucaparib
+g	rucaparib camsylate rucaparib
+g	rupatadine
+g	rupatadine + montelukast
+g	rupatadine perinial allergic rhinitis
+g	russian
+g	rutacea
+g	rutin+ascorbic acid+menadione sodium bisulphite
+g	ruxolitinib
+g	s alenolol
+g	s amlodipine
+g	s amlodipine as
+g	s amlodipine besilate eq to s
+g	s amlodipine besilate eq to s amlodipine
+g	s amlodipine besylate anti-hypertensive
+g	s amlodipine besylate eq to s
+g	s etodolac
+g	s etodolac er
+g	s metoprolol
+g	s metoprolol succinate er eq
+g	s metoprolol succinate er eq to s
+g	s metoprolol succinate s r
+g	s pantoprazole
+g	s pantoprazole gastric ulcer duodenal ulcer
+g	s pantoprazole inj
+g	s-adenosyl l- methionine
+g	s-adenosyl l-methionine
+g	s-amlodipine + hydrochlorothiazide
+g	s-atenolol anti-hypertensive
+g	s-bupivacaine hydrochloride
+g	s-metoprolol + s-amlodipine
+g	s-metoprolol + telmisartan
+g	s-metoprolol succinate
+g	saccaromyces boulardil
+g	saccharides
+g	saccharomyces
+g	saccharomyces boulardii
+g	saccharomyces boulardii+lactic acid
+g	sacubitril
+g	sacubitril/valsartan
+g	sacubitril/valsartan as sodium salt
+g	sacubutril+ valsartan
+g	safinamide
+g	safinamide methane sulphonate drug
+g	sage
+g	salazopyrin
+g	salbutamal
+g	salbutamal sulphate
+g	salbutamol
+g	salbutamol respirator
+g	salbutamol sulphate
+g	salbutamol sulphate b p
+g	salbutamol sulphate b p bronchial asthma october
+g	salbutamol sulphate eq to salbutamol
+g	salbutamol sulphate+bromhexine
+g	salcatonin
+g	salcatonin synthetic salmon calcitonin polypeptide hormone
+g	salicyclic acid
+g	salicylate
+g	salicylazosulphapyridine
+g	salicylic
+g	salicylic acid
+g	salicylic acid + cetyl alcohol + stearyl
+g	salicylic acid + cetyl alcohol + stearyl alcohol
+g	salicylic acid + coal tar
+g	salicylic acid + coal tar + precipitated
+g	salicylic acid + coal tar + precipitated sulphur
+g	salicylic acid + coal tar scaling seborrhea seborrheic
+g	salicylic acid +benzoic acid
+g	salicylic acid +lactic acid
+g	salicylic acid +salicylic acid an
+g	salicylic acid+tolnaftate
+g	saline
+g	salinomycin
+g	salinomycin january
+g	salinomycin sodium
+g	salmeterol
+g	salmeterol xinafoate
+g	salmeterol xinafoate eq to salmeterol
+g	salmon
+g	salt
+g	salts
+g	same
+g	same as approved
+g	sanitizer
+g	saquinavir
+g	saquinavir advanced
+g	saquinavir anti-aids
+g	sarcolysin
+g	sarcolysin i p anti cancer june
+g	sarcolysin russian pharmacopoeia drugs april
+g	sarogliazar
+g	saroglitazar
+g	sarpogrelate
+g	sarpogrelate hydrochloride
+g	satranidazole
+g	satranidazole + ofloxacin
+g	satranidazole+ofloxacin
+g	saxagliptin
+g	scalp
+g	scchn
+g	schizophrenia
+g	sclerosis
+g	screw
+g	scrub
+g	sealant
+g	sealent
+g	secnidazole
+g	second
+g	second-line
+g	secondary
+g	sedation
+g	sedative
+g	seed
+g	selamectin
+g	selamectin tropical
+g	selegiline
+g	selegiline hcl
+g	selegiline hydrochloride
+g	selenious acid eq to elemental selenium
+g	selenite
+g	selenium
+g	selenium dioxide monohydrate
+g	selenium sulphide shampoo
+g	selenomethionine
+g	selexipag
+g	selexipag selexipag
+g	selpercatinib
+g	selumetinib
+g	semduramicin
+g	semduramicin sodium
+g	sepsis
+g	september
+g	septembet
+g	septopal
+g	septopal beads chains
+g	seratrodast
+g	serenoa
+g	serenoa repens
+g	serrata
+g	serratio
+g	serratio peptidase
+g	serratiopeptidase
+g	sertaconazole
+g	sertaconazole dusting
+g	sertaconazole nitrate
+g	sertaconazole nitrate tab
+g	sertanidazole
+g	sertraline
+g	sertraline hcl
+g	sertraline hydrochloride eq to sertraline
+g	sertralline
+g	sertralline hcl eq to sertralline
+g	serum
+g	sesquihydrate
+g	sevelamer
+g	sevelamer carbonate
+g	sevelamer control serum phosphorus
+g	sever
+g	severe
+g	severe recalcitrant disabling psoriasis
+g	sevoflurane
+g	sevoflurane induction maintenance
+g	shampoo
+g	sheep
+g	sheep pox vaccine
+g	shell
+g	shilajit
+g	should
+g	should not be used
+g	sibutramine
+g	sibutramine hcl monohydrate
+g	sildenafil
+g	sildenafil citrate
+g	sildenafil citrate eq to sildenafil
+g	sildenafil citrate male erectile dysfunction
+g	sildenafil citrate orally disintegrating strips
+g	sildenafil orally disintegrating strips
+g	silodosin
+g	silodosin + mirabegron as
+g	silodosin jp
+g	silver
+g	silver nitrate
+g	silver sulfadiazine
+g	silver sulphadiazine
+g	silver wound dressing
+g	silymarin
+g	silymarine
+g	simethicone
+g	simethicone + fennel oil dill oil
+g	simethicone eq to simethicone
+g	simethicone eq to simethicone +dil
+g	simethicone eq to simethicone+dill
+g	simethicone methyl
+g	simethicone orally disintegrating
+g	simvastatin
+g	simvastatin + ezetimibe
+g	simvastatin + ezetimibe tab primary hypercholesterolemia
+g	siponimod hemifumarate
+g	sirolimus
+g	sirolimus immunosuppressant
+g	sisomicin
+g	sisomicin sulfate aminoglycoside antibiotic
+g	sitagliptin
+g	sitagliptin + pioglitazone + metformin
+g	sitagliptin an
+g	sitagliptin fentanil phaohate
+g	sitagliptin glimepiride
+g	sitagliptin metformin
+g	sitagliptin phosphate
+g	sitagliptin phosphate eq to
+g	sitagliptin phosphate monohydrate
+g	sitagliptin phosphate monohydrate eq to
+g	sitagliptin pioglitazone
+g	skin
+g	skin soft tissue infections typically
+g	sleeping
+g	small
+g	smatriptan
+g	smoking
+g	snake
+g	snake venom
+g	soap
+g	sod chloride
+g	sodium
+g	sodium acid
+g	sodium acid phosphate
+g	sodium alginate
+g	sodium alginate +calcium carbonate +ginger
+g	sodium bicarbonate
+g	sodium bicarbonate chloroquine resistant
+g	sodium bicarbonate+sodium citrate
+g	sodium bicarobonate
+g	sodium carbonate
+g	sodium carboxy methyl cellulose
+g	sodium carboxy methylcellulose
+g	sodium carboxylmethyl cellulose sodium
+g	sodium carboxymethyl cellulose
+g	sodium carboxymethylcellulose
+g	sodium carboxymethylcellulose +n acetyl-l-carnosine+glycerine
+g	sodium carboxymethylcellulose+n acetyl carnosine+glycerine+oxychlorocomplex
+g	sodium carboxymethylecellulose
+g	sodium chloride
+g	sodium chloride +benzalkonium
+g	sodium chloride+potassium
+g	sodium chondroitin sulfate
+g	sodium chondroitin sulphate + sodium
+g	sodium citrate
+g	sodium citrate +citric acid +extract ginger
+g	sodium cromoglucolate anti-asthmatic drug november
+g	sodium cromoglycate may
+g	sodium dichloro isocyanurate
+g	sodium enoxaparin low
+g	sodium feredatatebp
+g	sodium feredate
+g	sodium feredate + ascorbic acid
+g	sodium feredate eq to elemental
+g	sodium feredate+ l-methylfolate
+g	sodium feredetate
+g	sodium feredetate eq to elemental
+g	sodium feredetate+folic acid+vitamin
+g	sodium ferric gluconate complex
+g	sodium flouride +xylitol +triclosan
+g	sodium fluoride
+g	sodium fluoride b p
+g	sodium fluoride varnish
+g	sodium fusidate
+g	sodium glycerophosphate
+g	sodium hyaluronate
+g	sodium hyaluronate injectable
+g	sodium hyaluronate oa
+g	sodium iothalamate
+g	sodium iothalamate angiography august
+g	sodium maglumine
+g	sodium monofluoro phosphate
+g	sodium monofluorophosphate
+g	sodium nitrite
+g	sodium nitroprusside
+g	sodium phenylbutyrate
+g	sodium picosulphate
+g	sodium polyhydroxy
+g	sodium pyrolidone carboxylic acid
+g	sodium salicylate eq to salicylic acid
+g	sodium salt + methyl
+g	sodium salt loxitalamic acid
+g	sodium selenite
+g	sodium selenite eq to elemental selenium
+g	sodium selenite pentahydrate
+g	sodium sulphate
+g	sodium thiosulphate
+g	sodium tolbutamide diagnostic november
+g	sodium valporate
+g	sodium valporate freeze
+g	sodium valproate
+g	sodium valproate anti-epileptic drug
+g	sodium valproate antiepileptic drug october
+g	sodium valproate gastro-resistant
+g	sodium zirconium
+g	sodium-iron edetate
+g	sofalcone
+g	sofosbuvir
+g	soft
+g	soft gelatin
+g	softgel
+g	soidum pico sulfate + heavy
+g	sold
+g	solid
+g	solifenacin
+g	solifenacin succinate
+g	solu
+g	soluble
+g	soluble insulin
+g	soluidine
+g	solvent
+g	somatostatin
+g	somatostatin i v severe acute haemorrhage
+g	somatotropin
+g	somatropin
+g	somatropin r human growth
+g	sorafenib
+g	sorafenib tosylate
+g	sorbide
+g	sorbide nitrate
+g	sorbitol
+g	sorbitol non crystalllizing
+g	sotalol
+g	sotalol beta-blocker
+g	sotorasib
+g	source
+g	sovateltide
+g	sovateltide drug sovateltide
+g	soy isoflavones
+g	soy isoflavones extract +natural mixed
+g	soy isoflavones extract standardized to
+g	soya
+g	soya isoflavon + alfacalcidol + calcium citrate
+g	soya isoflavones
+g	soya isoflavones + lycopene+ gamma linolenic acid
+g	soya protein hydrolysate
+g	soyabean oil
+g	soybean
+g	soybean oil
+g	sparfloxacin
+g	spasmodic
+g	spastic
+g	special
+g	specifically
+g	spectinomycin
+g	spectinomycin hydrochloride anti gonorrheal agent
+g	spectrum
+g	spenglersan
+g	spenglersan colloid g immunomodulator
+g	sphaeranthus
+g	sphaeranthus indicus extract
+g	sphere
+g	spinal
+g	spiramycin
+g	spiramycin november
+g	spiranolactone
+g	spirit
+g	spironolactone
+g	spores
+g	sporogenes
+g	sq hdm
+g	squaric acid
+g	stable
+g	stamicis
+g	stanazolol
+g	stanazolol anabolic june
+g	standardized
+g	stanozolol
+g	starch
+g	stavudine
+g	stavudine hiv
+g	stavudine sr
+g	stearate
+g	stearoylglucolate
+g	stearoylglycolate
+g	stearyl
+g	sterile
+g	sterile amoxyllin sodium eq to amoxycillin
+g	sterile cefoperazone sodium
+g	sterile cefotaxime sodium eq to
+g	sterile cefotaxime sodium to cefotaxime
+g	sterile colistin sulphomethate
+g	sterile collagen particles mupirocin
+g	sterile collagen periodontal chip chlorhexidine gluconate
+g	sterile collagen sheet silver sulphadiazine
+g	sterile collagen tetracycline hydrochloride
+g	sterile dehydrated human
+g	sterile peritoneal dialysis
+g	sterile sulbactam sodium to sulbactam
+g	sterile water
+g	sterillium
+g	sterillium rub disinfectant
+g	stevia
+g	sticks
+g	stimulant
+g	stimulating
+g	streptococcus
+g	streptococcus faccalis t
+g	streptococcus faecalis
+g	streptococcus faecalis jpc
+g	streptococcus faecalis t
+g	streptococcus faecalis+clostridium
+g	streptococcus thermophilus
+g	streptococcus thermophilus+lactobacillus acidophillus+bifidobacterium longum
+g	streptodornase
+g	streptokinase
+g	streptokinase-streptodornase anti-inflammatory april
+g	streptomycin
+g	stretococcus faecalis jpc
+g	strip
+g	strips
+g	stroke
+g	strontium
+g	strontium chloride
+g	strontium chloride hexahydrate
+g	strontium ranelate post-menopausal women
+g	study
+g	sublingual
+g	succinylate
+g	succinylcholine
+g	sucralfate
+g	sucralfate + metronidazole
+g	sucralfate + oxetacaine
+g	sucralfate + povidone iodine
+g	sucralfate +oxetacaine
+g	sucralfate+oxetacaine
+g	sucralose
+g	sucralose use as sweetner drug
+g	sucroferric
+g	sucroferric oxyhydroxide sucroferric
+g	sucrose
+g	sufentanil
+g	sufentanil citrate anesthetic agent
+g	sugammadex
+g	sugammadex sodium sugammadex
+g	sugar
+g	sulbactam
+g	sulbactam sod eq sulbactam
+g	sulbactum
+g	sulbutiamine
+g	sulfadiazine
+g	sulfametopyrazine
+g	sulfametopyrazine drug sulphametopyrazine
+g	sulfasalazine
+g	sulfasalazine gastro-resistant
+g	sulfinpyrazone
+g	sulfinpyrazone september
+g	sulfonated
+g	sulfosuccinate
+g	sulpahte
+g	sulperazone
+g	sulpha
+g	sulpha-dimethyl oxazole
+g	sulphacetamide
+g	sulphacetamide sodium
+g	sulphachloropyrazine
+g	sulphachloropyrazine sodium
+g	sulphadiazine
+g	sulphadiazine + trimethoprim
+g	sulphadiazine +trimethoprim
+g	sulphadiazine +triomethoprim
+g	sulphadiazine sodium + trimethoprim
+g	sulphadiazine+trimethoprim+chlorocres
+g	sulphadoxine
+g	sulphadoxine +trimethaphan
+g	sulphadoxine drug sulphadoxine should
+g	sulphadoxine+ trimethaphan + benzyl
+g	sulphamethoxazole
+g	sulphamethoxazole +trimethoprim
+g	sulphamethoxy
+g	sulphamethoxy diazine antibacterial february
+g	sulphametopyrazine
+g	sulphide
+g	sulphinpyrazone
+g	sulphonate
+g	sulphur
+g	sulphur hexafluoride
+g	sulpiride
+g	sulprostone
+g	sulprostone abortificient- second
+g	sultamicillin
+g	sulthiame
+g	sumatriptan
+g	sumatriptan + naproxen
+g	sumatriptan + naproxen additional lower
+g	sunitinib
+g	sunitinib malate
+g	sunitinib maleate
+g	super oxidized containing water
+g	supplement
+g	supplemental
+g	suppressant
+g	supra-bioavailable
+g	suramin
+g	surface
+g	surfactant
+g	surfactant intratracheal
+g	surgery
+g	surgical
+g	surgical sealant
+g	surgical spirit methyl salicylate
+g	susceptible
+g	sutures
+g	sweetener
+g	sweetening
+g	sweetner
+g	syncrhronisation
+g	syndrome
+g	synthetic
+g	synthetic diosmin
+g	synthetic salmon calcitonin
+g	synthetic vitamin a
+g	system
+g	systemic
+g	t e n e l i g l i p t i n
+g	t e n e ligliptin
+g	t o l p e r i s o n e h c l
+g	tab combikit
+g	table
+g	tabs
+g	tacalcitol
+g	tacrine
+g	tacrine hcl
+g	tacrolimus
+g	tacrolimus immuno-modulator
+g	tacrolimus lipid
+g	tacrolimus pr caps
+g	tadalafil
+g	tadalafil disintegrating strips
+g	tadalafil erectile dysfunction
+g	tadalafil jelly
+g	tadalafil orally
+g	tadalafil orally disintegrating strip
+g	tafamidis
+g	tafamidis drug not applicable as it is a drug
+g	tafamidis soft gelatin
+g	tafluprost
+g	tamoxifen
+g	tamoxifen citrate
+g	tamoxifen citrate breast cancer pre post
+g	tamsulosin
+g	tamsulosin + tolterodine
+g	tamsulosin hcl
+g	tamsulosin hcl bph
+g	tamsulosin hcl mr+dutasteride
+g	tamsulosin hydrochloride
+g	tamsulosin hydrochloride as
+g	tannic
+g	tannic acid
+g	tannic acid +glycerin
+g	tannic acid glycerin
+g	tape
+g	tapentadol
+g	tapentadol hydrochloride
+g	tapentadolhcl
+g	tartarate
+g	taurine
+g	taurine +acetylcysteine
+g	taurolidine
+g	tazarotene
+g	tazarotene + mometasone furoate
+g	tazarotene +mometasone furoate
+g	tazarotene anti-acne
+g	tazobactum
+g	td vaccine dose
+g	tedizolid phosphate
+g	tegafur
+g	tegafur + uracil
+g	tegafur + uracil first line metastatic
+g	tegaserod
+g	tegaserod maleate irritable bowel syndrome
+g	tegoprazan
+g	teicoplanin
+g	telbivudine
+g	telmisartan
+g	telmisartan + amlodipine
+g	telmisartan + cilnidipine
+g	telmisartan + indapamide
+g	telmisartan + metoprolol
+g	telmisartan + ramipril
+g	telmisartan + rosuvastatin
+g	telmisartan + s- amlodipine
+g	telmisartan antihypertensive
+g	telmisartan bisoprolol fumarate
+g	telmisartan chlorthalidone
+g	telmisartan+cilnidipine+chlorthalidone
+g	telmisartan+hydrochlorothiazide+amlod
+g	temoporfin
+g	temozolamide
+g	temozolomide
+g	temozolomide lyophilised
+g	temsirolimus
+g	ten-dc m
+g	tenecteplase
+g	teneligliptin
+g	teneligliptin + metformin
+g	teneligliptin hydrobromide hydrate eq to
+g	teneligliptin pi
+g	teneligliptin pioglitazo
+g	teneliglitptin
+g	tenofovir
+g	tenofovir alafenamide
+g	tenofovir alafenamide fumarate
+g	tenofovir alafenamide hemifumarate
+g	tenofovir disoproxil
+g	tenofovir disoproxil fumarate
+g	tenofovir disoproxil fumarate + emtricitabine
+g	tenofovir disoproxil fumerate
+g	tenofovir disproxil
+g	tenofovir fumarate
+g	tenofovira
+g	tenofoviralafenamide
+g	tenoxicam
+g	tension
+g	tepotinibe
+g	terazosin
+g	terazosin hcl
+g	terazosin tab
+g	terbinafine
+g	terbinafine hydrochloride
+g	terbinafine hydrochloride dusting
+g	terbutaline
+g	terbutaline sulhate
+g	terbutaline sulphate
+g	terbutaline sulphate +bromhexine
+g	terbutaline sulphate +bromhexine hydrochloride +guaifenesin +menthol
+g	terbutaline sulphate eq to terbutaline
+g	terbutalinesulphate
+g	terbutamol sulphate i p
+g	terconazole
+g	terfenadine
+g	teriflunomide
+g	teriparatide
+g	teriparatide osteoporosis
+g	terizidone
+g	terizidone anti t b drug
+g	terlipressin
+g	terlipressin acetate
+g	terpineol
+g	tertatolol
+g	tertatolol hcl
+g	testolactone
+g	testolactone november
+g	testosterone
+g	testosterone cypionate
+g	testosterone decanoate + isocaproate jan
+g	testosterone enanthate
+g	testosterone replacement therapy males
+g	testosterone topical
+g	testosterone transdermal addl
+g	testosterone undecanoate
+g	tetanus
+g	tetanus toxoid
+g	tetanus toxoid as licensed
+g	tetanus vaccine
+g	tetrabenazine
+g	tetracaine
+g	tetrachlorodecaoxide
+g	tetracosactide
+g	tetracosactide tetracosactide
+g	tetracycline
+g	tetracycline hcl
+g	tetrahydro
+g	tetrahydro furfuryl salicylate
+g	tetramisole
+g	tetramisole hcl
+g	tetramisole hydrochloride
+g	tetramisole hydrochloride anthelmintic may
+g	tetranicotinoyl
+g	tetranicotinoyl fructose
+g	tetranicotinoyl fructose november
+g	thaimine
+g	thaimine hcl
+g	thaimine hydrochloride
+g	thalidomide
+g	thalidomide leprosy
+g	than
+g	theophylline
+g	theophylline anhydrous
+g	theophylline ethanoate
+g	therapy
+g	there
+g	thermophilus
+g	thiabendazole
+g	thiabendazole july
+g	thiamine
+g	thiamine hcl
+g	thiamine hcl +pyridoxine hcl
+g	thiamine hcl +pyridoxine hcl +nicotinamide
+g	thiamine hcl +riboflavin
+g	thiamine hcl +riboflavin +pyridoxine hcl
+g	thiamine hcl +riboflavin phosphate
+g	thiamine hcl +riboflavin sodium
+g	thiamine hcl +riboflavin sodium phosphate
+g	thiamine hcl +riboflavine phosphate sodium
+g	thiamine hcl +vitamin b
+g	thiamine hcl+riboflavin
+g	thiamine hydrochloride
+g	thiamine monohydrate +riboflavin
+g	thiamine mononitrate
+g	thiamine mononitrate +niacinamide
+g	thiamine mononitrate +riboflavin sodium
+g	thiamine mononitrate +riboflavine
+g	thiamine mononitrate +riboflavine +nicotinic acid
+g	thiamine nitrate
+g	thiamine propyl disulphide
+g	thicolchicoside + diclofenac
+g	thiethylperazine
+g	thiethylperazine dimalate
+g	thiocholchicoside
+g	thiocholchicoside sr
+g	thiocolchicosid
+g	thiocolchicosid e
+g	thiocolchicoside
+g	thiocolchicoside + aceclofenac
+g	thiocolchicoside + etoricoxib
+g	thiocolchicoside + etoricoxib fc
+g	thiocticacid
+g	thioimidazolidine
+g	thiopentone
+g	thiophanate
+g	thiophanate anthelmintic december
+g	thioproperazine
+g	thiosulphate
+g	thiotepa
+g	thiothixene
+g	this
+g	this drug should be made
+g	thoracic
+g	threonine
+g	throat
+g	throat chamomile extract peppermint oil sage oil
+g	thrombocytopenia
+g	thrombolytic
+g	thymogen
+g	thymogen inj anticancer
+g	thymol
+g	thymosin
+g	thymosin alfa
+g	thyroxine
+g	thyroxine sodium
+g	tiagabine hcl
+g	tiamulin
+g	tiamulin hydrogen
+g	tiamulin hydrogen fumarate
+g	tianeptine
+g	tiapride
+g	tiapride hydrochloride
+g	tiapridehcl
+g	tiaprofenic
+g	tiaprofenic acid
+g	tiaprofenic acid anti inflammatory agent
+g	tiaprost
+g	tiaprost trometamol
+g	tibolone
+g	ticagrelor
+g	ticarcilin
+g	ticholine citrate kalmegh containing
+g	tick infestations
+g	ticks
+g	ticlopidine
+g	ticlopidine additional indication prevention sub-acute
+g	ticlopidine hcl
+g	tigecycline
+g	tigecycline inj
+g	tilmicosin
+g	timolol
+g	timolol maleate
+g	timolol maleate long acting
+g	timolol maleate sr
+g	tinazoline
+g	tinazoline hcl
+g	tinidazole
+g	tinidazole +diloxanide furoate
+g	tioconazole
+g	tiotropium
+g	tiotropium as tiotropium bromide
+g	tiotropium br
+g	tiotropium bromide
+g	tiotropium bromide anti asthematic
+g	tiotropium bromide monohydrate eq to
+g	tiotropium bromide monohydrate eq to tiotropium
+g	tipiracil
+g	tipiracil hydrochloride fdc
+g	tirofiban
+g	tirofiban hcl i v anti-platelet
+g	tiropramide hcl
+g	tirzepatide
+g	tissue
+g	tissues
+g	tizanidine
+g	tizanidine hcl
+g	tizanidine hydrochloride
+g	tizanidine i p
+g	tizanidine sr multiple sclerosis
+g	to administer
+g	to be sold by retail on
+g	to be used against infestation
+g	to reduce fatal coronary heart
+g	to reduce risk stroke
+g	to use as initial therapy
+g	tobramycin
+g	tobramycin chronic pulmonary
+g	tobramycin sulphate
+g	tobramycin sulphate eq to
+g	tobramycin sulphate eq to tobramycin
+g	tobramycin sulphate+betamethasone
+g	tocopheryl
+g	tocopheryl acetate
+g	tocopheryl acetate -thiamine mononitrate riboflavine
+g	tocotrienols
+g	tofacitinib
+g	tofisopam
+g	tofisopam uncoated jp
+g	tolbutamide
+g	tolfenamic
+g	tolfenamic acid
+g	tolnaftate
+g	tolnaytate
+g	tolperisone
+g	tolperisone hcl
+g	tolperisone hcl mouth dissolving
+g	tolperisone hcl sr
+g	tolperisone hydrochloride
+g	tolperisone sr
+g	tolterodine
+g	tolterodine tartrate
+g	tolterodine tartrate er
+g	tolterodine-l-tartrate overactive bladder
+g	toltrazuril
+g	tolvaptan
+g	tonic
+g	toothpaste
+g	topical
+g	topiramate
+g	topiroxostat
+g	topotecan
+g	topotecan hcl
+g	topotecan hydrochloride
+g	torasemide
+g	torsamide
+g	torsamide diuretic
+g	torsemide
+g	torsemide + spironolactone
+g	torsemide +spironolactone
+g	torsemide anhydrous+spironolactone
+g	torsemide+spironolactone
+g	tosylate
+g	total lactobacillus
+g	toxin
+g	toxoid
+g	trabectedin
+g	trabectedin conc
+g	tract
+g	tramadol
+g	tramadol + diclofenac
+g	tramadol hcl
+g	tramadol hcl as immediate
+g	tramadol hcl eq to tramadol +dicyclomine
+g	tramadol hcl+paracetamol +dicyclomine hcl
+g	tramadol hydrochloride
+g	tramadol sr
+g	trametinib
+g	trandalopril
+g	trandolapril
+g	trandolapril anti-hypertensive
+g	tranexamic
+g	tranexamic acid
+g	tranexamic acid + mefenamic acid
+g	tranexamic acid antifibrinolytic
+g	tranexamic acid tab sr
+g	tranexamicacid
+g	tranquiliser
+g	trans
+g	transdermal
+g	tranylcypromine
+g	tranylcypromine sulphate
+g	trapidil
+g	trastuzumab
+g	travoprost
+g	travoprost + timolol
+g	travoprost glaucoma ocular
+g	travoprost ophthalmic
+g	trazadone
+g	trazadone anti depressant
+g	trazodone
+g	trazodone hydrochloride
+g	treat
+g	treatement
+g	trelagliptin succinate
+g	treosulfan
+g	treprostinil drug andtreprostinil
+g	tretinion
+g	tretinoin
+g	tretinoin microsphere topical
+g	tretinoine
+g	tretinoine as micro sphere
+g	triamcinolone
+g	triamcinolone acetonide
+g	triamcinolone acetonide mouth ulcer
+g	triamcinolone hexacetonide injectable
+g	triameterene
+g	triamterene
+g	triamterene diurectic february
+g	tribasic
+g	tribasic calcium phosphate as microsuspension eq to ca
+g	tribasic calcium phosphate eq to calcium
+g	tribasic calcium phosphate eq to elemental
+g	trichlormethiazide
+g	trichlormethiazide usnf
+g	tricholine
+g	tricholine citrate
+g	tricholine citrate + sorbitol non
+g	triclabendazole
+g	triclabendazole + ivermectin
+g	triclabendazole+ivermectin
+g	triclabendazole+levamisole hcl
+g	triclofos
+g	triclofos hypnotic december
+g	triclosan
+g	trientine
+g	trientine hydrochloride
+g	trientine tetrahydrochloride
+g	triethanalamine
+g	triethanalamine trinitrate
+g	trifarotene
+g	trifenatate
+g	trifenate
+g	trifluoperazine
+g	trifluoperazine + trihexyphenidyl
+g	trifluoperazine hcl
+g	trifluperidol
+g	trifluperidol hcl
+g	trifluridine
+g	trifluridine + tipiracil
+g	triflusal
+g	triflusal platelet aggregation inhibitor
+g	trihexyphenidyl
+g	trihexyphenidyl hcl
+g	trihexyphenidyl hydrochloride
+g	trihydarte
+g	trimebutine
+g	trimebutine maleate irritable bowel syndrome
+g	trimetazidine
+g	trimetazidine dihydrochloride
+g	trimetazidine hcl
+g	trimetazidine hydrochloride
+g	trimetazidine hydrochloride controlled
+g	trimethaphan
+g	trimethoprim
+g	trimethoprim +sulphadiazine
+g	trimethoprim sulphadoxine sep
+g	trimethoprim+sulfamoxole sep
+g	trimethoprin
+g	trimethoxazine
+g	trimethoxazine tranquiliser april
+g	trimethoxysilyl
+g	trimethoxysilyl quaternary ammonium
+g	trimethoxysilyl quaternary ammonium chloride
+g	trimethyl
+g	trimethyl psoralen april
+g	trimethylacetae
+g	trimipramine
+g	trimoxazole
+g	trinitrate
+g	trioxide
+g	triphala
+g	triphosphate
+g	triple chamber bags peritoneal dialysis
+g	tripolidine
+g	tripolidine hydrochloride
+g	tripotassium
+g	tripotassium dicitrate bismuth
+g	tripotassium dicitrato
+g	triprolidine hcl
+g	triptorelin
+g	triptorelin controlled
+g	triptorelinembonate
+g	trisilicate
+g	trithiopara
+g	trithiopara methoxy phenyl
+g	trithioparamethoxy
+g	trithioparamethoxy phenyl
+g	troches
+g	trocholine citrate
+g	trofosfamide
+g	trolamine
+g	trolamine topical use
+g	tromantadine
+g	tromantadine hcl
+g	tropical
+g	tropicamide
+g	tropicamide +phenylpherine hcl
+g	trospium
+g	trospium chloride
+g	trospium chloride er
+g	troxerutin
+g	troxerutin+ calcium dobesilate
+g	troxipide
+g	trypsin
+g	trypsin + bromelain
+g	trypsin + chymotrypsin
+g	trypsin +bromelain+rutoside trihydrate
+g	trypsin - chymotrypsin ratio
+g	trypsin bromelain
+g	trypsin chymotripsin
+g	trypsin chymotrypsin
+g	trypsin-chymotripsin
+g	trypsin-chymotripsin eq to trypsin-chymotrissin
+g	trypsin-chymotrypsin
+g	trypsin-kallikrein inactivator
+g	trypsin/chymotrypsin
+g	tuberculosis
+g	tucatinib hemiethanolate
+g	tulobuterol
+g	tulobuterol transdermal
+g	tumors
+g	tylosin
+g	tylosin tartrate
+g	tylvalosin
+g	tylvalosin tartrate soluble
+g	type
+g	type ii
+g	type ii diabetes
+g	types
+g	typhoid
+g	typhoid vaccine caps prophylaxis typhoid
+g	ubependymal giant tell astrocytoma
+g	ubidecarenone
+g	ubidecarenone + arginine
+g	ubidecarenone + astaxanthin
+g	ubidecarenone + levocarnitine
+g	ubidecarenone + lycopene+ eicosapentaenoic acid
+g	ubidecarenone +arginine +lycopene
+g	ubidecarenone +levocarnitine
+g	ubidecarenone +lycopene
+g	ubidecarenone +lycopene +l-arginine +n acetyl cysteine +sodium selenite eq to
+g	ubidecarenone +selenium
+g	ubidecarenone co enzyme
+g	ubidecarenone+astaxanthin+l-argine+magnesium
+g	ubla
+g	udenafil
+g	ulcer
+g	ulcerative
+g	ulcers
+g	ulinastatin
+g	ulinastatin severe acute pancreatitis
+g	ulipristal
+g	ulipristal acetate
+g	uncoated
+g	uncoated bilayered
+g	uncoated bilayered additional
+g	uncoated mouth dissolving
+g	uncoated sublingual
+g	undecanoate
+g	unoprostone
+g	unrectable
+g	upadacitinib drug
+g	upper
+g	upper chamber
+g	upper respiratory tract infections
+g	uracil
+g	urea
+g	urea +lactic acid +propylene
+g	urea +lactic acidip+propylene glycol
+g	urinary
+g	urinary tract infections
+g	urinary tract infections e g cystitis
+g	urja
+g	urokinase
+g	urokinase thrombolytic agent
+g	urosulfon
+g	urosulfon russian pharmacopoeia drugs april
+g	ursodeoxycholic
+g	ursodeoxycholic acid
+g	ursodeoxycholic acid s r
+g	urticaria
+g	use cattle to control ticks
+g	use indolent b-cell non hodgkin s lymphoma that has
+g	use sheep goats
+g	used
+g	usnf
+g	usual
+g	vaccine
+g	vain
+g	valacyclovir
+g	valacyclovir anti-viral
+g	valdecoxib
+g	valdecoxib nsaid
+g	valethamate
+g	valethamate bromide november
+g	valganciclovir
+g	valganciclovir hydrochloride
+g	valgancyclovir
+g	valgancyclovir cmv
+g	valine
+g	valporate
+g	valproate
+g	valsartan
+g	valsartan antihypertensive
+g	valsarten
+g	vancomycin
+g	vancomycin hydrochloride
+g	vancomycin hydrochloride intravenous
+g	vardenafil
+g	vardenafil hydrochloride trihydrate
+g	varenicline
+g	vasodialator
+g	vasodilating
+g	vasodilator
+g	vasolastine
+g	vasolastine enzyme complexes exert a
+g	vasopressin
+g	vaxom
+g	vecuronium
+g	vecuronium bromide i p
+g	vecuronium bromide muscle relaxant
+g	vein
+g	velpatasvir
+g	vemurafenib
+g	venetoclax
+g	venlafaxine
+g	venlafaxine hcl
+g	venom
+g	vera
+g	verapamil
+g	verapamil hcl
+g	verapamil hydrochloride
+g	vericella
+g	vericella vaccine active immunization
+g	vericiguat
+g	vernase
+g	vernase acid-stable digestive multi
+g	veterinary
+g	vigabatrin
+g	vigabatrin vigabatrin
+g	viii
+g	vilanterol
+g	vilanterol trifenatate eq to
+g	vilanterol trifenatate eq to vilanterol
+g	vilanterol trifenate eq to vilanterol
+g	vilazodone
+g	vildaglipitin
+g	vildagliptin
+g	vildagliptin + metformin
+g	vildagliptin as
+g	vimpocetine
+g	vimpocetine vasodilator
+g	vinblastine
+g	vincristine
+g	vindesine
+g	vindesine sulphate
+g	vinorelbin
+g	vinorelbin tartrate inj antineoplastic
+g	vinpocetin
+g	vinpocetin anti-pychotic
+g	viral
+g	virgin
+g	virgin linseed oil
+g	virginiamycin
+g	virginiamycin obtained from
+g	virus
+g	vit a
+g	vit b
+g	vit c
+g	vit d
+g	vit k
+g	vit-d
+g	vitamin
+g	vitamin a
+g	vitamin a + vitamin e + vitamin d
+g	vitamin a + vitamin e+ vitamin c + vitamin b
+g	vitamin a +cholecalciferol
+g	vitamin a +cholecalciferol +alpha
+g	vitamin a +cholecalciferol +vitamin
+g	vitamin a +riboflavin +niacinamide
+g	vitamin a +thiamine hcl +riboflavin
+g	vitamin a +vitamin b
+g	vitamin a +vitamin d
+g	vitamin a +vitamin d +vitamin b
+g	vitamin a +vitamin e +ascorbic acid
+g	vitamin a +vitamin e +vitamin d
+g	vitamin a acetate
+g	vitamin a acetate +cholecalciferol +thiamine
+g	vitamin a acetate +thiamine mononitrate
+g	vitamin a acetate +vitamin b
+g	vitamin a acetate +vitamin e acetate +vitamin
+g	vitamin a acetate+vitamin e+vitamin c+zinc
+g	vitamin a as palmiate
+g	vitamin a as vitamin a concetrate oily
+g	vitamin a concentrated +vitamin e acetate
+g	vitamin a concentration+cholecalciferol+ thiamine
+g	vitamin a d e jul
+g	vitamin a palmitate + vit d
+g	vitamin a palmitate +vitamin d
+g	vitamin a+vitamin d
+g	vitamin b
+g	vitamin b complex ascorbic acid
+g	vitamin b-complex
+g	vitamin b-complex b
+g	vitamin b-complex fort zinc
+g	vitamin b-complex lysin
+g	vitamin c
+g	vitamin c + menadione + ferrous gluconate + tri basic
+g	vitamin c deficiency
+g	vitamin c vitamin c
+g	vitamin d
+g	vitamin e
+g	vitamin e acetate
+g	vitamin e acetate+vitamin c +lycopene
+g	vitamin e softgel
+g	vitamin k
+g	vitamin-c
+g	vitaminb
+g	vitamine
+g	vitamine b complex use
+g	vitamins
+g	vitamins a c d e b complex minerals
+g	vitiligo
+g	voglibose
+g	voglibose + glimepiride
+g	voglibose + glimepride
+g	voglibose + metformin
+g	voglibose + metformin + gliclazide
+g	voglibose + metformin hcl
+g	voglibose anti-diabetic
+g	voglibose+ glimeperide
+g	volitra
+g	volitra enzo
+g	vomiting
+g	vonoprazan fumarate drug
+g	vorasidenib
+g	voriconazole
+g	voriconazole soluion anti-fungal
+g	vortioxetine
+g	vortioxetine hydrobromide
+g	voveran
+g	vsl combination lactic acid bacteria vsl
+g	vulgaris
+g	vulvovaginal candidiasis
+g	wafer
+g	waldenstrom s
+g	warfarin
+g	water
+g	water amp polypack
+g	water pack
+g	water q s to
+g	water soluble azulene jpc
+g	weight
+g	weight vaccine
+g	wheat
+g	when
+g	when high dose chemotherapy hpct
+g	whey protein
+g	which
+g	which are caused by
+g	white
+g	white soft paraffin
+g	white soft paraffin +light
+g	who are
+g	whole
+g	whole blood
+g	wintergreen
+g	without
+g	without co-morbidity
+g	women
+g	wound
+g	xanthinol
+g	xanthinol nicotinate peripheral
+g	xantinol
+g	xantinol nicotinate
+g	xipamide
+g	xstan
+g	xylazine
+g	xylazine hcl
+g	xylometazoline
+g	xylometazoline hcl
+g	xylometazoline hcl +sorbitol
+g	xylometazoline hydrochloride
+g	yeast
+g	yeast extract+l-lysine hydrochloride+pyridoxine
+g	yeast tannic acid compound
+g	yeast tannic acid compound anti-diarrhoeal agent october
+g	you should conduct active
+g	yrs above newly diagnosed de
+g	yttrium
+g	zafirlukast
+g	zafirlukast antiasthmatic leukotriene
+g	zagreta
+g	zalcitabine
+g	zaleplon
+g	zaleplon sedative-hypnotic
+g	zaltoprofen
+g	zanamavir
+g	zanubrutinib
+g	zeaxanthin
+g	zidovudine
+g	zidovudine aids
+g	zileuton
+g	zileuton uncoated bilayered
+g	zinc
+g	zinc carnosine
+g	zinc chloride ph eur
+g	zinc citrate trihydrateeq to
+g	zinc glucoheptonate mineral supplement february
+g	zinc gluconate
+g	zinc gluconate eq to elemental zinc
+g	zinc oxide
+g	zinc oxide +benzalkonium chloride
+g	zinc sulfate
+g	zinc sulfate monohydrate
+g	zinc sulpahte monohydrate
+g	zinc sulphate
+g	zinc sulphate +niacinamide
+g	zinc sulphate eq to elemental zinc+vitamin a
+g	zinc sulphate monohydrate
+g	zinc sulphate monohydrate eq to
+g	zinc sulphate monohydrate eq to elemental zinc
+g	zincpowder
+g	ziprasidone
+g	ziprasidone hcl schizophrenia
+g	zn sulphate
+g	znso
+g	zoalene
+g	zoledronic
+g	zoledronic acid
+g	zolendronic
+g	zolendronic acid hypercalcaemia
+g	zolmitriptan
+g	zolpidem
+g	zolpidem hemitartrate
+g	zolpidem sublingual
+g	zolpidem tartarate orally
+g	zolpidem tartrate
+g	zolpidem tartrate e r insomnia
+g	zonisamide
+g	zonisamide anti-epileptic
+g	zopiclone
+g	zotepine
+g	zuclopenthixol
+g	zyofer
+g	zyofer xt
