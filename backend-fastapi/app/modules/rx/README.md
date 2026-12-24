@@ -1,0 +1,80 @@
+# Prescription photos with the privacy gateway (`app/modules/rx`)
+
+A patient photographs the OPD card; the photo is checked, patient details are hidden **on this server** (local OCR,
+nothing sent out), only the **masked copy** is read by Gemini (two readings), Dr. Garima's rules turn each line into
+reminders, and an ANM/MO checks everything on the review screen before the plan is approved.
+
+The module is kept **separate from the existing prescription feature** (`app/modules/prescriptions`, its table,
+routes, the mobile app and vda-ui are untouched):
+
+| | |
+|---|---|
+| Switch | `RX_ENABLED=true`; otherwise every route answers 404 |
+| Tables | its own `rx_*` tables, created by the module on first use (`schema.py`), not by Alembic: the Alembic chain must keep matching the NestJS schema (`tests/integration/test_alembic_baseline.py`) |
+| Sign-in | its own staff accounts and patient links (`auth.py`), not `DEV_AUTH_*` tokens |
+| Gemini key | `RX_GEMINI_API_KEY` (its own key); originals are never sent |
+| Changes outside the module | `app/main.py` (router registered), `Dockerfile` (OCR models downloaded at build, `libglib2.0-0`), `pyproject.toml` / `uv.lock` (`rapidocr`, `opencv-python-headless`), `.env.example` |
+
+Removing it: set `RX_ENABLED=false` (immediate), or delete the folder, the two lines in `app/main.py` and the
+Dockerfile step, and drop the `rx_*` tables.
+
+## Setting it up on a server
+
+1. In `.env`: `RX_ENABLED=true`, `RX_GEMINI_API_KEY=<paid key>`, `RX_AUTH_SECRET=<openssl rand -hex 32>`.
+2. Deploy as usual (`docker compose up -d --no-deps --build app`). No migration to run.
+3. Create the first admin (asks for the password twice; it is never printed):
+   `docker compose exec app python -m app.modules.rx.accounts add --login <name> --name "<Full name>" --role admin`
+4. Open `https://<host>/api/v1/rx/review`, sign in, and add ANMs / MOs in the **Staff** tab and patients in the
+   **Patients** tab.
+
+Photos up to 15 MB are accepted: the web server in front (nginx) must allow that body size on `/api/v1/rx/uploads`
+(`client_max_body_size`).
+
+## Pages and routes (all under `/api/v1`)
+
+| Route | Who | What |
+|---|---|---|
+| `GET /rx/review` | staff | review screen; tabs Patients, Staff and Log (admins) |
+| `GET /rx/upload#<code>` | patient | upload page: one button opens the camera, the photo is sent by itself (Hindi + English) |
+| `POST /rx/auth/login`, `GET /rx/auth/me`, `POST /rx/auth/password` | staff | sign in (token in `X-Rx-Auth`), who am I, change own password |
+| `POST /rx/uploads` | patient link (`X-Rx-Link`) or staff (`patient_id`) | form field `photo`; quality check, then queued |
+| `GET /rx/link` | patient link | is the link working, state of the last 5 photos (no prescription data) |
+| `/rx/admin/prescriptions[...]` | staff | list, detail, photo, line and follow-up edits, approve / verify / reject / clearer photo, masking problem |
+| `GET /rx/admin/medicines?q=` | staff | close names from the official medicine lists |
+| `/rx/admin/patients[...]` | staff | add a patient (name + pilot code), new link, link off |
+| `/rx/admin/staff[...]`, `GET /rx/admin/events` | admin | accounts (add, turn off, reset password, role), audit log |
+
+Errors come back as `{"detail": "..."}` from the module itself (the backend's error body replaces messages with a
+generic patient-safe one).
+
+## Sign-in
+
+- **Staff:** personal accounts (bcrypt). A token signed with `RX_AUTH_SECRET`, valid 12 hours, kept only for the browser
+  tab. 5 wrong passwords lock the account for 15 minutes; 20 attempts per address in 15 minutes. Turning an account
+  off, or resetting / changing its password, signs it out everywhere. "Approved by" is the signed-in person.
+- **Patients:** a personal link per patient, `.../rx/upload#<code>`. The code is after `#`, so browsers never send it in
+  the URL (it stays out of access logs); the page sends it in a header. Only its SHA-256 is stored. Valid
+  `RX_LINK_DAYS` (60) days; staff can make a new one (the old one stops at once) or turn it off. At most
+  `RX_LINK_UPLOADS_PER_DAY` (5) photos per day. The page never shows the patient's name or prescription data.
+- The patient's name is stored in `rx_patients` for staff only; it is never sent to the AI or written to the logs.
+
+## Processing
+
+One background task per process (started by the first request to the module) takes uploads one at a time: masking
+(`privacy/`), the two readings (`read.py`, main reading with high thinking + a check reading without), the AI's own
+schedule as a cross-check and name suggestions, the rules (`rules.py`), the confidence of each name (95 / 91 / 60,
+`read.confidence`). Slow steps run in a worker thread. A prescription interrupted by a restart is processed again.
+If the gateway is not sure a photo is safely masked, nothing goes to the AI (`not_sent`) and staff type the lines.
+
+Memory measured locally: about 95 MB idle, about 285 MB once the OCR models are loaded (first photo onwards).
+
+## Origin and checks
+
+The privacy gateway, reader, rules and medicine lists come from the Sehat Saathi prescription POC. On moving them
+here they were compared with the POC on 96 sample photos (masking decision, report and masked image), 205 answer-key
+lines (rules), 187 names and the confidence table: identical, also with this backend's onnxruntime 1.26. AI prompts
+and OCR patterns are unchanged (hence the E501 exceptions in `pyproject.toml`). Unit tests: `tests/unit/test_rx_module.py`
+(synthetic images only, no network or database).
+
+Patient-facing wording on the upload page is a draft that needs Dr. Garima's sign-off (Hindi and English must say the
+same thing).

@@ -1,0 +1,197 @@
+"""Prescription module (app/modules/rx): rules, confidence, line building, photo geometry, sign-in helpers and the
+on/off switch. No database, network, AI or real photos (synthetic images only)."""
+
+from __future__ import annotations
+
+import time
+
+import cv2
+import jwt
+import numpy as np
+import pytest
+from fastapi.responses import FileResponse, JSONResponse
+
+from app.core.config import reset_settings
+from app.modules.rx import auth, catalogue, pipeline, read, router, rules
+from app.modules.rx import settings as cfg
+from app.modules.rx.privacy import photo
+from tests.conftest import make_settings
+
+SECRET = "x" * 40
+
+
+def use(**env: str) -> None:
+    reset_settings(make_settings(**env))
+
+
+# ------------------------------------------------------------------ rules agreed with Dr. Garima
+@pytest.mark.parametrize(
+    ("written", "form", "want"),
+    [
+        (
+            "T. Metformin 500mg BD x 1 month",
+            "tablet",
+            {"kind": "home", "slots": {"morning": 1, "night": 1}, "days": 30},
+        ),
+        ("T. PCM 500mg SOS", "tablet", {"kind": "as_needed", "slots": {}}),
+        ("Inj Diclofenac 75mg IM stat", "injection", {"kind": "clinic", "slots": {}}),
+        ("Syp Bevon 5ml OD x 1 month", "syrup", {"kind": "home", "slots": {"any": 5}, "days": 30, "dose_unit": "ml"}),
+        ("T. Amlodipine 5mg ODHS x 1 month", "tablet", {"kind": "home", "slots": {"night": 1}, "days": 30}),
+        (
+            "T. Glimepiride 1mg 1-0-1 x 15 days",
+            "tablet",
+            {"kind": "home", "slots": {"morning": 1, "night": 1}, "days": 15},
+        ),
+        ("[struck: T. Atenolol 50mg OD]", "tablet", {"kind": "crossed_out", "shown": False}),
+    ],
+)
+def test_rules_give_the_agreed_schedule(written: str, form: str, want: dict[str, object]) -> None:
+    got = rules.rules(written, form)
+    for key, value in want.items():
+        assert got.get(key) == value, f"{written!r}: {key} = {got.get(key)!r}, expected {value!r}"
+
+
+def test_follow_up_days() -> None:
+    assert rules.follow_up("Review after 1 month with reports") == 30
+    assert rules.follow_up("Follow up after 2 weeks") == 14
+
+
+# ------------------------------------------------------------------ confidence of a name
+@pytest.mark.parametrize(
+    ("check", "found", "unclear", "score"),
+    [
+        ({"name": True}, True, [], 95),
+        ({"name": True}, False, [], 91),
+        ({"name": False}, True, [], 60),
+        ({"name": True}, True, ["name"], 60),
+        (None, True, [], 75),
+    ],
+)
+def test_confidence_table(check: dict[str, bool] | None, found: bool, unclear: list[str], score: int) -> None:
+    assert read.confidence({"check": check, "catalogue": {"found": found}, "unclear": unclear}) == score
+
+
+def test_medicine_list_finds_short_forms_and_suggests_close_names() -> None:
+    assert catalogue.match("Tab. Amlo 5")["found"] is True
+    assert catalogue.match("Metformin")["found"] is True
+    assert "pantoprazole" in [c.lower() for c in catalogue.match("Pantoprazol")["candidates"]]
+
+
+# ------------------------------------------------------------------ lines and geometry
+def test_build_line_flags_disagreement_with_the_ai() -> None:
+    agreed = pipeline.build_line(
+        "T. Amlodipine 5mg OD x 30d", "tablet", "new", ai={"kind": "home", "slots": {"any": 1}}
+    )
+    assert agreed["kind"] == "home"
+    history = pipeline.build_line("on T. Amlo 5mg", "tablet", "already_on", ai={})
+    assert history["kind"] == "history"
+    missing = pipeline.build_line("T. Amlodipine 5mg OD", "tablet", "new", ai=None)
+    assert "AI cross-check not available" in missing["flags"]
+    assert missing["confidence"] == "flagged"
+
+
+def test_photo_box_maps_the_masked_copy_onto_the_original() -> None:
+    assert pipeline.photo_box([100, 200, 300, 400], {}) == [0.1, 0.2, 0.3, 0.4]
+    # a copy cropped below Rx starts 40% down the original
+    assert pipeline.photo_box([0, 0, 500, 1000], {"crop_top": 0.4}) == [0.4, 0.0, 0.7, 1.0]
+    assert pipeline.photo_box([300, 0, 100, 10], {}) is None
+    assert pipeline.photo_box("nonsense", {}) is None
+
+
+def _jpeg(img: np.ndarray) -> bytes:
+    ok, buf = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 95])
+    assert ok
+    return buf.tobytes()
+
+
+def test_hidden_areas_finds_blacked_out_fields_and_a_cut_off_top() -> None:
+    original = np.full((1000, 800, 3), 235, np.uint8)
+    masked = original.copy()
+    masked[100:160, 300:700] = 0  # a blacked-out field
+    areas = pipeline.hidden_areas(_jpeg(original), _jpeg(masked))
+    assert len(areas) == 1
+    y0, x0, y1, x1 = areas[0]
+    assert abs(y0 - 0.1) < 0.02 and abs(x0 - 0.375) < 0.02 and abs(y1 - 0.16) < 0.02 and abs(x1 - 0.875) < 0.02
+    cropped = original[400:].copy()  # everything above 40% cut off
+    assert pipeline.hidden_areas(_jpeg(original), _jpeg(cropped))[0] == [0.0, 0.0, 0.4, 1.0]
+
+
+def test_quality_check_turns_back_a_small_photo() -> None:
+    small = np.full((300, 400, 3), 200, np.uint8)
+    q = photo.quality(small)
+    assert q["ok"] is False and q["problems"]
+
+
+# ------------------------------------------------------------------ sign-in helpers
+def test_passwords_are_hashed_and_checked() -> None:
+    hashed = auth.hash_password("correct horse battery")
+    assert hashed != "correct horse battery"
+    assert auth.password_ok("correct horse battery", hashed)
+    assert not auth.password_ok("wrong", hashed)
+    with pytest.raises(auth.RxError):
+        auth.check_new_password("short")
+    assert len(auth.random_password()) >= auth.MIN_PASSWORD
+
+
+def test_tokens_need_a_long_secret_and_expire() -> None:
+    staff = auth.Staff(id=7, login="sunita", name="Sunita", role="anm")
+    use(RX_AUTH_SECRET="too-short")
+    with pytest.raises(auth.RxError) as err:
+        auth.issue_token(staff, 1)
+    assert err.value.status == 503
+    use(RX_AUTH_SECRET=SECRET)
+    claims = jwt.decode(auth.issue_token(staff, 3), SECRET, algorithms=["HS256"])
+    assert claims["sub"] == "7" and claims["ver"] == 3 and claims["typ"] == auth.TOKEN_TYPE
+    assert claims["exp"] - claims["iat"] == auth.TOKEN_HOURS * 3600
+    assert claims["exp"] > time.time()
+
+
+async def test_an_expired_or_foreign_token_is_refused() -> None:
+    use(RX_AUTH_SECRET=SECRET)
+    old = jwt.encode({"typ": auth.TOKEN_TYPE, "sub": "1", "ver": 1, "exp": int(time.time()) - 10}, SECRET, "HS256")
+    other = jwt.encode({"typ": "mobile", "sub": "1", "exp": int(time.time()) + 60}, SECRET, "HS256")
+    for token in (old, other, "garbage", None):
+        with pytest.raises(auth.RxError) as err:
+            await auth.staff_from_token(None, token)  # type: ignore[arg-type]  # refused before any database access
+        assert err.value.status == 401
+
+
+def test_link_codes_are_long_and_only_their_hash_is_kept() -> None:
+    code, hashed = auth.new_link_code()
+    assert len(code) >= 40 and code not in hashed
+    assert auth.link_hash(code) == hashed
+    assert auth.new_link_code()[0] != code
+
+
+def test_login_attempts_per_address_are_limited() -> None:
+    auth._ip_attempts.clear()
+    assert all(auth._ip_allowed("10.0.0.9") for _ in range(auth.IP_ATTEMPTS))
+    assert not auth._ip_allowed("10.0.0.9")
+    assert auth._ip_allowed("10.0.0.10")
+
+
+# ------------------------------------------------------------------ settings and the on/off switch
+def test_settings_defaults() -> None:
+    use()
+    assert cfg.enabled() is False
+    assert cfg.read_model() == "gemini-3.6-flash" and cfg.read_thinking() == "high"
+    assert cfg.link_days() == 60 and cfg.uploads_per_day() == 5 and cfg.max_upload_mb() == 15
+    use(RX_ENABLED="true", RX_LINK_DAYS="30", RX_MAX_UPLOAD_MB="nonsense")
+    assert cfg.enabled() is True and cfg.link_days() == 30 and cfg.max_upload_mb() == 15
+
+
+async def test_module_answers_404_while_off() -> None:
+    use()
+    off = await router.review_page()
+    assert isinstance(off, JSONResponse) and off.status_code == 404
+    use(RX_ENABLED="true")
+    assert isinstance(await router.review_page(), FileResponse)
+    assert isinstance(await router.upload_page(), FileResponse)
+
+
+def test_condition_guessed_from_the_diagnosis() -> None:
+    assert router.guess_condition("K/c/o T2DM x 8 years, HTN") == "both"
+    assert router.guess_condition("Hypertension") == "htn"
+    assert router.guess_condition("DM-II") == "dm"
+    assert router.guess_condition("Cough x 3 days") == "not_known"
+    assert router.guess_condition(None) == "not_known"
