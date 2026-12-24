@@ -1,6 +1,5 @@
-"""Prescriptions-only app (FEATURES=rx, the pilot product): review screen (/verify), prescription APIs for staff and
-patients, the privacy gateway and the AI reader. Imports nothing from the document pipeline or chat (no Docling,
-sentence-transformers, torch or BGE-M3), so it runs in the slim image (Dockerfile.rx) on a small server."""
+"""The prescriptions app (the pilot product): review screen (/verify), prescription APIs for staff and patients, the
+privacy gateway and the AI reader. The document search and chat POC was removed from this branch on 2026-12-24."""
 import logging
 from contextlib import asynccontextmanager
 
@@ -43,5 +42,5 @@ if not config.PRODUCTION:
     @app.get("/patient-test", include_in_schema=False)
     def patient_test_page():
         """The POC patient page, for testing uploads and reminders without the phone app (never in production;
-        its chat tab does not work in this mode)."""
+        its chat tab no longer works: the chat was removed)."""
         return FileResponse(config.STATIC_DIR / "patient.html", headers={"Cache-Control": "no-cache"})

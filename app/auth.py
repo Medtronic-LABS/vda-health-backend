@@ -1,5 +1,4 @@
-"""Checks shared by both app modes (full and prescriptions only), kept out of main.py so the prescription routes
-never import the document pipeline (main.py loads the BGE-M3 search model)."""
+"""Patient-id and staff-password checks for the prescription routes."""
 import hmac
 import re
 

@@ -1,11 +1,10 @@
-# Prescriptions-only build (FEATURES=rx, Dockerfile.rx): no Docling, sentence-transformers or torch.
+# Prescriptions app (Dockerfile.rx): no Docling, sentence-transformers or torch.
 # Versions match requirements.lock (installed with -c requirements.lock, so indirect packages are pinned too).
 fastapi==0.115.6
 uvicorn==0.34.0
 python-multipart==0.0.20
 psycopg[binary]==3.3.9
 psycopg-pool==3.2.4
-pgvector==0.5.1            # the shared schema registers the vector type
 httpx==0.28.1              # Gemini API
 numpy==2.4.6
 opencv-python-headless==5.1.0.95

@@ -1,12 +1,14 @@
+# Local development: the prescriptions app (review screen /verify) + PostgreSQL. Production: deploy/.
+# The document search and chat POC was removed on 2026-12-24.
 services:
   db:
-    image: pgvector/pgvector:pg16
+    image: postgres:16
     environment:
       POSTGRES_DB: sehat
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
     ports:
-      - "5434:5432"          # 5433 = VDA NestJS backend
+      - "5434:5432"          # 5433 = VDA backend
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -15,37 +17,23 @@ services:
       timeout: 5s
       retries: 20
 
-  # One container: patient + admin screens, API, and the background worker that processes uploads.
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.rx
     environment:
       DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-devpassword}@db:5432/sehat
-      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}     # 0: download BGE-M3 and Docling models on first start (about 3 GB), then cached in model-cache
-      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
-      EMBED_BATCH_SIZE: ${EMBED_BATCH_SIZE:-16}
-      MAX_CHUNK_WORDS: ${MAX_CHUNK_WORDS:-300}
-      PARSE_BATCH_PAGES: ${PARSE_BATCH_PAGES:-20}
-      OCR_GARBLED_PAGES: ${OCR_GARBLED_PAGES:-true}
-      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
-      LLM_TIMEOUT: ${LLM_TIMEOUT:-60}
-      LLM_RETRIES: ${LLM_RETRIES:-2}
-      TOP_K: ${TOP_K:-8}
-      MIN_SCORE: ${MIN_SCORE:-0.35}
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
     ports:
       - "8100:8000"
     volumes:
       - ./app:/app/app              # code: "docker compose restart app" after editing Python
-      - ./config:/app/config        # rules: read at processing / answer time
-      - ./data:/app/data            # uploaded PDFs and every intermediate output (inspectable)
-      - ./eval:/app/eval            # test questions and results
-      - model-cache:/root/.cache
+      - ./config:/app/config        # medicine name lists, names for masking
+      - ./data:/app/data            # prescription photos (original + masked copy)
     depends_on:
       db:
         condition: service_healthy
 
 volumes:
   pgdata:
-  model-cache:

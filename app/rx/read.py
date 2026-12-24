@@ -13,9 +13,21 @@ import time
 import httpx
 
 from .. import config
-from ..rag.llm import LLMError, parse_json
 from ..util import log
 from .rules import INTERPRET_PROMPT
+
+
+class LLMError(Exception):
+    """The AI call failed (moved here from the removed document-search code, 2026-12-24)."""
+
+
+def parse_json(text: str) -> dict:
+    """The JSON object in a model reply (tolerates ```json fences and text around it)."""
+    cleaned = re.sub(r"```(?:json)?", "", text).strip()
+    start, end = cleaned.find("{"), cleaned.rfind("}")
+    if start == -1 or end == -1:
+        raise ValueError("no JSON object in model output")
+    return json.loads(cleaned[start:end + 1])
 
 READ_PROMPT_V1 = """You read a photo of a doctor's OPD card (an Indian outpatient prescription, handwritten in English).
 Extract the text EXACTLY as written. Do not correct, complete or "improve" anything: no changing a medicine name,
