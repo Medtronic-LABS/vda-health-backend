@@ -253,6 +253,15 @@ def staff_detail(rx_id: int, x_admin_token: str | None = Header(None)):
                 "events": [{"at": _iso(a), "actor": b, "action": c, "details": d} for a, b, c, d in events]}
 
 
+@router.get("/admin/api/medicines")
+def staff_medicine_names(q: str = Query("", max_length=120), x_admin_token: str | None = Header(None)):
+    """Up to 3 close names from the official medicine lists, for the review screen's name buttons (2026-12-24)."""
+    _staff(x_admin_token)
+    from . import catalogue
+    c = catalogue.match(q, n=3)
+    return {"found": c["found"], "names": c["candidates"]}
+
+
 @router.get("/admin/api/rx/{rx_id}/photo")
 def staff_photo(rx_id: int, which: Literal["original", "masked"] = "original", x_admin_token: str | None = Header(None)):
     _staff(x_admin_token)     # header only: a token in the URL ends up in access logs (it did, 2026-12-21)

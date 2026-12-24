@@ -26,8 +26,10 @@
   .who .t1 .id { color:var(--muted); font-weight:500; margin-left:6px; }
   .who .t2 { color:var(--muted); font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .who .t2 b { color:var(--ink); font-weight:600; }
-  .cond { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:2px; }
-  .cond select { border:1px solid var(--line); border-radius:8px; padding:5px 8px; background:#fff; font-size:13px; }
+  .condcard { margin:14px 0 4px; background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--brand); border-radius:12px; padding:10px 12px 10px 14px; box-shadow:var(--shadow); }
+  .cond-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-bottom:8px; font-size:15px; }
+  .cond-dx { font-size:13px; color:var(--muted); } .cond-dx b { color:var(--ink); font-weight:600; }
+  .cond-sug { font-size:12px; color:var(--warn); background:var(--warn-bg); border-radius:999px; padding:1px 8px; }
   .summary { font-size:13px; color:var(--muted); white-space:nowrap; }
   .summary .red { color:var(--bad); font-weight:700; }
   .summary .green { color:var(--ok); font-weight:700; }
@@ -110,10 +112,35 @@
   .pick button { border:1px solid var(--warn); color:var(--warn); background:var(--warn-bg); border-radius:999px; padding:3px 11px; font-size:12.5px; font-weight:600; }
   .note { font-size:12px; color:var(--muted); }
   .written { margin:6px 0 0 30px; font:12px ui-monospace,Menlo,monospace; color:var(--muted); }
-  .editbox { display:none; margin:6px 0 0 30px; padding-top:6px; border-top:1px dashed var(--line); }
-  .card.editing .editbox { display:block; }
-  .edit-toggle { margin-left:4px; align-self:center; }
-  .card.editing .edit-toggle { font-weight:700; }
+  /* tap-to-change (2026-12-24, feedback "too many text fields"): each chip opens only its own picker of buttons;
+     a text box appears only behind "Other…" or "More" */
+  .chips { align-items:center; }
+  button.chip { cursor:pointer; color:inherit; font:inherit; font-size:13px; line-height:1.5; white-space:nowrap; padding:1px 10px; }
+  button.chip::after { content:""; display:inline-block; width:5px; height:5px; margin:0 1px 3px 7px; border:solid var(--faint); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+  button.chip[aria-expanded="true"]::after { transform:rotate(-135deg); margin-bottom:0; }
+  button.chip:hover { border-color:var(--brand); }
+  button.chip[aria-expanded="true"] { border-color:var(--brand); background:var(--brand-weak); font-weight:600; }
+  button.chip.ask { border-style:dashed; color:var(--warn); background:var(--warn-bg); border-color:var(--warn); }
+  button.chip.unset { border-style:dashed; color:var(--muted); background:transparent; }
+  .picker { display:none; margin:8px 0 0 30px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--sunken); }
+  .card[data-open="often"] .picker.often, .card[data-open="days"] .picker.days, .card[data-open="food"] .picker.food,
+  .card[data-open="kind"] .picker.kind, .card[data-open="more"] .picker.more, .card[data-open="when"] .picker.when { display:block; }
+  .prow { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:2px 0; }
+  .prow + .prow { margin-top:6px; }
+  .plabel { width:72px; flex:none; font-size:11.5px; color:var(--muted); }
+  .opt { border:1px solid var(--line); background:#fff; border-radius:8px; padding:5px 11px; font-size:13px; font-weight:600; color:var(--ink); min-height:32px; }
+  .opt:hover { border-color:var(--brand); }
+  .opt[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .opt.quiet { font-weight:500; color:var(--muted); background:transparent; }
+  .opt:disabled { opacity:.45; cursor:default; }
+  .other, .amt-other { display:none; } .picker.show-other .other, .picker.show-amt .amt-other { display:flex; }
+  .amt-other label { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:2px; }
+  .amt-other input { border:1px solid var(--line); border-radius:7px; padding:4px 6px; background:#fff; width:70px; }
+  .other input, .more input { border:1px solid var(--line); border-radius:7px; padding:4px 6px; background:#fff; }
+  .other input[type=number] { width:58px; }
+  .other label, .more label { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:2px; }
+  .names { margin:6px 0 0 30px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; color:var(--muted); }
+  .more-link { margin-left:2px; align-self:center; }
   .row { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin:8px 0 0; }
   .row label { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:2px; }
   .row input, .row select { border:1px solid var(--line); border-radius:7px; padding:4px 6px; background:#fff; }
@@ -181,7 +208,6 @@
 <body>
 <header class="top" id="top">
   <div class="who" id="who"><div class="t1">Prescription review</div><div class="t2">Choose a prescription below</div></div>
-  <div id="cond-slot"></div>
   <div class="summary" id="summary"></div>
   <div class="actions" id="actions"></div>
   <div class="me">Signed in as <b id="me"></b> · <button class="linkbtn" id="change">change</button></div>
@@ -220,6 +246,9 @@ const store = { get(k, s = sessionStorage) { try { return s.getItem(k); } catch 
 let token = store.get("admin_token") || "", me = store.get("admin_name", localStorage) || "";
 let filter = "awaiting_verification,uploaded,masking,reading,failed", current = null, rx = null, view = "original", listTimer = null, rows = [];
 let hot = null;                                   // index of the hovered line (photo mark <-> card)
+let condChoice = null;                            // condition tapped by the reviewer (not saved until Approve)
+const pickOpen = new Map();                       // line id -> open picker ("often" | "days" | "food" | "kind" | "more")
+const nameCache = new Map();                      // name -> close names from the medicine lists
 const STATUS = { uploaded:"Uploaded", masking:"Masking", reading:"Reading", awaiting_verification:"To verify",
   not_sent:"Type in by hand", verified:"Verified", rejected:"Rejected", clearer_photo_requested:"Clearer photo asked", failed:"Failed" };
 const BUSY = ["uploaded", "masking", "reading"];
@@ -308,7 +337,7 @@ async function loadList() {
 }
 
 // ------------------------------------------------------------------ one prescription
-async function open(id) { current = id; view = "original"; hot = null; await reload(); loadList(); }
+async function open(id) { current = id; view = "original"; hot = null; pickOpen.clear(); condChoice = null; await reload(); loadList(); }
 async function reload() {
   try { rx = await api(`/admin/api/rx/${current}`); } catch (e) { $("notes").replaceChildren(el("div", { class:"banner bad" }, e.message)); return; }
   render();
@@ -355,71 +384,173 @@ function items() {
   return out;
 }
 
+// Tap-to-change (2026-12-24): chips are buttons, each opens only its own picker of buttons. Text boxes only behind
+// "Other…" (unusual dose or days) and "More" (strength, name shown to the patient).
+const PATTERNS = [["1-0-0", { morning: 1 }], ["0-0-1", { night: 1 }], ["1-0-1", { morning: 1, night: 1 }],
+                  ["1-1-1", { morning: 1, afternoon: 1, night: 1 }], ["Once a day", { any: 1 }]];
+const DAYS = [3, 5, 7, 10, 15, 30];
+const KIND_SHORT = [["home", "Reminder at home"], ["as_needed", "Only when needed (SOS)"], ["clinic", "Given at the clinic"],
+                    ["history", "Already taking"], ["crossed_out", "Crossed out"], ["removed", "Not a medicine"]];
+const reflow = (e, cls) => { e.target.closest(".picker").classList.toggle(cls); requestAnimationFrame(layout); };
+const fracText = (n) => n === 0.5 ? "½" : String(n);
+function amountsFor(l) {                                       // amount buttons by unit; syrups without a unit use ml
+  const u = l.dose_unit || ((l.form || "").startsWith("syr") ? "ml" : null);
+  if (u === "ml") return { unit: "ml", list: [2.5, 5, 10, 15] };
+  if (u === "tsp") return { unit: "tsp", list: [0.5, 1, 2] };
+  if (u in UNIT) return { unit: u, list: [1, 2] };
+  return { unit: null, list: [0.5, 1, 2] };
+}
+function patternOf(slots) {                                    // which preset matches (ignoring the amount), else null
+  const keys = Object.keys(slots).filter((k) => slots[k]).sort().join();
+  if (!keys) return null;
+  const p = PATTERNS.find(([, s]) => Object.keys(s).sort().join() === keys);
+  const vals = new Set(Object.values(slots).filter(Boolean));
+  return p && vals.size === 1 ? p[0] : "other";
+}
 function lineCard(it) {
-  const l = it.l, dis = !editable(), c = confClass(l), ar = l.as_read || {};
-  const grey = ["crossed_out", "removed", "history"].includes(l.kind);
+  const l = it.l, c = confClass(l), ar = l.as_read || {}, can = editable();
+  const grey = ["crossed_out", "removed", "history"].includes(l.kind), home = l.kind === "home";
+  const slots = l.slots || {}, amt = amountsFor(l);
+  const cur = Object.values(slots).find(Boolean) || null, pat = patternOf(slots);
+  const open = pickOpen.get(l.id) || (needsChoice(l) ? "often" : null);
+  const toggle = (name) => (e) => {
+    const card = e.target.closest(".card"), now = card.dataset.open === name ? "" : name;
+    card.dataset.open = now; now ? pickOpen.set(l.id, now) : pickOpen.set(l.id, "");
+    card.querySelectorAll("button.chip[data-p]").forEach((b) => b.setAttribute("aria-expanded", b.dataset.p === now));
+    requestAnimationFrame(layout);
+  };
+  const chip = (name, text, cls = "") => can
+    ? el("button", { class:`chip ${cls}`, "data-p": name, "aria-expanded": open === name ? "true" : "false", onclick: toggle(name) }, text)
+    : el("span", { class:`chip ${cls}` }, text);
+  const opt = (label, on, fn, extra = {}) => el("button", { class:"opt", "aria-pressed": on ? "true" : "false", onclick: fn, ...extra }, label);
+  const save = (changes) => saveLine(l, changes);
+  const setSlots = (s) => save({ kind:"home", slots: s, ...(amt.unit && !l.dose_unit ? { dose_unit: amt.unit } : {}) });
+  const withAmount = (s, a) => Object.fromEntries(Object.keys(s).map((k) => [k, a]));
+
+  // --- chips
   const chips = [];
-  if (l.strength && (ar.strength || ar.amount || !("strength" in ar))) chips.push(l.strength);   // older readings: no as_read fields
-  if (ar.amount && ar.amount !== l.strength) chips.push(ar.amount);
-  if (l.kind === "home") {
-    const h = howOften(l); if (h) chips.push(h);
-    if (l.days) chips.push(`${l.days} days`);
-    if (l.food) chips.push(FOOD.find(([k]) => k === l.food)?.[1] || l.food);
+  if (l.strength && (ar.strength || ar.amount || !("strength" in ar))) chips.push(chip("more", l.strength));
+  if (ar.amount && ar.amount !== l.strength) chips.push(el("span", { class:"chip" }, ar.amount));
+  if (home) {
+    const h = howOften(l);
+    chips.push(h ? chip("often", h) : chip("often", "How often?", "ask"));
+    chips.push(l.days ? chip("days", `${l.days} days`) : chip("days", "Days not written", "unset"));
+    chips.push(l.food ? chip("food", FOOD.find(([k]) => k === l.food)?.[1] || l.food) : chip("food", "Food not written", "unset"));
   }
-  const slots = l.slots || {};
-  const slotInput = (s, label) => el("label", {}, label, el("input", { type:"number", min:"0", step:"0.5", value: slots[s] ?? "", disabled: dis || l.kind !== "home",
-    onchange: (e) => { const v = { ...slots }; const n = parseFloat(e.target.value); if (n > 0) v[s] = n; else delete v[s]; saveLine(l, { slots: v }); } }));
-  const choose = (s, kind = "home") => saveLine(l, { kind, slots: s });
-  return el("article", { class:`card ${c === "low" ? "low" : ""} ${grey ? "muted" : ""}`, "data-i": it.i },
+  chips.push(home ? (can ? chip("kind", "Reminder at home", "unset") : null) : chip("kind", TAG[l.kind] || KIND[l.kind] || l.kind, "tag"));
+
+  // --- pickers
+  const pickers = !can ? [] : [
+    el("div", { class:`picker often ${pat === "other" ? "show-other" : ""}` },
+      el("div", { class:"prow" }, el("span", { class:"plabel" }, "How often"),
+        PATTERNS.map(([label, s]) => opt(label, home && pat === label, () => setSlots(withAmount(s, cur || (amt.unit === "ml" ? 5 : 1))))),
+        opt("As needed", l.kind === "as_needed", () => save({ kind:"as_needed", slots:{} })),
+        opt("Other times…", pat === "other", (e) => reflow(e, "show-other"), { class:"opt quiet" })),
+      el("div", { class:"prow" }, el("span", { class:"plabel" }, amt.unit ? `Amount (${UNIT[amt.unit][1]})` : "Tablets"),
+        amt.list.map((a) => opt(fracText(a), home && cur === a && pat !== "other", () => setSlots(withAmount(pat && pat !== "other" ? slots : { any: 1 }, a)))),
+        opt(home && cur && pat !== "other" && !amt.list.includes(cur) ? fracText(cur) : "Other…", home && cur && pat !== "other" && !amt.list.includes(cur),
+          (e) => reflow(e, "show-amt"), { class:"opt quiet" })),
+      el("div", { class:"prow amt-other" }, el("span", { class:"plabel" }, ""),
+        el("label", {}, amt.unit ? `Amount each time (${UNIT[amt.unit][1]})` : "Tablets each time",
+          el("input", { type:"number", min:"0", step: amt.unit === "ml" ? "0.5" : "0.25", value: cur ?? "",
+            onchange: (e) => { const n = parseFloat(e.target.value); if (n > 0) setSlots(withAmount(pat && pat !== "other" ? slots : { any: 1 }, n)); } }))),
+      el("div", { class:"prow other" }, el("span", { class:"plabel" }, "Each time"),
+        ["morning", "afternoon", "night", "any"].map((s) => el("label", {}, SLOT[s], el("input", { type:"number", min:"0", step:"0.5", value: slots[s] ?? "",
+          onchange: (e) => { const v = { ...slots }; const n = parseFloat(e.target.value); if (n > 0) v[s] = n; else delete v[s]; setSlots(v); } }))))),
+    el("div", { class:`picker days ${l.days && !DAYS.includes(l.days) ? "show-other" : ""}` },
+      el("div", { class:"prow" }, el("span", { class:"plabel" }, "Days"),
+        DAYS.map((d) => opt(String(d), l.days === d, () => save({ days: d }))),
+        opt("Not written", !l.days, () => save({ clear_days: true })),
+        opt(l.days && !DAYS.includes(l.days) ? `${l.days}` : "Other…", !!l.days && !DAYS.includes(l.days),
+          (e) => reflow(e, "show-other"), { class:"opt quiet" })),
+      el("div", { class:"prow other" }, el("span", { class:"plabel" }, ""),
+        el("label", {}, "Number of days", el("input", { type:"number", min:"1", value: l.days ?? "",
+          onchange: (e) => { const n = parseInt(e.target.value, 10); save(n > 0 ? { days: n } : { clear_days: true }); } }))),
+      l.days ? null : el("div", { class:"note", style:"margin-top:6px" }, "No duration on the card: reminders run until the next prescription.")),
+    el("div", { class:"picker food" },
+      el("div", { class:"prow" }, el("span", { class:"plabel" }, "Food"),
+        FOOD.filter(([k]) => k).map(([k, v]) => opt(v, l.food === k, () => save({ food: k }))),
+        opt("Not written", !l.food, () => save({ food: "" })))),
+    el("div", { class:"picker kind" },
+      el("div", { class:"prow" }, el("span", { class:"plabel" }, "This line"),
+        KIND_SHORT.map(([k, v]) => opt(v, l.kind === k, () => save({ kind: k }))))),
+    el("div", { class:"picker more" },
+      el("div", { class:"written", style:"margin:0 0 6px" }, `Written: ${l.written}`),
+      el("div", { class:"prow" },
+        el("label", {}, "Strength", el("input", { value: l.strength || "", size: 8, onchange: (e) => save({ strength: e.target.value.trim() }) })),
+        el("label", {}, "Name shown to patient", el("input", { value: l.display_name || "", placeholder:"(as written)", size: 16,
+          onchange: (e) => save({ display_name: e.target.value.trim() || "" }) })))),
+  ];
+
+  // --- name buttons for a low-confidence name: close names from the medicine lists (+ the AI's first reading)
+  let names = null;
+  if (can && c === "low") {
+    names = el("div", { class:"names" });
+    const fill = (list) => {
+      const curName = (l.name || "").toLowerCase();
+      const cands = [...new Set([l.ai_name, l.suggested_name, ...list].filter((x) => x && x.toLowerCase() !== curName))].slice(0, 3);
+      names.replaceChildren(...(cands.length ? [el("span", {}, "Or is it:"), ...cands.map((n) => opt(n, false, () => save({ name: n })))]
+                                              : [el("span", {}, "No close name in the medicine list. If it is wrong, type over the name.")]));
+      requestAnimationFrame(layout);
+    };
+    const q = l.name || l.written;
+    if (nameCache.has(q)) fill(nameCache.get(q));
+    else api(`/admin/api/medicines?q=${encodeURIComponent(q)}`).then((r) => { nameCache.set(q, r.names || []); fill(r.names || []); }).catch(() => fill([]));
+  }
+
+  return el("article", { class:`card ${c === "low" ? "low" : ""} ${grey ? "muted" : ""}`, "data-i": it.i, "data-open": open || "" },
     el("div", { class:"c-head" },
       el("span", { class:"n" }, it.n),
       el("span", { class:`conf ${c}`, title: l.score != null ? `Confidence in the name: ${l.score}% (share of such names read right in testing)` : "" },
         l.score != null ? `${CONF_LABEL[c]} ${l.score}%` : CONF_LABEL[c]),
-      el("input", { class:"name", value: l.name || l.written, disabled: dis, "aria-label": `Medicine ${it.n} name`,
+      el("input", { class:"name", value: l.name || l.written, disabled: !can, "aria-label": `Medicine ${it.n} name`,
         title: "Medicine name as written. Type over it only if it is wrong.",
-        onchange: (e) => { const v = e.target.value.trim(); if (v) saveLine(l, { name: v }); else e.target.value = l.name || ""; } })),
-    c === "low" && editable() ? el("div", { class:"hint" }, "Check this name on the photo") : null,
-    el("div", { class:"chips" }, chips.map((x) => el("span", { class:"chip" }, x)), TAG[l.kind] ? el("span", { class:"chip tag" }, TAG[l.kind]) : null,
-      editable() ? el("button", { class:"linkbtn edit-toggle", onclick: (e) => { e.target.closest(".card").classList.toggle("editing"); requestAnimationFrame(layout); } }, "Edit") : null),
+        onchange: (e) => { const v = e.target.value.trim(); if (v) save({ name: v }); else e.target.value = l.name || ""; } })),
+    c === "low" && can ? el("div", { class:"hint" }, "Check this name on the photo") : null,
+    names,
+    el("div", { class:"chips" }, chips,
+      can && !l.strength ? el("button", { class:"linkbtn more-link", "data-p":"more", "aria-expanded": open === "more" ? "true" : "false", onclick: toggle("more") }, "More") : null),
     l.name_corrected_by ? el("div", { class:"written" }, `corrected by ${l.name_corrected_by} · AI read "${l.ai_name}"`) : null,
-    needsChoice(l) ? el("div", { class:"pick" }, el("span", {}, "Card does not say how often:"),
-      el("button", { onclick: () => choose({ any: 1 }) }, "Once a day"),
-      el("button", { onclick: () => choose({ morning: 1, night: 1 }) }, "Twice"),
-      el("button", { onclick: () => choose({ morning: 1, afternoon: 1, night: 1 }) }, "Three times"),
-      el("button", { onclick: () => choose({}, "as_needed") }, "No reminder")) : null,
-    editable() ? el("div", { class:"editbox" },
-      el("div", { class:"written" }, l.written),
-      el("div", { class:"row" },
-        el("label", {}, "Strength", el("input", { value: l.strength || "", size: 8, onchange: (e) => saveLine(l, { strength: e.target.value.trim() }) })),
-        el("label", {}, "Name shown to patient", el("input", { value: l.display_name || "", placeholder:"(as written)", size: 14,
-          onchange: (e) => saveLine(l, { display_name: e.target.value.trim() || "" }) })),
-        el("label", {}, "Reminder", el("select", { onchange: (e) => saveLine(l, { kind: e.target.value }) },
-          Object.entries(KIND).map(([k, v]) => el("option", { value: k, selected: l.kind === k }, v))))),
-      el("div", { class:"row" },
-        slotInput("morning", "Morning"), slotInput("afternoon", "Afternoon"), slotInput("night", "Night"), slotInput("any", "Once a day"),
-        el("label", {}, "Days", el("input", { type:"number", min:"1", value: l.days ?? "", disabled: l.kind !== "home",
-          onchange: (e) => { const n = parseInt(e.target.value, 10); saveLine(l, n > 0 ? { days: n } : { clear_days: true }); } })),
-        el("label", {}, "Food", el("select", { disabled: l.kind !== "home", onchange: (e) => saveLine(l, { food: e.target.value }) },
-          FOOD.map(([k, v]) => el("option", { value: k, selected: (l.food || "") === k }, v))))),
-      el("div", { class:"note", style:"margin-top:6px" }, l.days ? "" : "No duration on the card: reminders run until the next prescription.")) : null);
+    pickers);
 }
 
+// Visit / test card, same tap-to-change pattern as the medicine cards (2026-12-24): the "In 30 days" chip opens a row of
+// buttons; a number box only behind "Other…".
+const FU_WHEN = [[1, "Next day"], [7, "1 week"], [14, "2 weeks"], [30, "1 month"], [60, "2 months"], [90, "3 months"]];
 function fuCard(it) {
-  const dis = !editable();
-  const f0 = it.fus[0];
-  return el("article", { class:"card fu", "data-i": it.i },
+  const can = editable(), f0 = it.fus[0], key = `fu${f0.id}`;
+  const open = pickOpen.get(key) || null;
+  const setDays = async (d) => {
+    try { for (const f of it.fus) await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, days: d }); } catch (e) { alert(e.message); }
+    reload();
+  };
+  const toggle = (e) => {
+    const card = e.target.closest(".card"), now = card.dataset.open === "when" ? "" : "when";
+    card.dataset.open = now; pickOpen.set(key, now);
+    card.querySelectorAll("button.chip[data-p]").forEach((b) => b.setAttribute("aria-expanded", b.dataset.p === now));
+    requestAnimationFrame(layout);
+  };
+  const label = f0.days == null ? "No date · no reminder" : `In ${f0.days} days${f0.due_date ? ` · ${f0.due_date}` : ""}`;
+  const known = FU_WHEN.some(([d]) => d === f0.days);
+  const opt = (text, on, fn, extra = {}) => el("button", { class:"opt", "aria-pressed": on ? "true" : "false", onclick: fn, ...extra }, text);
+  return el("article", { class:"card fu", "data-i": it.i, "data-open": open || "" },
     el("div", { class:"c-head" }, el("span", { class:"n" }, it.n),
       el("span", { class:"conf typed" }, it.fus.map((f) => f.kind === "visit" ? "Visit" : "Tests").join(" + ")),
       el("span", { style:"font-weight:700;font-size:15px;flex:1" }, it.text)),
     el("div", { class:"chips" },
-      f0.days == null ? el("span", { class:"chip tag" }, "No date on the card · no reminder")
-        : el("span", { class:"chip" }, `In ${f0.days} days`, f0.due_date ? ` · ${f0.due_date}` : ""),
-      editable() && f0.days != null ? el("button", { class:"linkbtn edit-toggle", onclick: (e) => { e.target.closest(".card").classList.toggle("editing"); requestAnimationFrame(layout); } }, "Edit") : null,
-      editable() ? el("button", { class:"linkbtn", style:"margin-left:4px", onclick: async () => {
-        for (const f of it.fus) await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, remove: true }); reload(); } }, "remove") : null),
-    editable() && f0.days != null ? el("div", { class:"editbox" },
-      el("div", { class:"row" }, el("label", {}, "Days from today", el("input", { type:"number", min:"1", value: f0.days, disabled: dis,
-        onchange: async (e) => { for (const f of it.fus) await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, days: parseInt(e.target.value, 10) || null }); reload(); } })))) : null);
+      can ? el("button", { class:`chip ${f0.days == null ? "unset" : ""}`, "data-p":"when", "aria-expanded": open === "when" ? "true" : "false", onclick: toggle }, label)
+          : el("span", { class:`chip ${f0.days == null ? "tag" : ""}` }, label),
+      can ? el("button", { class:"linkbtn more-link", onclick: async () => {
+        for (const f of it.fus) await post(`/admin/api/rx/${current}/followups`, { by: me, id: f.id, remove: true }); reload(); } }, "Remove") : null),
+    can ? el("div", { class:`picker when ${f0.days != null && !known ? "show-other" : ""}` },
+      el("div", { class:"prow" }, el("span", { class:"plabel" }, "When"),
+        FU_WHEN.map(([d, t]) => opt(t, f0.days === d, () => setDays(d))),
+        opt("No date", f0.days == null, () => setDays(null)),
+        opt(f0.days != null && !known ? `${f0.days} days` : "Other…", f0.days != null && !known, (e) => reflow(e, "show-other"), { class:"opt quiet" })),
+      el("div", { class:"prow other" }, el("span", { class:"plabel" }, ""),
+        el("label", {}, "Days from today", el("input", { type:"number", min:"1", max:"365", value: f0.days ?? "",
+          onchange: (e) => { const n = parseInt(e.target.value, 10); if (n > 0 && n <= 365) setDays(n); } }))),
+      f0.days == null ? el("div", { class:"note", style:"margin-top:6px" }, "No date: the patient gets no reminder for this.") : null) : null);
 }
 
 function progress(status) {
@@ -435,10 +566,19 @@ function render() {
   // --- top bar
   $("who").replaceChildren(
     el("div", { class:"t1" }, `Patient ${r.patient_id}`, el("span", { class:"id" }, `#${r.id} · ${fmt(r.uploaded_at)}`)),
-    el("div", { class:"t2" }, reading.diagnosis ? ["Diagnosis: ", el("b", {}, reading.diagnosis)] : "Diagnosis not read", reading.date_on_card ? ` · card date ${reading.date_on_card}` : ""));
-  const cond = el("select", { id:"cond", disabled: !editable(), "aria-label":"Condition" },
-    COND.map(([k, v]) => el("option", { value: k, selected: (r.condition || guessCondition(reading.diagnosis)) === k }, v)));
-  $("cond-slot").replaceChildren(BUSY.includes(r.status) ? "" : el("label", { class:"cond" }, "Condition", cond));
+    el("div", { class:"t2" }, reading.date_on_card ? `Card date ${reading.date_on_card}` : ""));      // diagnosis: in the condition card
+  // Condition sits at the top of the readings column, above the medicines (2026-12-24: in the top bar the reviewer's eye
+  // did not go there). Buttons, the guess from the diagnosis pre-selected; saved with Approve.
+  const guess = guessCondition(reading.diagnosis), condVal = condChoice ?? (r.condition || guess);
+  const condStrip = BUSY.includes(r.status) || !(lines.length || editable()) ? null : el("section", { class:"condcard", "aria-label":"Condition" },
+    el("div", { class:"cond-head" }, el("b", {}, "Condition"),
+      el("span", { class:"cond-dx" }, reading.diagnosis ? ["Diagnosis on card: ", el("b", {}, reading.diagnosis)] : "Diagnosis not read"),
+      editable() && !r.condition && condChoice == null && guess !== "not_known" ? el("span", { class:"cond-sug" }, "suggested from the diagnosis") : null),
+    el("input", { type:"hidden", id:"cond", value: condVal }),
+    el("div", { class:"prow" }, COND.filter(([k]) => k).map(([k, v]) => el("button", { class:"opt", "aria-pressed": condVal === k ? "true" : "false",
+      disabled: !editable(), onclick: (e) => { condChoice = k; $("cond").value = k;
+        e.target.parentNode.querySelectorAll(".opt").forEach((b) => b.setAttribute("aria-pressed", b === e.target));
+        e.target.closest(".condcard").querySelector(".cond-sug")?.remove(); } }, v))));
   const low = lines.filter((l) => ["low", "mid"].includes(confClass(l))).length, pending = lines.filter(needsChoice);
   $("summary").replaceChildren(...(lines.length ? [`${lines.length} medicine${lines.length === 1 ? "" : "s"} · `,
     low ? el("span", { class:"red" }, `${low} to check`) : el("span", { class:"green" }, "all sure")] : []));
@@ -488,7 +628,7 @@ function render() {
   const placed = IT.filter((it) => it.box), flowing = IT.filter((it) => !it.box);
   const cards = IT.map((it) => it.type === "fu" ? fuCard(it) : lineCard(it));
   cards.forEach((c, k) => { if (!IT[k].box) c.classList.add("flow"); hookHover(c, IT[k].i); });
-  const top = el("div", { id:"notes-top" }, kids);
+  const top = el("div", { id:"notes-top" }, condStrip, kids);
   const flowBox = el("div", { id:"flow" },
     flowing.length && placed.length ? el("div", { class:"section" }, "Not matched to a line on the photo") : null,
     cards.filter((c, k) => !IT[k].box),
@@ -539,7 +679,8 @@ function layout() {
     // position in the pane's CONTENT (not on screen): the photo does not scroll, so adding scrollTop here made the
     // cards follow the scroll and the last one could never be reached
     return { c, it, cy, top: cy - pr.top - c.offsetHeight / 2 };
-  }).sort((a, b) => a.top - b.top);
+  }).sort((a, b) => a.cy - b.cy || a.it.i - b.it.i);   // order by the LINE on the photo: sorting by the card's top
+  // made an opened (taller) card jump above the one before it (2026-12-24)
   // 1) keep the cards inside the visible pane when they fit: push them up from the bottom ...
   let bottom = pane.clientHeight - 12;
   for (let k = want.length - 1; k >= 0; k--) { const w = want[k]; w.top = Math.min(w.top, bottom - w.c.offsetHeight); bottom = w.top - 10; }
