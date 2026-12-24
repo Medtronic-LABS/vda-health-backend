@@ -78,6 +78,8 @@ def _validate(f: dict[str, Any], index: int) -> dict[str, Any]:
         else [],
         "latitude": coordinate(loc.get("latitude")),
         "longitude": coordinate(loc.get("longitude")),
+        # PLACE: the facility itself is on the map; AREA: only its village, sector or road (dataset.coordinates)
+        "locationAccuracy": loc.get("accuracy") if loc.get("accuracy") in ("PLACE", "AREA") else None,
     }
 
 

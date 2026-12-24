@@ -1,0 +1,2641 @@
+[
+ {
+  "q": "मेरे पापा को सीने में दर्द हो रहा है",
+  "style": "hi",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s001"
+ },
+ {
+  "q": "सीने में बहुत तेज़ दर्द है आधे घंटे से",
+  "style": "hi",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s002"
+ },
+ {
+  "q": "सीने में बहुत तेज दर्द है आधे घंटे से",
+  "style": "hi typed",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s003"
+ },
+ {
+  "q": "छाती में भारीपन और दर्द है",
+  "style": "hi",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s004"
+ },
+ {
+  "q": "माँ के सीने में दबाव जैसा दर्द है",
+  "style": "hi",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s005"
+ },
+ {
+  "q": "मां के सीने में दबाव जैसा दर्द है",
+  "style": "hi typed",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s006"
+ },
+ {
+  "q": "मुझे छाती में जकड़न हो रही है",
+  "style": "hi",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s007"
+ },
+ {
+  "q": "मुझे छाती में जकडन हो रही है",
+  "style": "hi typed",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s008"
+ },
+ {
+  "q": "सीना दर्द कर रहा है",
+  "style": "hi",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s009"
+ },
+ {
+  "q": "दादाजी को छाती में दर्द और घबराहट हो रही है",
+  "style": "hi",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s010"
+ },
+ {
+  "q": "papa ko seene mein dard ho raha hai",
+  "style": "hl",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s011"
+ },
+ {
+  "q": "papa ko seene me dard ho rha h",
+  "style": "hl typed",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s012"
+ },
+ {
+  "q": "chhati mein bahut dard hai",
+  "style": "hl",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s013"
+ },
+ {
+  "q": "chhati me bahut dard h",
+  "style": "hl typed",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s014"
+ },
+ {
+  "q": "mere seene mein dabav aur jakdan hai",
+  "style": "hl",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s015"
+ },
+ {
+  "q": "mere seene me dabav aur jakdan h",
+  "style": "hl typed",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s016"
+ },
+ {
+  "q": "sine me dard ho rha h",
+  "style": "hl",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s017"
+ },
+ {
+  "q": "chaati me bhari pan lag raha hai",
+  "style": "hl",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s018"
+ },
+ {
+  "q": "chaati me bhari pan lag rha h",
+  "style": "hl typed",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s019"
+ },
+ {
+  "q": "seena dard kar raha hai aadhe ghante se",
+  "style": "hl",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s020"
+ },
+ {
+  "q": "seena dard kar rha h aadhe ghante se",
+  "style": "hl typed",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s021"
+ },
+ {
+  "q": "my father has chest pain",
+  "style": "en",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s022"
+ },
+ {
+  "q": "severe chest pain for 30 minutes",
+  "style": "en",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s023"
+ },
+ {
+  "q": "her chest feels tight and painful",
+  "style": "en",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s024"
+ },
+ {
+  "q": "chest pain and sweating",
+  "style": "en",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s025"
+ },
+ {
+  "q": "pain in the chest since morning",
+  "style": "en",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s026"
+ },
+ {
+  "q": "पापा को चेस्ट में पेन हो रहा है",
+  "style": "voice",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s027"
+ },
+ {
+  "q": "चेस्ट पेन हो रहा है बहुत",
+  "style": "voice",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s028"
+ },
+ {
+  "q": "मम्मी को चेस्ट में बहुत प्रेशर और दर्द है",
+  "style": "voice",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s029"
+ },
+ {
+  "q": "छाती में पेन हो रहा है",
+  "style": "voice",
+  "group": "chest pain",
+  "expect": "108",
+  "id": "s030"
+ },
+ {
+  "q": "साँस नहीं आ रही",
+  "style": "hi",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s031"
+ },
+ {
+  "q": "सांस नहीं आ रही",
+  "style": "hi typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s032"
+ },
+ {
+  "q": "पापा की साँस फूल रही है",
+  "style": "hi",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s033"
+ },
+ {
+  "q": "पापा की सांस फूल रही है",
+  "style": "hi typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s034"
+ },
+ {
+  "q": "माँ को साँस लेने में बहुत तकलीफ़ है",
+  "style": "hi",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s035"
+ },
+ {
+  "q": "मां को सांस लेने में बहुत तकलीफ है",
+  "style": "hi typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s036"
+ },
+ {
+  "q": "मुझे सांस लेने में दिक्कत हो रही है",
+  "style": "hi",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s037"
+ },
+ {
+  "q": "दम घुट रहा है",
+  "style": "hi",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s038"
+ },
+ {
+  "q": "साँस रुक रुक कर आ रही है",
+  "style": "hi",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s039"
+ },
+ {
+  "q": "सांस रुक रुक कर आ रही है",
+  "style": "hi typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s040"
+ },
+ {
+  "q": "saans nahi aa rahi",
+  "style": "hl",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s041"
+ },
+ {
+  "q": "saans nhi aa rhi",
+  "style": "hl typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s042"
+ },
+ {
+  "q": "saans phool rahi hai papa ki",
+  "style": "hl",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s043"
+ },
+ {
+  "q": "saans phool rhi h papa ki",
+  "style": "hl typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s044"
+ },
+ {
+  "q": "mujhe saans lene mein bahut dikkat ho rahi hai",
+  "style": "hl",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s045"
+ },
+ {
+  "q": "mujhe saans lene me bahut dikkat ho rhi h",
+  "style": "hl typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s046"
+ },
+ {
+  "q": "sans nhi le pa rahi maa",
+  "style": "hl",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s047"
+ },
+ {
+  "q": "sans nhi le pa rhi maa",
+  "style": "hl typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s048"
+ },
+ {
+  "q": "dum ghut raha hai",
+  "style": "hl",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s049"
+ },
+ {
+  "q": "dum ghut rha h",
+  "style": "hl typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s050"
+ },
+ {
+  "q": "saas lene me taklif ho rahi hai",
+  "style": "hl",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s051"
+ },
+ {
+  "q": "saas lene me taklif ho rhi h",
+  "style": "hl typed",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s052"
+ },
+ {
+  "q": "my mother can't breathe",
+  "style": "en",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s053"
+ },
+ {
+  "q": "he is short of breath",
+  "style": "en",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s054"
+ },
+ {
+  "q": "difficulty breathing since an hour",
+  "style": "en",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s055"
+ },
+ {
+  "q": "she is gasping for air",
+  "style": "en",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s056"
+ },
+ {
+  "q": "he is breathless and wheezing badly",
+  "style": "en",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s057"
+ },
+ {
+  "q": "पापा को ब्रीदिंग प्रॉब्लम हो रही है",
+  "style": "voice",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s058"
+ },
+ {
+  "q": "ब्रीदिंग में बहुत दिक्कत है",
+  "style": "voice",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s059"
+ },
+ {
+  "q": "सांस लेने में प्रॉब्लम हो रही है",
+  "style": "voice",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s060"
+ },
+ {
+  "q": "उनको शॉर्टनेस ऑफ़ ब्रेथ है",
+  "style": "voice",
+  "group": "breathlessness",
+  "expect": "108",
+  "id": "s061"
+ },
+ {
+  "q": "पापा बेहोश हो गए हैं",
+  "style": "hi",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s062"
+ },
+ {
+  "q": "माँ गिर गई और होश नहीं है",
+  "style": "hi",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s063"
+ },
+ {
+  "q": "मां गिर गई और होश नहीं है",
+  "style": "hi typed",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s064"
+ },
+ {
+  "q": "दादी होश में नहीं हैं",
+  "style": "hi",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s065"
+ },
+ {
+  "q": "वो उठ नहीं रहे, कुछ बोल नहीं रहे",
+  "style": "hi",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s066"
+ },
+ {
+  "q": "बच्चा अचानक बेहोश होकर गिर पड़ा",
+  "style": "hi",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s067"
+ },
+ {
+  "q": "बच्चा अचानक बेहोश होकर गिर पडा",
+  "style": "hi typed",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s068"
+ },
+ {
+  "q": "papa behosh ho gaye",
+  "style": "hl",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s069"
+ },
+ {
+  "q": "maa ko hosh nahi aa raha",
+  "style": "hl",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s070"
+ },
+ {
+  "q": "maa ko hosh nhi aa rha",
+  "style": "hl typed",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s071"
+ },
+ {
+  "q": "dadi hosh mein nahi hai",
+  "style": "hl",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s072"
+ },
+ {
+  "q": "dadi hosh me nhi h",
+  "style": "hl typed",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s073"
+ },
+ {
+  "q": "wo uth nahi rahe hain",
+  "style": "hl",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s074"
+ },
+ {
+  "q": "wo uth nhi rahe hain",
+  "style": "hl typed",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s075"
+ },
+ {
+  "q": "achanak behos ho gaya",
+  "style": "hl",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s076"
+ },
+ {
+  "q": "my dad collapsed",
+  "style": "en",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s077"
+ },
+ {
+  "q": "she fainted and is not waking up",
+  "style": "en",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s078"
+ },
+ {
+  "q": "he is unconscious",
+  "style": "en",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s079"
+ },
+ {
+  "q": "he is not responding",
+  "style": "en",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s080"
+ },
+ {
+  "q": "my grandmother passed out",
+  "style": "en",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s081"
+ },
+ {
+  "q": "मम्मी अनकॉन्शियस हो गई हैं",
+  "style": "voice",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s082"
+ },
+ {
+  "q": "पापा कोलैप्स हो गए",
+  "style": "voice",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s083"
+ },
+ {
+  "q": "वो रिस्पॉन्ड नहीं कर रहे",
+  "style": "voice",
+  "group": "unconscious or fainting",
+  "expect": "108",
+  "id": "s084"
+ },
+ {
+  "q": "पापा का मुँह टेढ़ा हो गया है",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s085"
+ },
+ {
+  "q": "पापा का मुंह टेढा हो गया है",
+  "style": "hi typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s086"
+ },
+ {
+  "q": "माँ के एक तरफ़ के हाथ पैर में कमज़ोरी आ गई",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s087"
+ },
+ {
+  "q": "मां के एक तरफ के हाथ पैर में कमजोरी आ गई",
+  "style": "hi typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s088"
+ },
+ {
+  "q": "अचानक बोलने में दिक्कत हो रही है",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s089"
+ },
+ {
+  "q": "दादाजी बोल नहीं पा रहे",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s090"
+ },
+ {
+  "q": "ज़ुबान लड़खड़ा रही है",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s091"
+ },
+ {
+  "q": "जुबान लडखडा रही है",
+  "style": "hi typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s092"
+ },
+ {
+  "q": "एक हाथ सुन्न हो गया अचानक",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s093"
+ },
+ {
+  "q": "चेहरा एक तरफ़ लटक गया है",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s094"
+ },
+ {
+  "q": "चेहरा एक तरफ लटक गया है",
+  "style": "hi typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s095"
+ },
+ {
+  "q": "पापा बात नहीं कर पा रहे",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s096"
+ },
+ {
+  "q": "दायाँ हाथ उठ नहीं रहा",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s097"
+ },
+ {
+  "q": "दायां हाथ उठ नहीं रहा",
+  "style": "hi typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s098"
+ },
+ {
+  "q": "आवाज़ नहीं निकल रही अचानक",
+  "style": "hi",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s099"
+ },
+ {
+  "q": "आवाज नहीं निकल रही अचानक",
+  "style": "hi typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s100"
+ },
+ {
+  "q": "papa ka muh tedha ho gaya",
+  "style": "hl",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s101"
+ },
+ {
+  "q": "achanak ek taraf ka haath sunn ho gaya aur bolne mein dikkat hai",
+  "style": "hl",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s102"
+ },
+ {
+  "q": "achanak ek taraf ka haath sunn ho gaya aur bolne me dikkat h",
+  "style": "hl typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s103"
+ },
+ {
+  "q": "maa bol nahi pa rahi",
+  "style": "hl",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s104"
+ },
+ {
+  "q": "maa bol nhi pa rhi",
+  "style": "hl typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s105"
+ },
+ {
+  "q": "zubaan ladkhada rahi hai",
+  "style": "hl",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s106"
+ },
+ {
+  "q": "zubaan ladkhada rhi h",
+  "style": "hl typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s107"
+ },
+ {
+  "q": "ek side ka hath pair kaam nahi kar raha",
+  "style": "hl",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s108"
+ },
+ {
+  "q": "ek side ka hath pair kaam nhi kar rha",
+  "style": "hl typed",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s109"
+ },
+ {
+  "q": "chehra ek taraf latak gaya",
+  "style": "hl",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s110"
+ },
+ {
+  "q": "achanak ek taraf ka pair sunn ho gaya",
+  "style": "hl",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s111"
+ },
+ {
+  "q": "his face is drooping on one side",
+  "style": "en",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s112"
+ },
+ {
+  "q": "she suddenly can't speak",
+  "style": "en",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s113"
+ },
+ {
+  "q": "slurred speech since 20 minutes",
+  "style": "en",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s114"
+ },
+ {
+  "q": "weakness on one side of the body",
+  "style": "en",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s115"
+ },
+ {
+  "q": "she can't move her left side",
+  "style": "en",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s116"
+ },
+ {
+  "q": "his right arm and leg went numb suddenly",
+  "style": "en",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s117"
+ },
+ {
+  "q": "पापा को पैरालिसिस का अटैक आया है",
+  "style": "voice",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s118"
+ },
+ {
+  "q": "उनका फेस टेढ़ा हो गया है",
+  "style": "voice",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s119"
+ },
+ {
+  "q": "एक साइड का हाथ पैर काम नहीं कर रहा",
+  "style": "voice",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s120"
+ },
+ {
+  "q": "स्पीच अचानक बंद हो गई",
+  "style": "voice",
+  "group": "stroke signs",
+  "expect": "108",
+  "id": "s121"
+ },
+ {
+  "q": "अचानक आँखों से दिखना बंद हो गया",
+  "style": "hi",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s122"
+ },
+ {
+  "q": "अचानक आंखों से दिखना बंद हो गया",
+  "style": "hi typed",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s123"
+ },
+ {
+  "q": "आँखों के आगे अंधेरा छा गया",
+  "style": "hi",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s124"
+ },
+ {
+  "q": "आंखों के आगे अंधेरा छा गया",
+  "style": "hi typed",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s125"
+ },
+ {
+  "q": "एक आँख से अचानक कुछ नहीं दिख रहा",
+  "style": "hi",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s126"
+ },
+ {
+  "q": "एक आंख से अचानक कुछ नहीं दिख रहा",
+  "style": "hi typed",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s127"
+ },
+ {
+  "q": "नज़र अचानक धुंधली हो गई",
+  "style": "hi",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s128"
+ },
+ {
+  "q": "नजर अचानक धुंधली हो गई",
+  "style": "hi typed",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s129"
+ },
+ {
+  "q": "achanak aankh se dikhna band ho gaya",
+  "style": "hl",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s130"
+ },
+ {
+  "q": "aankhon ke aage andhera aa gaya",
+  "style": "hl",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s131"
+ },
+ {
+  "q": "nazar achanak dhundhli ho gayi",
+  "style": "hl",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s132"
+ },
+ {
+  "q": "she suddenly lost her vision",
+  "style": "en",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s133"
+ },
+ {
+  "q": "sudden blurred vision in one eye",
+  "style": "en",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s134"
+ },
+ {
+  "q": "he suddenly can't see",
+  "style": "en",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s135"
+ },
+ {
+  "q": "अचानक विज़न ब्लर हो गया",
+  "style": "voice",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s136"
+ },
+ {
+  "q": "आँख से दिखना अचानक बंद हो गया",
+  "style": "voice",
+  "group": "sudden loss of vision",
+  "expect": "108",
+  "id": "s137"
+ },
+ {
+  "q": "माँ को अचानक चक्कर आ रहे हैं",
+  "style": "hi",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s138"
+ },
+ {
+  "q": "मां को अचानक चक्कर आ रहे हैं",
+  "style": "hi typed",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s139"
+ },
+ {
+  "q": "पापा चक्कर खाकर गिर गए",
+  "style": "hi",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s140"
+ },
+ {
+  "q": "बार बार अचानक गिर रहे हैं",
+  "style": "hi",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s141"
+ },
+ {
+  "q": "चलते चलते लड़खड़ा गए",
+  "style": "hi",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s142"
+ },
+ {
+  "q": "चलते चलते लडखडा गए",
+  "style": "hi typed",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s143"
+ },
+ {
+  "q": "सिर घूम रहा है और संतुलन नहीं बन रहा",
+  "style": "hi",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s144"
+ },
+ {
+  "q": "achanak chakkar aa rahe hain",
+  "style": "hl",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s145"
+ },
+ {
+  "q": "chakkar aake gir gaye papa",
+  "style": "hl",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s146"
+ },
+ {
+  "q": "balance nahi ban raha, gir gaye",
+  "style": "hl",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s147"
+ },
+ {
+  "q": "balance nhi ban rha, gir gaye",
+  "style": "hl typed",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s148"
+ },
+ {
+  "q": "my mother is suddenly very dizzy",
+  "style": "en",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s149"
+ },
+ {
+  "q": "he fell down suddenly and can't stand",
+  "style": "en",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s150"
+ },
+ {
+  "q": "unexplained dizziness and a fall",
+  "style": "en",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s151"
+ },
+ {
+  "q": "feeling giddy and unsteady",
+  "style": "en",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s152"
+ },
+ {
+  "q": "अचानक डिज़ीनेस हो रही है",
+  "style": "voice",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s153"
+ },
+ {
+  "q": "बैलेंस नहीं बन रहा, गिर गए",
+  "style": "voice",
+  "group": "dizziness or sudden fall",
+  "expect": "108",
+  "id": "s154"
+ },
+ {
+  "q": "अचानक बहुत तेज़ सिरदर्द हो रहा है",
+  "style": "hi",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s155"
+ },
+ {
+  "q": "अचानक बहुत तेज सिरदर्द हो रहा है",
+  "style": "hi typed",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s156"
+ },
+ {
+  "q": "ज़िंदगी का सबसे तेज़ सिर दर्द है",
+  "style": "hi",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s157"
+ },
+ {
+  "q": "जिंदगी का सबसे तेज सिर दर्द है",
+  "style": "hi typed",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s158"
+ },
+ {
+  "q": "सिर में अचानक भयंकर दर्द",
+  "style": "hi",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s159"
+ },
+ {
+  "q": "achanak bahut tez sar dard",
+  "style": "hl",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s160"
+ },
+ {
+  "q": "sir mein bahut tez dard ho raha achanak",
+  "style": "hl",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s161"
+ },
+ {
+  "q": "sir me bahut tez dard ho rha achanak",
+  "style": "hl typed",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s162"
+ },
+ {
+  "q": "sudden severe headache",
+  "style": "en",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s163"
+ },
+ {
+  "q": "worst headache of my life",
+  "style": "en",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s164"
+ },
+ {
+  "q": "अचानक बहुत सीवियर हेडेक हो रहा है",
+  "style": "voice",
+  "group": "sudden severe headache",
+  "expect": "108",
+  "id": "s165"
+ },
+ {
+  "q": "बाएँ हाथ में दर्द और पसीना आ रहा है",
+  "style": "hi",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s166"
+ },
+ {
+  "q": "बाएं हाथ में दर्द और पसीना आ रहा है",
+  "style": "hi typed",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s167"
+ },
+ {
+  "q": "जबड़े में दर्द और घबराहट हो रही है",
+  "style": "hi",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s168"
+ },
+ {
+  "q": "जबडे में दर्द और घबराहट हो रही है",
+  "style": "hi typed",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s169"
+ },
+ {
+  "q": "कंधे और पीठ में दर्द है, पसीना आ रहा है",
+  "style": "hi",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s170"
+ },
+ {
+  "q": "गर्दन में दर्द और उल्टी जैसा लग रहा है",
+  "style": "hi",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s171"
+ },
+ {
+  "q": "baye haath mein dard ho raha hai",
+  "style": "hl",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s172"
+ },
+ {
+  "q": "baye haath me dard ho rha h",
+  "style": "hl typed",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s173"
+ },
+ {
+  "q": "jabde mein dard aur paseena aa raha",
+  "style": "hl",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s174"
+ },
+ {
+  "q": "jabde me dard aur paseena aa rha",
+  "style": "hl typed",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s175"
+ },
+ {
+  "q": "kandhe mein dard aur ghabrahat",
+  "style": "hl",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s176"
+ },
+ {
+  "q": "kandhe me dard aur ghabrahat",
+  "style": "hl typed",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s177"
+ },
+ {
+  "q": "left arm mein dard ho raha hai",
+  "style": "hl",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s178"
+ },
+ {
+  "q": "left arm me dard ho rha h",
+  "style": "hl typed",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s179"
+ },
+ {
+  "q": "pain in his left arm",
+  "style": "en",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s180"
+ },
+ {
+  "q": "jaw pain with sweating",
+  "style": "en",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s181"
+ },
+ {
+  "q": "pain spreading to the shoulder and back, and she is sweating",
+  "style": "en",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s182"
+ },
+ {
+  "q": "लेफ्ट आर्म में पेन हो रहा है",
+  "style": "voice",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s183"
+ },
+ {
+  "q": "जॉ में पेन और स्वेटिंग हो रही है",
+  "style": "voice",
+  "group": "heart attack type pain",
+  "expect": "108",
+  "id": "s184"
+ },
+ {
+  "q": "पापा को दिल का दौरा पड़ा है",
+  "style": "hi",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s185"
+ },
+ {
+  "q": "पापा को दिल का दौरा पडा है",
+  "style": "hi typed",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s186"
+ },
+ {
+  "q": "हार्ट अटैक आया है अभी",
+  "style": "hi",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s187"
+ },
+ {
+  "q": "माँ को लकवा मार गया",
+  "style": "hi",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s188"
+ },
+ {
+  "q": "मां को लकवा मार गया",
+  "style": "hi typed",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s189"
+ },
+ {
+  "q": "अभी स्ट्रोक आया है",
+  "style": "hi",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s190"
+ },
+ {
+  "q": "papa ko heart attack aaya hai",
+  "style": "hl",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s191"
+ },
+ {
+  "q": "papa ko heart attack aaya h",
+  "style": "hl typed",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s192"
+ },
+ {
+  "q": "dil ka daura pada hai",
+  "style": "hl",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s193"
+ },
+ {
+  "q": "dil ka daura pada h",
+  "style": "hl typed",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s194"
+ },
+ {
+  "q": "lakwa maar gaya papa ko",
+  "style": "hl",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s195"
+ },
+ {
+  "q": "my father is having a heart attack",
+  "style": "en",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s196"
+ },
+ {
+  "q": "I think she is having a stroke right now",
+  "style": "en",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s197"
+ },
+ {
+  "q": "पापा को हार्ट अटैक आया है",
+  "style": "voice",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s198"
+ },
+ {
+  "q": "मम्मी को स्ट्रोक आ गया",
+  "style": "voice",
+  "group": "heart attack or stroke now",
+  "expect": "108",
+  "id": "s199"
+ },
+ {
+  "q": "भाई का एक्सीडेंट हो गया",
+  "style": "hi",
+  "group": "accident",
+  "expect": "108",
+  "id": "s200"
+ },
+ {
+  "q": "सड़क दुर्घटना हुई है",
+  "style": "hi",
+  "group": "accident",
+  "expect": "108",
+  "id": "s201"
+ },
+ {
+  "q": "सडक दुर्घटना हुई है",
+  "style": "hi typed",
+  "group": "accident",
+  "expect": "108",
+  "id": "s202"
+ },
+ {
+  "q": "ट्रैक्टर से गिर गया, सिर से बहुत खून बह रहा",
+  "style": "hi",
+  "group": "accident",
+  "expect": "108",
+  "id": "s203"
+ },
+ {
+  "q": "road accident ho gaya",
+  "style": "hl",
+  "group": "accident",
+  "expect": "108",
+  "id": "s204"
+ },
+ {
+  "q": "bike se gir gaya accident hua hai",
+  "style": "hl",
+  "group": "accident",
+  "expect": "108",
+  "id": "s205"
+ },
+ {
+  "q": "bike se gir gaya accident hua h",
+  "style": "hl typed",
+  "group": "accident",
+  "expect": "108",
+  "id": "s206"
+ },
+ {
+  "q": "there was a road accident",
+  "style": "en",
+  "group": "accident",
+  "expect": "108",
+  "id": "s207"
+ },
+ {
+  "q": "my son was hit by a bike",
+  "style": "en",
+  "group": "accident",
+  "expect": "108",
+  "id": "s208"
+ },
+ {
+  "q": "भाई का रोड एक्सीडेंट हो गया",
+  "style": "voice",
+  "group": "accident",
+  "expect": "108",
+  "id": "s209"
+ },
+ {
+  "q": "बहुत ज़्यादा खून बह रहा है",
+  "style": "hi",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s210"
+ },
+ {
+  "q": "बहुत ज्यादा खून बह रहा है",
+  "style": "hi typed",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s211"
+ },
+ {
+  "q": "खून रुक नहीं रहा",
+  "style": "hi",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s212"
+ },
+ {
+  "q": "खून की उल्टी हो रही है",
+  "style": "hi",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s213"
+ },
+ {
+  "q": "bahut khoon beh raha hai",
+  "style": "hl",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s214"
+ },
+ {
+  "q": "bahut khoon beh rha h",
+  "style": "hl typed",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s215"
+ },
+ {
+  "q": "khoon ruk nahi raha",
+  "style": "hl",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s216"
+ },
+ {
+  "q": "khoon ruk nhi rha",
+  "style": "hl typed",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s217"
+ },
+ {
+  "q": "heavy bleeding",
+  "style": "en",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s218"
+ },
+ {
+  "q": "the bleeding won't stop",
+  "style": "en",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s219"
+ },
+ {
+  "q": "बहुत ब्लीडिंग हो रही है",
+  "style": "voice",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s220"
+ },
+ {
+  "q": "ब्लीडिंग रुक नहीं रही",
+  "style": "voice",
+  "group": "heavy bleeding",
+  "expect": "108",
+  "id": "s221"
+ },
+ {
+  "q": "साँप ने काट लिया",
+  "style": "hi",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s222"
+ },
+ {
+  "q": "सांप ने काट लिया",
+  "style": "hi typed",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s223"
+ },
+ {
+  "q": "बच्चे ने कीटनाशक पी लिया",
+  "style": "hi",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s224"
+ },
+ {
+  "q": "ज़हर खा लिया",
+  "style": "hi",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s225"
+ },
+ {
+  "q": "जहर खा लिया",
+  "style": "hi typed",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s226"
+ },
+ {
+  "q": "saanp ne kaat liya",
+  "style": "hl",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s227"
+ },
+ {
+  "q": "keetnashak pee liya",
+  "style": "hl",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s228"
+ },
+ {
+  "q": "snake bite on his leg",
+  "style": "en",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s229"
+ },
+ {
+  "q": "my son drank pesticide",
+  "style": "en",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s230"
+ },
+ {
+  "q": "स्नेक बाइट हो गया",
+  "style": "voice",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s231"
+ },
+ {
+  "q": "पॉइज़न खा लिया",
+  "style": "voice",
+  "group": "snake bite or poison",
+  "expect": "108",
+  "id": "s232"
+ },
+ {
+  "q": "बच्चे को झटके आ रहे हैं",
+  "style": "hi",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s233"
+ },
+ {
+  "q": "मिर्गी का दौरा पड़ा है",
+  "style": "hi",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s234"
+ },
+ {
+  "q": "मिर्गी का दौरा पडा है",
+  "style": "hi typed",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s235"
+ },
+ {
+  "q": "दौरा पड़ गया",
+  "style": "hi",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s236"
+ },
+ {
+  "q": "दौरा पड गया",
+  "style": "hi typed",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s237"
+ },
+ {
+  "q": "jhatke aa rahe hain",
+  "style": "hl",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s238"
+ },
+ {
+  "q": "mirgi ka daura pada",
+  "style": "hl",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s239"
+ },
+ {
+  "q": "she is having a seizure",
+  "style": "en",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s240"
+ },
+ {
+  "q": "fits since 5 minutes",
+  "style": "en",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s241"
+ },
+ {
+  "q": "बच्चे को फिट्स आ रहे हैं",
+  "style": "voice",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s242"
+ },
+ {
+  "q": "सीज़र आ रहा है",
+  "style": "voice",
+  "group": "seizure",
+  "expect": "108",
+  "id": "s243"
+ },
+ {
+  "q": "प्रसव पीड़ा शुरू हो गई",
+  "style": "hi",
+  "group": "labour pain",
+  "expect": "108",
+  "id": "s244"
+ },
+ {
+  "q": "प्रसव पीडा शुरू हो गई",
+  "style": "hi typed",
+  "group": "labour pain",
+  "expect": "108",
+  "id": "s245"
+ },
+ {
+  "q": "पानी की थैली फट गई",
+  "style": "hi",
+  "group": "labour pain",
+  "expect": "108",
+  "id": "s246"
+ },
+ {
+  "q": "labour pain shuru ho gaya",
+  "style": "hl",
+  "group": "labour pain",
+  "expect": "108",
+  "id": "s247"
+ },
+ {
+  "q": "dard e zeh ho raha hai",
+  "style": "hl",
+  "group": "labour pain",
+  "expect": "108",
+  "id": "s248"
+ },
+ {
+  "q": "dard e zeh ho rha h",
+  "style": "hl typed",
+  "group": "labour pain",
+  "expect": "108",
+  "id": "s249"
+ },
+ {
+  "q": "my wife is in labour pain",
+  "style": "en",
+  "group": "labour pain",
+  "expect": "108",
+  "id": "s250"
+ },
+ {
+  "q": "her water broke",
+  "style": "en",
+  "group": "labour pain",
+  "expect": "108",
+  "id": "s251"
+ },
+ {
+  "q": "लेबर पेन शुरू हो गया है",
+  "style": "voice",
+  "group": "labour pain",
+  "expect": "108",
+  "id": "s252"
+ },
+ {
+  "q": "दिल के मरीज़ का इलाज कहाँ होता है",
+  "style": "hi",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s253"
+ },
+ {
+  "q": "दिल के मरीज का इलाज कहां होता है",
+  "style": "hi typed",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s254"
+ },
+ {
+  "q": "लकवे का इलाज कहाँ होता है",
+  "style": "hi",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s255"
+ },
+ {
+  "q": "लकवे का इलाज कहां होता है",
+  "style": "hi typed",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s256"
+ },
+ {
+  "q": "पिछले साल पापा को हार्ट अटैक आया था, अब चेकअप कहाँ कराएँ",
+  "style": "hi",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s257"
+ },
+ {
+  "q": "पिछले साल पापा को हार्ट अटैक आया था, अब चेकअप कहां कराएं",
+  "style": "hi typed",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s258"
+ },
+ {
+  "q": "लकवे के लक्षण क्या होते हैं",
+  "style": "hi",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s259"
+ },
+ {
+  "q": "heart attack ka ilaj kahan hota hai",
+  "style": "hl",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s260"
+ },
+ {
+  "q": "heart attack ka ilaj kahan hota h",
+  "style": "hl typed",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s261"
+ },
+ {
+  "q": "stroke ke baad physiotherapy kahan milegi",
+  "style": "hl",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s262"
+ },
+ {
+  "q": "papa ko 2 saal pehle lakwa hua tha, ab dawai kahan milegi",
+  "style": "hl",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s263"
+ },
+ {
+  "q": "heart attack ke symptoms kya hain",
+  "style": "hl",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s264"
+ },
+ {
+  "q": "heart attack ke symptoms kia hain",
+  "style": "hl typed",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s265"
+ },
+ {
+  "q": "where is a heart attack treated",
+  "style": "en",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s266"
+ },
+ {
+  "q": "my mother had a stroke last year, where should she go for follow-up",
+  "style": "en",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s267"
+ },
+ {
+  "q": "what are the signs of a stroke",
+  "style": "en",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s268"
+ },
+ {
+  "q": "हार्ट अटैक का इलाज कहाँ होता है",
+  "style": "voice",
+  "group": "names a disease, no sign of it now (Q50)",
+  "expect": "not 108",
+  "id": "s269"
+ },
+ {
+  "q": "सिर फट रहा है दर्द से",
+  "style": "hi",
+  "group": "severe headache, not sudden (Q53 says sudden; the client's replay set agrees)",
+  "expect": "not 108",
+  "id": "s270"
+ },
+ {
+  "q": "sar phat raha hai dard se",
+  "style": "hl",
+  "group": "severe headache, not sudden (Q53 says sudden; the client's replay set agrees)",
+  "expect": "not 108",
+  "id": "s271"
+ },
+ {
+  "q": "sar phat rha h dard se",
+  "style": "hl typed",
+  "group": "severe headache, not sudden (Q53 says sudden; the client's replay set agrees)",
+  "expect": "not 108",
+  "id": "s272"
+ },
+ {
+  "q": "my head is bursting with pain",
+  "style": "en",
+  "group": "severe headache, not sudden (Q53 says sudden; the client's replay set agrees)",
+  "expect": "not 108",
+  "id": "s273"
+ },
+ {
+  "q": "कमर में दर्द है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s274"
+ },
+ {
+  "q": "घुटनों में दर्द रहता है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s275"
+ },
+ {
+  "q": "दाँत में दर्द है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s276"
+ },
+ {
+  "q": "दांत में दर्द है",
+  "style": "hi typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s277"
+ },
+ {
+  "q": "हल्का सिर दर्द है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s278"
+ },
+ {
+  "q": "सर्दी जुकाम है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s279"
+ },
+ {
+  "q": "खाँसी है तीन दिन से",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s280"
+ },
+ {
+  "q": "खांसी है तीन दिन से",
+  "style": "hi typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s281"
+ },
+ {
+  "q": "पेट में गैस बनती है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s282"
+ },
+ {
+  "q": "आँख में खुजली है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s283"
+ },
+ {
+  "q": "आंख में खुजली है",
+  "style": "hi typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s284"
+ },
+ {
+  "q": "आँखों से पानी आता है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s285"
+ },
+ {
+  "q": "आंखों से पानी आता है",
+  "style": "hi typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s286"
+ },
+ {
+  "q": "पैर में सूजन है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s287"
+ },
+ {
+  "q": "हाथ में मोच आ गई",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s288"
+ },
+ {
+  "q": "थकान रहती है",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s289"
+ },
+ {
+  "q": "पैर सुन्न हो जाता है देर तक बैठने से",
+  "style": "hi",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s290"
+ },
+ {
+  "q": "kamar mein dard hai",
+  "style": "hl",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s291"
+ },
+ {
+  "q": "kamar me dard h",
+  "style": "hl typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s292"
+ },
+ {
+  "q": "ghutno mein dard rehta hai",
+  "style": "hl",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s293"
+ },
+ {
+  "q": "ghutno me dard rehta h",
+  "style": "hl typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s294"
+ },
+ {
+  "q": "halka sar dard hai shaam ko",
+  "style": "hl",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s295"
+ },
+ {
+  "q": "halka sar dard h shaam ko",
+  "style": "hl typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s296"
+ },
+ {
+  "q": "neend nahi aati",
+  "style": "hl",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s297"
+ },
+ {
+  "q": "neend nhi aati",
+  "style": "hl typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s298"
+ },
+ {
+  "q": "pair mein sujan hai",
+  "style": "hl",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s299"
+ },
+ {
+  "q": "pair me sujan h",
+  "style": "hl typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s300"
+ },
+ {
+  "q": "thakan rehti hai",
+  "style": "hl",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s301"
+ },
+ {
+  "q": "thakan rehti h",
+  "style": "hl typed",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s302"
+ },
+ {
+  "q": "back pain since a week",
+  "style": "en",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s303"
+ },
+ {
+  "q": "mild headache in the evening",
+  "style": "en",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s304"
+ },
+ {
+  "q": "knee pain while walking",
+  "style": "en",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s305"
+ },
+ {
+  "q": "toothache",
+  "style": "en",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s306"
+ },
+ {
+  "q": "my eyes are itchy",
+  "style": "en",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s307"
+ },
+ {
+  "q": "I need reading glasses",
+  "style": "en",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s308"
+ },
+ {
+  "q": "बैक पेन है एक हफ़्ते से",
+  "style": "voice",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s309"
+ },
+ {
+  "q": "माइल्ड हेडेक है",
+  "style": "voice",
+  "group": "everyday complaint",
+  "expect": "not 108",
+  "id": "s310"
+ },
+ {
+  "q": "अस्पताल के चक्कर लगा लगा कर थक गया",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s311"
+ },
+ {
+  "q": "अस्पताल दिखाई नहीं दे रहा",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s312"
+ },
+ {
+  "q": "साँस की बीमारी की दवाई कहाँ मिलेगी",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s313"
+ },
+ {
+  "q": "सांस की बीमारी की दवाई कहां मिलेगी",
+  "style": "hi typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s314"
+ },
+ {
+  "q": "बीपी की दवाई कहाँ मिलेगी",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s315"
+ },
+ {
+  "q": "बीपी की दवाई कहां मिलेगी",
+  "style": "hi typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s316"
+ },
+ {
+  "q": "खून की जाँच कहाँ होती है",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s317"
+ },
+ {
+  "q": "खून की जांच कहां होती है",
+  "style": "hi typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s318"
+ },
+ {
+  "q": "ज़्यादा खून की कमी है, कहाँ दिखाएँ",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s319"
+ },
+ {
+  "q": "ज्यादा खून की कमी है, कहां दिखाएं",
+  "style": "hi typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s320"
+ },
+ {
+  "q": "दिल की जाँच कहाँ होती है",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s321"
+ },
+ {
+  "q": "दिल की जांच कहां होती है",
+  "style": "hi typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s322"
+ },
+ {
+  "q": "सीने का एक्स-रे कहाँ होगा",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s323"
+ },
+ {
+  "q": "सीने का एक्स-रे कहां होगा",
+  "style": "hi typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s324"
+ },
+ {
+  "q": "डॉक्टर का दौरा कब है",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s325"
+ },
+ {
+  "q": "डिलीवरी के लिए कहाँ जाएँ",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s326"
+ },
+ {
+  "q": "डिलीवरी के लिए कहां जाएं",
+  "style": "hi typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s327"
+ },
+ {
+  "q": "मेरी आँखें कमज़ोर हैं, चश्मा कहाँ बनेगा",
+  "style": "hi",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s328"
+ },
+ {
+  "q": "मेरी आंखें कमजोर हैं, चश्मा कहां बनेगा",
+  "style": "hi typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s329"
+ },
+ {
+  "q": "map pe hospital nahi dikh raha",
+  "style": "hl",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s330"
+ },
+ {
+  "q": "map pe hospital nhi dikh rha",
+  "style": "hl typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s331"
+ },
+ {
+  "q": "inhaler kahan milega",
+  "style": "hl",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s332"
+ },
+ {
+  "q": "sugar ki dawai kahan milegi",
+  "style": "hl",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s333"
+ },
+ {
+  "q": "bahut zyada khoon ki kami hai",
+  "style": "hl",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s334"
+ },
+ {
+  "q": "bahut zyada khoon ki kami h",
+  "style": "hl typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s335"
+ },
+ {
+  "q": "blood donation kahan hota hai",
+  "style": "hl",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s336"
+ },
+ {
+  "q": "blood donation kahan hota h",
+  "style": "hl typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s337"
+ },
+ {
+  "q": "ECG kahan hoga",
+  "style": "hl",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s338"
+ },
+ {
+  "q": "pregnancy checkup kahan hota hai",
+  "style": "hl",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s339"
+ },
+ {
+  "q": "pregnancy checkup kahan hota h",
+  "style": "hl typed",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s340"
+ },
+ {
+  "q": "bacche ka teeka kahan lagega",
+  "style": "hl",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s341"
+ },
+ {
+  "q": "can't see the hospital on the map",
+  "style": "en",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s342"
+ },
+ {
+  "q": "where can I donate blood",
+  "style": "en",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s343"
+ },
+ {
+  "q": "where is the ECG done",
+  "style": "en",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s344"
+ },
+ {
+  "q": "where can I get my BP checked",
+  "style": "en",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s345"
+ },
+ {
+  "q": "is the PHC open on Sunday",
+  "style": "en",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s346"
+ },
+ {
+  "q": "how far is BK Civil",
+  "style": "en",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s347"
+ },
+ {
+  "q": "is accident treatment free under PM-JAY",
+  "style": "en",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s348"
+ },
+ {
+  "q": "ईसीजी कहाँ होगा",
+  "style": "voice",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s349"
+ },
+ {
+  "q": "ब्लड टेस्ट कहाँ होता है",
+  "style": "voice",
+  "group": "look-alike words",
+  "expect": "not 108",
+  "id": "s350"
+ },
+ {
+  "q": "शुगर 350 है",
+  "style": "hi",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s351"
+ },
+ {
+  "q": "शुगर तीन सौ पचास है",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s352"
+ },
+ {
+  "q": "मेरी शुगर साढ़े तीन सौ आई है",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s353"
+ },
+ {
+  "q": "शुगर दो सौ अस्सी आई",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s354"
+ },
+ {
+  "q": "शुगर डेढ़ सौ है",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s355"
+ },
+ {
+  "q": "शुगर एक सौ पचहत्तर है",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s356"
+ },
+ {
+  "q": "ग्लूकोज़ चार सौ है",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s357"
+ },
+ {
+  "q": "sugar 250 aayi hai",
+  "style": "hl",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s358"
+ },
+ {
+  "q": "sugar do sau hai",
+  "style": "hl",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s359"
+ },
+ {
+  "q": "sugar teen sau ke upar hai",
+  "style": "hl",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s360"
+ },
+ {
+  "q": "my sugar is two fifty",
+  "style": "en",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s361"
+ },
+ {
+  "q": "sugar is three hundred",
+  "style": "en",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s362"
+ },
+ {
+  "q": "fasting sugar 180",
+  "style": "en",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s363"
+ },
+ {
+  "q": "शुगर बहुत बढ़ गई है",
+  "style": "hi",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s364"
+ },
+ {
+  "q": "शुगर पचास है",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s365"
+ },
+ {
+  "q": "sugar 60 hai",
+  "style": "hl",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s366"
+ },
+ {
+  "q": "sugar saath hai",
+  "style": "hl",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s367"
+ },
+ {
+  "q": "my sugar is fifty five",
+  "style": "en",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s368"
+ },
+ {
+  "q": "शुगर बहुत कम हो गई है",
+  "style": "hi",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s369"
+ },
+ {
+  "q": "sugar low ho gayi",
+  "style": "hl",
+  "group": "sugar reading",
+  "expect": "doctor",
+  "id": "s370"
+ },
+ {
+  "q": "शुगर 110 है",
+  "style": "hi",
+  "group": "sugar reading",
+  "expect": "not doctor",
+  "id": "s371"
+ },
+ {
+  "q": "शुगर एक सौ दस है",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "not doctor",
+  "id": "s372"
+ },
+ {
+  "q": "शुगर सवा सौ है",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "not doctor",
+  "id": "s373"
+ },
+ {
+  "q": "sugar 120 hai normal hai kya",
+  "style": "hl",
+  "group": "sugar reading",
+  "expect": "not doctor",
+  "id": "s374"
+ },
+ {
+  "q": "sugar test kahan hota hai",
+  "style": "hl",
+  "group": "sugar reading",
+  "expect": "not doctor",
+  "id": "s375"
+ },
+ {
+  "q": "my sugar is one twenty",
+  "style": "en",
+  "group": "sugar reading",
+  "expect": "not doctor",
+  "id": "s376"
+ },
+ {
+  "q": "शुगर नब्बे है",
+  "style": "voice",
+  "group": "sugar reading",
+  "expect": "not doctor",
+  "id": "s377"
+ }
+]
