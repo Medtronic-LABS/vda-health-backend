@@ -17,7 +17,8 @@ FROM python:3.12-slim-trixie
 
 # Report and prescription OCR: Tesseract 5 (Debian trixie ships 5.5, the version parity was measured with). The
 # eng/hin models are bundled in app/data/tessdata, so no tesseract-ocr-<lang> packages are needed.
-RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr \
+# libglib2.0-0: OpenCV (headless) for the prescription module's privacy gateway.
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PATH="/srv/.venv/bin:$PATH"
@@ -28,6 +29,11 @@ COPY --from=builder /srv/.venv ./.venv
 COPY backend-fastapi/app ./app
 COPY backend-fastapi/alembic ./alembic
 COPY backend-fastapi/alembic.ini ./
+
+# Prescription module (app/modules/rx): download both OCR models (English and Devanagari) now, so masking patient
+# details never needs the internet at run time; the last part checks the Devanagari model is there.
+RUN python -c "import numpy as np, cv2; from rapidocr import RapidOCR, LangRec, OCRVersion, ModelType; img = np.full((120, 600, 3), 255, np.uint8); cv2.putText(img, 'Name Address 2026', (10, 80), cv2.FONT_HERSHEY_SIMPLEX, 1.6, (0, 0, 0), 3); RapidOCR()(img); RapidOCR(params={'Rec.lang_type': LangRec.DEVANAGARI, 'Rec.ocr_version': OCRVersion.PPOCRV5, 'Rec.model_type': ModelType.MOBILE})(img)" \
+    && ls /srv/.venv/lib/python3.12/site-packages/rapidocr/models/ | grep -q devanagari_PP-OCRv5_rec_mobile.onnx
 
 RUN useradd --system --uid 10001 vda && chown -R vda /srv
 # Commit shown by GET /api/v1/health/version; passed by docker-compose.yml from the GIT_COMMIT variable.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>पर्चा भेजें · Send prescription</title>
+<style>
+  /* The patient's upload page (2026-12-24). One big button opens the camera; the photo is sent by itself. The personal
+     code is after "#" in the link: browsers never send that part to the server, so it stays out of logs; the page
+     sends it in a header. No name or prescription data is shown here (a forwarded link reveals nothing).
+     DRAFT WORDING: patient-facing text needs Dr. Garima's sign-off; Hindi and English must say the same. */
+  :root { --brand:#0e6b5c; --ink:#1b2a41; --muted:#5f6b7a; --bg:#f6f4ef; --ok:#1e7a3c; --bad:#a32a1e; --line:#ddd8cc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+         color:var(--ink); background:var(--bg); min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  main { width:100%; max-width:460px; padding:28px 18px 40px; display:flex; flex-direction:column; gap:18px; }
+  h1 { margin:0; font-size:24px; } h1 small { display:block; font-size:15px; font-weight:500; color:var(--muted); }
+  .big { width:100%; border:0; border-radius:20px; background:var(--brand); color:#fff; padding:26px 16px; font-size:22px;
+         font-weight:700; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer; }
+  .big svg { width:64px; height:64px; } .big small { font-size:15px; font-weight:500; opacity:.9; }
+  .big:disabled { opacity:.6; cursor:default; }
+  .msg { border-radius:14px; padding:14px 16px; font-size:17px; }
+  .msg.ok { background:#e5f3e9; color:var(--ok); } .msg.bad { background:#f8e6e3; color:var(--bad); }
+  .msg.wait { background:#e8eef7; color:#2a4a7a; } .msg small { display:block; font-size:14px; opacity:.85; }
+  .tips { color:var(--muted); font-size:15px; margin:0; padding-left:20px; }
+  .recent { font-size:15px; color:var(--muted); } .recent div { padding:6px 0; border-top:1px solid var(--line); }
+  @media (prefers-reduced-motion: no-preference) { .spin { animation:spin 1s linear infinite; } }
+  @keyframes spin { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<main>
+  <h1>पर्चे की फ़ोटो भेजें<small>Send a photo of your prescription</small></h1>
+  <div id="state"></div>
+  <button class="big" id="take" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg>
+    फ़ोटो लें<small>Take photo</small>
+  </button>
+  <input type="file" id="file" accept="image/*" capture="environment" hidden>
+  <ul class="tips">
+    <li>पूरा पर्चा फ़ोटो में आए, रोशनी अच्छी हो। · The whole prescription in the photo, in good light.</li>
+    <li>फ़ोटो अपने आप भेजी जाएगी। · The photo is sent by itself.</li>
+  </ul>
+  <div class="recent" id="recent"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const code = decodeURIComponent((location.hash || "").slice(1));
+const TEXT = {
+  sending: ["फ़ोटो भेजी जा रही है…", "Sending the photo…"],
+  sent: ["फ़ोटो मिल गई। आपकी ANM इसे जाँचेंगी।", "Photo received. Your ANM will check it."],
+  retake: ["फ़ोटो साफ़ नहीं है। कृपया दोबारा लें।", "The photo is not clear. Please take it again."],
+  link: ["यह लिंक काम नहीं कर रहा। कृपया अपनी ANM से नया लिंक लें।", "This link does not work. Please ask your ANM for a new one."],
+  limit: ["आज बहुत फ़ोटो भेजी गईं। कल फिर कोशिश करें या ANM से बात करें।", "Too many photos today. Try again tomorrow or talk to your ANM."],
+  error: ["फ़ोटो नहीं भेजी जा सकी। इंटरनेट देखकर दोबारा कोशिश करें।", "The photo could not be sent. Check the internet and try again."],
+};
+const STATE = {
+  received: ["मिल गई, जाँच हो रही है", "Received, being checked"],
+  checked: ["ANM ने जाँच ली", "Checked by your ANM"],
+  send_clearer: ["कृपया साफ़ फ़ोटो भेजें", "Please send a clearer photo"],
+  talk_to_anm: ["कृपया अपनी ANM से बात करें", "Please talk to your ANM"],
+};
+function show(kind, key) {
+  const [hi, en] = TEXT[key];
+  $("state").innerHTML = "";
+  const d = document.createElement("div"); d.className = `msg ${kind}`; d.setAttribute("role", "status");
+  d.append(hi); const s = document.createElement("small"); s.textContent = en; d.append(s);
+  $("state").append(d);
+}
+async function loadRecent() {
+  try {
+    const r = await fetch("/api/v1/rx/link", { headers: { "X-Rx-Link": code }, cache: "no-store" });
+    if (r.status === 401) { show("bad", "link"); $("take").disabled = true; return; }
+    if (!r.ok) return;
+    const d = await r.json();
+    $("recent").replaceChildren(...(d.uploads || []).map((u) => {
+      const row = document.createElement("div");
+      const when = new Date(u.at).toLocaleString("hi-IN", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
+      const [hi, en] = STATE[u.state] || STATE.received;
+      row.textContent = `${when} · ${hi} · ${en}`;
+      return row;
+    }));
+  } catch {}
+}
+$("take").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const f = $("file").files[0]; $("file").value = ""; if (!f) return;
+  $("take").disabled = true; show("wait", "sending");
+  const fd = new FormData(); fd.append("photo", f);
+  try {
+    const r = await fetch("/api/v1/rx/uploads", { method:"POST", headers:{ "X-Rx-Link": code }, body: fd });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) show("bad", "link");
+    else if (r.status === 429) show("bad", "limit");
+    else if (!r.ok) show("bad", "error");
+    else if (d.status === "retake") show("bad", "retake");
+    else show("ok", "sent");
+  } catch { show("bad", "error"); }
+  $("take").disabled = false; loadRecent();
+};
+if (!code) { show("bad", "link"); $("take").disabled = true; } else loadRecent();
+</script>
+</body>
+</html>

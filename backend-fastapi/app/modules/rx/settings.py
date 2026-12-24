@@ -57,7 +57,21 @@ def auth_secret() -> str:
 
 
 def max_upload_mb() -> int:
+    return _int("RX_MAX_UPLOAD_MB", 15)
+
+
+def _int(name: str, default: int) -> int:
     try:
-        return max(1, int(_text("RX_MAX_UPLOAD_MB", "15")))
+        return max(1, int(_text(name, str(default))))
     except ValueError:
-        return 15
+        return default
+
+
+def link_days() -> int:
+    """How long a patient's upload link works (days)."""
+    return _int("RX_LINK_DAYS", 60)
+
+
+def uploads_per_day() -> int:
+    """At most this many photos per patient link in 24 hours."""
+    return _int("RX_LINK_UPLOADS_PER_DAY", 5)

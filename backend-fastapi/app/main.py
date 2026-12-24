@@ -48,6 +48,7 @@ from app.modules.observability.telemetry_router import router as telemetry_route
 from app.modules.patients.router import router as patients_router
 from app.modules.prescriptions.router import router as prescriptions_router
 from app.modules.reports.router import router as reports_router
+from app.modules.rx.router import router as rx_router
 from app.modules.schemes.router import router as schemes_router
 from app.modules.sessions.router import router as sessions_router
 from app.modules.voice.router import router as voice_router
@@ -179,6 +180,7 @@ def create_app() -> FastAPI:
         (telemetry_router, prefix),
         (voice_router, prefix),
         (abdm_router, prefix),
+        (rx_router, prefix),  # prescription photos with the privacy gateway (off unless RX_ENABLED=true)
         (metrics_router, ""),
     )
     for router, router_prefix in routers:
