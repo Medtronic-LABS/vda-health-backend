@@ -22,7 +22,7 @@ Dockerfile step, and drop the `rx_*` tables.
 
 1. In `.env`: `RX_ENABLED=true`, `RX_GEMINI_API_KEY=<paid key>`, `RX_AUTH_SECRET=<openssl rand -hex 32>`.
 2. Deploy as usual (`docker compose up -d --no-deps --build app`). No migration to run.
-3. Create the first admin (asks for the password twice, or `--random` prints one once):
+3. Create the first admin (asks for the password twice; it is never printed):
    `docker compose exec app python -m app.modules.rx.accounts add --login <name> --name "<Full name>" --role admin`
 4. Open `https://<host>/api/v1/rx/review`, sign in, and add ANMs / MOs in the **Staff** tab and patients in the
    **Patients** tab.

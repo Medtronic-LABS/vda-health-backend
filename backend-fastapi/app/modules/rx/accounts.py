@@ -3,7 +3,8 @@ that, admins add people from the Staff tab).
 
     docker compose exec app python -m app.modules.rx.accounts add --login akash --name "Akash" --role admin
 
-Asks for the password twice (at least 10 characters), or makes a random one with --random and prints it once.
+Asks for the password twice (at least 10 characters). The password is never printed or logged (there is deliberately
+no option to generate and print one: terminal output can end up in logs).
 """
 
 from __future__ import annotations
@@ -11,7 +12,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import getpass
-import sys
 
 from app.core.config import get_settings
 from app.core.db import dispose_engine, init_engine, sessionmaker
@@ -46,23 +46,17 @@ def main(argv: list[str] | None = None) -> None:
     add.add_argument("--login", required=True)
     add.add_argument("--name", required=True)
     add.add_argument("--role", choices=auth.ROLES, default="anm")
-    add.add_argument("--random", action="store_true", help="make a random password and print it once")
     args = parser.parse_args(argv)
     login = args.login.strip().lower()
-    if args.random:
-        password = auth.random_password()
-    else:
-        password = getpass.getpass("Password: ")
-        if password != getpass.getpass("Password again: "):
-            raise SystemExit("The passwords differ")
+    password = getpass.getpass("Password: ")
+    if password != getpass.getpass("Password again: "):
+        raise SystemExit("The passwords differ")
     try:
         auth.check_new_password(password)
     except auth.RxError as exc:
         raise SystemExit(exc.message) from exc
     asyncio.run(_add(login, args.name.strip(), args.role, password))
     print(f"Account {login} ({args.role}) created.")
-    if args.random:
-        print(f"Password (shown once, give it to the person directly): {password}", file=sys.stderr)
 
 
 if __name__ == "__main__":
