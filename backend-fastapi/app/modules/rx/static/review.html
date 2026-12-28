@@ -797,11 +797,12 @@ addEventListener("keydown", (e) => {
   else if (e.key === "z" || e.key === "Z") { e.preventDefault(); zoom(); }
 });
 
-// ------------------------------------------------------------------ tabs: Review / Patients / Staff (admin) / Log (admin)
+// ------------------------------------------------------------------ tabs: reviewers (ANM / MO): Review, Patients;
+// admins: Patients, Staff, Log (separate roles, 2026-12-28: admins do not review prescriptions; the server checks it too)
 let tab = "review", patientsCache = [];
+const isAdmin = () => !!me && me.role === "admin";
 function renderTabs() {
-  const list = [["review", "Review"], ["patients", "Patients"]];
-  if (me && me.role === "admin") list.push(["staff", "Staff"], ["log", "Log"]);
+  const list = isAdmin() ? [["patients", "Patients"], ["staff", "Staff"], ["log", "Log"]] : [["review", "Review"], ["patients", "Patients"]];
   $("tabs").replaceChildren(...list.map(([k, l]) => el("button", { "aria-pressed": String(tab === k), onclick: () => showTab(k) }, l)));
 }
 function showTab(k) {
@@ -816,11 +817,15 @@ async function boot() {
   if (!token) return signin();
   try { me = await api(`${RX_API}/auth/me`); started(); } catch { /* signOut() already showed the sign-in */ }
 }
-function started() { $("me").textContent = `${me.name} (${me.role.toUpperCase()})`; renderTabs(); showTab(tab); }
+function started() {
+  $("me").textContent = `${me.name} (${me.role.toUpperCase()})`;
+  if (isAdmin() && tab === "review") tab = "patients"; else if (!isAdmin() && ["staff", "log"].includes(tab)) tab = "review";
+  renderTabs(); showTab(tab);
+}
 
 async function renderPatients() {
-  // Patients sign up themselves in the app (mobile number + MPIN, 2026-12-28); staff can reset a forgotten MPIN,
-  // turn an account off, or upload a photo for a patient (testing).
+  // Patients sign up themselves in the app (mobile number + MPIN, 2026-12-28). Everyone can reset a forgotten MPIN;
+  // admins turn an account off / on; reviewers can upload a photo for a patient (testing).
   const panel = $("panel");
   panel.replaceChildren(el("h2", {}, "Patients"),
     el("p", { class:"lead" }, "Patients create their own account in the app with their mobile number and an MPIN. Names and numbers are shown only to staff, never to the AI."),
@@ -839,8 +844,8 @@ async function renderPatients() {
           if (!confirm(`Give ${p.name} a new MPIN? The old one stops working and the patient signs in again.`)) return;
           try { const r = await post(`${RX_API}/admin/patients/${p.id}/reset-mpin`, {}); showSecret(`New MPIN for ${p.name}`, r.mpin, "MPIN, shown only now. Tell it to the patient directly; they can change it in the app:"); renderPatients(); }
           catch (err) { alert(err.message); } } }, "Reset MPIN") : "", " ",
-        el("button", { class: p.active ? "btn danger" : "btn", onclick: () => (p.active ? confirm(`Turn off ${p.name}'s account? They are signed out and cannot sign in.`) : true) && change(p, !p.active) }, p.active ? "Turn off" : "Turn on"), " ",
-        el("button", { class:"btn", onclick: () => { fileIn.onchange = () => staffUpload(p, fileIn); fileIn.click(); } }, "Upload photo")));
+        isAdmin() ? el("button", { class: p.active ? "btn danger" : "btn", onclick: () => (p.active ? confirm(`Turn off ${p.name}'s account? They are signed out and cannot sign in.`) : true) && change(p, !p.active) }, p.active ? "Turn off" : "Turn on") : "", " ",
+        isAdmin() ? "" : el("button", { class:"btn", onclick: () => { fileIn.onchange = () => staffUpload(p, fileIn); fileIn.click(); } }, "Upload photo")));
   });
   panel.replaceChildren(panel.children[0], panel.children[1], fileIn, patientsCache.length
     ? el("table", { class:"ptable" }, el("thead", {}, el("tr", {}, ...["Name", "Mobile", "Account", "Photos", ""].map((h) => el("th", {}, h)))), el("tbody", {}, rowsEl))

@@ -1,9 +1,10 @@
 """Routes of the prescription module, all under /rx (the backend adds /api/v1). Off (404) unless RX_ENABLED=true.
 
 Page:     GET /rx/review (staff: review screen, Patients, Staff and Log tabs)
-Staff:    POST /rx/auth/login, GET /rx/auth/me, POST /rx/auth/password; /rx/admin/... (X-Rx-Auth): prescriptions,
-          lines, follow-ups, decisions, medicine names, patients (list, reset MPIN, on/off); staff accounts and audit
-          log (admins)
+Staff:    POST /rx/auth/login, GET /rx/auth/me, POST /rx/auth/password; /rx/admin/... (X-Rx-Auth). Two separate roles
+          (2026-12-28): reviewers (ANM / MO) review prescriptions (lines, follow-ups, decisions, medicine names);
+          admins manage staff and patient accounts (on/off) and read the audit and notification logs. Both see the
+          patient list and can reset a forgotten MPIN.
 Patients: POST /rx/patient/signup, POST /rx/patient/login, GET /rx/patient/me, POST /rx/patient/mpin,
           GET /rx/patient/prescriptions[/{id}] (Authorization: Bearer <patient token>)
 Reminders: GET /rx/patient/plan, GET /rx/patient/today, POST /rx/patient/reminder-times, POST /rx/patient/dose,
@@ -123,6 +124,20 @@ async def ready(db: AsyncSession) -> None:
 async def signed_in(request: Request, db: AsyncSession) -> Staff:
     await ready(db)
     return await auth.staff_from_token(db, request.headers.get("x-rx-auth"))
+
+
+async def reviewer(request: Request, db: AsyncSession) -> Staff:
+    """Signed-in ANM or MO (prescription review)."""
+    staff = await signed_in(request, db)
+    auth.require_reviewer(staff)
+    return staff
+
+
+async def admin(request: Request, db: AsyncSession) -> Staff:
+    """Signed-in admin (staff and patient accounts, logs)."""
+    staff = await signed_in(request, db)
+    auth.require_admin(staff)
+    return staff
 
 
 async def body(request: Request, model: type[BaseModel]) -> Any:
@@ -294,6 +309,7 @@ async def upload(
         raise too_large
     if request.headers.get("x-rx-auth"):
         staff = await auth.staff_from_token(db, request.headers.get("x-rx-auth"))
+        auth.require_reviewer(staff)  # a photo goes to the review queue: reviewers only
         patient = None
     else:
         patient = await auth.patient_from_token(db, request.headers.get("authorization"))
@@ -625,7 +641,7 @@ async def _followups(db: AsyncSession, rx_id: int) -> list[dict[str, Any]]:
 async def staff_list(
     request: Request, status: str = Query(""), _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
-    await signed_in(request, db)
+    await reviewer(request, db)
     wanted = [s for s in status.split(",") if s]
     return await store.rows(
         db,
@@ -648,7 +664,7 @@ async def staff_list(
 async def staff_detail(
     rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
-    await signed_in(request, db)
+    await reviewer(request, db)
     rx = await _rx(db, rx_id)
     current = await store.one(
         db,
@@ -687,7 +703,7 @@ async def staff_photo(
     _staff: StaffAuth = None,
     db: AsyncSession = Depends(get_db),
 ) -> Response:
-    await signed_in(request, db)  # sign-in in a header only: a token in the URL ends up in access logs
+    await reviewer(request, db)  # sign-in in a header only: a token in the URL ends up in access logs
     column = "original" if which == "original" else "masked"
     data = await store.value(db, f"SELECT {column} FROM rx_prescriptions WHERE id = :id", {"id": rx_id})  # noqa: S608
     if not data:
@@ -701,7 +717,7 @@ async def medicine_names(
     request: Request, q: str = Query("", max_length=120), _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
     """Up to 3 close names from the official medicine lists, for the review screen's name buttons."""
-    await signed_in(request, db)
+    await reviewer(request, db)
     from . import catalogue
 
     c = catalogue.match(q, n=3)
@@ -730,7 +746,7 @@ async def edit_line(
     rx_id: int, line_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
     """Every change is recorded (who, when, before -> after)."""
-    staff = await signed_in(request, db)
+    staff = await reviewer(request, db)
     b: LineEdit = await body(request, LineEdit)
     if b.kind is not None and b.kind not in KINDS:
         raise RxError(400, "Unknown reminder type")
@@ -781,7 +797,7 @@ class NewLine(BaseModel):
 @router.post("/rx/admin/prescriptions/{rx_id}/lines", openapi_extra=json_body(NewLine))
 @answers
 async def new_line(rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
-    staff = await signed_in(request, db)
+    staff = await reviewer(request, db)
     b: NewLine = await body(request, NewLine)
     await _open(db, rx_id)
     line_id = await pipeline.add_line(db, rx_id, b.written.strip(), b.form, staff.label)
@@ -802,7 +818,7 @@ class FollowupEdit(BaseModel):
 async def edit_followup(
     rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
-    staff = await signed_in(request, db)
+    staff = await reviewer(request, db)
     b: FollowupEdit = await body(request, FollowupEdit)
     await _open(db, rx_id)
     if b.id is None:
@@ -933,7 +949,7 @@ async def _verify(
 @router.post("/rx/admin/prescriptions/{rx_id}/verify", openapi_extra=json_body(Decision))
 @answers
 async def verify(rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
-    staff = await signed_in(request, db)
+    staff = await reviewer(request, db)
     b: Decision = await body(request, Decision)
     return await _verify(db, rx_id, staff, b.note, b.condition, b.referrals_told)
 
@@ -943,7 +959,7 @@ async def verify(rx_id: int, request: Request, _staff: StaffAuth = None, db: Asy
 async def approve(rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     """One click approves every line as shown (each recorded as checked by the reviewer) and the prescription. The
     condition defaults to the one guessed from the diagnosis."""
-    staff = await signed_in(request, db)
+    staff = await reviewer(request, db)
     b: Decision = await body(request, Decision)
     rx = await _open(db, rx_id)
     n = await store.run(
@@ -975,7 +991,7 @@ async def _decide(db: AsyncSession, rx_id: int, staff: Staff, status: str, note:
 @router.post("/rx/admin/prescriptions/{rx_id}/reject", openapi_extra=json_body(Decision))
 @answers
 async def reject(rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
-    staff = await signed_in(request, db)
+    staff = await reviewer(request, db)
     b: Decision = await body(request, Decision)
     return await _decide(db, rx_id, staff, "rejected", b.note)
 
@@ -985,7 +1001,7 @@ async def reject(rx_id: int, request: Request, _staff: StaffAuth = None, db: Asy
 async def clearer_photo(
     rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
-    staff = await signed_in(request, db)
+    staff = await reviewer(request, db)
     b: Decision = await body(request, Decision)
     return await _decide(db, rx_id, staff, "clearer_photo_requested", b.note)
 
@@ -999,7 +1015,7 @@ class MaskReport(BaseModel):
 async def masking_problem(
     rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
-    staff = await signed_in(request, db)
+    staff = await reviewer(request, db)
     b: MaskReport = await body(request, MaskReport)
     await _rx(db, rx_id)
     await store.run(
@@ -1040,9 +1056,9 @@ async def notifications(
     limit: int = Query(100, ge=1, le=500),
     db: AsyncSession = Depends(get_db),
 ) -> Any:
-    """What the server sent, or would have sent (status fcm_off while Firebase is not set up; no_device when the
+    """Admins: what the server sent, or would have sent (status fcm_off while Firebase is not set up; no_device when the
     patient has no phone registered)."""
-    await signed_in(request, db)
+    await admin(request, db)
     found = await store.rows(
         db,
         "SELECT n.id, n.patient_id, pt.name AS patient_name, n.type, n.data, n.text_key, n.status, n.devices, n.error,"
@@ -1084,7 +1100,7 @@ async def change_patient(
     patient_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
     """Turn a patient account off (signed out everywhere, cannot sign in) or on again."""
-    staff = await signed_in(request, db)
+    staff = await admin(request, db)
     b: PatientChange = await body(request, PatientChange)
     n = await store.run(
         db,
@@ -1103,8 +1119,7 @@ async def change_patient(
 @router.get("/rx/admin/staff")
 @answers
 async def staff_accounts(request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
-    staff = await signed_in(request, db)
-    auth.require_admin(staff)
+    await admin(request, db)
     return await store.rows(
         db,
         "SELECT id, login, name, role, active, locked_until, created_at, created_by FROM rx_staff ORDER BY created_at",
@@ -1122,8 +1137,7 @@ class NewStaff(BaseModel):
 @answers
 async def add_staff(request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     """A new account. Without a password, a random one is made and shown once."""
-    staff = await signed_in(request, db)
-    auth.require_admin(staff)
+    staff = await admin(request, db)
     b: NewStaff = await body(request, NewStaff)
     login_name = b.login.lower()
     if await store.value(db, "SELECT 1 FROM rx_staff WHERE login = :l", {"l": login_name}):
@@ -1153,8 +1167,7 @@ async def change_staff(
 ) -> Any:
     """Turn an account on or off, change its role, or reset its password (a new random one, shown once). Turning it
     off or resetting the password signs the person out everywhere."""
-    staff = await signed_in(request, db)
-    auth.require_admin(staff)
+    staff = await admin(request, db)
     b: StaffChange = await body(request, StaffChange)
     target = await store.one(db, "SELECT id, login, role, active FROM rx_staff WHERE id = :id", {"id": staff_id})
     if not target:
@@ -1201,8 +1214,7 @@ async def events(
     db: AsyncSession = Depends(get_db),
 ) -> Any:
     """The audit log (admins): sign-ins, uploads, edits, decisions, patient and staff account changes."""
-    staff = await signed_in(request, db)
-    auth.require_admin(staff)
+    await admin(request, db)
     return await store.rows(
         db,
         "SELECT at, actor, entity, entity_id, action, details FROM rx_events ORDER BY id DESC LIMIT :n",

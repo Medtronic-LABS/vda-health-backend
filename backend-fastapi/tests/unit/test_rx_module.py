@@ -295,3 +295,18 @@ def test_condition_guessed_from_the_diagnosis() -> None:
     assert router.guess_condition("DM-II") == "dm"
     assert router.guess_condition("Cough x 3 days") == "not_known"
     assert router.guess_condition(None) == "not_known"
+
+
+# ------------------------------------------------------------------ separate roles (2026-12-28)
+@pytest.mark.parametrize(
+    ("role", "reviews", "admins"), [("anm", True, False), ("mo", True, False), ("admin", False, True)]
+)
+def test_admins_and_reviewers_are_separate(role: str, reviews: bool, admins: bool) -> None:
+    staff = auth.Staff(id=1, login="x", name="X", role=role)
+    for check, allowed in ((auth.require_reviewer, reviews), (auth.require_admin, admins)):
+        if allowed:
+            check(staff)
+        else:
+            with pytest.raises(auth.RxError) as err:
+                check(staff)
+            assert err.value.status == 403

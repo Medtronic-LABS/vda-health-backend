@@ -138,9 +138,19 @@ async def staff_from_token(db: AsyncSession, token: str | None) -> Staff:
     return Staff(id=row["id"], login=row["login"], name=row["name"], role=row["role"])
 
 
+REVIEWERS = ("anm", "mo")
+
+
 def require_admin(staff: Staff) -> None:
+    """Admins manage staff and patient accounts and read the logs; they do not review prescriptions."""
     if staff.role != "admin":
         raise RxError(403, "Only an admin can do this")
+
+
+def require_reviewer(staff: Staff) -> None:
+    """Only health care providers (ANM / MO) review prescriptions (user, 2026-12-28: separate from admins)."""
+    if staff.role not in REVIEWERS:
+        raise RxError(403, "Only an ANM or MO can review prescriptions")
 
 
 # ------------------------------------------------------------------ signing in
