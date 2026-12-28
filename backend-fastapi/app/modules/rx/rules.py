@@ -246,9 +246,19 @@ def rules(written: str, form: str, fields: dict[str, Any] | None = None) -> dict
     if tsp:
         r["dose_unit"] = "tsp"
     ml = re.search(r"(\d+(?:\.\d+)?)\s*ml", plain)
+    units = re.search(r"(\d+(?:\.\d+)?)\s*(?:units?|iu)\b", plain + " " + str(fields.get("amount") or "").lower())
+    if units:  # insulin "10 Unit": the dose is 10 units (synthetic cards, 2026-12-28)
+        r["dose_unit"] = "unit"
     famt = re.search(r"(\d+(?:\.\d+)?)", str(fields.get("amount") or ""))
+    # half a tablet ("25mg 1/2 OD", "½"): the reader's amount, or a lone fraction on the line (2026-12-28)
+    tab_amt = re.fullmatch(
+        r"(\d+/\d+|½|\d+(?:\.\d+)?)\s*(?:tabs?|tablets?)?", str(fields.get("amount") or "").strip().lower()
+    )
+    lone_half = re.search(r"(?<![\w/.\-])(1/2|½)(?![\w/.\-])", plain)
     amount = (
-        int(puffs.group(1))
+        float(units.group(1))
+        if units
+        else int(puffs.group(1))
         if puffs
         else float(tsp.group(1))
         if tsp
@@ -258,6 +268,10 @@ def rules(written: str, form: str, fields: dict[str, Any] | None = None) -> dict
         if drops and r["dose_unit"] == "drop"
         else float(famt.group(1))
         if famt and r["dose_unit"] != "tablet"
+        else _amount(tab_amt.group(1))
+        if tab_amt and r["dose_unit"] == "tablet" and 0 < _amount(tab_amt.group(1)) <= 4
+        else 0.5
+        if lone_half and r["dose_unit"] == "tablet"
         else 1
     )
     if ml and r["dose_unit"] == "tablet" and form not in ("tablet", "capsule", ""):
@@ -320,6 +334,9 @@ def rules(written: str, form: str, fields: dict[str, Any] | None = None) -> dict
         d = re.match(r"(1)(month)", "1month")
     if d and not (d.group(2) or "") and re.search(r"\bx\s*\d+\s*[-–]", low):
         d = None  # "x 1-0-1" is not a duration
+    if d and not (d.group(2) or "") and re.search(r"(?<![\d\-–.])[0-4½]\s*[x×]\s*[0-4½](?![\d.])", low):
+        # "1 x 1 x 1" / "1 x 1" is a dose pattern (synthetic cards, 2026-12-28): use a duration with a unit, if any
+        d = re.search(r"\b(\d+)\s*(months?|mths?|weeks?|wks?|days?|dys?)\b", low)
     if d:
         n, unit = int(d.group(1)), (d.group(2) or "")
         if n:
@@ -333,6 +350,13 @@ def rules(written: str, form: str, fields: dict[str, Any] | None = None) -> dict
     if r["kind"] == "home" and r["days"] is None and not r.get("every_days"):
         flags.append("no duration written: the ANM/MO sets it at review")
     food_text = low + " " + str(fields.get("food") or "") + " " + str(fields.get("timing") or "").lower()
+    if re.search(r"\bwith\s+(food|meals?)\b|खाने\s*के\s*साथ|भोजन\s*के\s*साथ", low) or fields.get("food") == "with":
+        # "with food" (user, 2026-12-28: a fifth option; the reminder wording needs Dr. Garima's sign-off). The
+        # written text wins over the reader's field, which only knows before / after.
+        r["food"] = "with"
+        return r
+    if re.search(r"\baft\.?\s*(food|meals?)\b|\ba/f\b", low):
+        food_text += " after food"
     if re.search(
         r"\b(ac|pc|bbf|bf|before food|after food|before meals?|after meals?|empty stomach)\b|खाने (से पहले|के बाद)|"
         r"\bbefore\b|\bafter\b|before_breakfast",

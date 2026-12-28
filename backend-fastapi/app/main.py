@@ -49,6 +49,7 @@ from app.modules.observability.telemetry_router import router as telemetry_route
 from app.modules.patients.router import router as patients_router
 from app.modules.prescriptions.router import router as prescriptions_router
 from app.modules.reports.router import router as reports_router
+from app.modules.rx import notify as rx_notify
 from app.modules.rx.router import router as rx_router
 from app.modules.schemes.router import router as schemes_router
 from app.modules.sessions.router import router as sessions_router
@@ -69,12 +70,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     stop = asyncio.Event()
     exporter = asyncio.create_task(exporter_loop(stop))  # AuditExporterService timer
     push_notifications.start()  # PushNotificationsService.onModuleInit (30-second flush when FCM is configured)
+    rx_notify.start()  # prescription module: patient reminders (only when RX_ENABLED=true)
     try:
         yield
     finally:
         stop.set()
         await exporter
         await push_notifications.stop()
+        await rx_notify.stop()
         await close_http_client()
         await redis.close()
         await dispose_engine()

@@ -203,6 +203,13 @@
     .queue { position:sticky; bottom:0; }
     .qfilter { display:none; }
   }
+  /* notes besides medicines (2026-12-28) */
+  .refcard { margin:10px 0 4px; background:var(--bad-bg); border:1px solid var(--bad); border-left:5px solid var(--bad); border-radius:12px; padding:10px 12px 10px 14px; }
+  .ref-head { display:flex; gap:10px; align-items:baseline; color:var(--bad); font-size:15px; }
+  .ref-text { margin:6px 0 0; font-size:16px; font-weight:700; color:var(--ink); }
+  .ref-tick { display:inline-flex; gap:8px; align-items:center; margin-top:8px; font-size:14px; font-weight:600; cursor:pointer; }
+  .ref-tick input { width:18px; height:18px; }
+  .notecard .chips { margin-left:0; } .notelist { margin:6px 0 0; padding-left:20px; font-size:14px; }
   /* tabs and the Patients / Staff / Log panels (2026-12-24) */
   .tabs { display:flex; gap:4px; }
   .tabs button { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:4px 12px; font-size:13px; font-weight:600; color:var(--muted); }
@@ -263,15 +270,20 @@
   <form method="dialog"><button class="btn">Close</button></form></div></dialog>
 <dialog id="zoom" class="big"><img id="zoom-img" alt="Prescription photo, full size"></dialog>
 
-<script src="/api/v1/rx/assets/qrcode.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
+// One place for the backend address (2026-12-28). The screen may later move to the admin site (vda-ui, see
+// docs/analysis/notes/2026-12-28-rx-screens-into-vda-ui.md): then set window.RX_CONFIG = { apiBase: "https://<backend>/api/v1/rx" }
+// before this script. Patient upload links are built from it too, so they always point to the backend.
+const RX_API = ((window.RX_CONFIG || {}).apiBase || "/api/v1/rx").replace(/\/$/, "");
+const RX_API_ABS = new URL(RX_API, location.href).href.replace(/\/$/, "");
 const store = { get(k, s = sessionStorage) { try { return s.getItem(k); } catch { return null; } },
                 set(k, v, s = sessionStorage) { try { s.setItem(k, v); } catch {} } };
 let token = store.get("rx_token") || "", me = null;     // me: {name, login, role} of the signed-in person
 let filter = "awaiting_verification,uploaded,masking,reading,failed", current = null, rx = null, view = "original", listTimer = null, rows = [];
 let hot = null;                                   // index of the hovered line (photo mark <-> card)
 let condChoice = null;                            // condition tapped by the reviewer (not saved until Approve)
+let referralsTold = false;                        // "Told the patient" ticked for the card's referrals
 const pickOpen = new Map();                       // line id -> open picker ("often" | "days" | "food" | "kind" | "more")
 const nameCache = new Map();                      // name -> close names from the medicine lists
 const STATUS = { uploaded:"Uploaded", masking:"Masking", reading:"Reading", awaiting_verification:"To verify",
@@ -285,7 +297,7 @@ const KIND = { home:"Reminder (home medicine)", as_needed:"Only when needed (SOS
 const TAG = { as_needed:"When needed (SOS) · no reminder", history:"Already taking · no reminder", clinic:"Given at the clinic",
   crossed_out:"Crossed out", removed:"Removed" };
 const COND = [["", "— choose —"],["htn","Hypertension"],["dm","Diabetes"],["both","Both"],["neither","Neither"],["not_known","Not known"]];
-const FOOD = [["","—"],["before","Before food"],["before_breakfast","Before breakfast"],["after","After food"]];
+const FOOD = [["","—"],["before","Before food"],["before_breakfast","Before breakfast"],["after","After food"],["with","With food"]];   // "With food": 2026-12-28 (patient wording needs Dr. Garima)
 const SLOT = { morning:"Morning", afternoon:"Afternoon", night:"Night", any:"Once a day" };
 
 function el(tag, attrs = {}, ...kids) {
@@ -313,7 +325,7 @@ const photoCache = {};
 async function photoBlobUrl(id, which) {
   const key = `${id}:${which}`;
   if (!photoCache[key]) {
-    const r = await fetch(`/api/v1/rx/admin/prescriptions/${id}/photo?which=${which}`, { headers: { "X-Rx-Auth": token }, cache: "no-store" });
+    const r = await fetch(`${RX_API}/admin/prescriptions/${id}/photo?which=${which}`, { headers: { "X-Rx-Auth": token }, cache: "no-store" });
     if (r.status === 401) { signOut(); throw new Error("Please sign in"); }
     if (!r.ok) throw new Error("Photo not available");
     photoCache[key] = URL.createObjectURL(await r.blob());
@@ -327,7 +339,7 @@ function signOut() { token = ""; me = null; try { sessionStorage.removeItem("rx_
 $("si-form").onsubmit = async (e) => {
   e.preventDefault(); $("si-err").textContent = "";
   try {
-    const r = await fetch("/api/v1/rx/auth/login", { method:"POST", headers:{ "Content-Type":"application/json" },
+    const r = await fetch(`${RX_API}/auth/login`, { method:"POST", headers:{ "Content-Type":"application/json" },
       body: JSON.stringify({ login: $("si-login").value.trim(), password: $("si-pass").value }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { $("si-err").textContent = d.detail || "Could not sign in"; return; }
@@ -351,7 +363,7 @@ function renderFilters() {
 }
 async function loadList() {
   clearTimeout(listTimer);
-  try { rows = await api(`/api/v1/rx/admin/prescriptions?status=${encodeURIComponent(filter)}`); }
+  try { rows = await api(`${RX_API}/admin/prescriptions?status=${encodeURIComponent(filter)}`); }
   catch (e) { $("list").replaceChildren(el("div", { class:"note" }, e.message)); listTimer = setTimeout(loadList, 15000); return; }
   const busy = rows.filter((r) => BUSY.includes(r.status));
   rows = [...rows.filter((r) => r.status === "awaiting_verification"), ...busy,
@@ -372,14 +384,14 @@ async function loadList() {
 }
 
 // ------------------------------------------------------------------ one prescription
-async function open(id) { current = id; view = "original"; hot = null; pickOpen.clear(); condChoice = null; await reload(); loadList(); }
+async function open(id) { current = id; view = "original"; hot = null; pickOpen.clear(); condChoice = null; referralsTold = false; await reload(); loadList(); }
 async function reload() {
-  try { rx = await api(`/api/v1/rx/admin/prescriptions/${current}`); } catch (e) { $("notes").replaceChildren(el("div", { class:"banner bad" }, e.message)); return; }
+  try { rx = await api(`${RX_API}/admin/prescriptions/${current}`); } catch (e) { $("notes").replaceChildren(el("div", { class:"banner bad" }, e.message)); return; }
   render();
 }
 const editable = () => rx && ["awaiting_verification", "not_sent"].includes(rx.status);
 async function saveLine(l, changes) {
-  try { await post(`/api/v1/rx/admin/prescriptions/${current}/lines/${l.id}`, { ...changes }); await reload(); }
+  try { await post(`${RX_API}/admin/prescriptions/${current}/lines/${l.id}`, { ...changes }); await reload(); }
   catch (e) { alert(e.message); }
 }
 function confClass(l) {
@@ -391,7 +403,7 @@ const CONF_LABEL = { high:"High", mid:"Medium", low:"Low", typed:"Typed" };
 // "Morning 1 · Night 1" for tablets; other units are named ("Morning 5 ml", "2 puffs"); a dose at any time of day reads
 // "5 ml once a day" (it used to show "Once a day 5": the amount without its unit after the label)
 const UNIT = { ml:["ml", "ml"], tsp:["tsp", "tsp"], puff:["puff", "puffs"], drop:["drop", "drops"], application:["application", "applications"],
-               rinse:["rinse", "rinses"] };
+               rinse:["rinse", "rinses"], unit:["unit", "units"] };   // unit: insulin (2026-12-28)
 function amountText(n, unit) { const u = UNIT[unit]; return u ? `${n} ${n == 1 ? u[0] : u[1]}` : `${n}`; }
 function howOften(l) {
   const s = l.slots || {}, unit = l.dose_unit;
@@ -432,6 +444,7 @@ function amountsFor(l) {                                       // amount buttons
   const u = l.dose_unit || ((l.form || "").startsWith("syr") ? "ml" : null);
   if (u === "ml") return { unit: "ml", list: [2.5, 5, 10, 15] };
   if (u === "tsp") return { unit: "tsp", list: [0.5, 1, 2] };
+  if (u === "unit") return { unit: "unit", list: [4, 6, 8, 10, 12] };
   if (u in UNIT) return { unit: u, list: [1, 2] };
   return { unit: null, list: [0.5, 1, 2] };
 }
@@ -530,7 +543,7 @@ function lineCard(it) {
     };
     const q = l.name || l.written;
     if (nameCache.has(q)) fill(nameCache.get(q));
-    else api(`/api/v1/rx/admin/medicines?q=${encodeURIComponent(q)}`).then((r) => { nameCache.set(q, r.names || []); fill(r.names || []); }).catch(() => fill([]));
+    else api(`${RX_API}/admin/medicines?q=${encodeURIComponent(q)}`).then((r) => { nameCache.set(q, r.names || []); fill(r.names || []); }).catch(() => fill([]));
   }
 
   return el("article", { class:`card ${c === "low" ? "low" : ""} ${grey ? "muted" : ""}`, "data-i": it.i, "data-open": open || "" },
@@ -556,7 +569,7 @@ function fuCard(it) {
   const can = editable(), f0 = it.fus[0], key = `fu${f0.id}`;
   const open = pickOpen.get(key) || null;
   const setDays = async (d) => {
-    try { for (const f of it.fus) await post(`/api/v1/rx/admin/prescriptions/${current}/followups`, { id: f.id, days: d }); } catch (e) { alert(e.message); }
+    try { for (const f of it.fus) await post(`${RX_API}/admin/prescriptions/${current}/followups`, { id: f.id, days: d }); } catch (e) { alert(e.message); }
     reload();
   };
   const toggle = (e) => {
@@ -576,7 +589,7 @@ function fuCard(it) {
       can ? el("button", { class:`chip ${f0.days == null ? "unset" : ""}`, "data-p":"when", "aria-expanded": open === "when" ? "true" : "false", onclick: toggle }, label)
           : el("span", { class:`chip ${f0.days == null ? "tag" : ""}` }, label),
       can ? el("button", { class:"linkbtn more-link", onclick: async () => {
-        for (const f of it.fus) await post(`/api/v1/rx/admin/prescriptions/${current}/followups`, { id: f.id, remove: true }); reload(); } }, "Remove") : null),
+        for (const f of it.fus) await post(`${RX_API}/admin/prescriptions/${current}/followups`, { id: f.id, remove: true }); reload(); } }, "Remove") : null),
     can ? el("div", { class:`picker when ${f0.days != null && !known ? "show-other" : ""}` },
       el("div", { class:"prow" }, el("span", { class:"plabel" }, "When"),
         FU_WHEN.map(([d, t]) => opt(t, f0.days === d, () => setDays(d))),
@@ -615,16 +628,19 @@ function render() {
         e.target.parentNode.querySelectorAll(".opt").forEach((b) => b.setAttribute("aria-pressed", b === e.target));
         e.target.closest(".condcard").querySelector(".cond-sug")?.remove(); } }, v))));
   const low = lines.filter((l) => ["low", "mid"].includes(confClass(l))).length, pending = lines.filter(needsChoice);
+  const notesRead = r.notes || [], hasReferral = notesRead.some((n) => n.type === "referral");
   $("summary").replaceChildren(...(lines.length ? [`${lines.length} medicine${lines.length === 1 ? "" : "s"} · `,
     low ? el("span", { class:"red" }, `${low} to check`) : el("span", { class:"green" }, "all sure")] : []));
   const decide = (path, title, text, label) => async () => {
     const note = await ask(title, text, label); if (note === null) return;
-    try { await post(`/api/v1/rx/admin/prescriptions/${current}/${path}`, { note }); await reload(); next(); } catch (e) { alert(e.message); } };
+    try { await post(`${RX_API}/admin/prescriptions/${current}/${path}`, { note }); await reload(); next(); } catch (e) { alert(e.message); } };
   $("actions").replaceChildren(...(editable() ? [
     el("button", { class:"btn danger", onclick: decide("reject", "Reject this prescription", "Why? (e.g. not a prescription, not this patient)", "Reject") }, "Reject"),
     el("button", { class:"btn", onclick: decide("clearer-photo", "Ask for a clearer photo", "This message is shown to the patient.", "Ask") }, "Clearer photo"),
-    el("button", { class:"btn primary", id:"approve", disabled: !lines.length || pending.length > 0,
-      title: pending.length ? `Choose how often for ${pending.length} medicine(s) first` : "Approve all medicines and start reminders (key A)",
+    el("button", { class:"btn primary", id:"approve", disabled: !lines.length || pending.length > 0 || (hasReferral && !referralsTold),
+      title: pending.length ? `Choose how often for ${pending.length} medicine(s) first`
+        : hasReferral && !referralsTold ? "Tell the patient about the referral and tick \"Told the patient\" first"
+        : "Approve all medicines and start reminders (key A)",
       onclick: approve }, lines.length ? `Approve ${lines.length}` : "Approve", el("kbd", {}, "A")),
   ] : [el("button", { class:"btn", onclick: () => { $("history-list").replaceChildren(...r.events.map((e) => el("li", {}, `${fmt(e.at)} · ${e.actor} · ${e.action.replaceAll("_", " ")}`))); $("history").showModal(); } }, `History (${r.events.length})`)]));
 
@@ -634,7 +650,7 @@ function render() {
     r.has_masked ? el("button", { class:"tool danger", onclick: async () => {
       const note = await ask("Report masking problem", "Something on the masked copy should have been hidden, or medicines were covered. Say what (no names, please).", "Report");
       if (note === null) return;
-      try { await post(`/api/v1/rx/admin/prescriptions/${current}/masking-problem`, { note }); await reload(); } catch (e) { alert(e.message); } } }, "Report masking problem") : null);
+      try { await post(`${RX_API}/admin/prescriptions/${current}/masking-problem`, { note }); await reload(); } catch (e) { alert(e.message); } } }, "Report masking problem") : null);
   const img = el("img", { id:"photo", alt:"The prescription photo", onclick: zoom });
   const marks = el("div", { class:"marks", id:"marks" });
   const hides = el("div", { class:"hides" }, (r.hidden || []).map(([y0, x0, y1, x1]) => {
@@ -663,13 +679,29 @@ function render() {
   const placed = IT.filter((it) => it.box), flowing = IT.filter((it) => !it.box);
   const cards = IT.map((it) => it.type === "fu" ? fuCard(it) : lineCard(it));
   cards.forEach((c, k) => { if (!IT[k].box) c.classList.add("flow"); hookHover(c, IT[k].i); });
-  const top = el("div", { id:"notes-top" }, condStrip, kids);
+  // Notes besides medicines (2026-12-28): referrals at the top (must be told to the patient before Approve), tests and
+  // advice as cards below. Text exactly as written on the card (Hindi stays Hindi).
+  const refs = notesRead.filter((n) => n.type === "referral");
+  const refCards = refs.length && !BUSY.includes(r.status) ? el("section", { class:"refcard", "aria-label":"Referral" },
+    el("div", { class:"ref-head" }, el("b", {}, refs.length > 1 ? "Referrals" : "Referral"), el("span", { class:"note" }, "written on the card · tell the patient")),
+    refs.map((n) => el("div", { class:"ref-text" }, n.text)),
+    editable() ? el("label", { class:"ref-tick" }, el("input", { type:"checkbox", checked: referralsTold, onchange: (e) => {
+      referralsTold = e.target.checked; const b = $("approve"); if (b) { b.disabled = !lines.length || pending.length > 0 || !referralsTold;
+        b.title = referralsTold ? "Approve all medicines and start reminders (key A)" : "Tell the patient about the referral and tick \"Told the patient\" first"; } } }),
+      " Told the patient") : null) : null;
+  const group = (typ, title) => { const ns = notesRead.filter((n) => n.type === typ); return ns.length ? el("article", { class:"card flow notecard" },
+    el("div", { class:"c-head" }, el("span", { class:"conf typed" }, title), el("span", { class:"note" }, "written on the card")),
+    typ === "test" ? el("div", { class:"chips" }, ns.map((n) => el("span", { class:"chip" }, n.text)))
+                   : el("ul", { class:"notelist" }, ns.map((n) => el("li", {}, n.text)))) : null; };
+  const noteCards = BUSY.includes(r.status) ? [] : [group("test", "Tests"), group("advice", "Advice"), group("other", "Other notes")].filter(Boolean);
+  const top = el("div", { id:"notes-top" }, condStrip, refCards, kids);
   const flowBox = el("div", { id:"flow" },
     flowing.length && placed.length ? el("div", { class:"section" }, "Not matched to a line on the photo") : null,
     cards.filter((c, k) => !IT[k].box),
+    noteCards.length ? el("div", { class:"section" }, "Also written on the card") : null, noteCards,
     editable() ? el("form", { class:"addline", onsubmit: async (e) => { e.preventDefault();
         const w = e.target.w.value.trim(); if (!w) return;
-        try { await post(`/api/v1/rx/admin/prescriptions/${current}/lines`, { written: w, form: e.target.f.value }); await reload(); } catch (err) { alert(err.message); } } },
+        try { await post(`${RX_API}/admin/prescriptions/${current}/lines`, { written: w, form: e.target.f.value }); await reload(); } catch (err) { alert(err.message); } } },
       el("input", { name:"w", placeholder: r.status === "not_sent" ? "Type a medicine line, e.g. T. Metformin 500mg BD x 1 month" : "+ Add a line the AI missed" }),
       el("select", { name:"f", "aria-label":"Form" }, ["tablet","capsule","syrup","inhaler","gel","drops","injection"].map((f) => el("option", { value:f }, f))),
       el("button", { class:"btn" }, "Add")) : null);
@@ -743,7 +775,7 @@ $("zoom").onclick = () => $("zoom").close();
 async function approve() {
   const b = $("approve"); if (!b || b.disabled) return;
   b.disabled = true;
-  try { const res = await post(`/api/v1/rx/admin/prescriptions/${current}/approve`, { condition: ($("cond") || {}).value || "not_known" });
+  try { const res = await post(`${RX_API}/admin/prescriptions/${current}/approve`, { condition: ($("cond") || {}).value || "not_known", referrals_told: referralsTold });
         if (res.warning) alert(res.warning); await loadList(); next(); }
   catch (e) { alert(e.message); b.disabled = false; }
 }
@@ -765,11 +797,12 @@ addEventListener("keydown", (e) => {
   else if (e.key === "z" || e.key === "Z") { e.preventDefault(); zoom(); }
 });
 
-// ------------------------------------------------------------------ tabs: Review / Patients / Staff (admin) / Log (admin)
+// ------------------------------------------------------------------ tabs: reviewers (ANM / MO): Review, Patients;
+// admins: Patients, Staff, Log (separate roles, 2026-12-28: admins do not review prescriptions; the server checks it too)
 let tab = "review", patientsCache = [];
+const isAdmin = () => !!me && me.role === "admin";
 function renderTabs() {
-  const list = [["review", "Review"], ["patients", "Patients"]];
-  if (me && me.role === "admin") list.push(["staff", "Staff"], ["log", "Log"]);
+  const list = isAdmin() ? [["patients", "Patients"], ["staff", "Staff"], ["log", "Log"]] : [["review", "Review"], ["patients", "Patients"]];
   $("tabs").replaceChildren(...list.map(([k, l]) => el("button", { "aria-pressed": String(tab === k), onclick: () => showTab(k) }, l)));
 }
 function showTab(k) {
@@ -782,66 +815,47 @@ function showTab(k) {
 }
 async function boot() {
   if (!token) return signin();
-  try { me = await api("/api/v1/rx/auth/me"); started(); } catch { /* signOut() already showed the sign-in */ }
+  try { me = await api(`${RX_API}/auth/me`); started(); } catch { /* signOut() already showed the sign-in */ }
 }
-function started() { $("me").textContent = `${me.name} (${me.role.toUpperCase()})`; renderTabs(); showTab(tab); }
+function started() {
+  $("me").textContent = `${me.name} (${me.role.toUpperCase()})`;
+  if (isAdmin() && tab === "review") tab = "patients"; else if (!isAdmin() && ["staff", "log"].includes(tab)) tab = "review";
+  renderTabs(); showTab(tab);
+}
 
-const uploadUrl = (code) => `${location.origin}/api/v1/rx/upload#${code}`;
-function showLink(p, res) {
-  const url = uploadUrl(res.link_code);
-  let qr = null;
-  try { const q = qrcode(0, "M"); q.addData(url); q.make(); qr = el("div", { class:"qr" }); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2 }); } catch {}
-  const copy = el("button", { class:"btn", onclick: async () => { try { await navigator.clipboard.writeText(url); copy.textContent = "Copied"; } catch { copy.textContent = "Select the link and copy it"; } } }, "Copy link");
-  $("linkbody").replaceChildren(
-    el("h2", { style:"margin:0" }, `Upload link for ${p.name} · ${p.code}`),
-    el("div", { class:"note" }, `Works until ${new Date(res.expires_at).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" })}. `,
-      "Shown only now: send it to the patient (WhatsApp) or let them scan the code. Anyone with the link can upload photos for this patient, so send it only to them."),
-    el("div", { class:"linkbox" }, qr, el("div", {}, el("div", { class:"url" }, url), el("div", { style:"margin-top:8px;display:flex;gap:8px" }, copy,
-      el("form", { method:"dialog" }, el("button", { class:"btn primary" }, "Done"))))));
-  $("linkdlg").showModal();
-}
 async function renderPatients() {
+  // Patients sign up themselves in the app (mobile number + MPIN, 2026-12-28). Everyone can reset a forgotten MPIN;
+  // admins turn an account off / on; reviewers can upload a photo for a patient (testing).
   const panel = $("panel");
-  const form = el("form", { class:"pform" });
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    const code = form.code.value.trim(), name = form.pname.value.trim();
-    try { const res = await post("/api/v1/rx/admin/patients", { code, name }); form.reset(); await renderPatients(); showLink({ code: res.code, name }, res); }
-    catch (err) { alert(err.message); }
-  };
-  form.append(el("label", {}, "Patient name", el("input", { name:"pname", required:true, minlength:"2", maxlength:"100", size:"24" })),
-    el("label", {}, "Pilot code (e.g. PHC1-017)", el("input", { name:"code", required:true, pattern:"[A-Za-z0-9][A-Za-z0-9_-]*", maxlength:"30", size:"14" })),
-    el("button", { class:"btn primary" }, "Add patient and make link"));
   panel.replaceChildren(el("h2", {}, "Patients"),
-    el("p", { class:"lead" }, "Each patient gets a personal upload link (no password). The name is shown only to staff, never to the AI."),
-    form, el("div", { class:"note" }, "Loading…"));
-  try { patientsCache = await api("/api/v1/rx/admin/patients"); } catch (err) { panel.lastChild.textContent = err.message; return; }
+    el("p", { class:"lead" }, "Patients create their own account in the app with their mobile number and an MPIN. Names and numbers are shown only to staff, never to the AI."),
+    el("div", { class:"note" }, "Loading…"));
+  try { patientsCache = await api(`${RX_API}/admin/patients`); } catch (err) { panel.lastChild.textContent = err.message; return; }
   const fileIn = el("input", { type:"file", accept:"image/*", hidden:true });
+  const change = async (p, active) => { try { await post(`${RX_API}/admin/patients/${p.id}`, { active }); renderPatients(); } catch (err) { alert(err.message); } };
   const rowsEl = patientsCache.map((p) => {
-    const expired = p.link_expires_at && new Date(p.link_expires_at) < new Date();
-    const state = !p.link_active ? el("span", { class:"pill off" }, "Link off") : expired ? el("span", { class:"pill off" }, "Link expired")
-      : el("span", { class:"pill on" }, `Link works until ${new Date(p.link_expires_at).toLocaleDateString("en-IN", { day:"numeric", month:"short" })}`);
+    const locked = p.locked_until && new Date(p.locked_until) > new Date();
+    const state = !p.active ? el("span", { class:"pill off" }, "Off") : locked ? el("span", { class:"pill off" }, "Locked (wrong MPIN)") : el("span", { class:"pill on" }, "Active");
     return el("tr", {},
-      el("td", {}, el("b", {}, p.name)), el("td", {}, p.code), el("td", {}, state),
+      el("td", {}, el("b", {}, p.name)), el("td", {}, p.phone ? `…${p.phone.slice(-4)}` : "—"), el("td", {}, state),
       el("td", {}, `${p.uploads}`, p.last_upload ? el("span", { class:"note" }, ` · last ${fmt(p.last_upload)}`) : ""),
       el("td", { style:"white-space:nowrap" },
-        el("button", { class:"btn", onclick: async () => {
-          if (p.link_active && !confirm(`Make a new link for ${p.name}? The old link stops working at once.`)) return;
-          try { showLink(p, await post(`/api/v1/rx/admin/patients/${p.id}/link`, {})); renderPatients(); } catch (err) { alert(err.message); } } }, "New link"), " ",
-        p.link_active ? el("button", { class:"btn danger", onclick: async () => {
-          if (!confirm(`Turn off ${p.name}'s link? They cannot upload until you make a new one.`)) return;
-          try { await post(`/api/v1/rx/admin/patients/${p.id}/link-off`, {}); renderPatients(); } catch (err) { alert(err.message); } } }, "Link off") : "", " ",
-        el("button", { class:"btn", onclick: () => { fileIn.onchange = () => staffUpload(p, fileIn); fileIn.click(); } }, "Upload photo")));
+        p.phone ? el("button", { class:"btn", onclick: async () => {
+          if (!confirm(`Give ${p.name} a new MPIN? The old one stops working and the patient signs in again.`)) return;
+          try { const r = await post(`${RX_API}/admin/patients/${p.id}/reset-mpin`, {}); showSecret(`New MPIN for ${p.name}`, r.mpin, "MPIN, shown only now. Tell it to the patient directly; they can change it in the app:"); renderPatients(); }
+          catch (err) { alert(err.message); } } }, "Reset MPIN") : "", " ",
+        isAdmin() ? el("button", { class: p.active ? "btn danger" : "btn", onclick: () => (p.active ? confirm(`Turn off ${p.name}'s account? They are signed out and cannot sign in.`) : true) && change(p, !p.active) }, p.active ? "Turn off" : "Turn on") : "", " ",
+        isAdmin() ? "" : el("button", { class:"btn", onclick: () => { fileIn.onchange = () => staffUpload(p, fileIn); fileIn.click(); } }, "Upload photo")));
   });
-  panel.replaceChildren(panel.children[0], panel.children[1], form, fileIn, patientsCache.length
-    ? el("table", { class:"ptable" }, el("thead", {}, el("tr", {}, ...["Name", "Code", "Upload link", "Photos", ""].map((h) => el("th", {}, h)))), el("tbody", {}, rowsEl))
-    : el("div", { class:"note" }, "No patients yet."));
+  panel.replaceChildren(panel.children[0], panel.children[1], fileIn, patientsCache.length
+    ? el("table", { class:"ptable" }, el("thead", {}, el("tr", {}, ...["Name", "Mobile", "Account", "Photos", ""].map((h) => el("th", {}, h)))), el("tbody", {}, rowsEl))
+    : el("div", { class:"note" }, "No patients yet. They appear here when they sign up in the app."));
 }
 async function staffUpload(p, input) {
   const f = input.files[0]; input.value = ""; if (!f) return;
   const fd = new FormData(); fd.append("photo", f); fd.append("patient_id", String(p.id));
   try {
-    const r = await fetch("/api/v1/rx/uploads", { method:"POST", headers:{ "X-Rx-Auth": token }, body: fd });
+    const r = await fetch(`${RX_API}/uploads`, { method:"POST", headers:{ "X-Rx-Auth": token }, body: fd });
     const d = await r.json().catch(() => ({}));
     if (r.status === 401) return signOut();
     if (!r.ok) return alert(d.detail || "Upload failed");
@@ -855,7 +869,7 @@ async function renderStaff() {
   const form = el("form", { class:"pform" });
   form.onsubmit = async (e) => {
     e.preventDefault();
-    try { const res = await post("/api/v1/rx/admin/staff", { login: form.login.value.trim(), name: form.sname.value.trim(), role: form.role.value });
+    try { const res = await post(`${RX_API}/admin/staff`, { login: form.login.value.trim(), name: form.sname.value.trim(), role: form.role.value });
           form.reset(); await renderStaff();
           showSecret(`Account ${res.login} created`, res.password); }
     catch (err) { alert(err.message); }
@@ -865,8 +879,8 @@ async function renderStaff() {
     el("label", {}, "Role", el("select", { name:"role" }, el("option", { value:"anm" }, "ANM"), el("option", { value:"mo" }, "MO"), el("option", { value:"admin" }, "Admin"))),
     el("button", { class:"btn primary" }, "Add account"));
   panel.replaceChildren(el("h2", {}, "Staff"), el("p", { class:"lead" }, "A new account gets a random password, shown once: give it to the person directly. They can change it later."), form, el("div", { class:"note" }, "Loading…"));
-  let list; try { list = await api("/api/v1/rx/admin/staff"); } catch (err) { panel.lastChild.textContent = err.message; return; }
-  const change = async (s, body, done) => { try { const res = await post(`/api/v1/rx/admin/staff/${s.id}`, body); await renderStaff(); if (done) done(res); } catch (err) { alert(err.message); } };
+  let list; try { list = await api(`${RX_API}/admin/staff`); } catch (err) { panel.lastChild.textContent = err.message; return; }
+  const change = async (s, body, done) => { try { const res = await post(`${RX_API}/admin/staff/${s.id}`, body); await renderStaff(); if (done) done(res); } catch (err) { alert(err.message); } };
   panel.lastChild.replaceWith(el("table", { class:"ptable" },
     el("thead", {}, el("tr", {}, ...["Name", "User name", "Role", "State", ""].map((h) => el("th", {}, h)))),
     el("tbody", {}, list.map((s) => el("tr", {},
@@ -877,16 +891,16 @@ async function renderStaff() {
         el("button", { class:"btn", onclick: () => confirm(`Reset ${s.name}'s password? They are signed out everywhere.`) && change(s, { reset_password: true }, (r) => showSecret(`New password for ${s.login}`, r.password)) }, "Reset password"), " ",
         el("button", { class: s.active ? "btn danger" : "btn", onclick: () => change(s, { active: !s.active }) }, s.active ? "Turn off" : "Turn on")]))))));
 }
-function showSecret(title, password) {
+function showSecret(title, password, lead) {
   $("linkbody").replaceChildren(el("h2", { style:"margin:0" }, title),
-    password ? [el("div", { class:"note" }, "Password, shown only now. Give it to the person directly (not by email or group chat):"), el("div", { class:"secret" }, password)] : el("div", { class:"note" }, "Done."),
+    ...(password ? [el("div", { class:"note" }, lead || "Password, shown only now. Give it to the person directly (not by email or group chat):"), el("div", { class:"secret" }, password)] : [el("div", { class:"note" }, "Done.")]),
     el("form", { method:"dialog", style:"margin-top:10px" }, el("button", { class:"btn primary" }, "Done")));
   $("linkdlg").showModal();
 }
 async function renderLog() {
   const panel = $("panel");
   panel.replaceChildren(el("h2", {}, "Log"), el("p", { class:"lead" }, "Sign-ins, uploads, edits, decisions, link and account changes (newest first, last 300)."), el("div", { class:"note" }, "Loading…"));
-  let list; try { list = await api("/api/v1/rx/admin/events?limit=300"); } catch (err) { panel.lastChild.textContent = err.message; return; }
+  let list; try { list = await api(`${RX_API}/admin/events?limit=300`); } catch (err) { panel.lastChild.textContent = err.message; return; }
   panel.lastChild.replaceWith(el("table", { class:"ptable" },
     el("thead", {}, el("tr", {}, ...["When", "Who", "What", "On"].map((h) => el("th", {}, h)))),
     el("tbody", {}, list.map((e) => el("tr", {}, el("td", { style:"white-space:nowrap" }, fmt(e.at)), el("td", {}, e.actor),
