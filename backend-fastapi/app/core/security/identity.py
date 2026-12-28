@@ -135,9 +135,23 @@ async def validate_mobile_token(token: str) -> HostIdentity:
     )
 
 
+def _token_type(token: str) -> str | None:
+    """The token's "typ" claim, read without checking it (the matching validator checks the signature)."""
+    try:
+        claims = jwt.decode(token, options={"verify_signature": False})
+    except jwt.PyJWTError:
+        return None
+    typ = claims.get("typ") if isinstance(claims, dict) else None
+    return typ if isinstance(typ, str) else None
+
+
 async def validate_token(token: str) -> HostIdentity:
     """MockHostIdentityService.validateToken"""
     if len(token.split(".")) == 3:
+        if _token_type(token) == "rx-patient":  # the app's MPIN sign-in (prescription module): one token for the app
+            from app.modules.rx.profile import host_identity
+
+            return await host_identity(token)  # type: ignore[no-any-return]
         return await validate_mobile_token(token)
     settings = get_settings()
     if not settings.dev_auth_enabled:

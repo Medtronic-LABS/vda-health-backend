@@ -5,7 +5,9 @@ Staff:    POST /rx/auth/login, GET /rx/auth/me, POST /rx/auth/password; /rx/admi
           (2026-12-28): reviewers (ANM / MO) review prescriptions (lines, follow-ups, decisions, medicine names);
           admins manage staff and patient accounts (on/off) and read the audit and notification logs. Both see the
           patient list and can reset a forgotten MPIN.
-Patients: POST /rx/patient/signup, POST /rx/patient/login, GET /rx/patient/me, POST /rx/patient/mpin,
+Patients: POST /rx/patient/signup, POST /rx/patient/login, GET /rx/patient/me, POST /rx/patient/profile,
+          POST /rx/patient/mpin (the only patient sign-in: chat, directions and schemes accept this token too;
+          profile.py),
           GET /rx/patient/prescriptions[/{id}] (Authorization: Bearer <patient token>)
 Reminders: GET /rx/patient/plan, GET /rx/patient/today, POST /rx/patient/reminder-times, POST /rx/patient/dose,
           POST /rx/patient/dose/slot, POST /rx/patient/visit, POST|DELETE /rx/patient/devices[/{token}] (phones for
@@ -32,7 +34,7 @@ from starlette.datastructures import UploadFile  # what request.form() returns (
 
 from app.core.db import get_db
 
-from . import auth, fcm, notify, pipeline, reminders, store
+from . import auth, fcm, notify, pipeline, profile, reminders, store
 from . import settings as cfg
 from .auth import RxError, Staff
 from .schema import ensure_schema
@@ -209,15 +211,35 @@ async def change_password(request: Request, _staff: StaffAuth = None, db: AsyncS
 
 
 # ================================================================== patients: sign-in (for the app)
-class PatientSignup(BaseModel):
+class ProfileFields(BaseModel):
+    """Checked by profile.clean (friendly messages); kept with the backend's patient record (chat, directions,
+    schemes read it: district picks the hospital list, language the reply language)."""
+
+    age: int | str | None = Field(None, description="1 to 120")
+    gender: str | None = Field(None, description="male | female | other")
+    district: str | None = Field(None, max_length=100)
+    state: str | None = Field(None, max_length=100, description="Default Haryana (pilot)")
+    language: str | None = Field(None, description="hi | en | ta | kn (default hi): reply and notification language")
+    abha_number: str | None = Field(None, max_length=30, description="Optional, 14 digits")
+
+
+class PatientSignup(ProfileFields):
     phone: str = Field(max_length=20)  # checked by auth.normalise_phone (friendly message)
     name: str = Field(min_length=2, max_length=100)
     mpin: str = Field(max_length=12)  # checked by auth.check_mpin
 
 
+class ProfileChange(ProfileFields):
+    name: str | None = Field(None, min_length=2, max_length=100)
+
+
 class PatientLogin(BaseModel):
     phone: str = Field(max_length=20)  # checked by auth.normalise_phone (friendly message)
     mpin: str = Field(max_length=12)  # checked by auth.check_mpin
+
+
+async def _patient_full(db: AsyncSession, p: auth.Patient) -> dict[str, Any]:
+    return _patient_view(p) | await profile.get(db, p.id)
 
 
 def _patient_view(p: auth.Patient) -> dict[str, Any]:
@@ -230,8 +252,9 @@ async def patient_signup(request: Request, db: AsyncSession = Depends(get_db)) -
     """A new patient account: mobile number, name, 4- or 6-digit MPIN. Returns a token (30 days)."""
     await ready(db)
     b: PatientSignup = await body(request, PatientSignup)
-    token, patient = await auth.patient_signup(db, b.phone, b.name, b.mpin, _ip(request))
-    return JSONResponse({"token": token, "patient": _patient_view(patient)}, status_code=201)
+    fields = b.model_dump(include=set(profile.FIELDS), exclude_unset=True)
+    token, patient = await auth.patient_signup(db, b.phone, b.name, b.mpin, _ip(request), fields)
+    return JSONResponse({"token": token, "patient": await _patient_full(db, patient)}, status_code=201)
 
 
 @router.post("/rx/patient/login", openapi_extra=json_body(PatientLogin))
@@ -240,7 +263,7 @@ async def patient_login(request: Request, db: AsyncSession = Depends(get_db)) ->
     await ready(db)
     b: PatientLogin = await body(request, PatientLogin)
     token, patient = await auth.patient_login(db, b.phone, b.mpin, _ip(request))
-    return {"token": token, "patient": _patient_view(patient)}
+    return {"token": token, "patient": await _patient_full(db, patient)}
 
 
 async def patient_signed_in(request: Request, db: AsyncSession) -> auth.Patient:
@@ -251,7 +274,29 @@ async def patient_signed_in(request: Request, db: AsyncSession) -> auth.Patient:
 @router.get("/rx/patient/me")
 @answers
 async def patient_me(request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
-    return _patient_view(await patient_signed_in(request, db))
+    """The signed-in patient with the profile. profile_complete false = signed up before profiles: ask for it once
+    (POST /rx/patient/profile); until then chat, directions and schemes answer 401."""
+    return await _patient_full(db, await patient_signed_in(request, db))
+
+
+@router.post("/rx/patient/profile", openapi_extra=json_body(ProfileChange))
+@answers
+async def patient_profile(request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
+    """Change the name or profile fields sent (only those). A patient without a profile must send age, gender and
+    district."""
+    patient = await patient_signed_in(request, db)
+    b: ProfileChange = await body(request, ProfileChange)
+    name = " ".join((b.name or patient.name).split())
+    if b.name is not None:
+        await store.run(db, "UPDATE rx_patients SET name = :n WHERE id = :id", {"n": name, "id": patient.id})
+    data = b.model_dump(include=set(profile.FIELDS), exclude_unset=True)
+    view = await profile.change(db, patient.id, name, patient.phone, data)
+    changed = sorted(k for k in data if k != "abha_number") + (["abha_number"] if "abha_number" in data else [])
+    await store.event(
+        db, patient.label, "patient", patient.id, "profile_changed", {"fields": changed + (["name"] if b.name else [])}
+    )
+    await db.commit()
+    return _patient_view(auth.Patient(id=patient.id, name=name, phone=patient.phone)) | view
 
 
 class MpinChange(BaseModel):
@@ -1038,11 +1083,13 @@ async def patients(request: Request, _staff: StaffAuth = None, db: AsyncSession 
     return await store.rows(
         db,
         "SELECT pt.id, pt.name, pt.phone, pt.active, pt.locked_until, pt.last_login_at, pt.created_at,"
+        " max(mu.age) AS age, max(mu.gender) AS gender, max(mu.district) AS district,"
         " count(p.id) AS uploads, max(p.uploaded_at) AS last_upload,"
         " (SELECT count(*) FROM rx_devices d WHERE d.patient_id = pt.id) AS phones,"
         " (SELECT count(*) FROM rx_followups f JOIN rx_prescriptions fp ON fp.id = f.prescription_id"
         "  WHERE fp.patient_id = pt.id AND f.visited = false) AS missed_visits"
         " FROM rx_patients pt LEFT JOIN rx_prescriptions p ON p.patient_id = pt.id"
+        " LEFT JOIN mobile_users mu ON mu.id = pt.mobile_user_id"
         " GROUP BY pt.id ORDER BY pt.created_at DESC",
     )
 

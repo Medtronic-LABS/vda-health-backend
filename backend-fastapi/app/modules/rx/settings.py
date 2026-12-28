@@ -86,3 +86,8 @@ def fcm_credentials() -> str:
 def reminders_on() -> bool:
     """RX_REMINDERS=false stops the reminder clock (the APIs keep working). On by default with the module."""
     return _text("RX_REMINDERS", "true").lower() != "false"
+
+
+def default_state() -> str:
+    """State used when the app does not send one at sign-up (pilot: Ballabgarh block, Faridabad, Haryana)."""
+    return _text("RX_DEFAULT_STATE", "Haryana")

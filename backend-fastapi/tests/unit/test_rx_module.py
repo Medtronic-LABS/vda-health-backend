@@ -310,3 +310,40 @@ def test_admins_and_reviewers_are_separate(role: str, reviews: bool, admins: boo
             with pytest.raises(auth.RxError) as err:
                 check(staff)
             assert err.value.status == 403
+
+
+# ------------------------------------------------------------------ profile and one sign-in (2026-12-28)
+def test_profile_fields_checked() -> None:
+    from app.modules.rx import profile
+
+    use()
+    ok = profile.clean({"age": "52", "gender": "Female", "district": " Faridabad ", "abha_number": "12 3456 7890 1234"})
+    assert ok == {
+        "age": 52,
+        "gender": "female",
+        "district": "Faridabad",
+        "state": "Haryana",
+        "language": "hi",
+        "abha_number": "12-3456-7890-1234",
+    }
+    for bad in (
+        {"age": 0},
+        {"age": "x"},
+        {"gender": "f"},
+        {"district": ""},
+        {"language": "fr"},
+        {"abha_number": "123"},
+    ):
+        with pytest.raises(auth.RxError):
+            profile.clean({"age": 40, "gender": "male", "district": "Palwal", **bad})
+    assert profile.clean({"language": "en"}, partial=True) == {"language": "en"}
+    assert profile.abha("") is None
+
+
+def test_rx_patient_token_goes_to_the_rx_check() -> None:
+    from app.core.security import identity
+
+    use(RX_AUTH_SECRET=SECRET)
+    token = auth.issue_patient_token(auth.Patient(id=3, name="A", phone="9876543210"), 1)
+    assert identity._token_type(token) == "rx-patient"
+    assert identity._token_type("a.b.c") is None

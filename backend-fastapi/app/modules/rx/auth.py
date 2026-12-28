@@ -278,12 +278,19 @@ def _signup_allowed(ip: str) -> bool:
     return True
 
 
-async def patient_signup(db: AsyncSession, phone: str, name: str, mpin: str, ip: str) -> tuple[str, Patient]:
+async def patient_signup(
+    db: AsyncSession, phone: str, name: str, mpin: str, ip: str, profile_data: dict[str, Any] | None = None
+) -> tuple[str, Patient]:
+    """New account: mobile number, name, MPIN and the profile (profile.py; kept with the backend's patient record so
+    chat, directions and schemes accept the same token)."""
+    from . import profile
+
     number = normalise_phone(phone)
     name = " ".join((name or "").split())
     if not 2 <= len(name) <= 100:
         raise RxError(400, "Enter your name")
     check_mpin(mpin)
+    fields = profile.clean(profile_data or {})
     if not _signup_allowed(ip):
         raise RxError(429, "Too many new accounts from this network: try again later")
     if await store.value(db, "SELECT 1 FROM rx_patients WHERE phone = :p", {"p": number}):
@@ -294,7 +301,8 @@ async def patient_signup(db: AsyncSession, phone: str, name: str, mpin: str, ip:
         {"n": name, "p": number, "h": hash_password(mpin)},
     )
     patient = Patient(id=int(pid), name=name, phone=number)
-    await store.event(db, patient.label, "patient", pid, "patient_signed_up")
+    await profile.link(db, patient.id, name, number, fields)
+    await store.event(db, patient.label, "patient", pid, "patient_signed_up", {"district": fields["district"]})
     await db.commit()
     return issue_patient_token(patient, 1), patient
 
