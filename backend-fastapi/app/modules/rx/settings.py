@@ -70,3 +70,19 @@ def _int(name: str, default: int) -> int:
 def uploads_per_day() -> int:
     """At most this many photos per patient in 24 hours (RX_UPLOADS_PER_DAY; RX_LINK_UPLOADS_PER_DAY still works)."""
     return _int("RX_UPLOADS_PER_DAY", _int("RX_LINK_UPLOADS_PER_DAY", 5))
+
+
+def fcm_project_id() -> str:
+    """Firebase project for patient notifications (RX_FCM_PROJECT_ID, else the backend's FIREBASE_PROJECT_ID)."""
+    return _text("RX_FCM_PROJECT_ID") or _text("FIREBASE_PROJECT_ID")
+
+
+def fcm_credentials() -> str:
+    """Path to the Firebase service-account JSON file (RX_FCM_CREDENTIALS, else GOOGLE_APPLICATION_CREDENTIALS).
+    Without a project and an existing file, nothing is sent: every notification is recorded as "fcm_off"."""
+    return _text("RX_FCM_CREDENTIALS") or _text("GOOGLE_APPLICATION_CREDENTIALS")
+
+
+def reminders_on() -> bool:
+    """RX_REMINDERS=false stops the reminder clock (the APIs keep working). On by default with the module."""
+    return _text("RX_REMINDERS", "true").lower() != "false"

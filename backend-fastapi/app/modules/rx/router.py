@@ -5,7 +5,10 @@ Staff:    POST /rx/auth/login, GET /rx/auth/me, POST /rx/auth/password; /rx/admi
           lines, follow-ups, decisions, medicine names, patients (list, reset MPIN, on/off); staff accounts and audit
           log (admins)
 Patients: POST /rx/patient/signup, POST /rx/patient/login, GET /rx/patient/me, POST /rx/patient/mpin,
-          GET /rx/patient/prescriptions (Authorization: Bearer <patient token>)
+          GET /rx/patient/prescriptions[/{id}] (Authorization: Bearer <patient token>)
+Reminders: GET /rx/patient/plan, GET /rx/patient/today, POST /rx/patient/reminder-times, POST /rx/patient/dose,
+          POST /rx/patient/dose/slot, POST /rx/patient/visit, POST|DELETE /rx/patient/devices[/{token}] (phones for
+          Firebase notifications, sent by the server: notify.py); staff log GET /rx/admin/notifications
 Upload:   POST /rx/uploads (the signed-in patient, or staff with patient_id for testing)
 Errors are answered here as {"detail": "..."} (the backend's own error body replaces messages with a generic one).
 """
@@ -15,7 +18,7 @@ from __future__ import annotations
 import functools
 import re
 from collections.abc import Awaitable, Callable
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -28,7 +31,7 @@ from starlette.datastructures import UploadFile  # what request.form() returns (
 
 from app.core.db import get_db
 
-from . import auth, pipeline, store
+from . import auth, fcm, notify, pipeline, reminders, store
 from . import settings as cfg
 from .auth import RxError, Staff
 from .schema import ensure_schema
@@ -114,6 +117,7 @@ def answers[**P](fn: Callable[P, Awaitable[Any]]) -> Callable[P, Awaitable[Any]]
 async def ready(db: AsyncSession) -> None:
     await ensure_schema(db)
     pipeline.ensure_worker()
+    notify.start()
 
 
 async def signed_in(request: Request, db: AsyncSession) -> Staff:
@@ -333,14 +337,252 @@ async def upload(
 async def patient_prescriptions(
     request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
-    """The signed-in patient's last 20 photos and their state (no prescription data)."""
+    """The signed-in patient's last 20 photos and their state (no prescription data). `note` is the nurse's note, only
+    when the photo was rejected or a clearer one was asked for; `active` = this prescription is the current plan."""
     patient = await patient_signed_in(request, db)
     rows = await store.rows(
         db,
-        "SELECT id, uploaded_at, status FROM rx_prescriptions WHERE patient_id = :p ORDER BY uploaded_at DESC LIMIT 20",
+        f"SELECT {PATIENT_RX_COLS} FROM rx_prescriptions WHERE patient_id = :p ORDER BY uploaded_at DESC LIMIT 20",  # noqa: S608
         {"p": patient.id},
     )
-    return [{"id": r["id"], "uploaded_at": r["uploaded_at"], "state": PATIENT_STATUS[r["status"]]} for r in rows]
+    return [_patient_rx(r) for r in rows]
+
+
+PATIENT_RX_COLS = "id, uploaded_at, status, decision_note, active"
+
+
+def _patient_rx(r: dict[str, Any]) -> dict[str, Any]:
+    note = r["decision_note"] if r["status"] in ("rejected", "clearer_photo_requested") else None
+    return {
+        "id": r["id"],
+        "uploaded_at": r["uploaded_at"],
+        "state": PATIENT_STATUS[r["status"]],
+        "note": note or None,
+        "active": bool(r["active"]),
+    }
+
+
+@router.get("/rx/patient/prescriptions/{rx_id}")
+@answers
+async def patient_prescription(
+    rx_id: int, request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
+    """One of the patient's own photos (opened from a prescription status notification)."""
+    patient = await patient_signed_in(request, db)
+    row = await store.one(
+        db,
+        f"SELECT {PATIENT_RX_COLS} FROM rx_prescriptions WHERE id = :id AND patient_id = :p",  # noqa: S608
+        {"id": rx_id, "p": patient.id},
+    )
+    if not row:
+        raise RxError(404, "Prescription not found")
+    return _patient_rx(row)
+
+
+# ================================================================== reminders (patient app)
+Slot = Literal["morning", "afternoon", "night", "any"]
+
+
+class ReminderTimes(BaseModel):
+    times: dict[str, str] = Field(
+        description='Only the times of day sent are changed, e.g. {"morning": "07:30", "night": "21:00"} (HH:MM, 24 h)'
+    )
+
+
+class DoseAnswer(BaseModel):
+    line_id: int
+    slot: Slot
+    response: Literal["taken", "not_taken", "later"]
+
+
+class SlotAnswer(BaseModel):
+    day: str = Field(description="YYYY-MM-DD (from the notification; today or yesterday)")
+    slot: Slot
+    response: Literal["taken", "not_taken", "later"]
+    notification_id: str | None = Field(None, max_length=64, description="Makes a repeated call change nothing")
+
+
+class VisitAnswer(BaseModel):
+    followup_id: int
+    visited: bool
+
+
+class Device(BaseModel):
+    token: str = Field(min_length=20, max_length=4096, description="FCM registration token of this phone")
+    platform: Literal["android", "ios"] = "android"
+    language: Literal["hi", "en"] = Field("hi", description="Language of the notification text")
+    app_version: str | None = Field(None, max_length=40)
+
+
+@router.get("/rx/patient/plan")
+@answers
+async def patient_plan(request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
+    """The current plan: the newest approved prescription (medicines with times of day, as-needed medicines, visits
+    and tests) and the reminder times (the patient's own, else the defaults; `times_chosen` lists the patient's)."""
+    patient = await patient_signed_in(request, db)
+    return await notify.plan(db, patient.id)
+
+
+@router.get("/rx/patient/today")
+@answers
+async def patient_today(request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
+    """Today's medicines per time of day with the patient's answers, visit / test cards, and needs_times (still on a
+    default time: ask the patient to choose)."""
+    patient = await patient_signed_in(request, db)
+    return await notify.today(db, patient.id)
+
+
+@router.post("/rx/patient/reminder-times", openapi_extra=json_body(ReminderTimes))
+@answers
+async def patient_reminder_times(
+    request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
+    """The patient chooses when to be reminded (a preference; the prescription itself never changes)."""
+    patient = await patient_signed_in(request, db)
+    b: ReminderTimes = await body(request, ReminderTimes)
+    if not b.times:
+        raise RxError(400, "Send at least one time")
+    for slot, hhmm in b.times.items():
+        if slot not in SLOTS:
+            raise RxError(400, f"Unknown time of day: {slot[:20]}")
+        if not reminders.valid_time(hhmm):
+            raise RxError(400, "Times are HH:MM (24 hours), for example 08:00")
+    for slot, hhmm in b.times.items():
+        await store.run(
+            db,
+            "INSERT INTO rx_reminder_times (patient_id, slot, time) VALUES (:p, :s, :t)"
+            " ON CONFLICT (patient_id, slot) DO UPDATE SET time = EXCLUDED.time",
+            {"p": patient.id, "s": slot, "t": hhmm},
+        )
+    await store.event(db, patient.label, "patient", patient.id, "reminder_times", {"times": b.times})
+    await db.commit()
+    return {"ok": True}
+
+
+async def _plan_lines(db: AsyncSession, patient_id: int) -> set[int]:
+    p = await notify.plan(db, patient_id)
+    return {m["line_id"] for m in p["medicines"]}
+
+
+@router.post("/rx/patient/dose", openapi_extra=json_body(DoseAnswer))
+@answers
+async def patient_dose(request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
+    """The patient's answer for one medicine today. "later" and "not_taken" are counted (not idempotent)."""
+    patient = await patient_signed_in(request, db)
+    b: DoseAnswer = await body(request, DoseAnswer)
+    if b.line_id not in await _plan_lines(db, patient.id):
+        raise RxError(404, "Not in your current plan")
+    await notify.record_dose(db, patient.id, b.line_id, datetime.now(IST).date(), b.slot, b.response)
+    await db.commit()
+    return {"ok": True}
+
+
+@router.post("/rx/patient/dose/slot", openapi_extra=json_body(SlotAnswer))
+@answers
+async def patient_dose_slot(request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
+    """One answer for every medicine due at that time of day (the big "Taken" button). With notification_id, a
+    repeated call (double tap, repeated delivery) changes nothing."""
+    patient = await patient_signed_in(request, db)
+    b: SlotAnswer = await body(request, SlotAnswer)
+    now = datetime.now(IST)
+    try:
+        day = date.fromisoformat(b.day)
+    except ValueError as exc:
+        raise RxError(400, "day is YYYY-MM-DD") from exc
+    if not notify.answer_day_ok(day, now):
+        raise RxError(400, "Only today's or yesterday's medicines can be answered")
+    if b.notification_id:
+        first = await store.run(
+            db,
+            "INSERT INTO rx_answers (notification_id, patient_id) VALUES (:n, :p) ON CONFLICT DO NOTHING",
+            {"n": f"{b.notification_id}:{b.slot}:{b.response}", "p": patient.id},
+        )
+        if not first:
+            return {"ok": True, "medicines": 0, "repeat": True}
+    p = await notify.plan(db, patient.id)
+    if not p.get("prescription_id"):
+        raise RxError(404, "No current plan")
+    start = date.fromisoformat(p["verified_on"])
+    line_ids = reminders.slots_on(p["medicines"], day, start).get(b.slot, [])
+    if not line_ids:
+        raise RxError(404, "No medicines at that time")
+    for line_id in line_ids:
+        await notify.record_dose(db, patient.id, line_id, day, b.slot, b.response)
+    await db.commit()
+    return {"ok": True, "medicines": len(line_ids), "repeat": False}
+
+
+@router.post("/rx/patient/visit", openapi_extra=json_body(VisitAnswer))
+@answers
+async def patient_visit(request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
+    """Answer "Did you go?" (stops the visit reminders; "No" is shown to staff on the Patients tab)."""
+    patient = await patient_signed_in(request, db)
+    b: VisitAnswer = await body(request, VisitAnswer)
+    n = await store.run(
+        db,
+        "UPDATE rx_followups f SET visited = :v, visited_at = now() FROM rx_prescriptions p"
+        " WHERE f.id = :id AND p.id = f.prescription_id AND p.patient_id = :p",
+        {"v": b.visited, "id": b.followup_id, "p": patient.id},
+    )
+    if not n:
+        raise RxError(404, "Visit not found")
+    await store.event(db, patient.label, "followup", b.followup_id, "visited" if b.visited else "not_visited")
+    await db.commit()
+    return {"ok": True}
+
+
+@router.post("/rx/patient/devices", openapi_extra=json_body(Device))
+@answers
+async def patient_device(request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
+    """Register this phone for notifications (after sign-in, on every app start and when the token changes). A token
+    belongs to one patient at a time: registering it for another patient moves it (shared family phone)."""
+    patient = await patient_signed_in(request, db)
+    b: Device = await body(request, Device)
+    moved = await store.value(
+        db,
+        "SELECT patient_id <> :p FROM rx_devices WHERE token = :t",
+        {"p": patient.id, "t": b.token},
+    )
+    await store.run(
+        db,
+        "INSERT INTO rx_devices (token, patient_id, platform, language, app_version) VALUES (:t, :p, :pl, :l, :v)"
+        " ON CONFLICT (token) DO UPDATE SET patient_id = EXCLUDED.patient_id, platform = EXCLUDED.platform,"
+        " language = EXCLUDED.language, app_version = EXCLUDED.app_version, updated_at = now()",
+        {"t": b.token, "p": patient.id, "pl": b.platform, "l": b.language, "v": b.app_version},
+    )
+    if moved is None or moved:  # new phone or moved from another patient (the token itself is never logged)
+        await store.event(db, patient.label, "patient", patient.id, "device_added", {"platform": b.platform})
+    await db.commit()
+    return {"registered": True}
+
+
+@router.delete("/rx/patient/devices")
+@answers
+async def patient_devices_off(
+    request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
+    """Stop notifications on all of the patient's phones (sign-out: call before clearing the session)."""
+    patient = await patient_signed_in(request, db)
+    n = await store.run(db, "DELETE FROM rx_devices WHERE patient_id = :p", {"p": patient.id})
+    await store.event(db, patient.label, "patient", patient.id, "devices_removed", {"count": n})
+    await db.commit()
+    return {"unregistered": True}
+
+
+@router.delete("/rx/patient/devices/{token}")
+@answers
+async def patient_device_off(
+    token: str, request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
+    """Stop notifications on this phone only."""
+    patient = await patient_signed_in(request, db)
+    n = await store.run(
+        db, "DELETE FROM rx_devices WHERE token = :t AND patient_id = :p", {"t": token, "p": patient.id}
+    )
+    if n:
+        await store.event(db, patient.label, "patient", patient.id, "devices_removed", {"count": n})
+    await db.commit()
+    return {"unregistered": True}
 
 
 # ================================================================== review: prescriptions
@@ -675,7 +917,10 @@ async def _verify(
         "verified",
         {"condition": condition, "active": activate, "lines": len(lines), "referrals_told": len(referrals)},
     )
+    if activate:  # "Your medicine reminders have started" (an older prescription that is not the plan: no message)
+        await notify.queue_status(db, rx_id, "verified")
     await db.commit()
+    notify.wake()
     return {
         "ok": True,
         "active": activate,
@@ -721,7 +966,9 @@ async def _decide(db: AsyncSession, rx_id: int, staff: Staff, status: str, note:
         {"s": status, "by": staff.label, "note": note, "id": rx_id},
     )
     await store.event(db, staff.label, "prescription", rx_id, status, {"note": note[:200]})
+    await notify.queue_status(db, rx_id, status)
     await db.commit()
+    notify.wake()
     return {"ok": True}
 
 
@@ -769,15 +1016,41 @@ async def masking_problem(
 @router.get("/rx/admin/patients")
 @answers
 async def patients(request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
-    """Registered patients (they sign up in the app) with their number of photos."""
+    """Registered patients (they sign up in the app) with their number of photos, phones registered for
+    notifications, and visits they said they did not go to (to follow up)."""
     await signed_in(request, db)
     return await store.rows(
         db,
         "SELECT pt.id, pt.name, pt.phone, pt.active, pt.locked_until, pt.last_login_at, pt.created_at,"
-        " count(p.id) AS uploads, max(p.uploaded_at) AS last_upload"
+        " count(p.id) AS uploads, max(p.uploaded_at) AS last_upload,"
+        " (SELECT count(*) FROM rx_devices d WHERE d.patient_id = pt.id) AS phones,"
+        " (SELECT count(*) FROM rx_followups f JOIN rx_prescriptions fp ON fp.id = f.prescription_id"
+        "  WHERE fp.patient_id = pt.id AND f.visited = false) AS missed_visits"
         " FROM rx_patients pt LEFT JOIN rx_prescriptions p ON p.patient_id = pt.id"
         " GROUP BY pt.id ORDER BY pt.created_at DESC",
     )
+
+
+@router.get("/rx/admin/notifications")
+@answers
+async def notifications(
+    request: Request,
+    _staff: StaffAuth = None,
+    patient_id: int | None = None,
+    limit: int = Query(100, ge=1, le=500),
+    db: AsyncSession = Depends(get_db),
+) -> Any:
+    """What the server sent, or would have sent (status fcm_off while Firebase is not set up; no_device when the
+    patient has no phone registered)."""
+    await signed_in(request, db)
+    found = await store.rows(
+        db,
+        "SELECT n.id, n.patient_id, pt.name AS patient_name, n.type, n.data, n.text_key, n.status, n.devices, n.error,"
+        " n.created_at, n.sent_at FROM rx_notifications n JOIN rx_patients pt ON pt.id = n.patient_id"
+        " WHERE (CAST(:p AS BIGINT) IS NULL OR n.patient_id = :p) ORDER BY n.created_at DESC LIMIT :n",
+        {"p": patient_id, "n": limit},
+    )
+    return {"firebase": fcm.configured(), "notifications": found}
 
 
 @router.post("/rx/admin/patients/{patient_id}/reset-mpin")

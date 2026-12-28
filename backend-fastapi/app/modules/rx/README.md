@@ -13,9 +13,9 @@ routes, the mobile app and vda-ui are untouched):
 | Tables | its own `rx_*` tables, created by the module on first use (`schema.py`), not by Alembic: the Alembic chain must keep matching the NestJS schema (`tests/integration/test_alembic_baseline.py`) |
 | Sign-in | its own staff accounts and patient accounts (mobile number + MPIN) (`auth.py`), not `DEV_AUTH_*` tokens or the app's existing mobile login |
 | Gemini key | `RX_GEMINI_API_KEY` (its own key); originals are never sent |
-| Changes outside the module | `app/main.py` (router registered), `Dockerfile` (OCR models downloaded at build, `libglib2.0-0`), `pyproject.toml` / `uv.lock` (`rapidocr`, `opencv-python-headless`), `.env.example` |
+| Changes outside the module | `app/main.py` (router registered; reminder clock started / stopped in the lifespan), `Dockerfile` (OCR models downloaded at build, `libglib2.0-0`), `pyproject.toml` / `uv.lock` (`rapidocr`, `opencv-python-headless`), `.env.example` |
 
-Removing it: set `RX_ENABLED=false` (immediate), or delete the folder, the two lines in `app/main.py` and the
+Removing it: set `RX_ENABLED=false` (immediate), or delete the folder, the lines in `app/main.py` and the
 Dockerfile step, and drop the `rx_*` tables.
 
 ## Setting it up on a server
@@ -39,10 +39,16 @@ Photos up to 15 MB are accepted: the web server in front (nginx) must allow that
 | `POST /rx/patient/signup`, `POST /rx/patient/login` | patient (app) | mobile number + name + MPIN / mobile number + MPIN; returns a token (30 days) |
 | `GET /rx/patient/me`, `POST /rx/patient/mpin` | patient | who am I; change MPIN |
 | `POST /rx/uploads` | patient (`Authorization: Bearer`) or staff (`X-Rx-Auth` + `patient_id`, testing) | form field `photo`; quality check, then queued |
-| `GET /rx/patient/prescriptions` | patient | own last 20 photos and their state (no prescription data) |
+| `GET /rx/patient/prescriptions[/{id}]` | patient | own last 20 photos (or one): state, the nurse's note when rejected / clearer photo asked, `active` = current plan |
+| `GET /rx/patient/plan`, `GET /rx/patient/today` | patient | current plan (approved medicines, as-needed, visits / tests, reminder times); today's doses per time of day with answers |
+| `POST /rx/patient/reminder-times` | patient | `{"times": {"morning": "07:30"}}`: the patient's own times (only those sent change) |
+| `POST /rx/patient/dose`, `POST /rx/patient/dose/slot` | patient | answer one medicine; answer a whole time of day (`notification_id` makes a repeat change nothing) |
+| `POST /rx/patient/visit` | patient | "Did you go?" yes / no |
+| `POST /rx/patient/devices`, `DELETE /rx/patient/devices[/{token}]` | patient | register this phone's FCM token (+ language) / remove on sign-out |
 | `/rx/admin/prescriptions[...]` | staff | list, detail, photo, line and follow-up edits, approve / verify / reject / clearer photo, masking problem |
 | `GET /rx/admin/medicines?q=` | staff | close names from the official medicine lists |
 | `/rx/admin/patients[...]` | staff | registered patients; reset a forgotten MPIN (new one shown once); turn an account off / on |
+| `GET /rx/admin/notifications?patient_id=` | staff | what the server sent or would have sent (status per notification) |
 | `/rx/admin/staff[...]`, `GET /rx/admin/events` | admin | accounts (add, turn off, reset password, role), audit log |
 
 Errors come back as `{"detail": "..."}` from the module itself (the backend's error body replaces messages with a
@@ -85,6 +91,35 @@ Memory measured locally: about 95 MB idle, about 285 MB once the OCR models are 
   5 days (the "x 1" is part of the dose pattern); "Aft food" -> after food. No change on the 294 rule runs over the
   AIIMS answer keys (sets 1 and 2).
 
+## Reminders and notifications (2026-12-28)
+
+All notifications come from the server through Firebase Cloud Messaging (no alarms on the phone in the pilot). Rules
+in `reminders.py` (pure functions, tested with a fixed clock in `tests/unit/test_rx_reminders.py`), database and
+clock in `notify.py`, sending in `fcm.py`. Matches the app handover brief (sections 5-7) with the paths above.
+
+- **Clock:** every minute (started with the backend; again on any module request if it stopped) it works out what is
+  due for every patient with an approved plan and queues each notification once (`rx_notifications.dedupe_key` is
+  unique, so several backend processes never send twice), then sends the queue. A decision by staff wakes it at once.
+- **DOSE:** one per time of day with medicines due, at the patient's time (defaults, PROPOSED: morning 08:00,
+  afternoon 14:00, night 21:00, any 09:00, India time); up to 3 more, 1 hour apart, until every medicine of that time
+  is "taken"; more than an hour late = skipped. Weekly medicines on the same weekday; stop after `until`; as-needed
+  and clinic lines get none. **VISIT** 2 days before and on the day, **TEST** 2 days before the test date and on it,
+  **VISIT_CHECK** "Did you go?" the 3 days after until answered (a "No" shows on the Patients tab as a missed visit),
+  all at the morning time. **RX_STATUS** at once when staff approve (only if it becomes the plan), reject or ask for a
+  clearer photo.
+- **Message:** notification + data, Android priority high, TTL (dose 1 h, visits 12 h, status 24 h), channel
+  (`medicine_reminders`, `visits`, `updates`) and tag (a newer one replaces the older in the tray). `data` holds IDs
+  only; title and body are generic (no medicine, diagnosis or name: lock screen), in the phone's language (Hindi unless
+  it registered `en`). Texts are DRAFTS in `reminders.TEXTS` and need Dr. Garima's sign-off.
+- **Firebase is not set up yet.** Until `RX_FCM_PROJECT_ID` and `RX_FCM_CREDENTIALS` (path to the service-account JSON
+  file; falls back to the backend's `FIREBASE_PROJECT_ID` / `GOOGLE_APPLICATION_CREDENTIALS`) are set and the file
+  exists, nothing leaves the server: each notification is recorded as `fcm_off` (`no_device` if the patient has no
+  phone registered), so the whole flow can be tested. With Firebase set: `sent` / `failed` (error class only); a token
+  Firebase reports as gone is removed. Uses its own named Firebase app, so the backend's existing notifications are
+  untouched. `RX_REMINDERS=false` stops the clock (APIs keep working).
+- **Phones:** `rx_devices` (token, patient, platform, language, app version); one patient per token, so a shared
+  family phone moves to whoever registers it last. The token is never written to the audit log.
+
 ## Moving the review screen to the admin site later
 
 All API calls in `static/review.html` go through one setting, `RX_API` (default `/api/v1/rx`). If the screen is later served by the admin site
@@ -98,7 +133,8 @@ The privacy gateway, reader, rules and medicine lists come from the Sehat Saathi
 here they were compared with the POC on 96 sample photos (masking decision, report and masked image), 205 answer-key
 lines (rules), 187 names and the confidence table: identical, also with this backend's onnxruntime 1.26. AI prompts
 and OCR patterns are unchanged (hence the E501 exceptions in `pyproject.toml`). Unit tests: `tests/unit/test_rx_module.py`
-(synthetic images only, no network or database).
+(synthetic images only, no network or database) and `tests/unit/test_rx_reminders.py` (reminder timing, texts, Firebase
+switch).
 
 Patient-facing texts returned by the patient APIs (e.g. "Too many photos today") are drafts that need Dr. Garima's
 sign-off (Hindi and English must say the same thing); the app shows its own wording.
