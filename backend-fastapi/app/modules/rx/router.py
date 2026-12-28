@@ -1,10 +1,12 @@
 """Routes of the prescription module, all under /rx (the backend adds /api/v1). Off (404) unless RX_ENABLED=true.
 
-Pages:   GET /rx/review (staff: review screen, patients, staff)    GET /rx/upload#<code> (patient's upload page)
-Sign-in: POST /rx/auth/login, GET /rx/auth/me, POST /rx/auth/password
-Upload:  POST /rx/uploads (patient link in X-Rx-Link, or signed-in staff with patient_id)    GET /rx/link
-Staff:   /rx/admin/... (X-Rx-Auth): prescriptions, lines, follow-ups, decisions, medicine names, patients, links;
-         staff accounts and the audit log for admins.
+Page:     GET /rx/review (staff: review screen, Patients, Staff and Log tabs)
+Staff:    POST /rx/auth/login, GET /rx/auth/me, POST /rx/auth/password; /rx/admin/... (X-Rx-Auth): prescriptions,
+          lines, follow-ups, decisions, medicine names, patients (list, reset MPIN, on/off); staff accounts and audit
+          log (admins)
+Patients: POST /rx/patient/signup, POST /rx/patient/login, GET /rx/patient/me, POST /rx/patient/mpin,
+          GET /rx/patient/prescriptions (Authorization: Bearer <patient token>)
+Upload:   POST /rx/uploads (the signed-in patient, or staff with patient_id for testing)
 Errors are answered here as {"detail": "..."} (the backend's own error body replaces messages with a generic one).
 """
 
@@ -13,7 +15,7 @@ from __future__ import annotations
 import functools
 import re
 from collections.abc import Awaitable, Callable
-from datetime import UTC, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Literal
 
@@ -49,7 +51,8 @@ LINE_COLS = (
     " name_corrected_at, score, as_read"
 )
 RX_COLS = (
-    "p.id, p.patient_id, pt.code AS patient_code, pt.name AS patient_name, p.uploaded_at, p.uploaded_via, p.status,"
+    "p.id, p.patient_id, COALESCE(pt.code, '…' || right(pt.phone, 4)) AS patient_code,"
+    " pt.name AS patient_name, p.uploaded_at, p.uploaded_via, p.status,"
     " p.quality, p.mask, p.reading, p.error, p.condition, p.decided_by, p.decided_at, p.decision_note, p.active,"
     " p.masked IS NOT NULL AS has_masked, p.hidden"
 )
@@ -103,21 +106,6 @@ async def review_page() -> Response:
     return FileResponse(STATIC / "review.html", media_type="text/html", headers=PAGE_HEADERS)
 
 
-@router.get("/rx/upload", include_in_schema=False)
-@answers
-async def upload_page() -> Response:
-    """The patient's upload page (the personal code is after # in the link, never sent in the URL)."""
-    return FileResponse(STATIC / "upload.html", media_type="text/html", headers=PAGE_HEADERS)
-
-
-@router.get("/rx/assets/qrcode.js", include_in_schema=False)
-@answers
-async def qrcode_js() -> Response:
-    """QR code generator for the patient links (qrcode-generator 1.4.4, Kazuhiko Arase, MIT), served from here so the
-    review screen loads nothing from other sites."""
-    return FileResponse(STATIC / "qrcode.js", media_type="text/javascript", headers={"Cache-Control": "max-age=86400"})
-
-
 # ================================================================== sign-in
 class Login(BaseModel):
     login: str = Field(min_length=1, max_length=80)
@@ -165,8 +153,79 @@ async def change_password(request: Request, db: AsyncSession = Depends(get_db)) 
     return {"ok": True}
 
 
+# ================================================================== patients: sign-in (for the app)
+class PatientSignup(BaseModel):
+    phone: str = Field(max_length=20)  # checked by auth.normalise_phone (friendly message)
+    name: str = Field(min_length=2, max_length=100)
+    mpin: str = Field(max_length=12)  # checked by auth.check_mpin
+
+
+class PatientLogin(BaseModel):
+    phone: str = Field(max_length=20)  # checked by auth.normalise_phone (friendly message)
+    mpin: str = Field(max_length=12)  # checked by auth.check_mpin
+
+
+def _patient_view(p: auth.Patient) -> dict[str, Any]:
+    return {"id": p.id, "name": p.name, "phone": p.phone}
+
+
+@router.post("/rx/patient/signup", status_code=201)
+@answers
+async def patient_signup(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+    """A new patient account: mobile number, name, 4- or 6-digit MPIN. Returns a token (30 days)."""
+    await ready(db)
+    b: PatientSignup = await body(request, PatientSignup)
+    token, patient = await auth.patient_signup(db, b.phone, b.name, b.mpin, _ip(request))
+    return JSONResponse({"token": token, "patient": _patient_view(patient)}, status_code=201)
+
+
+@router.post("/rx/patient/login")
+@answers
+async def patient_login(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+    await ready(db)
+    b: PatientLogin = await body(request, PatientLogin)
+    token, patient = await auth.patient_login(db, b.phone, b.mpin, _ip(request))
+    return {"token": token, "patient": _patient_view(patient)}
+
+
+async def patient_signed_in(request: Request, db: AsyncSession) -> auth.Patient:
+    await ready(db)
+    return await auth.patient_from_token(db, request.headers.get("authorization"))
+
+
+@router.get("/rx/patient/me")
+@answers
+async def patient_me(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+    return _patient_view(await patient_signed_in(request, db))
+
+
+class MpinChange(BaseModel):
+    current: str = Field(max_length=12)
+    new: str = Field(max_length=12)
+
+
+@router.post("/rx/patient/mpin")
+@answers
+async def patient_change_mpin(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+    """Change the MPIN; signs the patient out on other phones (the app signs in again with the new MPIN)."""
+    patient = await patient_signed_in(request, db)
+    b: MpinChange = await body(request, MpinChange)
+    row = await store.one(db, "SELECT mpin_hash FROM rx_patients WHERE id = :id", {"id": patient.id})
+    if not row or not auth.password_ok(b.current, row["mpin_hash"] or ""):
+        raise RxError(400, "The current MPIN is wrong")
+    auth.check_mpin(b.new)
+    await store.run(
+        db,
+        "UPDATE rx_patients SET mpin_hash = :h, token_version = token_version + 1 WHERE id = :id",
+        {"h": auth.hash_password(b.new), "id": patient.id},
+    )
+    await store.event(db, patient.label, "patient", patient.id, "patient_mpin_changed")
+    await db.commit()
+    return {"ok": True}
+
+
 # ================================================================== upload
-PATIENT_STATUS = {  # what the patient's page says (draft wording, needs Dr. Garima's sign-off)
+PATIENT_STATUS = {  # what the patient is told (draft wording, needs Dr. Garima's sign-off)
     "uploaded": "received",
     "masking": "received",
     "reading": "received",
@@ -182,13 +241,18 @@ PATIENT_STATUS = {  # what the patient's page says (draft wording, needs Dr. Gar
 @router.post("/rx/uploads")
 @answers
 async def upload(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
-    """A photo (form field "photo") from the patient's link (X-Rx-Link), or from signed-in staff for a patient
-    (form field "patient_id")."""
+    """A photo (form field "photo") from the signed-in patient (Authorization: Bearer <patient token>), or from
+    signed-in staff for a patient (X-Rx-Auth + form field "patient_id", for testing)."""
     await ready(db)
     limit = cfg.max_upload_mb() * 1024 * 1024
     too_large = RxError(413, f"The photo is too large (more than {cfg.max_upload_mb()} MB)")
     if int(request.headers.get("content-length") or 0) > limit + 64 * 1024:
         raise too_large
+    if request.headers.get("x-rx-auth"):
+        staff = await auth.staff_from_token(db, request.headers.get("x-rx-auth"))
+        patient = None
+    else:
+        patient = await auth.patient_from_token(db, request.headers.get("authorization"))
     try:
         form = await request.form(max_files=1, max_fields=5)
     except Exception as exc:
@@ -196,22 +260,20 @@ async def upload(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
     photo = form.get("photo")
     if not isinstance(photo, UploadFile):
         raise RxError(400, "Choose a photo")
-    raw_patient = form.get("patient_id")
-    patient_id = int(raw_patient) if isinstance(raw_patient, str) and raw_patient.isdigit() else None
-    if request.headers.get("x-rx-link"):
-        patient = await auth.patient_from_link(db, request.headers.get("x-rx-link"))
+    if patient is not None:
         recent = await store.value(
             db,
             "SELECT count(*) FROM rx_prescriptions WHERE patient_id = :p AND uploaded_at > now() - interval '1 day'",
             {"p": patient.id},
         )
         if int(recent) >= cfg.uploads_per_day():
-            await store.event(db, f"link:{patient.code}", "patient", patient.id, "upload_limit")
+            await store.event(db, patient.label, "patient", patient.id, "upload_limit")
             await db.commit()
             raise RxError(429, "Too many photos today. Please try again tomorrow or talk to your ANM.")
-        pid, via, by, actor = patient.id, "link", None, f"link:{patient.code}"
+        pid, via, by, actor = patient.id, "app", None, patient.label
     else:
-        staff = await auth.staff_from_token(db, request.headers.get("x-rx-auth"))
+        raw = form.get("patient_id")
+        patient_id = int(raw) if isinstance(raw, str) and raw.isdigit() else None
         if patient_id is None or not await store.value(
             db, "SELECT 1 FROM rx_patients WHERE id = :id", {"id": patient_id}
         ):
@@ -226,18 +288,17 @@ async def upload(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
         raise RxError(400, "This is not a photo") from exc
 
 
-@router.get("/rx/link")
+@router.get("/rx/patient/prescriptions")
 @answers
-async def link_status(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
-    """For the patient's page: is the link working, and the state of the last photos (no prescription data)."""
-    await ready(db)
-    patient = await auth.patient_from_link(db, request.headers.get("x-rx-link"))
-    recent = await store.rows(
+async def patient_prescriptions(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+    """The signed-in patient's last 20 photos and their state (no prescription data)."""
+    patient = await patient_signed_in(request, db)
+    rows = await store.rows(
         db,
-        "SELECT uploaded_at, status FROM rx_prescriptions WHERE patient_id = :p ORDER BY uploaded_at DESC LIMIT 5",
+        "SELECT id, uploaded_at, status FROM rx_prescriptions WHERE patient_id = :p ORDER BY uploaded_at DESC LIMIT 20",
         {"p": patient.id},
     )
-    return {"ok": True, "uploads": [{"at": r["uploaded_at"], "state": PATIENT_STATUS[r["status"]]} for r in recent]}
+    return [{"id": r["id"], "uploaded_at": r["uploaded_at"], "state": PATIENT_STATUS[r["status"]]} for r in rows]
 
 
 # ================================================================== review: prescriptions
@@ -282,7 +343,8 @@ async def staff_list(request: Request, status: str = Query(""), db: AsyncSession
     wanted = [s for s in status.split(",") if s]
     return await store.rows(
         db,
-        "SELECT p.id, p.patient_id, pt.code AS patient_code, pt.name AS patient_name, p.uploaded_at, p.status,"
+        "SELECT p.id, p.patient_id, COALESCE(pt.code, '…' || right(pt.phone, 4)) AS patient_code,"
+        " pt.name AS patient_name, p.uploaded_at, p.status,"
         " p.mask->>'decision' AS masking, p.decided_by, p.decided_at, count(l.id) AS lines,"
         " count(l.id) FILTER (WHERE l.confidence = 'flagged') AS flagged,"
         " count(l.id) FILTER (WHERE l.checked) AS checked, count(l.id) FILTER (WHERE l.score < 70) AS low,"
@@ -290,7 +352,7 @@ async def staff_list(request: Request, status: str = Query(""), db: AsyncSession
         " FROM rx_prescriptions p JOIN rx_patients pt ON pt.id = p.patient_id"
         " LEFT JOIN rx_lines l ON l.prescription_id = p.id"
         " WHERE (cardinality(CAST(:wanted AS TEXT[])) = 0 OR p.status = ANY(CAST(:wanted AS TEXT[])))"
-        " GROUP BY p.id, pt.code, pt.name ORDER BY p.uploaded_at DESC LIMIT 200",
+        " GROUP BY p.id, pt.code, pt.name, pt.phone ORDER BY p.uploaded_at DESC LIMIT 200",
         {"wanted": wanted},
     )
 
@@ -648,73 +710,59 @@ async def masking_problem(rx_id: int, request: Request, db: AsyncSession = Depen
     return {"ok": True}
 
 
-# ================================================================== patients and their links
+# ================================================================== patients (staff view)
 @router.get("/rx/admin/patients")
 @answers
 async def patients(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+    """Registered patients (they sign up in the app) with their number of photos."""
     await signed_in(request, db)
     return await store.rows(
         db,
-        "SELECT pt.id, pt.code, pt.name, pt.link_active, pt.link_expires_at, pt.created_at, pt.created_by,"
+        "SELECT pt.id, pt.name, pt.phone, pt.active, pt.locked_until, pt.last_login_at, pt.created_at,"
         " count(p.id) AS uploads, max(p.uploaded_at) AS last_upload"
         " FROM rx_patients pt LEFT JOIN rx_prescriptions p ON p.patient_id = pt.id"
         " GROUP BY pt.id ORDER BY pt.created_at DESC",
     )
 
 
-class NewPatient(BaseModel):
-    code: str = Field(min_length=2, max_length=30, pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
-    name: str = Field(min_length=2, max_length=100)
-
-
-async def _new_link(db: AsyncSession, patient_id: int, staff: Staff, action: str) -> dict[str, Any]:
-    code, hashed = auth.new_link_code()
-    expires = datetime.now(UTC) + timedelta(days=cfg.link_days())
-    await store.run(
+@router.post("/rx/admin/patients/{patient_id}/reset-mpin")
+@answers
+async def reset_mpin(patient_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+    """A forgotten MPIN: a new random one, shown once to staff to give to the patient; signs the patient out."""
+    staff = await signed_in(request, db)
+    mpin = auth.random_mpin()
+    n = await store.run(
         db,
-        "UPDATE rx_patients SET link_hash = :h, link_expires_at = :e, link_active = true WHERE id = :id",
-        {"h": hashed, "e": expires, "id": patient_id},
+        "UPDATE rx_patients SET mpin_hash = :h, token_version = token_version + 1, failed_logins = 0,"
+        " locked_until = NULL WHERE id = :id AND phone IS NOT NULL",
+        {"h": auth.hash_password(mpin), "id": patient_id},
     )
-    await store.event(db, staff.label, "patient", patient_id, action, {"expires": expires.date().isoformat()})
-    await db.commit()
-    return {"link_code": code, "expires_at": expires.isoformat()}  # shown once; only the hash is kept
-
-
-@router.post("/rx/admin/patients")
-@answers
-async def add_patient(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
-    staff = await signed_in(request, db)
-    b: NewPatient = await body(request, NewPatient)
-    code = b.code.upper()
-    if await store.value(db, "SELECT 1 FROM rx_patients WHERE code = :c", {"c": code}):
-        raise RxError(409, f"Patient code {code} is already used")
-    pid = await store.value(
-        db,
-        "INSERT INTO rx_patients (code, name, created_by) VALUES (:c, :n, :by) RETURNING id",
-        {"c": code, "n": b.name.strip(), "by": staff.label},
-    )
-    await store.event(db, staff.label, "patient", pid, "patient_added", {"code": code})
-    return {"id": pid, "code": code, **await _new_link(db, int(pid), staff, "link_created")}
-
-
-@router.post("/rx/admin/patients/{patient_id}/link")
-@answers
-async def renew_link(patient_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
-    """A new link; the old one stops working at once."""
-    staff = await signed_in(request, db)
-    if not await store.value(db, "SELECT 1 FROM rx_patients WHERE id = :id", {"id": patient_id}):
-        raise RxError(404, "Patient not found")
-    return await _new_link(db, patient_id, staff, "link_renewed")
-
-
-@router.post("/rx/admin/patients/{patient_id}/link-off")
-@answers
-async def link_off(patient_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
-    staff = await signed_in(request, db)
-    n = await store.run(db, "UPDATE rx_patients SET link_active = false WHERE id = :id", {"id": patient_id})
     if not n:
         raise RxError(404, "Patient not found")
-    await store.event(db, staff.label, "patient", patient_id, "link_off")
+    await store.event(db, staff.label, "patient", patient_id, "patient_mpin_reset")
+    await db.commit()
+    return {"mpin": mpin}
+
+
+class PatientChange(BaseModel):
+    active: bool
+
+
+@router.post("/rx/admin/patients/{patient_id}")
+@answers
+async def change_patient(patient_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+    """Turn a patient account off (signed out everywhere, cannot sign in) or on again."""
+    staff = await signed_in(request, db)
+    b: PatientChange = await body(request, PatientChange)
+    n = await store.run(
+        db,
+        "UPDATE rx_patients SET active = :a, token_version = token_version + 1, failed_logins = 0, locked_until = NULL"
+        " WHERE id = :id",
+        {"a": b.active, "id": patient_id},
+    )
+    if not n:
+        raise RxError(404, "Patient not found")
+    await store.event(db, staff.label, "patient", patient_id, "patient_on" if b.active else "patient_off")
     await db.commit()
     return {"ok": True}
 
@@ -813,7 +861,7 @@ async def change_staff(staff_id: int, request: Request, db: AsyncSession = Depen
 @router.get("/rx/admin/events")
 @answers
 async def events(request: Request, limit: int = Query(200, ge=1, le=1000), db: AsyncSession = Depends(get_db)) -> Any:
-    """The audit log (admins): sign-ins, uploads, edits, decisions, link and account changes."""
+    """The audit log (admins): sign-ins, uploads, edits, decisions, patient and staff account changes."""
     staff = await signed_in(request, db)
     auth.require_admin(staff)
     return await store.rows(

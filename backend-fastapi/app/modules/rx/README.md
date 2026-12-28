@@ -11,7 +11,7 @@ routes, the mobile app and vda-ui are untouched):
 |---|---|
 | Switch | `RX_ENABLED=true`; otherwise every route answers 404 |
 | Tables | its own `rx_*` tables, created by the module on first use (`schema.py`), not by Alembic: the Alembic chain must keep matching the NestJS schema (`tests/integration/test_alembic_baseline.py`) |
-| Sign-in | its own staff accounts and patient links (`auth.py`), not `DEV_AUTH_*` tokens |
+| Sign-in | its own staff accounts and patient accounts (mobile number + MPIN) (`auth.py`), not `DEV_AUTH_*` tokens or the app's existing mobile login |
 | Gemini key | `RX_GEMINI_API_KEY` (its own key); originals are never sent |
 | Changes outside the module | `app/main.py` (router registered), `Dockerfile` (OCR models downloaded at build, `libglib2.0-0`), `pyproject.toml` / `uv.lock` (`rapidocr`, `opencv-python-headless`), `.env.example` |
 
@@ -24,8 +24,8 @@ Dockerfile step, and drop the `rx_*` tables.
 2. Deploy as usual (`docker compose up -d --no-deps --build app`). No migration to run.
 3. Create the first admin (asks for the password twice; it is never printed):
    `docker compose exec app python -m app.modules.rx.accounts add --login <name> --name "<Full name>" --role admin`
-4. Open `https://<host>/api/v1/rx/review`, sign in, and add ANMs / MOs in the **Staff** tab and patients in the
-   **Patients** tab.
+4. Open `https://<host>/api/v1/rx/review`, sign in, and add ANMs / MOs in the **Staff** tab. Patients sign up
+   themselves in the app; they appear in the **Patients** tab.
 
 Photos up to 15 MB are accepted: the web server in front (nginx) must allow that body size on `/api/v1/rx/uploads`
 (`client_max_body_size`).
@@ -35,13 +35,14 @@ Photos up to 15 MB are accepted: the web server in front (nginx) must allow that
 | Route | Who | What |
 |---|---|---|
 | `GET /rx/review` | staff | review screen; tabs Patients, Staff and Log (admins) |
-| `GET /rx/upload#<code>` | patient | upload page: one button opens the camera, the photo is sent by itself (Hindi + English) |
 | `POST /rx/auth/login`, `GET /rx/auth/me`, `POST /rx/auth/password` | staff | sign in (token in `X-Rx-Auth`), who am I, change own password |
-| `POST /rx/uploads` | patient link (`X-Rx-Link`) or staff (`patient_id`) | form field `photo`; quality check, then queued |
-| `GET /rx/link` | patient link | is the link working, state of the last 5 photos (no prescription data) |
+| `POST /rx/patient/signup`, `POST /rx/patient/login` | patient (app) | mobile number + name + MPIN / mobile number + MPIN; returns a token (30 days) |
+| `GET /rx/patient/me`, `POST /rx/patient/mpin` | patient | who am I; change MPIN |
+| `POST /rx/uploads` | patient (`Authorization: Bearer`) or staff (`X-Rx-Auth` + `patient_id`, testing) | form field `photo`; quality check, then queued |
+| `GET /rx/patient/prescriptions` | patient | own last 20 photos and their state (no prescription data) |
 | `/rx/admin/prescriptions[...]` | staff | list, detail, photo, line and follow-up edits, approve / verify / reject / clearer photo, masking problem |
 | `GET /rx/admin/medicines?q=` | staff | close names from the official medicine lists |
-| `/rx/admin/patients[...]` | staff | add a patient (name + pilot code), new link, link off |
+| `/rx/admin/patients[...]` | staff | registered patients; reset a forgotten MPIN (new one shown once); turn an account off / on |
 | `/rx/admin/staff[...]`, `GET /rx/admin/events` | admin | accounts (add, turn off, reset password, role), audit log |
 
 Errors come back as `{"detail": "..."}` from the module itself (the backend's error body replaces messages with a
@@ -52,11 +53,14 @@ generic patient-safe one).
 - **Staff:** personal accounts (bcrypt). A token signed with `RX_AUTH_SECRET`, valid 12 hours, kept only for the browser
   tab. 5 wrong passwords lock the account for 15 minutes; 20 attempts per address in 15 minutes. Turning an account
   off, or resetting / changing its password, signs it out everywhere. "Approved by" is the signed-in person.
-- **Patients:** a personal link per patient, `.../rx/upload#<code>`. The code is after `#`, so browsers never send it in
-  the URL (it stays out of access logs); the page sends it in a header. Only its SHA-256 is stored. Valid
-  `RX_LINK_DAYS` (60) days; staff can make a new one (the old one stops at once) or turn it off. At most
-  `RX_LINK_UPLOADS_PER_DAY` (5) photos per day. The page never shows the patient's name or prescription data.
-- The patient's name is stored in `rx_patients` for staff only; it is never sent to the AI or written to the logs.
+- **Patients** (2026-12-28; the earlier staff-made upload links were a demo and are removed): they sign up in the app
+  with their mobile number, name and a 4- or 6-digit MPIN, stored only as a bcrypt hash. Trivial MPINs (1111, 1234,
+  4321 ...) are refused. Token signed with `RX_AUTH_SECRET`, valid 30 days, sent as `Authorization: Bearer <token>`.
+  5 wrong MPINs lock the account for 15 minutes; 20 sign-ins and 10 new accounts per address in 15 minutes / an hour.
+  Staff reset a forgotten MPIN or turn an account off (both sign the patient out everywhere). At most
+  `RX_UPLOADS_PER_DAY` (5) photos per patient per day. The patient side never returns prescription data.
+- Name and mobile number are stored in `rx_patients` for staff only; never sent to the AI; the audit log keeps only the
+  last 4 digits.
 
 ## Processing
 
@@ -83,11 +87,10 @@ Memory measured locally: about 95 MB idle, about 285 MB once the OCR models are 
 
 ## Moving the review screen to the admin site later
 
-All API calls in `static/review.html` go through one setting, `RX_API` (default `/api/v1/rx`), and patient upload
-links are built from it, so they always point to the backend. If the screen is later served by the admin site
+All API calls in `static/review.html` go through one setting, `RX_API` (default `/api/v1/rx`). If the screen is later served by the admin site
 (vda-ui; plan: `docs/analysis/notes/2026-12-28-rx-screens-into-vda-ui.md` in the working directory), set
 `window.RX_CONFIG = { apiBase: "https://<backend>/api/v1/rx" }` before the page script. Until vda-ui has CI/CD, the
-backend keeps serving `/rx/review` and `/rx/upload`.
+backend keeps serving `/rx/review` (a copy is in vda-ui `public/rx/`; change both until then).
 
 ## Origin and checks
 
@@ -97,5 +100,5 @@ lines (rules), 187 names and the confidence table: identical, also with this bac
 and OCR patterns are unchanged (hence the E501 exceptions in `pyproject.toml`). Unit tests: `tests/unit/test_rx_module.py`
 (synthetic images only, no network or database).
 
-Patient-facing wording on the upload page is a draft that needs Dr. Garima's sign-off (Hindi and English must say the
-same thing).
+Patient-facing texts returned by the patient APIs (e.g. "Too many photos today") are drafts that need Dr. Garima's
+sign-off (Hindi and English must say the same thing); the app shows its own wording.

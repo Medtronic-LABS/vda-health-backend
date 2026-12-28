@@ -5,15 +5,18 @@ RX_AUTH_SECRET, valid 12 hours, sent back in the X-Rx-Auth header (kept only for
 lock the account for 15 minutes; an address may try 20 times in 15 minutes. Turning an account off or resetting its
 password signs it out everywhere (token_version).
 
-Patients: a personal upload link per patient. The link carries a long random code after "#", so the code is never
-sent in a URL to the server (it stays out of access logs); the page sends it in the X-Rx-Link header. Only the
-code's SHA-256 is stored. A link works for RX_LINK_DAYS days (60), can be turned off or replaced at any time, can
-only upload (at most RX_LINK_UPLOADS_PER_DAY photos a day, 5) and never shows prescription data.
+Patients (2026-12-28, user: patients sign in themselves in the app; the ANM-made upload links were a demo and are
+gone): an account per mobile number with a 4- or 6-digit MPIN, stored only as a bcrypt hash. Signing in returns a
+token signed with RX_AUTH_SECRET, valid 30 days, sent as "Authorization: Bearer <token>". 5 wrong MPINs lock the
+account for 15 minutes; an address may try 20 sign-ins in 15 minutes and create 10 accounts an hour. Trivial MPINs
+(1111, 1234, 4321 ...) are refused. Staff can reset a forgotten MPIN (a new one shown once) or turn an account off;
+both sign the patient out everywhere. The patient side never returns prescription data, only the state of a photo.
 """
 
 from __future__ import annotations
 
-import hashlib
+import itertools
+import re
 import secrets
 import time
 from collections import defaultdict, deque
@@ -35,6 +38,10 @@ LOCK_MINUTES = 15
 IP_ATTEMPTS, IP_WINDOW_S = 20, 15 * 60
 MIN_PASSWORD = 10
 TOKEN_TYPE = "rx-staff"  # noqa: S105 (the token's type label, not a secret)
+PATIENT_TOKEN_TYPE = "rx-patient"  # noqa: S105 (a label, not a secret)
+PATIENT_TOKEN_DAYS = 30
+PHONE = re.compile(r"[6-9]\d{9}")  # Indian mobile number, 10 digits
+SIGNUPS_PER_HOUR = 10
 
 
 class RxError(Exception):
@@ -62,7 +69,13 @@ class Staff:
 @dataclass(frozen=True)
 class Patient:
     id: int
-    code: str
+    name: str
+    phone: str
+
+    @property
+    def label(self) -> str:
+        """Who did it, in the audit log (never the full number)."""
+        return f"patient {self.id} (…{self.phone[-4:]})"
 
 
 # ------------------------------------------------------------------ passwords
@@ -182,27 +195,137 @@ async def login(db: AsyncSession, login_name: str, password: str, ip: str) -> tu
     return issue_token(staff, row["token_version"]), staff
 
 
-# ------------------------------------------------------------------ patient links
-def new_link_code() -> tuple[str, str]:
-    """(code shown once, hash stored)."""
-    code = secrets.token_urlsafe(32)
-    return code, link_hash(code)
+# ------------------------------------------------------------------ patients (phone + MPIN)
+def normalise_phone(phone: str) -> str:
+    digits = re.sub(r"\D", "", phone or "")
+    if len(digits) == 12 and digits.startswith("91"):
+        digits = digits[2:]
+    if not PHONE.fullmatch(digits):
+        raise RxError(400, "Enter a 10-digit mobile number")
+    return digits
 
 
-def link_hash(code: str) -> str:
-    return hashlib.sha256(code.encode()).hexdigest()
+def check_mpin(mpin: str) -> None:
+    """4 or 6 digits; not all the same digit and not a straight run up or down (1234, 4321, 123456)."""
+    if not re.fullmatch(r"\d{4}|\d{6}", mpin or ""):
+        raise RxError(400, "The MPIN must be 4 or 6 digits")
+    steps = {int(b) - int(a) for a, b in itertools.pairwise(mpin)}
+    if steps in ({0}, {1}, {-1}):
+        raise RxError(400, "Choose an MPIN that is harder to guess")
 
 
-async def patient_from_link(db: AsyncSession, code: str | None) -> Patient:
-    if not code or len(code) < 20:
-        raise RxError(401, "This link does not work. Please ask your ANM for a new one.")
+def random_mpin() -> str:
+    while True:
+        mpin = "".join(secrets.choice("0123456789") for _ in range(4))
+        try:
+            check_mpin(mpin)
+            return mpin
+        except RxError:
+            continue
+
+
+def issue_patient_token(patient: Patient, version: int) -> str:
+    now = int(time.time())
+    claims = {
+        "typ": PATIENT_TOKEN_TYPE,
+        "sub": str(patient.id),
+        "ver": version,
+        "iat": now,
+        "exp": now + PATIENT_TOKEN_DAYS * 86400,
+    }
+    return jwt.encode(claims, _secret(), algorithm="HS256")
+
+
+async def patient_from_token(db: AsyncSession, authorization: str | None) -> Patient:
+    token = (authorization or "").removeprefix("Bearer ").strip() if authorization else ""
+    if not token:
+        raise RxError(401, "Please sign in")
+    try:
+        claims: dict[str, Any] = jwt.decode(token, _secret(), algorithms=["HS256"], options={"require": ["exp", "sub"]})
+    except jwt.PyJWTError as exc:
+        raise RxError(401, "Please sign in again") from exc
+    if claims.get("typ") != PATIENT_TOKEN_TYPE:
+        raise RxError(401, "Please sign in")
+    row = await store.one(
+        db, "SELECT id, name, phone, active, token_version FROM rx_patients WHERE id = :id", {"id": int(claims["sub"])}
+    )
+    if not row or not row["active"] or not row["phone"] or row["token_version"] != claims.get("ver"):
+        raise RxError(401, "Please sign in again")
+    return Patient(id=row["id"], name=row["name"], phone=row["phone"])
+
+
+_signups: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _signup_allowed(ip: str) -> bool:
+    now = time.monotonic()
+    q = _signups[ip]
+    while q and now - q[0] > 3600:
+        q.popleft()
+    if len(q) >= SIGNUPS_PER_HOUR:
+        return False
+    q.append(now)
+    return True
+
+
+async def patient_signup(db: AsyncSession, phone: str, name: str, mpin: str, ip: str) -> tuple[str, Patient]:
+    number = normalise_phone(phone)
+    name = " ".join((name or "").split())
+    if not 2 <= len(name) <= 100:
+        raise RxError(400, "Enter your name")
+    check_mpin(mpin)
+    if not _signup_allowed(ip):
+        raise RxError(429, "Too many new accounts from this network: try again later")
+    if await store.value(db, "SELECT 1 FROM rx_patients WHERE phone = :p", {"p": number}):
+        raise RxError(409, "This mobile number is already registered: sign in with your MPIN")
+    pid = await store.value(
+        db,
+        "INSERT INTO rx_patients (name, phone, mpin_hash, created_by) VALUES (:n, :p, :h, 'self') RETURNING id",
+        {"n": name, "p": number, "h": hash_password(mpin)},
+    )
+    patient = Patient(id=int(pid), name=name, phone=number)
+    await store.event(db, patient.label, "patient", pid, "patient_signed_up")
+    await db.commit()
+    return issue_patient_token(patient, 1), patient
+
+
+async def patient_login(db: AsyncSession, phone: str, mpin: str, ip: str) -> tuple[str, Patient]:
+    """Same protection as staff sign-in; the reason for a failure is never shown."""
+    try:
+        number = normalise_phone(phone)
+    except RxError as exc:
+        raise RxError(401, "Wrong mobile number or MPIN") from exc
+    if not _ip_allowed(ip):
+        raise RxError(429, "Too many attempts from this network: wait 15 minutes")
     row = await store.one(
         db,
-        "SELECT id, code, link_active, link_expires_at FROM rx_patients WHERE link_hash = :h",
-        {"h": link_hash(code)},
+        "SELECT id, name, phone, mpin_hash, active, failed_logins, locked_until, token_version FROM rx_patients"
+        " WHERE phone = :p",
+        {"p": number},
     )
-    if not row or not row["link_active"]:
-        raise RxError(401, "This link does not work. Please ask your ANM for a new one.")
-    if row["link_expires_at"] and datetime.fromisoformat(row["link_expires_at"]) < datetime.now(UTC):
-        raise RxError(401, "This link has expired. Please ask your ANM for a new one.")
-    return Patient(id=row["id"], code=row["code"])
+    now = datetime.now(UTC)
+    if row and row["locked_until"] and datetime.fromisoformat(row["locked_until"]) > now:
+        await store.event(db, f"…{number[-4:]}", "auth", row["id"], "patient_login_locked")
+        await db.commit()
+        raise RxError(423, f"Too many wrong MPINs: try again in {LOCK_MINUTES} minutes")
+    if not row or not row["active"] or not row["mpin_hash"] or not password_ok(mpin, row["mpin_hash"]):
+        if row:
+            failed = row["failed_logins"] + 1
+            lock = now + timedelta(minutes=LOCK_MINUTES) if failed >= MAX_FAILED else None
+            await store.run(
+                db,
+                "UPDATE rx_patients SET failed_logins = :f, locked_until = :lock WHERE id = :id",
+                {"f": 0 if lock else failed, "lock": lock, "id": row["id"]},
+            )
+        await store.event(db, f"…{number[-4:]}", "auth", row["id"] if row else "-", "patient_login_failed")
+        await db.commit()
+        raise RxError(401, "Wrong mobile number or MPIN")
+    await store.run(
+        db,
+        "UPDATE rx_patients SET failed_logins = 0, locked_until = NULL, last_login_at = now() WHERE id = :id",
+        {"id": row["id"]},
+    )
+    patient = Patient(id=row["id"], name=row["name"], phone=row["phone"])
+    await store.event(db, patient.label, "auth", patient.id, "patient_login")
+    await db.commit()
+    return issue_patient_token(patient, row["token_version"]), patient

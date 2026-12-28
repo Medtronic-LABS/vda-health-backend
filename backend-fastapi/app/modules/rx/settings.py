@@ -67,11 +67,6 @@ def _int(name: str, default: int) -> int:
         return default
 
 
-def link_days() -> int:
-    """How long a patient's upload link works (days)."""
-    return _int("RX_LINK_DAYS", 60)
-
-
 def uploads_per_day() -> int:
-    """At most this many photos per patient link in 24 hours."""
-    return _int("RX_LINK_UPLOADS_PER_DAY", 5)
+    """At most this many photos per patient in 24 hours (RX_UPLOADS_PER_DAY; RX_LINK_UPLOADS_PER_DAY still works)."""
+    return _int("RX_UPLOADS_PER_DAY", _int("RX_LINK_UPLOADS_PER_DAY", 5))

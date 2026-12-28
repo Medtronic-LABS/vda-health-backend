@@ -270,7 +270,6 @@
   <form method="dialog"><button class="btn">Close</button></form></div></dialog>
 <dialog id="zoom" class="big"><img id="zoom-img" alt="Prescription photo, full size"></dialog>
 
-<script src="/api/v1/rx/assets/qrcode.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
 // One place for the backend address (2026-12-28). The screen may later move to the admin site (vda-ui, see
@@ -819,56 +818,33 @@ async function boot() {
 }
 function started() { $("me").textContent = `${me.name} (${me.role.toUpperCase()})`; renderTabs(); showTab(tab); }
 
-const uploadUrl = (code) => `${RX_API_ABS}/upload#${code}`;   // the backend's page, wherever this screen is served
-function showLink(p, res) {
-  const url = uploadUrl(res.link_code);
-  let qr = null;
-  try { const q = qrcode(0, "M"); q.addData(url); q.make(); qr = el("div", { class:"qr" }); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2 }); } catch {}
-  const copy = el("button", { class:"btn", onclick: async () => { try { await navigator.clipboard.writeText(url); copy.textContent = "Copied"; } catch { copy.textContent = "Select the link and copy it"; } } }, "Copy link");
-  $("linkbody").replaceChildren(
-    el("h2", { style:"margin:0" }, `Upload link for ${p.name} · ${p.code}`),
-    el("div", { class:"note" }, `Works until ${new Date(res.expires_at).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" })}. `,
-      "Shown only now: send it to the patient (WhatsApp) or let them scan the code. Anyone with the link can upload photos for this patient, so send it only to them."),
-    el("div", { class:"linkbox" }, qr, el("div", {}, el("div", { class:"url" }, url), el("div", { style:"margin-top:8px;display:flex;gap:8px" }, copy,
-      el("form", { method:"dialog" }, el("button", { class:"btn primary" }, "Done"))))));
-  $("linkdlg").showModal();
-}
 async function renderPatients() {
+  // Patients sign up themselves in the app (mobile number + MPIN, 2026-12-28); staff can reset a forgotten MPIN,
+  // turn an account off, or upload a photo for a patient (testing).
   const panel = $("panel");
-  const form = el("form", { class:"pform" });
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    const code = form.code.value.trim(), name = form.pname.value.trim();
-    try { const res = await post(`${RX_API}/admin/patients`, { code, name }); form.reset(); await renderPatients(); showLink({ code: res.code, name }, res); }
-    catch (err) { alert(err.message); }
-  };
-  form.append(el("label", {}, "Patient name", el("input", { name:"pname", required:true, minlength:"2", maxlength:"100", size:"24" })),
-    el("label", {}, "Pilot code (e.g. PHC1-017)", el("input", { name:"code", required:true, pattern:"[A-Za-z0-9][A-Za-z0-9_-]*", maxlength:"30", size:"14" })),
-    el("button", { class:"btn primary" }, "Add patient and make link"));
   panel.replaceChildren(el("h2", {}, "Patients"),
-    el("p", { class:"lead" }, "Each patient gets a personal upload link (no password). The name is shown only to staff, never to the AI."),
-    form, el("div", { class:"note" }, "Loading…"));
+    el("p", { class:"lead" }, "Patients create their own account in the app with their mobile number and an MPIN. Names and numbers are shown only to staff, never to the AI."),
+    el("div", { class:"note" }, "Loading…"));
   try { patientsCache = await api(`${RX_API}/admin/patients`); } catch (err) { panel.lastChild.textContent = err.message; return; }
   const fileIn = el("input", { type:"file", accept:"image/*", hidden:true });
+  const change = async (p, active) => { try { await post(`${RX_API}/admin/patients/${p.id}`, { active }); renderPatients(); } catch (err) { alert(err.message); } };
   const rowsEl = patientsCache.map((p) => {
-    const expired = p.link_expires_at && new Date(p.link_expires_at) < new Date();
-    const state = !p.link_active ? el("span", { class:"pill off" }, "Link off") : expired ? el("span", { class:"pill off" }, "Link expired")
-      : el("span", { class:"pill on" }, `Link works until ${new Date(p.link_expires_at).toLocaleDateString("en-IN", { day:"numeric", month:"short" })}`);
+    const locked = p.locked_until && new Date(p.locked_until) > new Date();
+    const state = !p.active ? el("span", { class:"pill off" }, "Off") : locked ? el("span", { class:"pill off" }, "Locked (wrong MPIN)") : el("span", { class:"pill on" }, "Active");
     return el("tr", {},
-      el("td", {}, el("b", {}, p.name)), el("td", {}, p.code), el("td", {}, state),
+      el("td", {}, el("b", {}, p.name)), el("td", {}, p.phone ? `…${p.phone.slice(-4)}` : "—"), el("td", {}, state),
       el("td", {}, `${p.uploads}`, p.last_upload ? el("span", { class:"note" }, ` · last ${fmt(p.last_upload)}`) : ""),
       el("td", { style:"white-space:nowrap" },
-        el("button", { class:"btn", onclick: async () => {
-          if (p.link_active && !confirm(`Make a new link for ${p.name}? The old link stops working at once.`)) return;
-          try { showLink(p, await post(`${RX_API}/admin/patients/${p.id}/link`, {})); renderPatients(); } catch (err) { alert(err.message); } } }, "New link"), " ",
-        p.link_active ? el("button", { class:"btn danger", onclick: async () => {
-          if (!confirm(`Turn off ${p.name}'s link? They cannot upload until you make a new one.`)) return;
-          try { await post(`${RX_API}/admin/patients/${p.id}/link-off`, {}); renderPatients(); } catch (err) { alert(err.message); } } }, "Link off") : "", " ",
+        p.phone ? el("button", { class:"btn", onclick: async () => {
+          if (!confirm(`Give ${p.name} a new MPIN? The old one stops working and the patient signs in again.`)) return;
+          try { const r = await post(`${RX_API}/admin/patients/${p.id}/reset-mpin`, {}); showSecret(`New MPIN for ${p.name}`, r.mpin, "MPIN, shown only now. Tell it to the patient directly; they can change it in the app:"); renderPatients(); }
+          catch (err) { alert(err.message); } } }, "Reset MPIN") : "", " ",
+        el("button", { class: p.active ? "btn danger" : "btn", onclick: () => (p.active ? confirm(`Turn off ${p.name}'s account? They are signed out and cannot sign in.`) : true) && change(p, !p.active) }, p.active ? "Turn off" : "Turn on"), " ",
         el("button", { class:"btn", onclick: () => { fileIn.onchange = () => staffUpload(p, fileIn); fileIn.click(); } }, "Upload photo")));
   });
-  panel.replaceChildren(panel.children[0], panel.children[1], form, fileIn, patientsCache.length
-    ? el("table", { class:"ptable" }, el("thead", {}, el("tr", {}, ...["Name", "Code", "Upload link", "Photos", ""].map((h) => el("th", {}, h)))), el("tbody", {}, rowsEl))
-    : el("div", { class:"note" }, "No patients yet."));
+  panel.replaceChildren(panel.children[0], panel.children[1], fileIn, patientsCache.length
+    ? el("table", { class:"ptable" }, el("thead", {}, el("tr", {}, ...["Name", "Mobile", "Account", "Photos", ""].map((h) => el("th", {}, h)))), el("tbody", {}, rowsEl))
+    : el("div", { class:"note" }, "No patients yet. They appear here when they sign up in the app."));
 }
 async function staffUpload(p, input) {
   const f = input.files[0]; input.value = ""; if (!f) return;
@@ -910,9 +886,9 @@ async function renderStaff() {
         el("button", { class:"btn", onclick: () => confirm(`Reset ${s.name}'s password? They are signed out everywhere.`) && change(s, { reset_password: true }, (r) => showSecret(`New password for ${s.login}`, r.password)) }, "Reset password"), " ",
         el("button", { class: s.active ? "btn danger" : "btn", onclick: () => change(s, { active: !s.active }) }, s.active ? "Turn off" : "Turn on")]))))));
 }
-function showSecret(title, password) {
+function showSecret(title, password, lead) {
   $("linkbody").replaceChildren(el("h2", { style:"margin:0" }, title),
-    password ? [el("div", { class:"note" }, "Password, shown only now. Give it to the person directly (not by email or group chat):"), el("div", { class:"secret" }, password)] : el("div", { class:"note" }, "Done."),
+    ...(password ? [el("div", { class:"note" }, lead || "Password, shown only now. Give it to the person directly (not by email or group chat):"), el("div", { class:"secret" }, password)] : [el("div", { class:"note" }, "Done.")]),
     el("form", { method:"dialog", style:"margin-top:10px" }, el("button", { class:"btn primary" }, "Done")));
   $("linkdlg").showModal();
 }

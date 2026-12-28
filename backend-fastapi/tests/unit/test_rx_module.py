@@ -219,11 +219,49 @@ async def test_an_expired_or_foreign_token_is_refused() -> None:
         assert err.value.status == 401
 
 
-def test_link_codes_are_long_and_only_their_hash_is_kept() -> None:
-    code, hashed = auth.new_link_code()
-    assert len(code) >= 40 and code not in hashed
-    assert auth.link_hash(code) == hashed
-    assert auth.new_link_code()[0] != code
+@pytest.mark.parametrize("mpin", ["1111", "1234", "4321", "123456", "654321", "000000", "12a4", "123", "12345"])
+def test_weak_or_malformed_mpins_are_refused(mpin: str) -> None:
+    with pytest.raises(auth.RxError):
+        auth.check_mpin(mpin)
+
+
+@pytest.mark.parametrize("mpin", ["2580", "9071", "385920"])
+def test_good_mpins_are_accepted_and_only_hashed(mpin: str) -> None:
+    auth.check_mpin(mpin)
+    hashed = auth.hash_password(mpin)
+    assert mpin not in hashed and auth.password_ok(mpin, hashed) and not auth.password_ok("0000", hashed)
+
+
+def test_random_mpins_pass_the_check() -> None:
+    for _ in range(50):
+        auth.check_mpin(auth.random_mpin())
+
+
+@pytest.mark.parametrize(
+    ("raw", "want"), [("9876543210", "9876543210"), ("+91 98765 43210", "9876543210"), ("919876543210", "9876543210")]
+)
+def test_mobile_numbers_are_normalised(raw: str, want: str) -> None:
+    assert auth.normalise_phone(raw) == want
+
+
+@pytest.mark.parametrize("raw", ["12345", "1234567890", "98765432101", ""])
+def test_bad_mobile_numbers_are_refused(raw: str) -> None:
+    with pytest.raises(auth.RxError):
+        auth.normalise_phone(raw)
+
+
+async def test_patient_tokens_are_separate_from_staff_tokens() -> None:
+    use(RX_AUTH_SECRET=SECRET)
+    staff_token = auth.issue_token(auth.Staff(id=1, login="a", name="A", role="anm"), 1)
+    patient_token = auth.issue_patient_token(auth.Patient(id=1, name="P", phone="9876543210"), 1)
+    claims = jwt.decode(patient_token, SECRET, algorithms=["HS256"])
+    assert claims["typ"] == auth.PATIENT_TOKEN_TYPE and claims["exp"] - claims["iat"] == auth.PATIENT_TOKEN_DAYS * 86400
+    for bad in (f"Bearer {staff_token}", None, "Bearer", "Bearer garbage"):  # refused before any database access
+        with pytest.raises(auth.RxError) as err:
+            await auth.patient_from_token(None, bad)  # type: ignore[arg-type]
+        assert err.value.status == 401
+    with pytest.raises(auth.RxError):
+        await auth.staff_from_token(None, patient_token)  # type: ignore[arg-type]
 
 
 def test_login_attempts_per_address_are_limited() -> None:
@@ -238,9 +276,9 @@ def test_settings_defaults() -> None:
     use()
     assert cfg.enabled() is False
     assert cfg.read_model() == "gemini-3.6-flash" and cfg.read_thinking() == "high"
-    assert cfg.link_days() == 60 and cfg.uploads_per_day() == 5 and cfg.max_upload_mb() == 15
-    use(RX_ENABLED="true", RX_LINK_DAYS="30", RX_MAX_UPLOAD_MB="nonsense")
-    assert cfg.enabled() is True and cfg.link_days() == 30 and cfg.max_upload_mb() == 15
+    assert cfg.uploads_per_day() == 5 and cfg.max_upload_mb() == 15
+    use(RX_ENABLED="true", RX_UPLOADS_PER_DAY="8", RX_MAX_UPLOAD_MB="nonsense")
+    assert cfg.enabled() is True and cfg.uploads_per_day() == 8 and cfg.max_upload_mb() == 15
 
 
 async def test_module_answers_404_while_off() -> None:
@@ -249,7 +287,6 @@ async def test_module_answers_404_while_off() -> None:
     assert isinstance(off, JSONResponse) and off.status_code == 404
     use(RX_ENABLED="true")
     assert isinstance(await router.review_page(), FileResponse)
-    assert isinstance(await router.upload_page(), FileResponse)
 
 
 def test_condition_guessed_from_the_diagnosis() -> None:

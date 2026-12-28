@@ -28,17 +28,31 @@ STATEMENTS = (
         created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
         created_by      TEXT
     )""",
-    # Patients of the pilot and their personal upload link (only the link code's SHA-256 is stored).
+    # Patients: they sign up in the app with their mobile number and an MPIN (bcrypt hash only), 2026-12-28.
     """CREATE TABLE IF NOT EXISTS rx_patients (
         id              BIGSERIAL PRIMARY KEY,
-        code            TEXT NOT NULL UNIQUE,               -- pilot code, e.g. PHC1-017
+        code            TEXT UNIQUE,                        -- optional pilot code (unused since 2026-12-28)
         name            TEXT NOT NULL,                      -- shown to staff only; never sent to the AI
-        link_hash       TEXT UNIQUE,
-        link_expires_at TIMESTAMPTZ,
-        link_active     BOOLEAN NOT NULL DEFAULT false,
+        phone           TEXT,                               -- 10-digit mobile number, unique (index below)
+        mpin_hash       TEXT,
+        active          BOOLEAN NOT NULL DEFAULT true,
+        failed_logins   INT NOT NULL DEFAULT 0,
+        locked_until    TIMESTAMPTZ,
+        token_version   INT NOT NULL DEFAULT 1,             -- +1 signs the patient out everywhere
+        last_login_at   TIMESTAMPTZ,
         created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
-        created_by      TEXT
+        created_by      TEXT                                -- "self" when the patient signed up
     )""",
+    # Databases made before 2026-12-28 (patients added by staff with an upload link): add the sign-in columns. The
+    # old link columns stay, unused, so nothing is deleted.
+    "ALTER TABLE rx_patients ALTER COLUMN code DROP NOT NULL",
+    """ALTER TABLE rx_patients ADD COLUMN IF NOT EXISTS phone TEXT, ADD COLUMN IF NOT EXISTS mpin_hash TEXT,
+        ADD COLUMN IF NOT EXISTS active BOOLEAN NOT NULL DEFAULT true,
+        ADD COLUMN IF NOT EXISTS failed_logins INT NOT NULL DEFAULT 0,
+        ADD COLUMN IF NOT EXISTS locked_until TIMESTAMPTZ,
+        ADD COLUMN IF NOT EXISTS token_version INT NOT NULL DEFAULT 1,
+        ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ""",
+    "CREATE UNIQUE INDEX IF NOT EXISTS rx_patients_phone_idx ON rx_patients (phone)",
     """CREATE TABLE IF NOT EXISTS rx_prescriptions (
         id              BIGSERIAL PRIMARY KEY,
         patient_id      BIGINT NOT NULL REFERENCES rx_patients(id),
