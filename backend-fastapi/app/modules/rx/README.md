@@ -81,6 +81,14 @@ Memory measured locally: about 95 MB idle, about 285 MB once the OCR models are 
   5 days (the "x 1" is part of the dose pattern); "Aft food" -> after food. No change on the 294 rule runs over the
   AIIMS answer keys (sets 1 and 2).
 
+## Moving the review screen to the admin site later
+
+All API calls in `static/review.html` go through one setting, `RX_API` (default `/api/v1/rx`), and patient upload
+links are built from it, so they always point to the backend. If the screen is later served by the admin site
+(vda-ui; plan: `docs/analysis/notes/2026-12-28-rx-screens-into-vda-ui.md` in the working directory), set
+`window.RX_CONFIG = { apiBase: "https://<backend>/api/v1/rx" }` before the page script. Until vda-ui has CI/CD, the
+backend keeps serving `/rx/review` and `/rx/upload`.
+
 ## Origin and checks
 
 The privacy gateway, reader, rules and medicine lists come from the Sehat Saathi prescription POC. On moving them
