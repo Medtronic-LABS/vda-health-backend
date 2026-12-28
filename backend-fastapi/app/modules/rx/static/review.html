@@ -203,6 +203,13 @@
     .queue { position:sticky; bottom:0; }
     .qfilter { display:none; }
   }
+  /* notes besides medicines (2026-12-28) */
+  .refcard { margin:10px 0 4px; background:var(--bad-bg); border:1px solid var(--bad); border-left:5px solid var(--bad); border-radius:12px; padding:10px 12px 10px 14px; }
+  .ref-head { display:flex; gap:10px; align-items:baseline; color:var(--bad); font-size:15px; }
+  .ref-text { margin:6px 0 0; font-size:16px; font-weight:700; color:var(--ink); }
+  .ref-tick { display:inline-flex; gap:8px; align-items:center; margin-top:8px; font-size:14px; font-weight:600; cursor:pointer; }
+  .ref-tick input { width:18px; height:18px; }
+  .notecard .chips { margin-left:0; } .notelist { margin:6px 0 0; padding-left:20px; font-size:14px; }
   /* tabs and the Patients / Staff / Log panels (2026-12-24) */
   .tabs { display:flex; gap:4px; }
   .tabs button { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:4px 12px; font-size:13px; font-weight:600; color:var(--muted); }
@@ -272,6 +279,7 @@ let token = store.get("rx_token") || "", me = null;     // me: {name, login, rol
 let filter = "awaiting_verification,uploaded,masking,reading,failed", current = null, rx = null, view = "original", listTimer = null, rows = [];
 let hot = null;                                   // index of the hovered line (photo mark <-> card)
 let condChoice = null;                            // condition tapped by the reviewer (not saved until Approve)
+let referralsTold = false;                        // "Told the patient" ticked for the card's referrals
 const pickOpen = new Map();                       // line id -> open picker ("often" | "days" | "food" | "kind" | "more")
 const nameCache = new Map();                      // name -> close names from the medicine lists
 const STATUS = { uploaded:"Uploaded", masking:"Masking", reading:"Reading", awaiting_verification:"To verify",
@@ -285,7 +293,7 @@ const KIND = { home:"Reminder (home medicine)", as_needed:"Only when needed (SOS
 const TAG = { as_needed:"When needed (SOS) · no reminder", history:"Already taking · no reminder", clinic:"Given at the clinic",
   crossed_out:"Crossed out", removed:"Removed" };
 const COND = [["", "— choose —"],["htn","Hypertension"],["dm","Diabetes"],["both","Both"],["neither","Neither"],["not_known","Not known"]];
-const FOOD = [["","—"],["before","Before food"],["before_breakfast","Before breakfast"],["after","After food"]];
+const FOOD = [["","—"],["before","Before food"],["before_breakfast","Before breakfast"],["after","After food"],["with","With food"]];   // "With food": 2026-12-28 (patient wording needs Dr. Garima)
 const SLOT = { morning:"Morning", afternoon:"Afternoon", night:"Night", any:"Once a day" };
 
 function el(tag, attrs = {}, ...kids) {
@@ -372,7 +380,7 @@ async function loadList() {
 }
 
 // ------------------------------------------------------------------ one prescription
-async function open(id) { current = id; view = "original"; hot = null; pickOpen.clear(); condChoice = null; await reload(); loadList(); }
+async function open(id) { current = id; view = "original"; hot = null; pickOpen.clear(); condChoice = null; referralsTold = false; await reload(); loadList(); }
 async function reload() {
   try { rx = await api(`/api/v1/rx/admin/prescriptions/${current}`); } catch (e) { $("notes").replaceChildren(el("div", { class:"banner bad" }, e.message)); return; }
   render();
@@ -391,7 +399,7 @@ const CONF_LABEL = { high:"High", mid:"Medium", low:"Low", typed:"Typed" };
 // "Morning 1 · Night 1" for tablets; other units are named ("Morning 5 ml", "2 puffs"); a dose at any time of day reads
 // "5 ml once a day" (it used to show "Once a day 5": the amount without its unit after the label)
 const UNIT = { ml:["ml", "ml"], tsp:["tsp", "tsp"], puff:["puff", "puffs"], drop:["drop", "drops"], application:["application", "applications"],
-               rinse:["rinse", "rinses"] };
+               rinse:["rinse", "rinses"], unit:["unit", "units"] };   // unit: insulin (2026-12-28)
 function amountText(n, unit) { const u = UNIT[unit]; return u ? `${n} ${n == 1 ? u[0] : u[1]}` : `${n}`; }
 function howOften(l) {
   const s = l.slots || {}, unit = l.dose_unit;
@@ -432,6 +440,7 @@ function amountsFor(l) {                                       // amount buttons
   const u = l.dose_unit || ((l.form || "").startsWith("syr") ? "ml" : null);
   if (u === "ml") return { unit: "ml", list: [2.5, 5, 10, 15] };
   if (u === "tsp") return { unit: "tsp", list: [0.5, 1, 2] };
+  if (u === "unit") return { unit: "unit", list: [4, 6, 8, 10, 12] };
   if (u in UNIT) return { unit: u, list: [1, 2] };
   return { unit: null, list: [0.5, 1, 2] };
 }
@@ -615,6 +624,7 @@ function render() {
         e.target.parentNode.querySelectorAll(".opt").forEach((b) => b.setAttribute("aria-pressed", b === e.target));
         e.target.closest(".condcard").querySelector(".cond-sug")?.remove(); } }, v))));
   const low = lines.filter((l) => ["low", "mid"].includes(confClass(l))).length, pending = lines.filter(needsChoice);
+  const notesRead = r.notes || [], hasReferral = notesRead.some((n) => n.type === "referral");
   $("summary").replaceChildren(...(lines.length ? [`${lines.length} medicine${lines.length === 1 ? "" : "s"} · `,
     low ? el("span", { class:"red" }, `${low} to check`) : el("span", { class:"green" }, "all sure")] : []));
   const decide = (path, title, text, label) => async () => {
@@ -623,8 +633,10 @@ function render() {
   $("actions").replaceChildren(...(editable() ? [
     el("button", { class:"btn danger", onclick: decide("reject", "Reject this prescription", "Why? (e.g. not a prescription, not this patient)", "Reject") }, "Reject"),
     el("button", { class:"btn", onclick: decide("clearer-photo", "Ask for a clearer photo", "This message is shown to the patient.", "Ask") }, "Clearer photo"),
-    el("button", { class:"btn primary", id:"approve", disabled: !lines.length || pending.length > 0,
-      title: pending.length ? `Choose how often for ${pending.length} medicine(s) first` : "Approve all medicines and start reminders (key A)",
+    el("button", { class:"btn primary", id:"approve", disabled: !lines.length || pending.length > 0 || (hasReferral && !referralsTold),
+      title: pending.length ? `Choose how often for ${pending.length} medicine(s) first`
+        : hasReferral && !referralsTold ? "Tell the patient about the referral and tick \"Told the patient\" first"
+        : "Approve all medicines and start reminders (key A)",
       onclick: approve }, lines.length ? `Approve ${lines.length}` : "Approve", el("kbd", {}, "A")),
   ] : [el("button", { class:"btn", onclick: () => { $("history-list").replaceChildren(...r.events.map((e) => el("li", {}, `${fmt(e.at)} · ${e.actor} · ${e.action.replaceAll("_", " ")}`))); $("history").showModal(); } }, `History (${r.events.length})`)]));
 
@@ -663,10 +675,26 @@ function render() {
   const placed = IT.filter((it) => it.box), flowing = IT.filter((it) => !it.box);
   const cards = IT.map((it) => it.type === "fu" ? fuCard(it) : lineCard(it));
   cards.forEach((c, k) => { if (!IT[k].box) c.classList.add("flow"); hookHover(c, IT[k].i); });
-  const top = el("div", { id:"notes-top" }, condStrip, kids);
+  // Notes besides medicines (2026-12-28): referrals at the top (must be told to the patient before Approve), tests and
+  // advice as cards below. Text exactly as written on the card (Hindi stays Hindi).
+  const refs = notesRead.filter((n) => n.type === "referral");
+  const refCards = refs.length && !BUSY.includes(r.status) ? el("section", { class:"refcard", "aria-label":"Referral" },
+    el("div", { class:"ref-head" }, el("b", {}, refs.length > 1 ? "Referrals" : "Referral"), el("span", { class:"note" }, "written on the card · tell the patient")),
+    refs.map((n) => el("div", { class:"ref-text" }, n.text)),
+    editable() ? el("label", { class:"ref-tick" }, el("input", { type:"checkbox", checked: referralsTold, onchange: (e) => {
+      referralsTold = e.target.checked; const b = $("approve"); if (b) { b.disabled = !lines.length || pending.length > 0 || !referralsTold;
+        b.title = referralsTold ? "Approve all medicines and start reminders (key A)" : "Tell the patient about the referral and tick \"Told the patient\" first"; } } }),
+      " Told the patient") : null) : null;
+  const group = (typ, title) => { const ns = notesRead.filter((n) => n.type === typ); return ns.length ? el("article", { class:"card flow notecard" },
+    el("div", { class:"c-head" }, el("span", { class:"conf typed" }, title), el("span", { class:"note" }, "written on the card")),
+    typ === "test" ? el("div", { class:"chips" }, ns.map((n) => el("span", { class:"chip" }, n.text)))
+                   : el("ul", { class:"notelist" }, ns.map((n) => el("li", {}, n.text)))) : null; };
+  const noteCards = BUSY.includes(r.status) ? [] : [group("test", "Tests"), group("advice", "Advice"), group("other", "Other notes")].filter(Boolean);
+  const top = el("div", { id:"notes-top" }, condStrip, refCards, kids);
   const flowBox = el("div", { id:"flow" },
     flowing.length && placed.length ? el("div", { class:"section" }, "Not matched to a line on the photo") : null,
     cards.filter((c, k) => !IT[k].box),
+    noteCards.length ? el("div", { class:"section" }, "Also written on the card") : null, noteCards,
     editable() ? el("form", { class:"addline", onsubmit: async (e) => { e.preventDefault();
         const w = e.target.w.value.trim(); if (!w) return;
         try { await post(`/api/v1/rx/admin/prescriptions/${current}/lines`, { written: w, form: e.target.f.value }); await reload(); } catch (err) { alert(err.message); } } },
@@ -743,7 +771,7 @@ $("zoom").onclick = () => $("zoom").close();
 async function approve() {
   const b = $("approve"); if (!b || b.disabled) return;
   b.disabled = true;
-  try { const res = await post(`/api/v1/rx/admin/prescriptions/${current}/approve`, { condition: ($("cond") || {}).value || "not_known" });
+  try { const res = await post(`/api/v1/rx/admin/prescriptions/${current}/approve`, { condition: ($("cond") || {}).value || "not_known", referrals_told: referralsTold });
         if (res.warning) alert(res.warning); await loadList(); next(); }
   catch (e) { alert(e.message); b.disabled = false; }
 }

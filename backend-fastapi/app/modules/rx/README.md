@@ -68,6 +68,19 @@ If the gateway is not sure a photo is safely masked, nothing goes to the AI (`no
 
 Memory measured locally: about 95 MB idle, about 285 MB once the OCR models are loaded (first photo onwards).
 
+## Notes, food and units (2026-12-28)
+
+- **Notes besides medicines** are shown on the review screen as written (Hindi stays Hindi): referrals in a red card
+  at the top, tests and advice as cards below (`notes` in `GET /rx/admin/prescriptions/{id}`, from the reading). Until
+  then only follow-ups were shown, so referrals such as "आज जिला अस्पताल जाएं" never reached the ANM. **A card with a
+  referral can be approved only after "Told the patient" is ticked** (`referrals_told` on approve / verify; refused with
+  a message otherwise; recorded in the audit log).
+- **"With food"** is a fifth food option ("with food", "with meals", "खाने के साथ", "भोजन के साथ"); the written text wins
+  over the reader's field. The patient-facing reminder wording for it needs Dr. Garima's sign-off.
+- Rules: insulin "10 Unit" -> 10 units (dose unit `unit`); "1/2" or "½" -> half a tablet; "1 x 1 x 1 - 5 days" keeps
+  5 days (the "x 1" is part of the dose pattern); "Aft food" -> after food. No change on the 294 rule runs over the
+  AIIMS answer keys (sets 1 and 2).
+
 ## Origin and checks
 
 The privacy gateway, reader, rules and medicine lists come from the Sehat Saathi prescription POC. On moving them

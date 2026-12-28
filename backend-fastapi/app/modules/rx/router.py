@@ -319,6 +319,7 @@ async def staff_detail(rx_id: int, request: Request, db: AsyncSession = Depends(
     return {
         **rx,
         "hidden": rx["hidden"] or [],
+        "notes": notes_of(rx),
         "lines": await _lines(db, rx_id),
         "followups": await _followups(db, rx_id),
         "current_plan": {"id": current["id"], "verified_at": current["decided_at"]} if current else None,
@@ -477,6 +478,25 @@ async def edit_followup(rx_id: int, request: Request, db: AsyncSession = Depends
 class Decision(BaseModel):
     note: str = Field("", max_length=1000)
     condition: str | None = None
+    referrals_told: bool = False  # the ANM ticked "Told the patient" for every referral on the card
+
+
+NOTE_TYPES = ("referral", "test", "advice", "other")
+
+
+def notes_of(rx: dict[str, Any]) -> list[dict[str, Any]]:
+    """Everything else the reader found on the card (2026-12-28: only follow-ups were shown, so tests, advice and
+    referrals such as "आज जिला अस्पताल जाएं" never reached the ANM). Text exactly as written, with its place on the
+    original photo. Follow-ups are left out: they have their own cards (rx_followups)."""
+    report = rx.get("mask") or {}
+    out = []
+    for o in (rx.get("reading") or {}).get("other") or []:
+        text = str(o.get("text") or "").strip()
+        if not text or o.get("type") == "follow_up":
+            continue
+        typ = o.get("type") if o.get("type") in NOTE_TYPES else "other"
+        out.append({"type": typ, "text": text, "box": pipeline.photo_box(o.get("box_2d"), report)})
+    return out
 
 
 def guess_condition(diagnosis: str | None) -> str:
@@ -487,12 +507,18 @@ def guess_condition(diagnosis: str | None) -> str:
     return "both" if htn and dm else "htn" if htn else "dm" if dm else "not_known"
 
 
-async def _verify(db: AsyncSession, rx_id: int, staff: Staff, note: str, condition: str | None) -> dict[str, Any]:
-    """Every line must be checked; a home medicine needs its times of day; the newest approved prescription becomes
-    the patient's plan. No duration on the card = reminders until the next prescription."""
+async def _verify(
+    db: AsyncSession, rx_id: int, staff: Staff, note: str, condition: str | None, referrals_told: bool = False
+) -> dict[str, Any]:
+    """Every line must be checked; a home medicine needs its times of day; a referral on the card must have been told
+    to the patient; the newest approved prescription becomes the patient's plan. No duration on the card = reminders
+    until the next prescription."""
     if condition not in CONDITIONS:
         raise RxError(400, "Confirm the condition (hypertension, diabetes, both, neither or not known)")
     rx = await _open(db, rx_id)
+    referrals = [n["text"] for n in notes_of(rx) if n["type"] == "referral"]
+    if referrals and not referrals_told:
+        raise RxError(400, 'This card has a referral: tell the patient, then tick "Told the patient"')
     lines = await _lines(db, rx_id)
     if not lines:
         raise RxError(400, "No medicine lines")
@@ -534,7 +560,7 @@ async def _verify(db: AsyncSession, rx_id: int, staff: Staff, note: str, conditi
         "prescription",
         rx_id,
         "verified",
-        {"condition": condition, "active": activate, "lines": len(lines)},
+        {"condition": condition, "active": activate, "lines": len(lines), "referrals_told": len(referrals)},
     )
     await db.commit()
     return {
@@ -551,7 +577,7 @@ async def _verify(db: AsyncSession, rx_id: int, staff: Staff, note: str, conditi
 async def verify(rx_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
     staff = await signed_in(request, db)
     b: Decision = await body(request, Decision)
-    return await _verify(db, rx_id, staff, b.note, b.condition)
+    return await _verify(db, rx_id, staff, b.note, b.condition, b.referrals_told)
 
 
 @router.post("/rx/admin/prescriptions/{rx_id}/approve")
@@ -570,7 +596,7 @@ async def approve(rx_id: int, request: Request, db: AsyncSession = Depends(get_d
     )
     await store.event(db, staff.label, "prescription", rx_id, "approved_all", {"lines": n})
     condition = b.condition or guess_condition((rx.get("reading") or {}).get("diagnosis"))
-    return await _verify(db, rx_id, staff, b.note, condition)
+    return await _verify(db, rx_id, staff, b.note, condition, b.referrals_told)
 
 
 async def _decide(db: AsyncSession, rx_id: int, staff: Staff, status: str, note: str) -> dict[str, Any]:

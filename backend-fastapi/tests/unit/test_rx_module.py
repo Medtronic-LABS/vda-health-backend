@@ -51,6 +51,69 @@ def test_rules_give_the_agreed_schedule(written: str, form: str, want: dict[str,
         assert got.get(key) == value, f"{written!r}: {key} = {got.get(key)!r}, expected {value!r}"
 
 
+@pytest.mark.parametrize(
+    ("written", "form", "fields", "want"),
+    [  # synthetic cards (2026-12-28)
+        (
+            "Syp Ambroxol 5ml _ 5 days\n1 x 1 x 1",
+            "syrup",
+            {"amount": "5 ml", "pattern": "1-1-1"},
+            {"slots": {"morning": 5, "afternoon": 5, "night": 5}, "days": 5},
+        ),
+        (
+            "Inj Insulin NPH 10 Unit S/C - HS x 30 day",
+            "injection",
+            {"amount": "10 Unit", "pattern": "0-0-1"},
+            {"kind": "home", "slots": {"night": 10}, "dose_unit": "unit", "days": 30},
+        ),
+        (
+            "T. Chlorthalidone 25mg 1/2 OD",
+            "tablet",
+            {"amount": "1/2", "duration": "30 days"},
+            {"slots": {"any": 0.5}, "days": 30},
+        ),
+        (
+            "T. metformin 500mg x TDS दिन में 3 बार खाने के साथ x 30 dy",
+            "tablet",
+            {"food": "after"},
+            {"food": "with", "days": 30},
+        ),
+        ("T. Metformin 500mg with meals BD x 30 days", "tablet", None, {"food": "with"}),
+        ("T. Aspirin 75mg OD Aft food.", "tablet", None, {"food": "after"}),
+        ("T. Metformin 500mg BD 1-0-1 x 30", "tablet", None, {"days": 30, "slots": {"morning": 1, "night": 1}}),
+    ],
+)
+def test_rules_for_other_formats(
+    written: str, form: str, fields: dict[str, str] | None, want: dict[str, object]
+) -> None:
+    got = rules.rules(written, form, fields)
+    for key, value in want.items():
+        assert got.get(key) == value, f"{written!r}: {key} = {got.get(key)!r}, expected {value!r}"
+
+
+def test_notes_besides_medicines_are_kept_with_their_place() -> None:
+    rx = {
+        "mask": {"crop_top": 0.25},
+        "reading": {
+            "other": [
+                {"type": "referral", "text": "आज जिला अस्पताल जाएं", "box_2d": [700, 300, 800, 900]},
+                {"type": "test", "text": "HbA1c"},
+                {"type": "follow_up", "text": "F/U 1 month"},
+                {"type": "something", "text": "Bring old card"},
+                {"type": "advice", "text": "  "},
+            ]
+        },
+    }
+    notes = router.notes_of(rx)
+    assert [(n["type"], n["text"]) for n in notes] == [
+        ("referral", "आज जिला अस्पताल जाएं"),
+        ("test", "HbA1c"),
+        ("other", "Bring old card"),
+    ]
+    assert notes[0]["box"] == [0.775, 0.3, 0.85, 0.9]
+    assert notes[1]["box"] is None
+
+
 def test_follow_up_days() -> None:
     assert rules.follow_up("Review after 1 month with reports") == 30
     assert rules.follow_up("Follow up after 2 weeks") == 14
