@@ -25,7 +25,7 @@ Dockerfile step, and drop the `rx_*` tables.
 3. Create the first admin (asks for the password twice; it is never printed):
    `docker compose exec app python -m app.modules.rx.accounts add --login <name> --name "<Full name>" --role admin`
 4. Open `https://<host>/api/v1/rx/review`, sign in, and add ANMs / MOs in the **Staff** tab (an admin cannot review
-   prescriptions: the reviewers need their own ANM / MO accounts). Patients sign up
+   prescriptions: the ANMs and MOs need their own HCP accounts). Patients sign up
    themselves in the app; they appear in the **Patients** tab.
 
 Photos up to 15 MB are accepted: the web server in front (nginx) must allow that body size on `/api/v1/rx/uploads`
@@ -35,19 +35,19 @@ Photos up to 15 MB are accepted: the web server in front (nginx) must allow that
 
 | Route | Who | What |
 |---|---|---|
-| `GET /rx/review` | staff | review screen: reviewers see Review and Patients; admins see Patients, Staff and Log |
+| `GET /rx/review` | staff | review screen: HCPs see Review and Patients; admins see Patients, Staff and Log |
 | `POST /rx/auth/login`, `GET /rx/auth/me`, `POST /rx/auth/password` | staff | sign in (token in `X-Rx-Auth`), who am I, change own password |
 | `POST /rx/patient/signup`, `POST /rx/patient/login` | patient (app) | mobile number + name + MPIN + profile (age, gender, district, optional state, language, ABHA number) / mobile number + MPIN; returns a token (30 days) |
 | `GET /rx/patient/me`, `POST /rx/patient/profile`, `POST /rx/patient/mpin` | patient | who am I with the profile; change name / profile fields; change MPIN |
-| `POST /rx/uploads` | patient (`Authorization: Bearer`) or reviewer (`X-Rx-Auth` + `patient_id`, testing) | form field `photo`; quality check, then queued |
+| `POST /rx/uploads` | patient (`Authorization: Bearer`) or HCP (`X-Rx-Auth` + `patient_id`, testing) | form field `photo`; quality check, then queued |
 | `GET /rx/patient/prescriptions[/{id}]` | patient | own last 20 photos (or one): state, the nurse's note when rejected / clearer photo asked, `active` = current plan |
 | `GET /rx/patient/plan`, `GET /rx/patient/today` | patient | current plan (approved medicines, as-needed, visits / tests, reminder times); today's doses per time of day with answers |
 | `POST /rx/patient/reminder-times` | patient | `{"times": {"morning": "07:30"}}`: the patient's own times (only those sent change) |
 | `POST /rx/patient/dose`, `POST /rx/patient/dose/slot` | patient | answer one medicine; answer a whole time of day (`notification_id` makes a repeat change nothing) |
 | `POST /rx/patient/visit` | patient | "Did you go?" yes / no |
 | `POST /rx/patient/devices`, `DELETE /rx/patient/devices[/{token}]` | patient | register this phone's FCM token (+ language) / remove on sign-out |
-| `/rx/admin/prescriptions[...]` | reviewer | list, detail, photo, line and follow-up edits, approve / verify / reject / clearer photo, masking problem |
-| `GET /rx/admin/medicines?q=` | reviewer | close names from the official medicine lists |
+| `/rx/admin/prescriptions[...]` | HCP | list, detail, photo, line and follow-up edits, approve / verify / reject / clearer photo, masking problem |
+| `GET /rx/admin/medicines?q=` | HCP | close names from the official medicine lists |
 | `/rx/admin/patients[...]` | both / admin | registered patients and reset a forgotten MPIN (new one shown once): both roles; turn an account off / on: admin |
 | `GET /rx/admin/notifications?patient_id=` | admin | what the server sent or would have sent (status per notification) |
 | `/rx/admin/staff[...]`, `GET /rx/admin/events` | admin | accounts (add, turn off, reset password, role), audit log |
@@ -57,10 +57,11 @@ generic patient-safe one).
 
 ## Sign-in
 
-- **Two separate staff roles** (2026-12-28): **reviewers** (ANM, MO; health care providers) review prescriptions;
-  **admins** manage staff and patient accounts and read the audit and notification logs, and cannot review. Both see the
-  patient list and can reset a forgotten MPIN. The server checks the role on every call (403 otherwise); the screen
-  shows each role only its own tabs. ANM and MO have the same rights (the role is shown in "Approved by" and the log).
+- **Two staff roles** (2026-12-28): **HCP** (health care provider: ANMs and MOs, each with a personal account) review
+  prescriptions; **admins** manage staff and patient accounts and read the audit and notification logs, and cannot
+  review. Both see the patient list and can reset a forgotten MPIN. The server checks the role on every call (403
+  otherwise); the screen shows each role only its own tabs. Accounts made with the earlier roles `anm` / `mo` become
+  `hcp` automatically on start (`schema.py`). "Approved by" shows the person's name.
 - **Staff:** personal accounts (bcrypt). A token signed with `RX_AUTH_SECRET`, valid 12 hours, kept only for the browser
   tab. 5 wrong passwords lock the account for 15 minutes; 20 attempts per address in 15 minutes. Turning an account
   off, or resetting / changing its password, signs it out everywhere. "Approved by" is the signed-in person.
@@ -68,7 +69,7 @@ generic patient-safe one).
   with their mobile number, name and a 4- or 6-digit MPIN, stored only as a bcrypt hash. Trivial MPINs (1111, 1234,
   4321 ...) are refused. Token signed with `RX_AUTH_SECRET`, valid 30 days, sent as `Authorization: Bearer <token>`.
   5 wrong MPINs lock the account for 15 minutes; 20 sign-ins and 10 new accounts per address in 15 minutes / an hour.
-  Staff reset a forgotten MPIN (reviewers or admins) or an admin turns an account off (both sign the patient out
+  Staff reset a forgotten MPIN (HCPs or admins) or an admin turns an account off (both sign the patient out
   everywhere). At most
   `RX_UPLOADS_PER_DAY` (5) photos per patient per day. The patient side never returns prescription data.
 - **One sign-in for the whole app** (2026-12-28, user: "only one type of auth: MPIN"). The profile is stored in the

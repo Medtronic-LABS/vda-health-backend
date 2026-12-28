@@ -797,7 +797,7 @@ addEventListener("keydown", (e) => {
   else if (e.key === "z" || e.key === "Z") { e.preventDefault(); zoom(); }
 });
 
-// ------------------------------------------------------------------ tabs: reviewers (ANM / MO): Review, Patients;
+// ------------------------------------------------------------------ tabs: health care providers (HCP: ANM, MO): Review, Patients;
 // admins: Patients, Staff, Log (separate roles, 2026-12-28: admins do not review prescriptions; the server checks it too)
 let tab = "review", patientsCache = [];
 const isAdmin = () => !!me && me.role === "admin";
@@ -876,7 +876,7 @@ async function renderStaff() {
   };
   form.append(el("label", {}, "Name", el("input", { name:"sname", required:true, minlength:"2", size:"20" })),
     el("label", {}, "User name", el("input", { name:"login", required:true, pattern:"[A-Za-z0-9._-]{3,40}", size:"14", autocapitalize:"none" })),
-    el("label", {}, "Role", el("select", { name:"role" }, el("option", { value:"anm" }, "ANM"), el("option", { value:"mo" }, "MO"), el("option", { value:"admin" }, "Admin"))),
+    el("label", {}, "Role", el("select", { name:"role" }, el("option", { value:"hcp" }, "Health care provider (HCP)"), el("option", { value:"admin" }, "Admin"))),
     el("button", { class:"btn primary" }, "Add account"));
   panel.replaceChildren(el("h2", {}, "Staff"), el("p", { class:"lead" }, "A new account gets a random password, shown once: give it to the person directly. They can change it later."), form, el("div", { class:"note" }, "Loading…"));
   let list; try { list = await api(`${RX_API}/admin/staff`); } catch (err) { panel.lastChild.textContent = err.message; return; }

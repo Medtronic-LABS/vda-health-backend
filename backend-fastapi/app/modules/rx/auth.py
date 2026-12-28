@@ -1,6 +1,7 @@
 """Sign-in for the prescription module, separate from the rest of the backend.
 
-Staff (ANM, MO, admin): personal accounts in rx_staff (bcrypt hashes). Signing in returns a token signed with
+Staff (two roles, 2026-12-28: admin, and health care provider = HCP, e.g. ANM or MO): personal accounts in
+rx_staff (bcrypt hashes). Signing in returns a token signed with
 RX_AUTH_SECRET, valid 12 hours, sent back in the X-Rx-Auth header (kept only for the browser tab). 5 wrong passwords
 lock the account for 15 minutes; an address may try 20 times in 15 minutes. Turning an account off or resetting its
 password signs it out everywhere (token_version).
@@ -31,7 +32,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from . import settings as cfg
 from . import store
 
-ROLES = ("anm", "mo", "admin")
+ROLES = ("hcp", "admin")  # HCP = health care provider (ANM, MO): reviews prescriptions
 TOKEN_HOURS = 12
 MAX_FAILED = 5
 LOCK_MINUTES = 15
@@ -138,7 +139,7 @@ async def staff_from_token(db: AsyncSession, token: str | None) -> Staff:
     return Staff(id=row["id"], login=row["login"], name=row["name"], role=row["role"])
 
 
-REVIEWERS = ("anm", "mo")
+REVIEWERS = ("hcp",)
 
 
 def require_admin(staff: Staff) -> None:
@@ -148,9 +149,9 @@ def require_admin(staff: Staff) -> None:
 
 
 def require_reviewer(staff: Staff) -> None:
-    """Only health care providers (ANM / MO) review prescriptions (user, 2026-12-28: separate from admins)."""
+    """Only health care providers (HCP: ANM, MO) review prescriptions (user, 2026-12-28: separate from admins)."""
     if staff.role not in REVIEWERS:
-        raise RxError(403, "Only an ANM or MO can review prescriptions")
+        raise RxError(403, "Only a health care provider (HCP) can review prescriptions")
 
 
 # ------------------------------------------------------------------ signing in

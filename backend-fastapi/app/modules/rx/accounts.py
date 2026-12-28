@@ -45,7 +45,7 @@ def main(argv: list[str] | None = None) -> None:
     add = sub.add_parser("add", help="create a staff account")
     add.add_argument("--login", required=True)
     add.add_argument("--name", required=True)
-    add.add_argument("--role", choices=auth.ROLES, default="anm")
+    add.add_argument("--role", choices=auth.ROLES, default="hcp")
     args = parser.parse_args(argv)
     login = args.login.strip().lower()
     password = getpass.getpass("Password: ")

@@ -19,7 +19,7 @@ STATEMENTS = (
         id              BIGSERIAL PRIMARY KEY,
         login           TEXT NOT NULL UNIQUE,               -- lower case, what the person types to sign in
         name            TEXT NOT NULL,                      -- shown as "approved by"
-        role            TEXT NOT NULL,                      -- anm | mo | admin
+        role            TEXT NOT NULL,                      -- hcp | admin
         password_hash   TEXT NOT NULL,
         active          BOOLEAN NOT NULL DEFAULT true,
         failed_logins   INT NOT NULL DEFAULT 0,
@@ -183,6 +183,8 @@ STATEMENTS = (
     )""",
     "CREATE INDEX IF NOT EXISTS rx_notifications_patient_idx ON rx_notifications (patient_id, created_at)",
     "CREATE INDEX IF NOT EXISTS rx_notifications_queued_idx ON rx_notifications (status) WHERE status = 'queued'",
+    # Two staff roles (2026-12-28): the former ANM and MO roles become HCP (health care provider).
+    "UPDATE rx_staff SET role = 'hcp' WHERE role IN ('anm', 'mo')",
     # One sign-in for the whole app (2026-12-28): the profile lives in the backend's mobile_users row linked here.
     "ALTER TABLE rx_patients ADD COLUMN IF NOT EXISTS mobile_user_id UUID",
     "CREATE UNIQUE INDEX IF NOT EXISTS rx_patients_mobile_user_idx ON rx_patients (mobile_user_id)",

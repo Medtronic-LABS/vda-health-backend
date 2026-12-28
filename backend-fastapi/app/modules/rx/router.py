@@ -2,7 +2,8 @@
 
 Page:     GET /rx/review (staff: review screen, Patients, Staff and Log tabs)
 Staff:    POST /rx/auth/login, GET /rx/auth/me, POST /rx/auth/password; /rx/admin/... (X-Rx-Auth). Two separate roles
-          (2026-12-28): reviewers (ANM / MO) review prescriptions (lines, follow-ups, decisions, medicine names);
+          (2026-12-28): health care providers (HCP: ANM, MO) review prescriptions (lines, follow-ups, decisions,
+          medicine names);
           admins manage staff and patient accounts (on/off) and read the audit and notification logs. Both see the
           patient list and can reset a forgotten MPIN.
 Patients: POST /rx/patient/signup, POST /rx/patient/login, GET /rx/patient/me, POST /rx/patient/profile,
@@ -129,7 +130,7 @@ async def signed_in(request: Request, db: AsyncSession) -> Staff:
 
 
 async def reviewer(request: Request, db: AsyncSession) -> Staff:
-    """Signed-in ANM or MO (prescription review)."""
+    """Signed-in health care provider (HCP: prescription review)."""
     staff = await signed_in(request, db)
     auth.require_reviewer(staff)
     return staff
@@ -1176,7 +1177,7 @@ async def staff_accounts(request: Request, _staff: StaffAuth = None, db: AsyncSe
 class NewStaff(BaseModel):
     login: str = Field(min_length=3, max_length=40, pattern=r"^[A-Za-z0-9._-]+$")
     name: str = Field(min_length=2, max_length=100)
-    role: Literal["anm", "mo", "admin"]
+    role: Literal["hcp", "admin"]
     password: str | None = Field(None, max_length=200)
 
 
@@ -1203,7 +1204,7 @@ async def add_staff(request: Request, _staff: StaffAuth = None, db: AsyncSession
 
 class StaffChange(BaseModel):
     active: bool | None = None
-    role: Literal["anm", "mo", "admin"] | None = None
+    role: Literal["hcp", "admin"] | None = None
     reset_password: bool = False
 
 
