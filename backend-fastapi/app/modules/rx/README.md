@@ -11,9 +11,9 @@ routes, the mobile app and vda-ui are untouched):
 |---|---|
 | Switch | `RX_ENABLED=true`; otherwise every route answers 404 |
 | Tables | its own `rx_*` tables, created by the module on first use (`schema.py`), not by Alembic: the Alembic chain must keep matching the NestJS schema (`tests/integration/test_alembic_baseline.py`) |
-| Sign-in | its own staff accounts and patient accounts (mobile number + MPIN) (`auth.py`), not `DEV_AUTH_*` tokens or the app's existing mobile login |
+| Sign-in | its own staff accounts, and the **only patient sign-in for the app** (mobile number + MPIN, `auth.py`); chat, directions and schemes accept the same token (`profile.py`) |
 | Gemini key | `RX_GEMINI_API_KEY` (its own key); originals are never sent |
-| Changes outside the module | `app/main.py` (router registered; reminder clock started / stopped in the lifespan), `Dockerfile` (OCR models downloaded at build, `libglib2.0-0`), `pyproject.toml` / `uv.lock` (`rapidocr`, `opencv-python-headless`), `.env.example` |
+| Changes outside the module | `app/main.py` (router registered; reminder clock started / stopped in the lifespan), `app/core/security/identity.py` (an rx patient token is passed to `profile.host_identity`), `Dockerfile` (OCR models downloaded at build, `libglib2.0-0`), `pyproject.toml` / `uv.lock` (`rapidocr`, `opencv-python-headless`), `.env.example` |
 
 Removing it: set `RX_ENABLED=false` (immediate), or delete the folder, the lines in `app/main.py` and the
 Dockerfile step, and drop the `rx_*` tables.
@@ -37,8 +37,8 @@ Photos up to 15 MB are accepted: the web server in front (nginx) must allow that
 |---|---|---|
 | `GET /rx/review` | staff | review screen: reviewers see Review and Patients; admins see Patients, Staff and Log |
 | `POST /rx/auth/login`, `GET /rx/auth/me`, `POST /rx/auth/password` | staff | sign in (token in `X-Rx-Auth`), who am I, change own password |
-| `POST /rx/patient/signup`, `POST /rx/patient/login` | patient (app) | mobile number + name + MPIN / mobile number + MPIN; returns a token (30 days) |
-| `GET /rx/patient/me`, `POST /rx/patient/mpin` | patient | who am I; change MPIN |
+| `POST /rx/patient/signup`, `POST /rx/patient/login` | patient (app) | mobile number + name + MPIN + profile (age, gender, district, optional state, language, ABHA number) / mobile number + MPIN; returns a token (30 days) |
+| `GET /rx/patient/me`, `POST /rx/patient/profile`, `POST /rx/patient/mpin` | patient | who am I with the profile; change name / profile fields; change MPIN |
 | `POST /rx/uploads` | patient (`Authorization: Bearer`) or reviewer (`X-Rx-Auth` + `patient_id`, testing) | form field `photo`; quality check, then queued |
 | `GET /rx/patient/prescriptions[/{id}]` | patient | own last 20 photos (or one): state, the nurse's note when rejected / clearer photo asked, `active` = current plan |
 | `GET /rx/patient/plan`, `GET /rx/patient/today` | patient | current plan (approved medicines, as-needed, visits / tests, reminder times); today's doses per time of day with answers |
@@ -71,6 +71,17 @@ generic patient-safe one).
   Staff reset a forgotten MPIN (reviewers or admins) or an admin turns an account off (both sign the patient out
   everywhere). At most
   `RX_UPLOADS_PER_DAY` (5) photos per patient per day. The patient side never returns prescription data.
+- **One sign-in for the whole app** (2026-12-28, user: "only one type of auth: MPIN"). The profile is stored in the
+  backend's existing patient table (`mobile_users`), linked from `rx_patients.mobile_user_id`, because chat
+  (`/sessions`), directions and schemes read it there (district: hospital list, language: reply language, state:
+  schemes). `app/core/security/identity.py` passes a token of type `rx-patient` to `profile.host_identity`, which
+  answers as the linked patient, so those endpoints (and `GET /auth/profile`) accept the MPIN token. The linked row's
+  PIN is unusable, so `/auth/login` cannot sign these patients in, and `/auth/signup` refuses their number. Patients
+  who signed up before profiles get `profile_complete: false` from `/me` and 401 from chat / directions / schemes
+  until they send the profile once (`POST /rx/patient/profile`). Validation: age 1-120; gender male / female /
+  other; district required; state default `RX_DEFAULT_STATE` (Haryana); language hi / en / ta / kn (default hi);
+  ABHA number optional, 14 digits, stored as XX-XXXX-XXXX-XXXX and never written to the audit log. A number already
+  registered through the older `/auth/signup` cannot sign up here (409), so nobody gets another person's chats.
 - Name and mobile number are stored in `rx_patients` for staff only; never sent to the AI; the audit log keeps only the
   last 4 digits.
 
