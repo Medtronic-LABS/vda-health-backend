@@ -197,7 +197,7 @@ def test_passwords_are_hashed_and_checked() -> None:
 
 
 def test_tokens_need_a_long_secret_and_expire() -> None:
-    staff = auth.Staff(id=7, login="sunita", name="Sunita", role="anm")
+    staff = auth.Staff(id=7, login="sunita", name="Sunita", role="hcp")
     use(RX_AUTH_SECRET="too-short")
     with pytest.raises(auth.RxError) as err:
         auth.issue_token(staff, 1)
@@ -252,7 +252,7 @@ def test_bad_mobile_numbers_are_refused(raw: str) -> None:
 
 async def test_patient_tokens_are_separate_from_staff_tokens() -> None:
     use(RX_AUTH_SECRET=SECRET)
-    staff_token = auth.issue_token(auth.Staff(id=1, login="a", name="A", role="anm"), 1)
+    staff_token = auth.issue_token(auth.Staff(id=1, login="a", name="A", role="hcp"), 1)
     patient_token = auth.issue_patient_token(auth.Patient(id=1, name="P", phone="9876543210"), 1)
     claims = jwt.decode(patient_token, SECRET, algorithms=["HS256"])
     assert claims["typ"] == auth.PATIENT_TOKEN_TYPE and claims["exp"] - claims["iat"] == auth.PATIENT_TOKEN_DAYS * 86400
@@ -299,7 +299,7 @@ def test_condition_guessed_from_the_diagnosis() -> None:
 
 # ------------------------------------------------------------------ separate roles (2026-12-28)
 @pytest.mark.parametrize(
-    ("role", "reviews", "admins"), [("anm", True, False), ("mo", True, False), ("admin", False, True)]
+    ("role", "reviews", "admins"), [("hcp", True, False), ("admin", False, True), ("anm", False, False)]
 )
 def test_admins_and_reviewers_are_separate(role: str, reviews: bool, admins: bool) -> None:
     staff = auth.Staff(id=1, login="x", name="X", role=role)
