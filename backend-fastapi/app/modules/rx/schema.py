@@ -183,6 +183,9 @@ STATEMENTS = (
     )""",
     "CREATE INDEX IF NOT EXISTS rx_notifications_patient_idx ON rx_notifications (patient_id, created_at)",
     "CREATE INDEX IF NOT EXISTS rx_notifications_queued_idx ON rx_notifications (status) WHERE status = 'queued'",
+    # One sign-in for the whole app (2026-12-28): the profile lives in the backend's mobile_users row linked here.
+    "ALTER TABLE rx_patients ADD COLUMN IF NOT EXISTS mobile_user_id UUID",
+    "CREATE UNIQUE INDEX IF NOT EXISTS rx_patients_mobile_user_idx ON rx_patients (mobile_user_id)",
     """ALTER TABLE rx_followups ADD COLUMN IF NOT EXISTS visited BOOLEAN,
         ADD COLUMN IF NOT EXISTS visited_at TIMESTAMPTZ""",
 )
