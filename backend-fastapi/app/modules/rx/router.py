@@ -17,10 +17,11 @@ import re
 from collections.abc import Awaitable, Callable
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, Query, Request, Security
 from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
 from starlette.datastructures import UploadFile  # what request.form() returns (FastAPI's is a subclass)
@@ -33,6 +34,41 @@ from .auth import RxError, Staff
 from .schema import ensure_schema
 
 router = APIRouter()
+
+# For the API documentation (Swagger "Authorize" and request bodies, 2026-12-28). The schemes do not check anything
+# (auto_error=False): the routes check the tokens themselves, so behaviour is unchanged.
+_staff_scheme = APIKeyHeader(
+    name="X-Rx-Auth", auto_error=False, scheme_name="RxStaff", description="Staff token from POST /api/v1/rx/auth/login"
+)
+_patient_scheme = HTTPBearer(
+    auto_error=False, scheme_name="RxPatient", description="Patient token from POST /api/v1/rx/patient/login or /signup"
+)
+StaffAuth = Annotated[str | None, Security(_staff_scheme)]
+PatientAuth = Annotated[HTTPAuthorizationCredentials | None, Security(_patient_scheme)]
+
+
+def json_body(model: type[BaseModel]) -> dict[str, Any]:
+    """openapi_extra describing a JSON body the route reads itself (with body(request, model))."""
+    return {"requestBody": {"required": True, "content": {"application/json": {"schema": model.model_json_schema()}}}}
+
+
+UPLOAD_BODY: dict[str, Any] = {
+    "requestBody": {
+        "required": True,
+        "content": {
+            "multipart/form-data": {
+                "schema": {
+                    "type": "object",
+                    "required": ["photo"],
+                    "properties": {
+                        "photo": {"type": "string", "format": "binary", "description": "Photo of the prescription"},
+                        "patient_id": {"type": "integer", "description": "Only for staff uploads (X-Rx-Auth)"},
+                    },
+                }
+            }
+        },
+    }
+}
 STATIC = Path(__file__).parent / "static"
 SLOTS = ("morning", "afternoon", "night", "any")
 KINDS = ("home", "as_needed", "history", "clinic", "anm_sets", "crossed_out", "removed")
@@ -112,7 +148,7 @@ class Login(BaseModel):
     password: str = Field(min_length=1, max_length=200)
 
 
-@router.post("/rx/auth/login")
+@router.post("/rx/auth/login", openapi_extra=json_body(Login))
 @answers
 async def login(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
     await ready(db)
@@ -123,7 +159,7 @@ async def login(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
 
 @router.get("/rx/auth/me")
 @answers
-async def me(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def me(request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     staff = await signed_in(request, db)
     return {"name": staff.name, "login": staff.login, "role": staff.role}
 
@@ -133,9 +169,9 @@ class PasswordChange(BaseModel):
     new: str = Field(min_length=1, max_length=200)
 
 
-@router.post("/rx/auth/password")
+@router.post("/rx/auth/password", openapi_extra=json_body(PasswordChange))
 @answers
-async def change_password(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def change_password(request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     """Change your own password; signs you out everywhere (sign in again with the new one)."""
     staff = await signed_in(request, db)
     b: PasswordChange = await body(request, PasswordChange)
@@ -169,7 +205,7 @@ def _patient_view(p: auth.Patient) -> dict[str, Any]:
     return {"id": p.id, "name": p.name, "phone": p.phone}
 
 
-@router.post("/rx/patient/signup", status_code=201)
+@router.post("/rx/patient/signup", status_code=201, openapi_extra=json_body(PatientSignup))
 @answers
 async def patient_signup(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
     """A new patient account: mobile number, name, 4- or 6-digit MPIN. Returns a token (30 days)."""
@@ -179,7 +215,7 @@ async def patient_signup(request: Request, db: AsyncSession = Depends(get_db)) -
     return JSONResponse({"token": token, "patient": _patient_view(patient)}, status_code=201)
 
 
-@router.post("/rx/patient/login")
+@router.post("/rx/patient/login", openapi_extra=json_body(PatientLogin))
 @answers
 async def patient_login(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
     await ready(db)
@@ -195,7 +231,7 @@ async def patient_signed_in(request: Request, db: AsyncSession) -> auth.Patient:
 
 @router.get("/rx/patient/me")
 @answers
-async def patient_me(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def patient_me(request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     return _patient_view(await patient_signed_in(request, db))
 
 
@@ -204,9 +240,11 @@ class MpinChange(BaseModel):
     new: str = Field(max_length=12)
 
 
-@router.post("/rx/patient/mpin")
+@router.post("/rx/patient/mpin", openapi_extra=json_body(MpinChange))
 @answers
-async def patient_change_mpin(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def patient_change_mpin(
+    request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     """Change the MPIN; signs the patient out on other phones (the app signs in again with the new MPIN)."""
     patient = await patient_signed_in(request, db)
     b: MpinChange = await body(request, MpinChange)
@@ -238,9 +276,11 @@ PATIENT_STATUS = {  # what the patient is told (draft wording, needs Dr. Garima'
 }
 
 
-@router.post("/rx/uploads")
+@router.post("/rx/uploads", openapi_extra=UPLOAD_BODY)
 @answers
-async def upload(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def upload(
+    request: Request, _patient: PatientAuth = None, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     """A photo (form field "photo") from the signed-in patient (Authorization: Bearer <patient token>), or from
     signed-in staff for a patient (X-Rx-Auth + form field "patient_id", for testing)."""
     await ready(db)
@@ -290,7 +330,9 @@ async def upload(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
 
 @router.get("/rx/patient/prescriptions")
 @answers
-async def patient_prescriptions(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def patient_prescriptions(
+    request: Request, _patient: PatientAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     """The signed-in patient's last 20 photos and their state (no prescription data)."""
     patient = await patient_signed_in(request, db)
     rows = await store.rows(
@@ -338,7 +380,9 @@ async def _followups(db: AsyncSession, rx_id: int) -> list[dict[str, Any]]:
 
 @router.get("/rx/admin/prescriptions")
 @answers
-async def staff_list(request: Request, status: str = Query(""), db: AsyncSession = Depends(get_db)) -> Any:
+async def staff_list(
+    request: Request, status: str = Query(""), _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     await signed_in(request, db)
     wanted = [s for s in status.split(",") if s]
     return await store.rows(
@@ -359,7 +403,9 @@ async def staff_list(request: Request, status: str = Query(""), db: AsyncSession
 
 @router.get("/rx/admin/prescriptions/{rx_id}")
 @answers
-async def staff_detail(rx_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def staff_detail(
+    rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     await signed_in(request, db)
     rx = await _rx(db, rx_id)
     current = await store.one(
@@ -396,6 +442,7 @@ async def staff_photo(
     rx_id: int,
     request: Request,
     which: Literal["original", "masked"] = "original",
+    _staff: StaffAuth = None,
     db: AsyncSession = Depends(get_db),
 ) -> Response:
     await signed_in(request, db)  # sign-in in a header only: a token in the URL ends up in access logs
@@ -409,7 +456,7 @@ async def staff_photo(
 @router.get("/rx/admin/medicines")
 @answers
 async def medicine_names(
-    request: Request, q: str = Query("", max_length=120), db: AsyncSession = Depends(get_db)
+    request: Request, q: str = Query("", max_length=120), _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
 ) -> Any:
     """Up to 3 close names from the official medicine lists, for the review screen's name buttons."""
     await signed_in(request, db)
@@ -435,9 +482,11 @@ class LineEdit(BaseModel):
 EDITABLE = ("kind", "name", "display_name", "strength", "slots", "dose_unit", "days", "food", "checked")
 
 
-@router.post("/rx/admin/prescriptions/{rx_id}/lines/{line_id}")
+@router.post("/rx/admin/prescriptions/{rx_id}/lines/{line_id}", openapi_extra=json_body(LineEdit))
 @answers
-async def edit_line(rx_id: int, line_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def edit_line(
+    rx_id: int, line_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     """Every change is recorded (who, when, before -> after)."""
     staff = await signed_in(request, db)
     b: LineEdit = await body(request, LineEdit)
@@ -487,9 +536,9 @@ class NewLine(BaseModel):
     form: str = Field("tablet", max_length=30)
 
 
-@router.post("/rx/admin/prescriptions/{rx_id}/lines")
+@router.post("/rx/admin/prescriptions/{rx_id}/lines", openapi_extra=json_body(NewLine))
 @answers
-async def new_line(rx_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def new_line(rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     staff = await signed_in(request, db)
     b: NewLine = await body(request, NewLine)
     await _open(db, rx_id)
@@ -506,9 +555,11 @@ class FollowupEdit(BaseModel):
     remove: bool = False
 
 
-@router.post("/rx/admin/prescriptions/{rx_id}/followups")
+@router.post("/rx/admin/prescriptions/{rx_id}/followups", openapi_extra=json_body(FollowupEdit))
 @answers
-async def edit_followup(rx_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def edit_followup(
+    rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     staff = await signed_in(request, db)
     b: FollowupEdit = await body(request, FollowupEdit)
     await _open(db, rx_id)
@@ -634,17 +685,17 @@ async def _verify(
     }
 
 
-@router.post("/rx/admin/prescriptions/{rx_id}/verify")
+@router.post("/rx/admin/prescriptions/{rx_id}/verify", openapi_extra=json_body(Decision))
 @answers
-async def verify(rx_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def verify(rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     staff = await signed_in(request, db)
     b: Decision = await body(request, Decision)
     return await _verify(db, rx_id, staff, b.note, b.condition, b.referrals_told)
 
 
-@router.post("/rx/admin/prescriptions/{rx_id}/approve")
+@router.post("/rx/admin/prescriptions/{rx_id}/approve", openapi_extra=json_body(Decision))
 @answers
-async def approve(rx_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def approve(rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     """One click approves every line as shown (each recorded as checked by the reviewer) and the prescription. The
     condition defaults to the one guessed from the diagnosis."""
     staff = await signed_in(request, db)
@@ -674,17 +725,19 @@ async def _decide(db: AsyncSession, rx_id: int, staff: Staff, status: str, note:
     return {"ok": True}
 
 
-@router.post("/rx/admin/prescriptions/{rx_id}/reject")
+@router.post("/rx/admin/prescriptions/{rx_id}/reject", openapi_extra=json_body(Decision))
 @answers
-async def reject(rx_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def reject(rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     staff = await signed_in(request, db)
     b: Decision = await body(request, Decision)
     return await _decide(db, rx_id, staff, "rejected", b.note)
 
 
-@router.post("/rx/admin/prescriptions/{rx_id}/clearer-photo")
+@router.post("/rx/admin/prescriptions/{rx_id}/clearer-photo", openapi_extra=json_body(Decision))
 @answers
-async def clearer_photo(rx_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def clearer_photo(
+    rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     staff = await signed_in(request, db)
     b: Decision = await body(request, Decision)
     return await _decide(db, rx_id, staff, "clearer_photo_requested", b.note)
@@ -694,9 +747,11 @@ class MaskReport(BaseModel):
     note: str = Field("", max_length=500)
 
 
-@router.post("/rx/admin/prescriptions/{rx_id}/masking-problem")
+@router.post("/rx/admin/prescriptions/{rx_id}/masking-problem", openapi_extra=json_body(MaskReport))
 @answers
-async def masking_problem(rx_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def masking_problem(
+    rx_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     staff = await signed_in(request, db)
     b: MaskReport = await body(request, MaskReport)
     await _rx(db, rx_id)
@@ -713,7 +768,7 @@ async def masking_problem(rx_id: int, request: Request, db: AsyncSession = Depen
 # ================================================================== patients (staff view)
 @router.get("/rx/admin/patients")
 @answers
-async def patients(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def patients(request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     """Registered patients (they sign up in the app) with their number of photos."""
     await signed_in(request, db)
     return await store.rows(
@@ -727,7 +782,9 @@ async def patients(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
 
 @router.post("/rx/admin/patients/{patient_id}/reset-mpin")
 @answers
-async def reset_mpin(patient_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def reset_mpin(
+    patient_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     """A forgotten MPIN: a new random one, shown once to staff to give to the patient; signs the patient out."""
     staff = await signed_in(request, db)
     mpin = auth.random_mpin()
@@ -748,9 +805,11 @@ class PatientChange(BaseModel):
     active: bool
 
 
-@router.post("/rx/admin/patients/{patient_id}")
+@router.post("/rx/admin/patients/{patient_id}", openapi_extra=json_body(PatientChange))
 @answers
-async def change_patient(patient_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def change_patient(
+    patient_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     """Turn a patient account off (signed out everywhere, cannot sign in) or on again."""
     staff = await signed_in(request, db)
     b: PatientChange = await body(request, PatientChange)
@@ -770,7 +829,7 @@ async def change_patient(patient_id: int, request: Request, db: AsyncSession = D
 # ================================================================== staff accounts (admins)
 @router.get("/rx/admin/staff")
 @answers
-async def staff_accounts(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def staff_accounts(request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     staff = await signed_in(request, db)
     auth.require_admin(staff)
     return await store.rows(
@@ -786,9 +845,9 @@ class NewStaff(BaseModel):
     password: str | None = Field(None, max_length=200)
 
 
-@router.post("/rx/admin/staff")
+@router.post("/rx/admin/staff", openapi_extra=json_body(NewStaff))
 @answers
-async def add_staff(request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def add_staff(request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)) -> Any:
     """A new account. Without a password, a random one is made and shown once."""
     staff = await signed_in(request, db)
     auth.require_admin(staff)
@@ -814,9 +873,11 @@ class StaffChange(BaseModel):
     reset_password: bool = False
 
 
-@router.post("/rx/admin/staff/{staff_id}")
+@router.post("/rx/admin/staff/{staff_id}", openapi_extra=json_body(StaffChange))
 @answers
-async def change_staff(staff_id: int, request: Request, db: AsyncSession = Depends(get_db)) -> Any:
+async def change_staff(
+    staff_id: int, request: Request, _staff: StaffAuth = None, db: AsyncSession = Depends(get_db)
+) -> Any:
     """Turn an account on or off, change its role, or reset its password (a new random one, shown once). Turning it
     off or resetting the password signs the person out everywhere."""
     staff = await signed_in(request, db)
@@ -860,7 +921,12 @@ async def change_staff(staff_id: int, request: Request, db: AsyncSession = Depen
 
 @router.get("/rx/admin/events")
 @answers
-async def events(request: Request, limit: int = Query(200, ge=1, le=1000), db: AsyncSession = Depends(get_db)) -> Any:
+async def events(
+    request: Request,
+    limit: int = Query(200, ge=1, le=1000),
+    _staff: StaffAuth = None,
+    db: AsyncSession = Depends(get_db),
+) -> Any:
     """The audit log (admins): sign-ins, uploads, edits, decisions, patient and staff account changes."""
     staff = await signed_in(request, db)
     auth.require_admin(staff)
