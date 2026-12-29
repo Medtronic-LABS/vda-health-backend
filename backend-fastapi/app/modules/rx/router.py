@@ -322,6 +322,7 @@ async def patient_change_mpin(
         "UPDATE rx_patients SET mpin_hash = :h, token_version = token_version + 1 WHERE id = :id",
         {"h": auth.hash_password(b.new), "id": patient.id},
     )
+    await notify.forget_devices(db, patient.id)  # signed out everywhere: the app registers again after sign-in
     await store.event(db, patient.label, "patient", patient.id, "patient_mpin_changed")
     await db.commit()
     return {"ok": True}
@@ -947,6 +948,13 @@ async def _verify(
     missing = [ln["n"] for ln in lines if ln["kind"] == "home" and not ln["slots"]]
     if missing:
         raise RxError(400, f"Line {', '.join(map(str, missing))}: choose how often (the card does not say)")
+    nameless = [
+        ln["n"]
+        for ln in lines
+        if ln["kind"] in ("home", "as_needed") and not (ln["display_name"] or ln["name"] or "").strip()
+    ]
+    if nameless:  # the patient would otherwise see the raw written line (Flutter test, 2026-12-29)
+        raise RxError(400, f"Line {', '.join(map(str, nameless))}: enter the medicine name (the patient sees it)")
     today = datetime.now(IST).date()
     await store.run(
         db,
@@ -980,6 +988,7 @@ async def _verify(
         {"condition": condition, "active": activate, "lines": len(lines), "referrals_told": len(referrals)},
     )
     if activate:  # "Your medicine reminders have started" (an older prescription that is not the plan: no message)
+        await notify.carry_over_answers(db, rx["patient_id"], rx_id, today)
         await notify.queue_status(db, rx_id, "verified")
     await db.commit()
     notify.wake()
@@ -1133,6 +1142,7 @@ async def reset_mpin(
     )
     if not n:
         raise RxError(404, "Patient not found")
+    await notify.forget_devices(db, patient_id)  # signed out everywhere: no notifications to a signed-out phone
     await store.event(db, staff.label, "patient", patient_id, "patient_mpin_reset")
     await db.commit()
     return {"mpin": mpin}
@@ -1158,6 +1168,7 @@ async def change_patient(
     )
     if not n:
         raise RxError(404, "Patient not found")
+    await notify.forget_devices(db, patient_id)
     await store.event(db, staff.label, "patient", patient_id, "patient_on" if b.active else "patient_off")
     await db.commit()
     return {"ok": True}

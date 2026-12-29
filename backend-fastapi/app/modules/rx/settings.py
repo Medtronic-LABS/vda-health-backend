@@ -91,3 +91,9 @@ def reminders_on() -> bool:
 def default_state() -> str:
     """State used when the app does not send one at sign-up (pilot: Ballabgarh block, Faridabad, Haryana)."""
     return _text("RX_DEFAULT_STATE", "Haryana")
+
+
+def signups_per_hour() -> int:
+    """New patient accounts per network address per hour (RX_SIGNUPS_PER_HOUR, default 30: a clinic shares one Wi-Fi,
+    so a sign-up camp needs more than the earlier 10)."""
+    return _int("RX_SIGNUPS_PER_HOUR", 30)

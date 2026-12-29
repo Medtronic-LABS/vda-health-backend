@@ -106,6 +106,37 @@ async def record_dose(db: AsyncSession, patient_id: int, line_id: int, day: date
     )
 
 
+STALE_DEVICE_DAYS = 60  # the app registers on every start, so a phone silent this long is gone
+
+
+async def forget_devices(db: AsyncSession, patient_id: int) -> int:
+    """The patient was signed out everywhere (MPIN changed or reset, account off): stop notifications to their phones
+    until the app signs in and registers again (Flutter test, 2026-12-29). The caller commits."""
+    return await store.run(db, "DELETE FROM rx_devices WHERE patient_id = :p", {"p": patient_id})
+
+
+async def carry_over_answers(db: AsyncSession, patient_id: int, rx_id: int, today: date) -> int:
+    """A new prescription became the plan: today's (and last night's) answers for the same medicine at the same time of
+    day move to its new line, so a dose already taken is not shown as due again (Flutter test, 2026-12-29). Same
+    medicine = same name (as shown to the patient) and strength. The caller commits."""
+    return await store.run(
+        db,
+        "INSERT INTO rx_doses (patient_id, line_id, day, slot, response, later_count, at)"
+        " SELECT DISTINCT ON (n.id, d.day, d.slot) d.patient_id, n.id, d.day, d.slot, d.response, d.later_count, d.at"
+        " FROM rx_doses d JOIN rx_lines o ON o.id = d.line_id"
+        " JOIN rx_lines n ON n.prescription_id = :rx AND n.kind = 'home'"
+        "  AND lower(COALESCE(NULLIF(n.display_name, ''), n.name, ''))"
+        "    = lower(COALESCE(NULLIF(o.display_name, ''), o.name, ''))"
+        "  AND lower(COALESCE(n.strength, '')) = lower(COALESCE(o.strength, ''))"
+        "  AND COALESCE(n.slots ->> d.slot, '0') NOT IN ('0', '')"
+        " WHERE d.patient_id = :p AND d.day >= :since AND o.prescription_id <> :rx"
+        "  AND COALESCE(NULLIF(n.display_name, ''), n.name, '') <> ''"
+        " ORDER BY n.id, d.day, d.slot, d.at DESC"
+        " ON CONFLICT (line_id, day, slot) DO NOTHING",
+        {"rx": rx_id, "p": patient_id, "since": today - timedelta(days=1)},
+    )
+
+
 # ------------------------------------------------------------------ queue
 async def queue(db: AsyncSession, patient_id: int, due: Due) -> bool:
     """Queue a notification once (False if it was already queued or sent). The caller commits."""
@@ -240,6 +271,10 @@ async def stop() -> None:
 async def tick(now: datetime | None = None) -> None:
     async with sessionmaker()() as db:
         await ensure_schema(db)
+        await store.run(
+            db,
+            f"DELETE FROM rx_devices WHERE updated_at < now() - interval '{STALE_DEVICE_DAYS} days'",  # noqa: S608
+        )
         await queue_due(db, now or datetime.now(IST))
         while await send_queued(db) == BATCH:
             pass

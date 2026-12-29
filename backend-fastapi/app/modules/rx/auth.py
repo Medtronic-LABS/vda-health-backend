@@ -36,13 +36,12 @@ ROLES = ("hcp", "admin")  # HCP = health care provider (ANM, MO): reviews prescr
 TOKEN_HOURS = 12
 MAX_FAILED = 5
 LOCK_MINUTES = 15
-IP_ATTEMPTS, IP_WINDOW_S = 20, 15 * 60
+IP_ATTEMPTS, IP_WINDOW_S = 20, 15 * 60  # FAILED sign-ins per network address (a clinic shares one Wi-Fi)
 MIN_PASSWORD = 10
 TOKEN_TYPE = "rx-staff"  # noqa: S105 (the token's type label, not a secret)
 PATIENT_TOKEN_TYPE = "rx-patient"  # noqa: S105 (a label, not a secret)
 PATIENT_TOKEN_DAYS = 30
 PHONE = re.compile(r"[6-9]\d{9}")  # Indian mobile number, 10 digits
-SIGNUPS_PER_HOUR = 10
 
 
 class RxError(Exception):
@@ -159,14 +158,17 @@ _ip_attempts: dict[str, deque[float]] = defaultdict(deque)
 
 
 def _ip_allowed(ip: str) -> bool:
+    """False after IP_ATTEMPTS failed sign-ins from this address in 15 minutes. Successful sign-ins do not count, so
+    many patients can sign in from one clinic Wi-Fi (Flutter test feedback, 2026-12-29)."""
     now = time.monotonic()
     q = _ip_attempts[ip]
     while q and now - q[0] > IP_WINDOW_S:
         q.popleft()
-    if len(q) >= IP_ATTEMPTS:
-        return False
-    q.append(now)
-    return True
+    return len(q) < IP_ATTEMPTS
+
+
+def _ip_failed(ip: str) -> None:
+    _ip_attempts[ip].append(time.monotonic())
 
 
 async def login(db: AsyncSession, login_name: str, password: str, ip: str) -> tuple[str, Staff]:
@@ -196,6 +198,7 @@ async def login(db: AsyncSession, login_name: str, password: str, ip: str) -> tu
                 "UPDATE rx_staff SET failed_logins = :f, locked_until = :lock WHERE id = :id",
                 {"f": 0 if lock else failed, "lock": lock, "id": row["id"]},
             )
+        _ip_failed(ip)
         await store.event(db, who or "?", "auth", row["id"] if row else "-", "login_failed")
         await db.commit()
         raise RxError(401, "Wrong user name or password")
@@ -273,7 +276,7 @@ def _signup_allowed(ip: str) -> bool:
     q = _signups[ip]
     while q and now - q[0] > 3600:
         q.popleft()
-    if len(q) >= SIGNUPS_PER_HOUR:
+    if len(q) >= cfg.signups_per_hour():
         return False
     q.append(now)
     return True
@@ -336,6 +339,7 @@ async def patient_login(db: AsyncSession, phone: str, mpin: str, ip: str) -> tup
                 "UPDATE rx_patients SET failed_logins = :f, locked_until = :lock WHERE id = :id",
                 {"f": 0 if lock else failed, "lock": lock, "id": row["id"]},
             )
+        _ip_failed(ip)
         await store.event(db, f"…{number[-4:]}", "auth", row["id"] if row else "-", "patient_login_failed")
         await db.commit()
         raise RxError(401, "Wrong mobile number or MPIN")
