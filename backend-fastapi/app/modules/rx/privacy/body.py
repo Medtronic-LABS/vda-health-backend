@@ -14,14 +14,20 @@ not sent. This method finds where the PRESCRIPTION BODY starts from what is writ
      word in a clinic's header is not enough). If an identity line sits below that point in the upper part of the
      photo, the start moves below it (the "medicine" was in the header). A line holding only "Rx" / "Adv" counts as
      the start, and masking runs to just below it (some doctors write the name on the Rx line).
-  4. Everything above the start is blacked out across the full width. Identity lines further down are blacked out too.
+  4. Everything above the start is blacked out across the full width (it ends at the identity group at the top; a
+     lone identity word further down does not pull it down). Identity lines further down are blacked out from their
+     first identity word to the right edge, stopping before a medicine on the same rows (a medicine line: only its
+     identity words). A medicine line or a doctor's name is not identity unless it holds a phone number or the
+     patient's own details; an identity "line" taller than 2.5 line heights holds the card back.
   5. Check: read the result again; no identity line and none of the patient's details may be found. Otherwise not
-     sent, and the ANM/MO enters the medicines by hand.
+     sent, and the ANM/MO enters the medicines by hand. A bar covering more than 15% of a medicine line found before
+     masking also holds the card back (medicine_hidden).
 
 mask_body(img, known=()) -> (masked image or None, report)     report has no OCR text
 """
 
 import re
+from statistics import median
 from typing import Any
 
 from .names import has_name
@@ -41,6 +47,36 @@ AGE_SEX = re.compile(
 )
 UPPER = 0.6  # an identity line in the upper 60% of the photo is never left below a masked area
 PAD = 0.3  # extra height around a blacked-out line, in line heights
+# Doctors', interns' and residents' names and signatures are not the patient's identity (2026-12-29: bars aimed at
+# "Dr ..." on the left of a medicine row hid the medicine).
+DOCTOR = re.compile(
+    r"\bdr\b\.?|\bdoctor|\bintern\b|\bmbbs\b|\bresident\b|\bjr\b|\bsr\b|\bconsultant\b|\bsign(ature)?\b", re.I
+)
+BIG_BAR = 2.5  # an identity "line" taller than this many median line heights is a block, not a line: hold back
+COVERED = 0.15  # a medicine line with more than this share of its area newly blacked out counts as hidden
+FOOTER = re.compile(r"organ|donation|helpline|www|orbo|ministry|share\s*your|experience|government|hospital", re.I)
+FORM_RE = re.compile(FORM, re.I)
+
+
+def _strong(text: str, known: tuple[str, ...]) -> bool:
+    """A mobile number or one of the patient's own profile details: identity wherever it is."""
+    return bool(PHONE.search(re.sub(r"[\s-]", "", text)) or _mentions(text, known))
+
+
+def _is_medicine(text: str) -> bool:
+    """A form or strength (Tab, MDI, 5 mg, 2 puffs ...) or a name in the Indian medicine list."""
+    return bool(MED.search(text)) or _listed_medicine(text)
+
+
+def _identity_line(text: str, known: tuple[str, ...], names: bool = False) -> bool:
+    """Identity, except that a medicine line or a doctor's name / signature is never the patient's identity unless it
+    also holds a mobile number or one of the patient's own details (2026-12-29: a medicine line under "Adv" and rows
+    with a doctor's name were blacked out, hiding medicines)."""
+    if _strong(text, known):
+        return True
+    if _is_medicine(text) or DOCTOR.search(text):
+        return False
+    return _ident(text, known, names)
 
 
 def _ident(text: str, known: tuple[str, ...], names: bool = False) -> bool:
@@ -67,7 +103,7 @@ def _listed_medicine(text: str) -> bool:
 def _mark(lines: list[dict[str, Any]], known: tuple[str, ...], names: bool = False) -> list[dict[str, Any]]:
     for ln in lines:
         t = ln["text"]
-        ln["identity"] = _ident(t, known, names)
+        ln["identity"] = _identity_line(t, known, names)
         ln["rx_only"] = bool(RX.match(_norm(t)))
         ln["medicine"] = (bool(MED.search(t)) or (names and _listed_medicine(t))) and not ln["identity"]
         ln["clinical"] = (bool(CLINICAL.search(t)) or ln["rx_only"]) and not ln["identity"]
@@ -97,11 +133,79 @@ def _start(lines: list[dict[str, Any]], img_h: int) -> tuple[int | None, float] 
     return None
 
 
-def _x0(ln: dict[str, Any], known: tuple[str, ...] = (), names: bool = False) -> int:
-    """Where to start blacking out an identity line: at its first word that looks like identity (a printed
-    "Consultant ... Regn No" line read together with medicines on its left, k124), else at the line's start."""
-    xs = [i["x0"] for i in ln["items"] if _ident(i["text"], known, names)]
-    return int(max(0, (min(xs) if xs else min(i["x0"] for i in ln["items"])) - ln["h"]))
+def _spans(
+    ln: dict[str, Any], known: tuple[str, ...] = (), names: bool = False, width: int | None = None
+) -> list[tuple[int, int]]:
+    """The parts of an identity line to black out. A line without a medicine: from its first identity word to the
+    right edge (a value follows its label: an address word after "Address" stayed readable when only the label was
+    blacked out, 2026-12-29). A line with a medicine: only its identity words (padded by a line height), so the
+    medicine stays readable. When the line is identity only as a whole (an age/sex or phone split over pieces), every
+    piece of it that is not a medicine or clinical text."""
+    hits = [i for i in ln["items"] if _strong(i["text"], known) or _ident(i["text"], known, names)]
+    hits = [i for i in hits if _strong(i["text"], known) or not (_is_medicine(i["text"]) or DOCTOR.search(i["text"]))]
+    if not hits:
+        hits = [i for i in ln["items"] if not CLINICAL.search(i["text"]) and not DOCTOR.search(i["text"])]
+    pad = ln["h"]
+    if not hits:
+        return []
+    if width is not None and not _is_medicine(ln["text"]):
+        return [(int(max(0, min(i["box"][:, 0].min() for i in hits) - pad)), width)]
+    return [(int(max(0, i["box"][:, 0].min() - pad)), int(i["box"][:, 0].max() + pad)) for i in hits]
+
+
+def _black_line(
+    out: Image,
+    ln: dict[str, Any],
+    y_min: int,
+    known: tuple[str, ...],
+    names: bool,
+    keep: list[dict[str, Any]] | tuple[()] = (),
+) -> None:
+    """Black out an identity line. A bar running to the right edge stops before any medicine line (`keep`) it would
+    overlap: a doctor's name in the left margin covered a medicine on the same rows (2026-12-29)."""
+    img_h, width = out.shape[:2]
+    a, b = int(max(y_min, ln["top"] - PAD * ln["h"])), int(min(img_h, ln["bot"] + PAD * ln["h"]))
+    for x0, x1 in _spans(ln, known, names, width):
+        if x1 == width:
+            for m in keep:
+                mx = int(min(i["box"][:, 0].min() for i in m["items"]))
+                if m is not ln and m["top"] < b and m["bot"] > a and mx > x0:
+                    x1 = min(x1, max(x0, mx - int(PAD * m["h"])))
+        out[a:b, x0:x1] = 0
+
+
+GROUP_GAP = 4.0  # identity lines more than this many line heights below the group at the top are not part of it
+
+
+def _header_group(upper: list[dict[str, Any]], line_h: float) -> dict[str, Any]:
+    """The lowest identity line of the group at the top of the card. A lone identity word further down (e.g.
+    "Patient ..." in the doctor's notes) does not pull the blacked-out area down to it (it reached 57% of the photo on
+    one card, hiding complaints and vitals; 2026-12-29); it is blacked out word by word like any identity in the
+    body."""
+    group = sorted(upper, key=lambda li: li["top"])
+    low = group[0]
+    for li in group[1:]:
+        if li["top"] - low["bot"] > GROUP_GAP * line_h:
+            break
+        if li["bot"] > low["bot"]:
+            low = li
+    return low
+
+
+def _medicine_line(ln: dict[str, Any]) -> bool:
+    """A prescribed medicine line to keep visible: a form (Tab, MDI ...) or a listed medicine name, not the printed
+    footer and not a doctor's line (a bare "10 ml" or "%" is not enough)."""
+    t = ln["text"]
+    return bool((FORM_RE.search(t) or _listed_medicine(t)) and not FOOTER.search(t) and not DOCTOR.search(t))
+
+
+def _hidden_share(ln: dict[str, Any], blacked: Any) -> float:
+    """Share of a line's box that masking blacked out (pixels, not a second OCR reading: handwriting reads differently
+    each time, 2026-12-29)."""
+    x0 = int(max(0, min(i["box"][:, 0].min() for i in ln["items"])))
+    x1 = int(max(i["box"][:, 0].max() for i in ln["items"]))
+    area = blacked[int(max(0, ln["top"])) : int(ln["bot"]) + 1, x0 : x1 + 1]
+    return float(area.mean()) if area.size else 0.0
 
 
 def mask_body(
@@ -127,8 +231,8 @@ def mask_body(
         if st is not None and upper and st[1] < max(li["bot"] for li in upper):
             st = None
         report["anchor"] = "first_medicine_only"
-    elif upper:  # anchor 1: below the lowest identity line (printed labels read well)
-        low = max(upper, key=lambda li: li["bot"])
+    elif upper:  # anchor 1: below the lowest identity line of the group at the top (printed labels read well)
+        low = _header_group(upper, median([li["h"] for li in lines]) if lines else 1.0)
         st = (None, low["bot"] + PAD * low["h"])
         report["anchor"] = "below_identity"
     else:  # anchor 2 (plain paper, no labels): Rx line or first medicine line
@@ -159,12 +263,15 @@ def mask_body(
         return None, report
     out = img.copy()
     out[:y0, :] = 0
+    line_h = median([li["h"] for li in lines]) if lines else 1.0
+    medicines = [li for li in lines if li["top"] > y0 and _medicine_line(li)]  # to check they stay visible
     hidden = 0
-    for ln in lines + hi:  # identity lines inside the body
+    for ln in lines + hi:  # identity lines inside the body (see _spans)
         if ln["identity"] and ln["bot"] > y0:
-            a, b = int(max(y0, ln["top"] - PAD * ln["h"])), int(min(img_h, ln["bot"] + PAD * ln["h"]))
-            out[a:b, _x0(ln, known, names) :] = 0  # from where the line starts to the right edge: a value follows its
-            # label; medicines on the left of the same rows stay (k124)
+            if ln["h"] > BIG_BAR * line_h:  # one huge "line": would hide a block of the prescription
+                report["reasons"].append("identity_block_too_big")
+                return None, report
+            _black_line(out, ln, y0, known, names, medicines)
             hidden += 1
     report["identity_lines_in_body"] = hidden
     for _round in range(3):  # read again; black out anything identity-like found; at most twice
@@ -173,14 +280,19 @@ def mask_body(
         if not flagged or _round == 2:
             break
         for ln in flagged:
-            out[
-                int(max(0, ln["top"] - PAD * ln["h"])) : int(min(img_h, ln["bot"] + PAD * ln["h"])),
-                _x0(ln, known, names) :,
-            ] = 0
+            if ln["h"] > BIG_BAR * line_h:
+                report["reasons"].append("identity_block_too_big")
+                return None, report
+            _black_line(out, ln, 0, known, names, medicines)
         report["extra_rounds"] = _round + 1
     if flagged:
         report["reasons"].append("identity_text_after")
     if sum(li["cy"] > y0 for li in after) < 3:  # handwriting reads badly; just make sure the body is still there
         report["reasons"].append("too_little_left")
+    blacked = (out == 0).all(axis=2) & ~(img == 0).all(axis=2)  # pixels masking turned black
+    lost = [m for m in medicines if _hidden_share(m, blacked) > COVERED]
+    report["medicine_lines"], report["medicine_lines_lost"] = len(medicines), len(lost)  # counts only
+    if lost:  # a medicine read on the photo no longer reads the same on the masked copy (2026-12-29)
+        report["reasons"].append("medicine_hidden")
     report["flagged_after"] = [round(li["cy"] / img_h, 2) for li in after if li["identity"]]  # positions only
     return (None if report["reasons"] else out), report

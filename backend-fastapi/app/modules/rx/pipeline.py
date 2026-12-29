@@ -125,10 +125,39 @@ async def _loop() -> None:
 
 
 # ------------------------------------------------------------------ processing one prescription
+COMMON_NAME_WORDS = {"devi", "kumar", "kumari", "singh", "bano", "begum"}  # too common to mean this patient alone
+
+
+def known_from(name: str | None, phone: str | None, abha: str | None) -> tuple[str, ...]:
+    """The patient's own details for the privacy gateway: full name, each name word of 4+ letters (except very common
+    ones), mobile number and ABHA number. Used only on this server, to find and check what to hide."""
+    out: list[str] = []
+    full = " ".join((name or "").split())
+    if full:
+        out.append(full)
+        out += [w for w in full.split() if len(w) >= 4 and w.lower() not in COMMON_NAME_WORDS]
+    for v in (phone, abha):
+        digits = "".join(ch for ch in (v or "") if ch.isdigit())
+        if len(digits) >= 10:
+            out.append(digits)
+    return tuple(dict.fromkeys(out))
+
+
+async def known_details(db: AsyncSession, rx_id: int) -> tuple[str, ...]:
+    row = await store.one(
+        db,
+        "SELECT pt.name, pt.phone, mu.abha_number FROM rx_prescriptions p JOIN rx_patients pt ON pt.id = p.patient_id"
+        " LEFT JOIN mobile_users mu ON mu.id = pt.mobile_user_id WHERE p.id = :id",
+        {"id": rx_id},
+    )
+    return known_from(row["name"], row["phone"], row["abha_number"]) if row else ()
+
+
 async def process(rx_id: int) -> None:
     async with sessionmaker()() as db:
         original = await store.value(db, "SELECT original FROM rx_prescriptions WHERE id = :id", {"id": rx_id})
-    res = await asyncio.to_thread(photo.mask, bytes(original))
+        known = await known_details(db, rx_id)  # the patient's own name, phone, ABHA: matched on this server only
+    res = await asyncio.to_thread(photo.mask, bytes(original), known)
     report = res["report"]
     masked: bytes | None = res["image"] if res["decision"] == "send" else None
     hidden = await asyncio.to_thread(hidden_areas, bytes(original), masked) if masked else []

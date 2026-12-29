@@ -12,9 +12,17 @@ The rules learned on 50 real AIIMS Ballabgarh cards (docs/analysis/prescription-
   8 the report holds only what was done, never the text OCR read
   9 fields are blacked out only on a recognised card layout (LAYOUTS)
  10 any other layout: crop below the Rx line and check the crop
- 11 an AIIMS card that label masking holds back goes through the layout-free method (body.py: mask everything above
-    the lowest identity line, then identity lines lower down, then check). Not used for other layouts: on 75 outside
-    cards it would send, 16 still showed identity, mostly names written without a label (2026-12-18).
+ 11 AIIMS cards go through the layout-free method (body.py: black out everything above the lowest identity line /
+    the prescription, by position, then identity lines lower down, then check). The default since
+    2026-12-29 (label masking, rules 1-6, is kept behind LABELS_FIRST): label masking depends on OCR reading the
+    handwriting on the name row, and on 2 of 50 cards a band cut short by a close printed row left the name readable.
+    Lower down, a medicine line or a doctor's name is never the patient's identity (unless it holds a mobile number
+    or the patient's own details); an identity line is blacked out from its first identity word to the right edge,
+    stopping before a medicine on the same rows (on a medicine line: only the identity words); an identity "line"
+    taller than 2.5 line heights holds the card back, and a bar covering more than 15% of any medicine line found
+    before masking holds it back too (medicine_hidden, measured on the pixels).
+    Not used for other layouts: on 75 outside cards it would send, 16 still showed identity, mostly names written
+    without a label (2026-12-18).
 
 mask(image_bytes) -> {"decision": "send" | "do_not_send", "image": masked JPEG bytes or None, "report": {...}}
 """
@@ -242,7 +250,7 @@ def _similar(a: str, b: str) -> float:
 
 
 def _check(
-    img: Image, masked: Image, bands: list[Any], before: OcrResult, ident: set[int]
+    img: Image, masked: Image, bands: list[Any], before: OcrResult, ident: set[int], known: tuple[str, ...] = ()
 ) -> tuple[dict[str, Any], list[str]]:
     band_mask = _poly_mask(img.shape, bands)
     reasons = []
@@ -288,6 +296,8 @@ def _check(
         reasons.append("clinical_text_changed")
     if leftover:
         reasons.append("identity_text_left")
+    if _patient_left(after, known):
+        reasons.append("patient_details_left")
     checks = {
         "clinical_boxes_covered": covered,
         "near_lines_same": round(same, 3),
@@ -362,18 +372,41 @@ def _crop_below_rx(img: Image, boxes: OcrResult) -> Image | None:
     return img[y:, :]
 
 
-def _check_crop(crop: Image) -> list[str]:
-    """Nothing that looks like identity may be left in a crop: identity words, or a mobile number."""
+def _check_crop(crop: Image, known: tuple[str, ...] = ()) -> list[str]:
+    """Nothing that looks like identity may be left in a crop: identity words, a mobile number, or the patient's own
+    details."""
     reasons = []
-    if identity_in(_ocr(crop)):
+    boxes = _ocr(crop)
+    if identity_in(boxes):
         reasons.append("identity_text_in_crop")
+    if _patient_left(boxes, known):
+        reasons.append("patient_details_left")
     return reasons
 
 
+def _patient_left(boxes: OcrResult, known: tuple[str, ...]) -> bool:
+    """The patient's own name, phone or ABHA number (from their profile) still readable on the masked copy, even with
+    no label next to it (fuzzy: OCR gets letters wrong). Checked on whole lines and on single pieces of text."""
+    if not known:
+        return False
+    from .strips import _lines, _mentions
+
+    texts = [t for _b, t in boxes] + [ln["text"] for ln in _lines(boxes)]
+    return any(_mentions(t, known) for t in texts)
+
+
 # ------------------------------------------------------------------ the gateway
+# Label masking first (rules 1-6) was the default until 2026-12-29: it depends on OCR reading the handwriting on the
+# name row, and a close printed row can cut its band short. AIIMS cards now go straight to the layout-free method,
+# which blacks out everything above the prescription by position. Kept switchable; no fallback to labels when the
+# layout-free method holds a card back (the safer choice: the ANM/MO types it).
+LABELS_FIRST = False
+
+
 def mask(data: bytes, known: tuple[str, ...] = ()) -> dict[str, Any]:
-    """known: the patient's own details from the profile (name, relative, village, phone), matched fuzzily by the
-    layout-free method (rule 11). The POC has no profiles yet, so the app passes nothing."""
+    """known: the patient's own details from their profile (name, phone, ABHA number; pipeline.known_details), matched
+    fuzzily: the layout-free method (rule 11) blacks out lines holding them, and every final check refuses a masked
+    copy where one is still readable (reason patient_details_left), with or without a label next to it."""
     started = time.time()
     img = decode(data)
     img_h, img_w = img.shape[:2]
@@ -383,7 +416,7 @@ def mask(data: bytes, known: tuple[str, ...] = ()) -> dict[str, Any]:
     report["layout"] = layout = _layout(before, img_h)
     found = _find_labels(before, img_h) if layout != "unknown" else {}
     method, bands, status, ident, cut = _plan_bands(found, img_w, before) if found else (None, [], {}, set(), False)
-    if method is None and layout != "unknown":  # Hindi labels? read again with Devanagari
+    if method is None and layout != "unknown" and LABELS_FIRST:  # Hindi labels? read again with Devanagari
         before_hi = _ocr(img, "hi")
         found = _find_labels(before_hi, img_h)
         method, bands, status, ident, cut = _plan_bands(found, img_w, before_hi)
@@ -391,16 +424,16 @@ def mask(data: bytes, known: tuple[str, ...] = ()) -> dict[str, Any]:
             before = before_hi
     report["labels"] = status
     out = None
-    if method is not None:
+    if method is not None and LABELS_FIRST:
         masked = img.copy()
         for p in bands:
             cv2.fillPoly(masked, [p.astype(np.int32)], (0, 0, 0))
-        checks, reasons = _check(img, masked, bands, before, ident)
+        checks, reasons = _check(img, masked, bands, before, ident, known)
         checks["row_cut_short"] = bool(cut)
         report.update(method=method, checks=checks, reasons=reasons, bands=len(bands))
         if not reasons:
             out = masked
-    if out is None and layout != "unknown":  # rule 11: AIIMS card held back -> layout-free method
+    if out is None and layout != "unknown":  # AIIMS cards: the layout-free method (rule 11), the default since 29 Dec
         from .body import mask_body
 
         res, rep = mask_body(img, known, boxes_en=before_en)
@@ -423,7 +456,7 @@ def mask(data: bytes, known: tuple[str, ...] = ()) -> dict[str, Any]:
             report["method"] = "crop_below_rx"
             report["crop_top"] = round(1 - crop.shape[0] / img_h, 4)  # share of the photo cut off at the top (to map
             # positions on the masked copy back to the photo)
-            report["reasons"] = _check_crop(crop)
+            report["reasons"] = _check_crop(crop, known)
             out = None if report["reasons"] else crop
         else:
             report["method"] = "none"

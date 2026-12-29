@@ -349,3 +349,109 @@ def test_rx_patient_token_goes_to_the_rx_check() -> None:
     token = auth.issue_patient_token(auth.Patient(id=3, name="A", phone="9876543210"), 1)
     assert identity._token_type(token) == "rx-patient"
     assert identity._token_type("a.b.c") is None
+
+
+# ------------------------------------------------------------------ the patient's own details in the privacy gateway
+def test_known_details_from_profile() -> None:
+    k = pipeline.known_from("Lakshmi  Devi", "9876543210", "12-3456-7890-1234")
+    assert k == ("Lakshmi Devi", "Lakshmi", "9876543210", "12345678901234")  # "Devi" alone is too common
+    assert pipeline.known_from(None, None, None) == ()
+
+
+def _box(x: float, y: float, w: float = 300, h: float = 30) -> np.ndarray:
+    return np.array([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], dtype=float)
+
+
+def test_patient_details_left_on_masked_copy() -> None:
+    known = pipeline.known_from("Lakshmi Devi", "9876543210", None)
+    assert photo._patient_left([(_box(10, 10), "Laksmi D")], known)  # OCR slip, no label next to it
+    assert photo._patient_left([(_box(10, 50), "ph 98765 43210")], known)
+    assert not photo._patient_left([(_box(10, 90), "Tab Metformin 500 mg BD")], known)
+    assert not photo._patient_left([(_box(10, 10), "Lakshmi")], ())  # no profile: nothing to match
+
+
+def test_crop_with_patient_name_is_not_sent(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(
+        photo, "_ocr", lambda img, kind="en": [(_box(10, 10), "Tab Amlodipine 5mg OD"), (_box(10, 60), "Lakshmi")]
+    )
+    crop = np.zeros((200, 400, 3), dtype=np.uint8)
+    assert photo._check_crop(crop, ("Lakshmi Devi", "Lakshmi")) == ["patient_details_left"]
+    assert photo._check_crop(crop) == []
+
+
+# ------------------------------------------------------------------ layout-free masking rules (default since 2026-12-29)
+def test_medicine_and_doctor_lines_are_not_patient_identity() -> None:
+    from app.modules.rx.privacy import body
+
+    assert not body._identity_line("Tab Amlodipine 5mg OD x 1 month", ())
+    assert not body._identity_line("Dr. Rahul MBBS (Intern)", ())
+    assert body._identity_line("Name: S/o", ())
+    assert body._identity_line("Tab Amlo 5mg ph 9876543210", ())  # a mobile number is identity wherever it is
+    assert body._identity_line("Tab Amlodipine 5mg Lakshmi", ("Lakshmi Devi", "Lakshmi"))  # the patient's own name too
+
+
+def test_only_identity_words_are_blacked_out() -> None:
+    from app.modules.rx.privacy import body
+
+    ln = {
+        "h": 30.0,
+        "items": [
+            {"box": _box(10, 100, 200), "text": "S/o Ramesh", "x0": 10.0},
+            {"box": _box(400, 100, 300), "text": "Tab Metformin 500mg BD", "x0": 400.0},
+        ],
+        "text": "S/o Ramesh Tab Metformin 500mg BD",
+    }
+    spans = body._spans(ln, width=1000)
+    assert spans == [(0, 240)]  # a medicine line: only the identity words (padded by a line height)
+    plain = {
+        "h": 30.0,
+        "items": [
+            {"box": _box(100, 100, 150), "text": "Address", "x0": 100.0},
+            {"box": _box(300, 100, 200), "text": "Ward 4", "x0": 300.0},
+        ],
+        "text": "Address Ward 4",
+    }
+    assert body._spans(plain, width=1000) == [(70, 1000)]  # no medicine: from the label to the right edge
+
+
+def test_a_bar_to_the_right_edge_stops_before_a_medicine() -> None:
+    from app.modules.rx.privacy import body
+
+    out = np.full((300, 1000, 3), 255, dtype=np.uint8)
+    name = {
+        "h": 30.0,
+        "top": 100.0,
+        "bot": 130.0,
+        "text": "Address Ward 4",
+        "items": [{"box": _box(10, 100, 150), "text": "Address Ward 4", "x0": 10.0}],
+    }
+    med = {
+        "h": 30.0,
+        "top": 120.0,
+        "bot": 150.0,
+        "text": "Tab Atorvastatin 10mg OD",
+        "items": [{"box": _box(400, 120, 300), "text": "Tab Atorvastatin 10mg OD", "x0": 400.0}],
+    }
+    body._black_line(out, name, 0, (), False, [med])
+    assert (out[115, 0:300] == 0).all()  # the identity text is blacked out
+    assert (out[135, 400:700] == 255).all()  # the medicine on the same rows stays readable
+
+
+def test_medicine_hidden_is_measured_on_pixels() -> None:
+    from app.modules.rx.privacy import body
+
+    ln = {"top": 10.0, "bot": 39.0, "items": [{"box": _box(0, 10, 100)}]}
+    blacked = np.zeros((100, 200), dtype=bool)
+    assert body._hidden_share(ln, blacked) == 0.0
+    blacked[10:40, 0:50] = True
+    assert body._hidden_share(ln, blacked) > body.COVERED  # half of the line blacked out: hidden
+    assert body._medicine_line({"text": "Tab Metformin 500 mg BD"})
+    assert not body._medicine_line({"text": "Helpline 1060, www.orbo.org, ORGAN DONATION 10 ml"})
+    assert not body._medicine_line({"text": "Dr Rahul (Intern) Tab"})
+
+
+def test_top_area_ends_at_the_header_group() -> None:
+    from app.modules.rx.privacy import body
+
+    lines = [{"top": 100.0, "bot": 130.0}, {"top": 135.0, "bot": 165.0}, {"top": 600.0, "bot": 630.0}]
+    assert body._header_group(lines, 30.0)["bot"] == 165.0  # the lone line far below does not count

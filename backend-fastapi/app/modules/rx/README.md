@@ -94,6 +94,21 @@ One background task per process (started by the first request to the module) tak
 schedule as a cross-check and name suggestions, the rules (`rules.py`), the confidence of each name (95 / 91 / 60,
 `read.confidence`). Slow steps run in a worker thread. A prescription interrupted by a restart is processed again.
 If the gateway is not sure a photo is safely masked, nothing goes to the AI (`not_sent`) and staff type the lines.
+AIIMS cards are masked by position since 2026-12-29: everything above the prescription is blacked out (the
+`privacy/body.py` method), not just the Name / Address rows found by OCR. Label masking depends on OCR reading the
+handwriting on the name row (and a close printed row can cut its band short); masking by position does not. Lower down only lines that look like identity are blacked out (from the first identity word
+to the right edge, stopping before a medicine on the same rows; on a medicine line only the identity words); a
+medicine line or a doctor's name never counts as the patient's identity unless it holds a mobile number or the
+patient's own details. A card is held back (staff type it) if an identity block is taller than 2.5 lines or if a bar
+covers more than 15% of any medicine line found on the photo (`medicine_hidden`, measured on the pixels). Result on
+the 50 sample cards: 48 sent, 2 held back (`medicine_hidden`), no patient detail readable and no medicine line hidden
+on any card sent. Label masking is kept behind `photo.LABELS_FIRST` (off).
+The gateway gets the patient's own details from their profile (name, each name word of 4+ letters except very common
+ones such as Devi or Singh, mobile number, ABHA number; `pipeline.known_details`), used only on this server: the
+layout-free fallback blacks out lines holding them, and every final check refuses a masked copy where one is still
+readable, with or without a label next to it (reason `patient_details_left`). Checked 2026-12-29: on the 50 AIIMS
+photos a made-up profile changes no decision; with a made-up name written on 4 AIIMS and 4 synthetic cards and that
+name in the profile, it is blacked out on every AIIMS card and the other formats are not sent.
 The same happens when the AI reading fails (no `RX_GEMINI_API_KEY`, an expired key, the AI down): the photo goes to
 `not_sent` with `error` = `reading_failed: ...` and the screen says the AI could not read it, so staff can still type
 it in (it went to `failed` before, 2026-12-29). Approval needs a medicine name on every home and as-needed line (lines
