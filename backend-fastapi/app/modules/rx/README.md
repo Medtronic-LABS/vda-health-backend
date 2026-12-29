@@ -68,7 +68,8 @@ generic patient-safe one).
 - **Patients** (2026-12-28; the earlier staff-made upload links were a demo and are removed): they sign up in the app
   with their mobile number, name and a 4- or 6-digit MPIN, stored only as a bcrypt hash. Trivial MPINs (1111, 1234,
   4321 ...) are refused. Token signed with `RX_AUTH_SECRET`, valid 30 days, sent as `Authorization: Bearer <token>`.
-  5 wrong MPINs lock the account for 15 minutes; 20 sign-ins and 10 new accounts per address in 15 minutes / an hour.
+  5 wrong MPINs lock the account for 15 minutes; per network address, 20 FAILED sign-ins in 15 minutes (successful
+  ones do not count: a clinic shares one Wi-Fi) and `RX_SIGNUPS_PER_HOUR` (30) new accounts an hour.
   Staff reset a forgotten MPIN (HCPs or admins) or an admin turns an account off (both sign the patient out
   everywhere). At most
   `RX_UPLOADS_PER_DAY` (5) photos per patient per day. The patient side never returns prescription data.
@@ -93,6 +94,10 @@ One background task per process (started by the first request to the module) tak
 schedule as a cross-check and name suggestions, the rules (`rules.py`), the confidence of each name (95 / 91 / 60,
 `read.confidence`). Slow steps run in a worker thread. A prescription interrupted by a restart is processed again.
 If the gateway is not sure a photo is safely masked, nothing goes to the AI (`not_sent`) and staff type the lines.
+The same happens when the AI reading fails (no `RX_GEMINI_API_KEY`, an expired key, the AI down): the photo goes to
+`not_sent` with `error` = `reading_failed: ...` and the screen says the AI could not read it, so staff can still type
+it in (it went to `failed` before, 2026-12-29). Approval needs a medicine name on every home and as-needed line (lines
+typed by staff have none until they enter it), so the patient never sees a raw written line.
 
 Memory measured locally: about 95 MB idle, about 285 MB once the OCR models are loaded (first photo onwards).
 
@@ -137,6 +142,11 @@ clock in `notify.py`, sending in `fcm.py`. Matches the app handover brief (secti
   untouched. `RX_REMINDERS=false` stops the clock (APIs keep working).
 - **Phones:** `rx_devices` (token, patient, platform, language, app version); one patient per token, so a shared
   family phone moves to whoever registers it last. The token is never written to the audit log.
+  A patient signed out everywhere (MPIN changed or reset, account off) loses their phones until the app registers
+  again after sign-in; a phone not registered for 60 days is removed by the clock.
+- **New plan, same day:** when a new prescription becomes the plan, today's and last night's answers for the same
+  medicine (same name and strength) at the same time of day move to the new lines, so a dose already taken is not
+  shown as due again (2026-12-29).
 
 ## Moving the review screen to the admin site later
 

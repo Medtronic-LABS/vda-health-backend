@@ -666,7 +666,9 @@ function render() {
   // --- readings
   const notes = $("notes");
   const msg = {
-    not_sent: ["bad", "Not sent to the AI: the privacy check was not sure this photo was masked safely. Type each medicine below, from the photo."],
+    not_sent: ["bad", String(r.error || "").startsWith("reading_failed")
+      ? "The AI could not read this photo (the reading service is not available). Type each medicine below, from the photo."
+      : "Not sent to the AI: the privacy check was not sure this photo was masked safely. Type each medicine below, from the photo."],
     failed: ["bad", "Processing failed: " + (r.error || "")],
     verified: ["ok", `Approved by ${r.decided_by} on ${fmt(r.decided_at)}${r.active ? " · current plan" : " · a newer plan exists"}`],
     rejected: ["bad", `Rejected by ${r.decided_by}: ${r.decision_note || ""}`],

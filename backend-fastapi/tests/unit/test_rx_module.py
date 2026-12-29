@@ -266,7 +266,9 @@ async def test_patient_tokens_are_separate_from_staff_tokens() -> None:
 
 def test_login_attempts_per_address_are_limited() -> None:
     auth._ip_attempts.clear()
-    assert all(auth._ip_allowed("10.0.0.9") for _ in range(auth.IP_ATTEMPTS))
+    assert all(auth._ip_allowed("10.0.0.9") for _ in range(100))  # successful sign-ins do not count
+    for _ in range(auth.IP_ATTEMPTS):
+        auth._ip_failed("10.0.0.9")
     assert not auth._ip_allowed("10.0.0.9")
     assert auth._ip_allowed("10.0.0.10")
 

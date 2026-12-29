@@ -2,7 +2,8 @@
 
   upload (quality check; a bad photo is not stored, the patient is asked to retake it)
     -> uploaded -> masking -> reading -> awaiting_verification
-                          \\-> not_sent (the gateway is not sure: nothing goes to the AI; staff type the lines)
+                          \\-> not_sent (the gateway is not sure: nothing goes to the AI; staff type the lines;
+                                      also when the AI reading fails: no key, key expired, AI down)
 Only the masked copy ever reaches the AI; the original stays in the database for staff.
 
 One background task per process works through the queue, one prescription at a time. The slow steps (OCR masking,
@@ -155,7 +156,19 @@ async def process(rx_id: int) -> None:
         await db.commit()
     if masked is None:
         return
-    found = await asyncio.to_thread(_read_all, masked)  # only the masked copy is sent
+    try:
+        found = await asyncio.to_thread(_read_all, masked)  # only the masked copy is sent
+    except Exception as exc:  # no key, expired key, AI down: staff type the lines instead (Flutter test, 2026-12-29)
+        log.warning("prescription %s: reading failed (%s); sent to staff to type in", rx_id, type(exc).__name__)
+        async with sessionmaker()() as db:
+            await store.run(
+                db,
+                "UPDATE rx_prescriptions SET status = 'not_sent', error = :e WHERE id = :id",
+                {"e": f"reading_failed: {type(exc).__name__}", "id": rx_id},
+            )
+            await store.event(db, "system", "prescription", rx_id, "reading_failed", {"error": type(exc).__name__})
+            await db.commit()
+        return
     reading, ai_lines, names = found["reading"], found["ai_lines"], found["names"]
     meds = reading.get("medicines") or []
     async with sessionmaker()() as db:
