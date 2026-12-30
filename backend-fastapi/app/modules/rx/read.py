@@ -43,8 +43,11 @@ Rules:
 - One entry per medicine line in the prescription / advice list (Rx, Adv, Advice).
 - Lines that say the patient is ALREADY taking a medicine ("on T. Amlo 5mg", "Patient already on ...") get status
   "already_on". Crossed-out text is not part of the prescription; a whole crossed-out line gets status "crossed_out".
-- A bracket or brace next to several lines with one duration ("} 1 month", "} 3 days") applies that duration to every
-  line it covers. The duration may be written sideways beside a tall bracket.
+- A bracket, brace or vertical line next to several medicine lines with one duration written once beside it
+  ("} 1 month", "} x 3 days", "| x 1 mth") applies that duration to EVERY line it covers: give the duration on each of
+  those lines, not only the line it is written next to. The duration (or a timing / food note) is often written
+  sideways or rotated beside a tall bracket: read it too. Give the lines one bracket covers the same "group" letter
+  ("A", then "B" for a second bracket); lines not in a bracket get group null.
 - What is written on the line BELOW a medicine name (dose amount, pattern, timing, duration) belongs to that medicine.
 - A medicine given first at one dose and then at another ("Inj X 200 mg stat, then 100 mg OD x 4 days", "Day 1 ...
   followed by ... Day 2-5") is TWO entries with the same name, each with its own strength, frequency and duration.
@@ -94,7 +97,7 @@ Return JSON only:
  "medicines": [{"written": "the whole line as written", "name": "medicine name exactly as written (Amlo stays Amlo)",
    "form": "...", "strength": "... or null", "amount": "... or null", "frequency": "... or null",
    "pattern": "... or null", "timing": "HS | BBF | null", "food": "before | after | null",
-   "duration": "... or null", "quantity": "... or null", "as_needed": false,
+   "duration": "... or null", "quantity": "... or null", "as_needed": false, "group": "A | B | null",
    "status": "new | already_on | crossed_out", "unclear": ["field names that are hard to read"]}],
  "other": [{"type": "test | follow_up | advice | referral", "text": "..."}]}"""
 
@@ -228,6 +231,7 @@ def read(masked_jpeg: bytes) -> dict[str, Any]:
     if check is not None:
         check.pop("_usage", None)
     annotate(data, check)
+    fill_group_durations(data)
     data["_meta"] = {
         "model": model,
         "thinking": thinking,
@@ -301,6 +305,38 @@ def _copy_boxes(data: dict[str, Any], check: dict[str, Any] | None) -> None:
         if best_r < 0.6:
             best = coth[i] if len(coth) == len(oth) else None
         o["box_2d"] = _box((best or {}).get("box_2d"))
+
+
+def fill_group_durations(data: dict[str, Any]) -> dict[str, Any]:
+    """Backup for a duration written once beside a bracket (2026-12-30, set 2): the reader marks the lines one bracket
+    covers with the same "group" letter. Lines of a group without a duration take the group's duration, but only if
+    the group has exactly one duration, its lines follow each other in the list and, when every line has a box, in
+    the photo (no line of another group or outside the group sits between them). Never across groups. The line gets
+    "duration_from": "bracket"; nothing else is flagged."""
+    meds = data.get("medicines") or []
+    groups: dict[str, list[int]] = {}
+    for i, m in enumerate(meds):
+        g = str(m.get("group") or "").strip().upper()
+        if g and g not in ("NULL", "NONE"):
+            groups.setdefault(g, []).append(i)
+    for idx in groups.values():
+        if len(idx) < 2 or idx != list(range(idx[0], idx[-1] + 1)):
+            continue
+        durations = {str(meds[i].get("duration")).strip() for i in idx if meds[i].get("duration")}
+        if len(durations) != 1:
+            continue
+        boxes = [_box(m.get("box_2d")) for m in meds]
+        if all(boxes):
+            ys = sorted(range(len(meds)), key=lambda i: (boxes[i] or [0])[0])
+            pos = sorted(ys.index(i) for i in idx)
+            if pos != list(range(pos[0], pos[-1] + 1)):
+                continue
+        (duration,) = durations
+        for i in idx:
+            if not meds[i].get("duration"):
+                meds[i]["duration"] = duration
+                meds[i]["duration_from"] = "bracket"
+    return data
 
 
 def annotate(data: dict[str, Any], check: dict[str, Any] | None) -> dict[str, Any]:
