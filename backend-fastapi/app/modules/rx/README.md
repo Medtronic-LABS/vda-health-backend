@@ -92,7 +92,9 @@ generic patient-safe one).
 One background task per process (started by the first request to the module) takes uploads one at a time: masking
 (`privacy/`), the two readings (`read.py`, main reading with high thinking + a check reading without), the AI's own
 schedule as a cross-check and name suggestions, the rules (`rules.py`), the confidence of each name (95 / 91 / 60,
-`read.confidence`). Slow steps run in a worker thread. A prescription interrupted by a restart is processed again.
+`read.confidence`) and whether the days need checking (`pipeline.days_check`: no duration found, taken from a
+bracket, the two readings differ, or the rules and the cross-check differ; shown red on the review screen like a
+doubtful name, counted in "to check", cleared when the reviewer sets the days). Slow steps run in a worker thread. A prescription interrupted by a restart is processed again.
 If the gateway is not sure a photo is safely masked, nothing goes to the AI (`not_sent`) and staff type the lines.
 The same happens when the AI reading fails (no `RX_GEMINI_API_KEY`, an expired key, the AI down): the photo goes to
 `not_sent` with `error` = `reading_failed: ...` and the screen says the AI could not read it, so staff can still type

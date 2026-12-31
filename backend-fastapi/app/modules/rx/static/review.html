@@ -107,6 +107,7 @@
   .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 0 30px; }
   .chip { font-size:13px; background:var(--sunken); border:1px solid var(--line); border-radius:999px; padding:1px 10px; }
   .chip.tag { color:var(--muted); background:#eceff3; }
+  .chip.low { color:var(--bad); background:var(--bad-bg); border-color:var(--bad); font-weight:700; }
   .hint { margin:6px 0 0 30px; font-size:12.5px; font-weight:700; color:var(--bad); }
   .pick { margin:8px 0 0 30px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12.5px; color:var(--warn); }
   .pick button { border:1px solid var(--warn); color:var(--warn); background:var(--warn-bg); border-radius:999px; padding:3px 11px; font-size:12.5px; font-weight:600; }
@@ -122,6 +123,7 @@
   button.chip[aria-expanded="true"] { border-color:var(--brand); background:var(--brand-weak); font-weight:600; }
   button.chip.ask { border-style:dashed; color:var(--warn); background:var(--warn-bg); border-color:var(--warn); }
   button.chip.unset { border-style:dashed; color:var(--muted); background:transparent; }
+  button.chip.low { color:var(--bad); background:var(--bad-bg); border-color:var(--bad); font-weight:700; }
   .picker { display:none; margin:8px 0 0 30px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--sunken); }
   .card[data-open="often"] .picker.often, .card[data-open="days"] .picker.days, .card[data-open="food"] .picker.food,
   .card[data-open="kind"] .picker.kind, .card[data-open="more"] .picker.more, .card[data-open="when"] .picker.when { display:block; }
@@ -400,6 +402,10 @@ function confClass(l) {
   return l.score >= 90 ? "high" : l.score >= 70 ? "mid" : "low";
 }
 const CONF_LABEL = { high:"High", mid:"Medium", low:"Low", typed:"Typed" };
+// Duration with low confidence (2026-12-31): no duration found, taken from a bracket, or the readings differ. Shown red
+// like a doubtful name until the reviewer sets the days (the server then drops days_check).
+const daysLow = (l) => l.source !== "anm" && l.kind === "home" && !!(l.as_read || {}).days_check;
+const needsCheck = (l) => ["low", "mid"].includes(confClass(l)) || daysLow(l);
 // "Morning 1 · Night 1" for tablets; other units are named ("Morning 5 ml", "2 puffs"); a dose at any time of day reads
 // "5 ml once a day" (it used to show "Once a day 5": the amount without its unit after the label)
 const UNIT = { ml:["ml", "ml"], tsp:["tsp", "tsp"], puff:["puff", "puffs"], drop:["drop", "drops"], application:["application", "applications"],
@@ -427,7 +433,7 @@ function items() {
     if (seen.has(f.text)) { out.find((o) => o.type === "fu" && o.text === f.text).fus.push(f); continue; }
     seen.add(f.text); out.push({ type:"fu", text: f.text, fus:[f], box: f.box || null });
   }
-  out.forEach((o, i) => { o.i = i; o.n = i + 1; o.cls = o.type === "fu" ? "fu" : confClass(o.l) === "low" ? "low" : ""; });
+  out.forEach((o, i) => { o.i = i; o.n = i + 1; o.cls = o.type === "fu" ? "fu" : confClass(o.l) === "low" || daysLow(o.l) ? "low" : ""; });
   return out;
 }
 
@@ -482,7 +488,9 @@ function lineCard(it) {
   if (home) {
     const h = howOften(l);
     chips.push(h ? chip("often", h) : chip("often", "How often?", "ask"));
-    chips.push(l.days ? chip("days", `${l.days} days`) : chip("days", "Days not written", "unset"));
+    const dl = daysLow(l), dchip = l.days ? chip("days", `${l.days} days`, dl ? "low" : "") : chip("days", "Days not written", dl ? "unset low" : "unset");
+    if (dl) dchip.title = `Low confidence in the days: ${l.as_read.days_check}`;
+    chips.push(dchip);
     chips.push(l.food ? chip("food", FOOD.find(([k]) => k === l.food)?.[1] || l.food) : chip("food", "Food not written", "unset"));
   }
   chips.push(home ? (can ? chip("kind", "Reminder at home", "unset") : null) : chip("kind", TAG[l.kind] || KIND[l.kind] || l.kind, "tag"));
@@ -546,7 +554,7 @@ function lineCard(it) {
     else api(`${RX_API}/admin/medicines?q=${encodeURIComponent(q)}`).then((r) => { nameCache.set(q, r.names || []); fill(r.names || []); }).catch(() => fill([]));
   }
 
-  return el("article", { class:`card ${c === "low" ? "low" : ""} ${grey ? "muted" : ""}`, "data-i": it.i, "data-open": open || "" },
+  return el("article", { class:`card ${c === "low" || daysLow(l) ? "low" : ""} ${grey ? "muted" : ""}`, "data-i": it.i, "data-open": open || "" },
     el("div", { class:"c-head" },
       el("span", { class:"n" }, it.n),
       el("span", { class:`conf ${c}`, title: l.score != null ? `Confidence in the name: ${l.score}% (share of such names read right in testing)` : "" },
@@ -555,6 +563,7 @@ function lineCard(it) {
         title: "Medicine name as written. Type over it only if it is wrong.",
         onchange: (e) => { const v = e.target.value.trim(); if (v) save({ name: v }); else e.target.value = l.name || ""; } })),
     c === "low" && can ? el("div", { class:"hint" }, "Check this name on the photo") : null,
+    daysLow(l) && can ? el("div", { class:"hint" }, `Check the days on the photo: ${l.as_read.days_check}`) : null,
     names,
     el("div", { class:"chips" }, chips,
       can && !l.strength ? el("button", { class:"linkbtn more-link", "data-p":"more", "aria-expanded": open === "more" ? "true" : "false", onclick: toggle("more") }, "More") : null),
@@ -627,7 +636,7 @@ function render() {
       disabled: !editable(), onclick: (e) => { condChoice = k; $("cond").value = k;
         e.target.parentNode.querySelectorAll(".opt").forEach((b) => b.setAttribute("aria-pressed", b === e.target));
         e.target.closest(".condcard").querySelector(".cond-sug")?.remove(); } }, v))));
-  const low = lines.filter((l) => ["low", "mid"].includes(confClass(l))).length, pending = lines.filter(needsChoice);
+  const low = lines.filter(needsCheck).length, pending = lines.filter(needsChoice);
   const notesRead = r.notes || [], hasReferral = notesRead.some((n) => n.type === "referral");
   $("summary").replaceChildren(...(lines.length ? [`${lines.length} medicine${lines.length === 1 ? "" : "s"} · `,
     low ? el("span", { class:"red" }, `${low} to check`) : el("span", { class:"green" }, "all sure")] : []));

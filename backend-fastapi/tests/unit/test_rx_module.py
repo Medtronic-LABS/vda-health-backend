@@ -184,6 +184,31 @@ def test_bracket_duration_is_conservative(meds: list[dict[str, object]]) -> None
     assert [m["duration"] for m in out] == before
 
 
+# ------------------------------------------------------------------ confidence of the days
+@pytest.mark.parametrize(
+    ("written", "extra", "reason"),
+    [
+        ("Tab Metformin 500mg 1-0-1 x 1 month", {"check": {"duration": True}}, None),
+        ("Tab Metformin 500mg 1-0-1", {}, "No duration found"),
+        ("Tab Metformin 500mg 1-0-1", {"duration": "1 month", "duration_from": "bracket"}, "Taken from a bracket"),
+        ("Tab Metformin 500mg 1-0-1 x 1 month", {"check": {"duration": False}}, "The two readings differ"),
+        ("Tab Pan 40mg SOS", {}, None),  # not a daily reminder line
+    ],
+)
+def test_days_check(written: str, extra: dict[str, object], reason: str | None) -> None:
+    m: dict[str, object] = {"written": written, "form": "tablet", **extra}
+    line = pipeline.build_line(written, "tablet", "new", ai={}, fields=m)
+    got = pipeline.days_check(line, m)
+    assert (got or None) == reason if reason is None else (got or "").startswith(reason)
+
+
+def test_days_check_ai_cross_check_differs() -> None:
+    written = "Tab Metformin 500mg 1-0-1 x 30 days"
+    ai = {"kind": "home", "slots": {"morning": 1, "night": 1}, "days": 7, "food": None}
+    line = pipeline.build_line(written, "tablet", "new", ai=ai, fields={})
+    assert (pipeline.days_check(line, {}) or "").startswith("The rules and the AI cross-check differ")
+
+
 # ------------------------------------------------------------------ confidence of a name
 @pytest.mark.parametrize(
     ("check", "found", "unclear", "score"),
