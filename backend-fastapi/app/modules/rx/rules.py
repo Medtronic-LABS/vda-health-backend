@@ -75,7 +75,7 @@ WORD_TIMES = (
     ("1 time", 1),
     ("daily", 1),
 )
-DURATION = r"(months?|mo\b|mths?\b|mts?\b|m\b|weeks?|wks?\b|w\b|days?|dys?\b|d\b|दिन|हफ्ते|सप्ताह|महीने|माह)"
+DURATION = r"(months?|mo\b|mnths?\b|mths?\b|mts?\b|m\b|weeks?|wks?\b|w\b|days?|dys?\b|d\b|दिन|हफ्ते|सप्ताह|महीने|माह)"
 
 
 def _per_day_from_words(low: str) -> int | None:
@@ -221,7 +221,9 @@ def rules(written: str, form: str, fields: dict[str, Any] | None = None) -> dict
     if continue_neb:
         r["dose_unit"] = "other"
         r["notes"].append("nebulisation at home")
-    if re.search(r"\batt\b|hrze", low):  # TB course (Dr. Garima, 2026-12-16): the ANM/MO sets the reminders
+    # TB course (Dr. Garima, 2026-12-16): the ANM/MO sets the reminders. The reader's name counts too: a course read as
+    # two phase lines ("ATT 2m HRZE" / "4m (intensive phase)") keeps the flag on both (set 2, 2026-12-30).
+    if re.search(r"\batt\b|hrze", low + " " + str((fields or {}).get("name") or "").lower()):
         r["kind"] = "anm_sets"
         flags.append("TB treatment course: the ANM/MO sets the reminders")
         return r
@@ -336,7 +338,7 @@ def rules(written: str, form: str, fields: dict[str, Any] | None = None) -> dict
         d = None  # "x 1-0-1" is not a duration
     if d and not (d.group(2) or "") and re.search(r"(?<![\d\-–.])[0-4½]\s*[x×]\s*[0-4½](?![\d.])", low):
         # "1 x 1 x 1" / "1 x 1" is a dose pattern (synthetic cards, 2026-12-28): use a duration with a unit, if any
-        d = re.search(r"\b(\d+)\s*(months?|mths?|weeks?|wks?|days?|dys?)\b", low)
+        d = re.search(r"\b(\d+)\s*(months?|mnths?|mths?|mts?|weeks?|wks?|days?|dys?)\b", low)
     if d:
         n, unit = int(d.group(1)), (d.group(2) or "")
         if n:
@@ -383,13 +385,13 @@ def follow_up(text: str) -> int | None:
         return None  # conditional ("if symptoms don't improve"): no fixed date
     if EARLY.search(low):
         return 1
-    m = re.search(r"(\d+)\s*(months?|mo\b|weeks?|wks?|days?|d\b)", low)
+    m = re.search(r"(\d+)\s*(months?|mnths?\b|mths?\b|mts?\b|mo\b|weeks?|wks?|days?|d\b)", low)
     if not m and re.search(r"\b(a|one)\s+month\b", low):
         return 30
     if not m:
         return None
     n, unit = int(m.group(1)), m.group(2)
-    return n * 30 if unit.startswith("mo") else n * 7 if unit.startswith("w") else n
+    return n * 30 if unit.startswith("m") else n * 7 if unit.startswith("w") else n
 
 
 def norm_slots(s: dict[str, Any] | None) -> dict[str, Any]:

@@ -696,7 +696,8 @@ async def staff_list(
         " pt.name AS patient_name, p.uploaded_at, p.status,"
         " p.mask->>'decision' AS masking, p.decided_by, p.decided_at, count(l.id) AS lines,"
         " count(l.id) FILTER (WHERE l.confidence = 'flagged') AS flagged,"
-        " count(l.id) FILTER (WHERE l.checked) AS checked, count(l.id) FILTER (WHERE l.score < 70) AS low,"
+        " count(l.id) FILTER (WHERE l.checked) AS checked, count(l.id) FILTER (WHERE l.score < 70"
+        " OR l.as_read->>'days_check' IS NOT NULL) AS low,"
         " (SELECT count(*) FROM rx_masking_reports m WHERE m.prescription_id = p.id) AS masking_reports"
         " FROM rx_prescriptions p JOIN rx_patients pt ON pt.id = p.patient_id"
         " LEFT JOIN rx_lines l ON l.prescription_id = p.id"
@@ -813,6 +814,15 @@ async def edit_line(
     if "slots" in changes:
         changes["slots"] = {k: (int(v) if float(v).is_integer() else v) for k, v in changes["slots"].items() if v}
     diff = {k: [before[k], v] for k, v in changes.items() if before[k] != v}
+    if b.days is not None or b.clear_days:  # the reviewer set the days (even to the same value): no longer shown red
+        await store.run(
+            db,
+            "UPDATE rx_lines SET as_read = as_read - 'days_check'"
+            " WHERE id = :id AND as_read->>'days_check' IS NOT NULL",
+            {"id": line_id},
+        )
+        if not diff:
+            await db.commit()
     if not diff:
         return {"ok": True, "changed": []}
     sets = ", ".join(f"{k} = CAST(:{k} AS JSONB)" if k == "slots" else f"{k} = :{k}" for k in diff)

@@ -119,6 +119,96 @@ def test_follow_up_days() -> None:
     assert rules.follow_up("Follow up after 2 weeks") == 14
 
 
+@pytest.mark.parametrize(
+    ("written", "days"),
+    [
+        ("Syp B complex 5ml OD x 1 mt", 30),
+        ("T. Metformin 500mg BD x 1 mth", 30),
+        ("T. Amlo 5mg OD x 2 mths", 60),
+        ("T. Thyroxine 25mcg OD BBF x 3 mnth", 90),
+        ("T. Pan 40mg OD x 1 mnths", 30),
+    ],
+)
+def test_month_short_forms_in_durations(written: str, days: int) -> None:
+    assert rules.rules(written, "tablet")["days"] == days
+
+
+def test_month_short_forms_from_the_reader_and_in_follow_ups() -> None:
+    assert rules.rules("T. Metformin 500mg TDS", "tablet", {"duration": "1 mnth"})["days"] == 30
+    assert rules.follow_up("Review after 1 mt") == 30
+    assert rules.follow_up("Review after 2 mnths") == 60
+
+
+def test_tb_course_split_into_phase_lines_stays_with_the_anm() -> None:
+    assert rules.rules("4m (Intensive phase)", "tablet", {"name": "ATT", "duration": "4 months"})["kind"] == "anm_sets"
+
+
+def _med(name: str, group: str | None, duration: str | None, y: float | None = None) -> dict[str, object]:
+    box = None if y is None else [y, 100, y + 30, 900]
+    return {"name": name, "group": group, "duration": duration, "box_2d": box}
+
+
+def test_bracket_duration_fills_every_line_of_its_group() -> None:
+    data = {
+        "medicines": [
+            _med("Metformin", "A", None, 100),
+            _med("Glimepiride", "A", None, 140),
+            _med("Lactulose", "A", "1 month", 180),
+            _med("Thyroxine", "A", None, 220),
+            _med("Pan", None, None, 260),
+        ]
+    }
+    meds = read.fill_group_durations(data)["medicines"]
+    assert [m["duration"] for m in meds] == ["1 month"] * 4 + [None]
+    assert [m.get("duration_from") for m in meds] == ["bracket", "bracket", None, "bracket", None]
+
+
+@pytest.mark.parametrize(
+    "meds",
+    [
+        # two different durations in one group: nothing is guessed
+        [_med("A1", "A", "1 month"), _med("A2", "A", None), _med("A3", "A", "5 days")],
+        # never across groups
+        [_med("A1", "A", "1 month"), _med("B1", "B", None), _med("B2", "B", None)],
+        # a line outside the group sits between the group's lines (list order)
+        [_med("A1", "A", "1 month"), _med("X", None, None), _med("A2", "A", None)],
+        # in the list the group is together, but on the photo another line sits between them
+        [_med("A1", "A", "1 month", 100), _med("A2", "A", None, 300), _med("X", None, None, 200)],
+        # no duration in the group
+        [_med("A1", "A", None), _med("A2", "A", None)],
+    ],
+)
+def test_bracket_duration_is_conservative(meds: list[dict[str, object]]) -> None:
+    before = [m["duration"] for m in meds]
+    out = read.fill_group_durations({"medicines": meds})["medicines"]
+    assert [m["duration"] for m in out] == before
+
+
+# ------------------------------------------------------------------ confidence of the days
+@pytest.mark.parametrize(
+    ("written", "extra", "reason"),
+    [
+        ("Tab Metformin 500mg 1-0-1 x 1 month", {"check": {"duration": True}}, None),
+        ("Tab Metformin 500mg 1-0-1", {}, "No duration found"),
+        ("Tab Metformin 500mg 1-0-1", {"duration": "1 month", "duration_from": "bracket"}, "Taken from a bracket"),
+        ("Tab Metformin 500mg 1-0-1 x 1 month", {"check": {"duration": False}}, "The two readings differ"),
+        ("Tab Pan 40mg SOS", {}, None),  # not a daily reminder line
+    ],
+)
+def test_days_check(written: str, extra: dict[str, object], reason: str | None) -> None:
+    m: dict[str, object] = {"written": written, "form": "tablet", **extra}
+    line = pipeline.build_line(written, "tablet", "new", ai={}, fields=m)
+    got = pipeline.days_check(line, m)
+    assert (got or None) == reason if reason is None else (got or "").startswith(reason)
+
+
+def test_days_check_ai_cross_check_differs() -> None:
+    written = "Tab Metformin 500mg 1-0-1 x 30 days"
+    ai = {"kind": "home", "slots": {"morning": 1, "night": 1}, "days": 7, "food": None}
+    line = pipeline.build_line(written, "tablet", "new", ai=ai, fields={})
+    assert (pipeline.days_check(line, {}) or "").startswith("The rules and the AI cross-check differ")
+
+
 # ------------------------------------------------------------------ confidence of a name
 @pytest.mark.parametrize(
     ("check", "found", "unclear", "score"),

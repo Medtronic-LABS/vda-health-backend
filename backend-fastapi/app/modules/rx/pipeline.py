@@ -179,6 +179,7 @@ async def process(rx_id: int) -> None:
                 f: m.get(f) for f in ("strength", "pattern", "frequency", "timing", "duration", "food", "as_needed")
             }
             as_read["check"] = m.get("check")
+            as_read["days_check"] = days_check(line, m)
             as_read["box"] = photo_box(m.get("box_2d"), report)
             as_read["in_medicine_list"] = (m.get("catalogue") or {}).get("found")
             await insert_line(
@@ -276,6 +277,24 @@ def build_line(
         "confidence": "flagged" if flags else "confident",
         "written": written,
     }
+
+
+def days_check(line: dict[str, Any], m: dict[str, Any]) -> str | None:
+    """Why the duration should be checked on the photo, or None. The review screen shows the days in red (low
+    confidence) for these, as it does for a doubtful name (2026-12-31: most whole-line misses on the AIIMS cards were
+    durations). On the stored AIIMS readings this marks 5 of the 6 duration misses (the sixth, a TB course, already goes
+    to the ANM/MO) and about 1 line in 5 overall, mostly lines with no duration written."""
+    if line["kind"] != "home":
+        return None
+    if line["days"] is None and any(str(f).startswith("no duration written") for f in line["flags"]):
+        return "No duration found: set the days"
+    if m.get("duration_from") == "bracket":
+        return "Taken from a bracket: check which lines it covers"
+    if (m.get("check") or {}).get("duration") is False:
+        return "The two readings differ on the duration"
+    if any(str(f).startswith("days:") for f in line["flags"]):
+        return "The rules and the AI cross-check differ on the days"
+    return None
 
 
 async def insert_line(
